@@ -99,3 +99,6 @@
 
 ### 2026-12-25 V0.7.18 RC 分发包端到端复验推送状态（仍待重试）
 - 本地提交：`6b5591d`…`1177447`、`93c9d11`（V0.7.7–V0.7.18 报告、验收文档与 RC 分发包说明）、`bcce90b`（RC 分发包端到端复验：解压后 `-championsdemo` 26/26 ok）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.19 推送状态（仍待重试）
+- 本地提交：`6b5591d`…`bcce90b`、`d8743e7`（V0.7.7–V0.7.18 报告、验收文档与 RC 分发包说明）、`76d1330`（V0.7.19 稳态尖峰 GC 归因诊断 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
