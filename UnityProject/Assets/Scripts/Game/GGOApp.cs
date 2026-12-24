@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -283,7 +283,7 @@ namespace GGO
             }
             UpdateNameplates();
             uiTick += Time.unscaledDeltaTime;
-            if (uiTick > 0.045f) { uiTick = 0f; RefreshGameUi(); }
+            if (uiTick > 0.09f) { uiTick = 0f; RefreshGameUi(); } // V0.7.18：UI 刷新节流 45ms→90ms（约 11Hz），降低每帧字符串/Text 重建的托管分配与 GC 压力
             HandleMouse();
         }
 
