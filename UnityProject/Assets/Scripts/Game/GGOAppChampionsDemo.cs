@@ -259,6 +259,31 @@ namespace GGO
             bool atPhantom = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "world_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "phantom" && playWorld != null && GGOUiKit.LabelOf(playWorld).text.Contains("魔法幻影");
             LogChamp("story_next_to_phantom_match_node", nextWorld && atPhantom, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playWorld != null ? GGOUiKit.LabelOf(playWorld).text : "missing")}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "17-story-phantom-node.png"); }
+
+            // 8f) V0.7.28：真实点击 Play 完成 world_02（vs 魔法幻影）与 world_03（vs 修罗门）两场剧情比赛，再到 world_04 收官与任务结算
+            yield return PlayDeterministicStoryMatch("phantom", "story_world_02");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atShura = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "world_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shura" && data.profile.completedStoryNodeIds.Contains("world_02");
+            LogChamp("story_world_02_won_to_shura", atShura, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            yield return PlayDeterministicStoryMatch("shura", "story_world_03");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atWorldFinale = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "world_04" && data.profile.completedStoryNodeIds.Contains("world_03");
+            LogChamp("story_world_03_won_to_finale", atWorldFinale, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            int coinsBeforeWorldFinale = data != null ? data.profile.coins : 0;
+            bool nextWorldFinale = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool worldCompleted = data != null && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.WorldRoadChapterId) && data.profile.completedStoryNodeIds.Contains("world_04") && data.profile.coins >= coinsBeforeWorldFinale + 1000 && data.profile.completedQuestIds.Contains("world_road_done") && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_huohua") && data.profile.unlockedSkillIds.Contains("starlight_shot");
+            LogChamp("story_world_04_finale_rewards", nextWorldFinale && worldCompleted, $"coins={coinsBeforeWorldFinale}->{data?.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.WorldRoadChapterId)} unlocked={data?.profile.unlockedPlayerIds.Contains("phantom_huohua")} roadQuest={data?.profile.completedQuestIds.Contains("world_road_done")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "18-story-world-complete.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterWorldFinale = data != null ? data.profile.coins : 0;
+            bool openQ3 = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool worldRoadQuest = data != null && data.profile.completedQuestIds.Contains("world_road_done") && data.profile.coins == coinsAfterWorldFinale && UiActive("Q_world_road_done");
+            LogChamp("quest_world_road_done_via_ui", openQ3 && worldRoadQuest, $"open={openQ3} coins={coinsAfterWorldFinale}->{data?.profile.coins} hasWorldRoadQuest={data?.profile.completedQuestIds.Contains("world_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "19-quests-10.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
