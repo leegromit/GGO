@@ -26,9 +26,11 @@ MonoBehaviour:
   isOriginalSkill: 1
   parametersAreOfficial: 0
   sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u94A2\u94C1/\u6781\u5730\u6025\u8F6C\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
-  implementationStatus: 2
+  implementationStatus: 0
   verificationNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.1\uFF1A\u94A2\u94C1 \u540E\u536B
-    6\u53F7\uFF1B\u6781\u5730\u6025\u8F6C\u4E3A\u6025\u8F6C\u52A8\u4F5C\uFF0C\u5177\u4F53\u4F4D\u79FB/\u8F68\u8FF9\u5F85\u52A8\u753B\u6838\u5BF9\u3002"
+    6\u53F7\uFF1BV0.7.4 \u5B9E\u73B0\u771F\u5B9E\u6025\u8F6C\uFF1A\u9AD8\u901F\u5E26\u7403\u4E2D\u5411\u9632\u5B88\u7A7A\u5F53\u4FA7\u77AC\u95F4\u53D8\u5411\uFF08sharpCutDegrees=120\uFF0C\u53EF\u7ED5\u5F00\u8D34\u8EAB\uFF09\uFF0C\u5E76\u5728
+    1.8s \u76D8\u5E26\u6301\u7EED\u5185\u8F6C\u5411\u80FD\u529B +95\uFF08\u8F6C\u5411\u901F\u7387\xD71.95\uFF09\u3001\u901F\u5EA6\xD71.25\u3001\u6297\u62A2\u65AD
+    0.25\uFF1B\u5177\u4F53\u89D2\u5EA6/\u6301\u7EED\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF0C\u5F85\u52A8\u753B\u6838\u5BF9\u3002"
   description: "\u68EE\u5DF4\u961F\u94A2\u94C1\u7684\u6781\u5730\u6025\u8F6C\uFF1A\u9AD8\u901F\u79FB\u52A8\u4E2D\u7A81\u7136\u6025\u8F6C\u6539\u53D8\u65B9\u5411\uFF0C\u7529\u5F00\u9632\u5B88\u3002"
   animation: Skill_polar_rapid_turn
   effectPrefab: VFX_polar_rapid_turn
@@ -70,7 +72,7 @@ MonoBehaviour:
   range: 0
   reversePass: 0
   confidenceScaling: 0
-  triggerCondition: "\u94A2\u94C1\u6301\u7403"
+  triggerCondition: "\u94A2\u94C1\u6301\u7403\u4E14\u9AD8\u901F\u79FB\u52A8\u4E2D"
   hitCondition: 
   speedMultiplier: 1
   powerMultiplier: 1
@@ -102,3 +104,10 @@ MonoBehaviour:
   bounceDamp: 0
   bounceSideKick: 0
   bounceVYScale: 1
+  defenseAutoTackleSeconds: 0
+  defenseInterceptCatchBonus: 0
+  defenseReachMeters: 0
+  sharpCutDegrees: 120
+  sniperTrajectory: 0
+  sniperAccuracyBonus: 0
+  sniperRouteSeconds: 0

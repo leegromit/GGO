@@ -40,7 +40,15 @@
 2. **正常游玩终场不写玩家档案/任务**：原终场只写赛事/剧情/球队档案/成长，从未调 `GGOSaveSystem.RecordMatch` → 新增 `RecordActiveProfileResult()` 在终场写场次/胜平负/进失球/时长并 RefreshQuests（首胜/累计 3 球任务可解锁）；UI 实测通过。
 3. **脚本化演示污染真实存档**：`-autodemo`/`-controldemo` 等演示结束时把演示比赛写进 slot1 的档案/任务/球队档案（实测 UI 验收前的 slot1 被改为 matches=1、任务 3 项）→ 终场记录加 `ScriptedDemoActive` 门控（仅 `-uiflowdemo` 允许写）；复跑 controldemo/autodemo 后 slot1 保持 matches=0、金币 100、仅 unlock_tango 任务；本轮临时写入已从备份还原。
 4. **auto 演示偶发失败**：组合绝招 `twin_star_shot` 在上一步动作硬直未结束时释放偶发 `fail:动作硬直中` → 演示 step 加最多 2.5s 等待真实 actionLock/球权（不绕过校验）→ 复跑 15/15。
-### V0.7.3 阶段4 曲坠弹地射球真实弹道（2026-12-25）\n- 状态 Implemented；真实实现飞行额外下坠、首次触地水平衰减、一次性侧向偏折、首次触地垂直弹跳缩放，仅该技能射门生效；实测特殊事件唯一。\n- 验证：专项 GGO_V073 `artifacts/unity-v073-curvedrop.log` **11/11 PASS**；核心 **312/312**；V0.7.3 构建 `-curvedropdemo` **9/9 ok**；其余演示回归全过且未写用户存档。详见 `docs/GGO_CurveDropBounceShot_V073.md`。\n- 参数为游戏设计建议（非官方）；动画逐帧表现仍待核对；剩余 EffectPendingVerification 技能 11 项。\n\n### 局限
+### V0.7.3 阶段4 曲坠弹地射球真实弹道（2026-12-25）\n- 状态 Implemented；真实实现飞行额外下坠、首次触地水平衰减、一次性侧向偏折、首次触地垂直弹跳缩放，仅该技能射门生效；实测特殊事件唯一。\n- 验证：专项 GGO_V073 `artifacts/unity-v073-curvedrop.log` **11/11 PASS**；核心 **312/312**；V0.7.3 构建 `-curvedropdemo` **9/9 ok**；其余演示回归全过且未写用户存档。详见 `docs/GGO_CurveDropBounceShot_V073.md`。\n- 参数为游戏设计建议（非官方）；动画逐帧表现仍待核对；剩余 EffectPendingVerification 技能 11 项。\n\n### V0.7.4 阶段4 第二批技能真实效果（2026-12-25）
+- **极地急转** Implemented：高速带球中向空当侧 ±120° 瞬间变向真实改写速度矢量（vel (1.2,0)→(-0.750,-1.299)），1.8s 内速度×1.25/抗抢断 0.25/转向+95，到期恢复。
+- **全弯月扫堂 / 弯月扫堂腿** Implemented：自动抢断频次 ×1.60 / ×1.40，拦截触及半径 +0.240m / +0.146m，拦截接球概率 0.232→0.309 / →0.280，抢断范围 +0.192 / +0.160，抢断成功 +0.300 / +0.250，甩球击退增强。
+- **狙击轨迹** Implemented：队友 3.0s 射门精度 +16（进入 ExecuteShot σ 项）、`sniperTrajectory`/`sniperAssist` 事件；受辅助首脚横向误差 −0.011 vs 对照 −0.086。
+- **熔岩封阻 / 铁甲流星锤**：核验既有真实消费链（Block 前摇→TryBlockShots 真实封阻/反击窗口；双人组合同步 85/0.6s 前摇/力量×1.8/失败失衡）后升 Implemented，进入可用绝招列表。
+- 核心 **326/326 PASS**（新增 14 项 V0.7.4）；BuildAll OK；V0.7.4 构建（71,146,744 bytes，0 errors）全部演示回归通过；用户存档未被写入。详见 `docs/GGO_SkillEffects_V074.md`。
+- 剩余 `EffectPendingVerification` **5 项**：剑道连击波、火狮爪阵、三人蜂群迭影射球、复制术、复刻术（如实保留，未虚报）。
+
+### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。
 - slot1 当前保留用户原进度（matches=0）；验收副本在写阶段结束后复制到 uiflow_slot，读阶段验证后删除。

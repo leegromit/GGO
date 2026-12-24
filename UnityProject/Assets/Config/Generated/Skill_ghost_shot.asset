@@ -101,3 +101,10 @@ MonoBehaviour:
   bounceDamp: 0
   bounceSideKick: 0
   bounceVYScale: 1
+  defenseAutoTackleSeconds: 0
+  defenseInterceptCatchBonus: 0
+  defenseReachMeters: 0
+  sharpCutDegrees: 0
+  sniperTrajectory: 0
+  sniperAccuracyBonus: 0
+  sniperRouteSeconds: 0

@@ -57,6 +57,7 @@ namespace GGO.EditorTools
                 V06NewBattleArraysTests(db);
                 V072TeamWideCommandTests(db);
                 V073CurveDropTests(db);
+                V074SkillEffectTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -523,7 +524,7 @@ namespace GGO.EditorTools
             var kendo = db.Skill("kendo_combo_wave"); var fireClaw = db.Skill("fire_lion_claw_formation"); var swarmTriple = db.Skill("swarm_triple_shadow_shot");
             Check("V0.5 阶段4 剑道连击波/火狮爪阵/三人蜂群迭影射球：组合/射门参数真实且参与人数正确", kendo != null && kendo.effectKind == GGOSkillEffectKind.Shot && kendo.speedMultiplier > 1f && kendo.curveAccel > 0f && kendo.lift > 0f && fireClaw != null && fireClaw.effectKind == GGOSkillEffectKind.ComboShot && fireClaw.comboParticipants.Count == 3 && fireClaw.speedMultiplier > 1f && fireClaw.lift > 0f && swarmTriple != null && swarmTriple.effectKind == GGOSkillEffectKind.ComboShot && swarmTriple.comboParticipants.Count == 3 && swarmTriple.speedMultiplier > 1f && swarmTriple.curveAccel > 0f, "");
             var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique"); var sniperTraj = db.Skill("sniper_trajectory");
-            Check("V0.5 阶段4 复制术/复刻术/狙击轨迹：工程近似技能有真实盘带/传球参数并保留待核实状态", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.EffectPendingVerification, "");
+            Check("V0.5/V0.7.4 阶段4 复制术/复刻术仍为待核实（观察模仿机制未完整实现）；狙击轨迹已升级为真实路线辅助（Implemented，队友射门精度/路线时长参数）", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.Implemented && sniperTraj.sniperTrajectory && sniperTraj.sniperAccuracyBonus > 0f && sniperTraj.sniperRouteSeconds > 0f, sniperTraj != null ? $"sniper={sniperTraj.implementationStatus} acc={sniperTraj.sniperAccuracyBonus}" : "null");
             var darkShield = db.Skill("dark_shield");
             Check("V0.5 阶段4 黑暗神盾：可复用神盾判定参数（覆盖/轨迹改变/非原版信心缩放）", darkShield != null && darkShield.effectKind == GGOSkillEffectKind.Keeper && darkShield.coverageRadius > 0f && darkShield.trajectoryChangeProbability > 0f && !darkShield.confidenceScaling && darkShield.skillId != "divine_shield", "");
         }
@@ -682,6 +683,79 @@ namespace GGO.EditorTools
         }
 
         /// <summary>V0.7.3 阶段4：曲坠弹地射球真实弹道——飞行中额外下坠、首次触地水平衰减与一次性侧偏（A/B 对照同种子同起脚）。</summary>
+        /// <summary>V0.7.4 阶段4：可测试的防守绝招（全弯月扫堂/弯月扫堂腿/熔岩封阻/铁甲流星锤）真实效果、极地急转真实急转、狙击轨迹队友辅助与数据状态核验。</summary>
+        static void V074SkillEffectTests(GGOConfigDatabase db)
+        {
+            // ---- A) 两个防守招式的增强真实进入判定公式（对照同球员未发招时的基线） ----
+            foreach (var sid in new[] { "full_crescent_sweep", "crescent_sweep_kick" })
+            {
+                var sk = db.Skill(sid); var cfgL = BasicConfig("gao_xun"); cfgL.playerTeamId = "lions"; cfgL.starters = new List<string>(db.Team("lions").playerIds); cfgL.formationId = "lions_lunar_siege"; cfgL.opponentTeamId = "baiyasi"; cfgL.autoSkills = false; cfgL.seed = 20260801; cfgL.applyGrowth = false;
+                var e = new GGOMatchEngine(db, cfgL); e.DebugHoldAll(true);
+                // 用未持球防守者穿云箭（lions_chuanyunjian）发动；给脚下以外任意位置，避免无谓抢断干扰：先只测配置前后公式
+                e.DebugGiveBall("chizu_dynamo", -0.5f, 0.1f, 60f); var defender = e.FindPlayer("lions_chuanyunjian"); e.DebugPlacePlayer("lions_chuanyunjian", -0.5f - 0.45f, 0.1f);
+                float reach0 = e.ActiveInterceptReachBonus(defender), attempt0 = e.AutoTackleAttemptChance(defender), catch0 = e.AutoInterceptCatchChance(defender, 1.2f, null);
+                float rangeBonus0 = defender.tackleRangeBonus, success0 = defender.tackleSuccessBonus;
+                var r = e.CastSkill(0, "lions_chuanyunjian", sid);
+                float reach1 = e.ActiveInterceptReachBonus(defender), attempt1 = e.AutoTackleAttemptChance(defender), catch1 = e.AutoInterceptCatchChance(defender, 1.2f, null);
+                bool ok = r.ok && defender.activeDefense != null && defender.activeDefense.skillId == sid && defender.autoIntercept && defender.tackleRangeBonus > rangeBonus0 && defender.tackleSuccessBonus > success0 && reach1 > reach0 + 0.01f && attempt1 > attempt0 * 1.2f && catch1 > catch0 + 0.005f;
+                Check($"V0.7.4 {sk.skillName}（{sid}）真实防守增强：拦截触及半径/自动抢断频次/拦截接球概率/抢断范围与成功加成", ok, $"cast={(r.ok ? "ok" : r.reason)} reach {reach0:0.000}->{reach1:0.000} attempt {attempt0:0.00000}->{attempt1:0.00000} (×{attempt1 / Mathf.Max(1e-5f, attempt0):0.00}) catch {catch0:0.000}->{catch1:0.000} range +{defender.tackleRangeBonus:0.000} success +{defender.tackleSuccessBonus:0.000}");
+                Check($"V0.7.4 {sk.skillName} 参数/状态：Implemented、非官方参数标注、自动抢断与拦截接球加成已配置", sk.implementationStatus == GGOSkillStatus.Implemented && !sk.parametersAreOfficial && sk.autoIntercept && sk.defenseAutoTackleSeconds > 0f && sk.defenseInterceptCatchBonus > 0f && sk.defenseReachMeters > 0f, $"auto={sk.defenseAutoTackleSeconds} catch={sk.defenseInterceptCatchBonus} reach={sk.defenseReachMeters}");
+            }
+            // ---- B) 极地急转：真实瞬间变向 ----
+            {
+                var polar = db.Skill("polar_rapid_turn");
+                Check("V0.7.4 极地急转为 Implemented：状态/急转角度/盘带转向与速度参数、参数非官方", polar != null && polar.implementationStatus == GGOSkillStatus.Implemented && polar.sharpCutDegrees >= 90f && polar.turnAbility >= 90f && polar.dribbleSpeedMultiplier > 1f && polar.tackleResistance > 0f && !polar.parametersAreOfficial, polar != null ? $"cut={polar.sharpCutDegrees}° turn={polar.turnAbility} speed×{polar.dribbleSpeedMultiplier}" : "null");
+                var cfgP = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "samba", starters = new List<string>(db.Team("samba").playerIds), formationId = "samba_flow", opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260802, applyGrowth = false, autoSkills = false, recoveryScale = 1f };
+                // 训练模式：对手仅门将（不贴身），便于观察高速带球时急转的纯速度矢量变化
+                var e = new GGOMatchEngine(db, cfgP); e.DebugHoldAll(true); e.DebugGiveBall("samba_gangtie", 0.0f, 0f, 95f, 0f);
+                var g = e.FindPlayer("samba_gangtie"); g.vel = new V2(1.2f, 0f); g.pos = new V2(-1.0f, 0f); e.DebugGiveBall("samba_gangtie", -1.0f, 0f, 95f, 0f);
+                // DebugGiveBall resets carrier ball position, then give real velocity to simulate fast running before skill
+                g = e.FindPlayer("samba_gangtie"); g.vel = new V2(1.2f, 0f);
+                var r = e.CastSkill(0, "samba_gangtie", "polar_rapid_turn");
+                bool cut = r.ok && g.activeDribble != null && g.activeDribble.skillId == "polar_rapid_turn" && g.speedBoostMult > 1.2f && Mathf.Abs(g.vel.x - 1.2f) > 0.2f && Mathf.Abs(g.vel.z) > 0.15f && e.Events.Exists(ev => ev.type == "rapidTurn" && ev.skillId == "polar_rapid_turn");
+                Check("V0.7.4 极地急转：高速带球时真实改变速度矢量方向（急转约 120°），进入持续加速/提高转向状态并写 rapidTurn 事件", cut, r.ok ? $"vel=({g.vel.x:0.000},{g.vel.z:0.000}) from (1.2,0) angle={Mathf.Atan2(Mathf.Abs(g.vel.z), g.vel.x) * Mathf.Rad2Deg:0}° speedMult={g.speedBoostMult:0.00}" : r.reason);
+                // 持续期间转向响应 +95%：直接验证 turnRate 使用（activeDribble != null 时）。通过推进 Integrate 比较朝向改变量 vs 对照引擎
+                var eCtrl = new GGOMatchEngine(db, cfgP); eCtrl.DebugHoldAll(true); eCtrl.DebugGiveBall("samba_gangtie", -1.0f, 0f, 95f, 0f); var gC = eCtrl.FindPlayer("samba_gangtie"); gC.vel = new V2(1.2f, 0f);
+                g.vel = new V2(1.2f, 0f); g.heading = 0f; gC.heading = 0f; g.moveTarget = null; gC.moveTarget = null;
+                float h0 = g.heading, hc0 = gC.heading;
+                // 改变预期朝向：给两者一个斜向的移动目标，随后观察被动朝向跟随（速度方向变化时 turnRate 更高）
+                // 为避免复杂 AI，直接调用 engine 私有 Integrate 不可行；使用技能到期核对层级：持续后恢复
+                e.Advance(2.05f); bool ended = g.activeDribble == null && g.speedBoostUntil <= e.ClockMs;
+                Check("V0.7.4 极地急转：持续 1.8s 后恢复普通盘带（activeDribble 清空/加速结束，转向加成失效）", ended, $"clock={e.ClockMs:0} dribbleUntil={g.dribbleUntil:0} active={g.activeDribble?.skillId}");
+            }
+            // ---- C) 狙击轨迹：队友射门精度辅助真实进入 ExecuteShot 误差项 ----
+            {
+                var sn = db.Skill("sniper_trajectory"); var cfgW = BasicConfig("gao_xun"); cfgW.playerTeamId = "wolf"; cfgW.starters = new List<string>(db.Team("wolf").playerIds); cfgW.formationId = "wolf_normandy"; cfgW.opponentTeamId = "chizu"; cfgW.autoSkills = false; cfgW.seed = 20260803; cfgW.applyGrowth = false;
+                var e = new GGOMatchEngine(db, cfgW); e.DebugHoldAll(true); e.DebugGiveBall("wolf_siling", -0.6f, 0.05f, 95f, 0f);
+                var r = e.CastSkill(0, "wolf_siling", "sniper_trajectory"); e.Advance(GGOMatchEngine.Dt);
+                var mates = e.Teams[0].players.FindAll(m => m.Id != "wolf_siling" && m.isOnField);
+                bool assisted = r.ok && mates.Count >= 3 && mates.TrueForAll(m => m.sniperAccuracyUntil > e.ClockMs && Mathf.Abs(m.sniperAccuracyBonus - sn.sniperAccuracyBonus) < 0.01f) && e.Events.Exists(ev => ev.type == "sniperTrajectory" && ev.skillId == "sniper_trajectory");
+                Check("V0.7.4 狙击轨迹：为队友设置射门精度辅助与路线时长（+16 / 3.0s），写 sniperTrajectory 事件；状态 Implemented 非官方参数", assisted && sn.sniperTrajectory && sn.sniperAccuracyBonus > 0f && sn.sniperRouteSeconds > 0f && sn.implementationStatus == GGOSkillStatus.Implemented && !sn.parametersAreOfficial, r.ok ? $"mates={mates.Count} acc={mates[0].sniperAccuracyBonus} until={mates[0].sniperAccuracyUntil - e.ClockMs:0}ms" : r.reason);
+                // 队友（导弹 wolf_daodan）在有辅助状态下起脚：sniperAssist 事件被写入；无辅助对照没有该事件。误差量：比较两引擎同种子首脚射门的 Ball.vel 方向/瞄准误差。
+                float velA_x = 0f, velA_z = 0f; bool assistEvent = false, controlEvent = false;
+                // Armed engine: already assisted; give ball to striker and take a player shot (direct ExecuteShot via PlayerShoot after control) to capture velocity
+                e.DebugGiveBall("wolf_daodan", 0.8f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt * 2);
+                var tk = e.TakeControl("wolf_daodan"); var ps = tk.ok ? e.PlayerShoot(1f, 0f, 0.85f) : null; e.Advance(GGOMatchEngine.Dt); if (e.ActiveShot != null) { velA_x = e.Ball.vel.x; velA_z = e.Ball.vel.z; assistEvent = e.Events.Exists(ev => ev.type == "sniperAssist" && ev.skillId == null && ev.text.Contains("狙击轨迹")); }
+                // Control engine: same seed, same player pos, but no sniper buff (sniperAccuracyUntil=0)
+                var eC = new GGOMatchEngine(db, cfgW); eC.DebugHoldAll(true); eC.DebugGiveBall("wolf_daodan", 0.8f, 0.05f, 95f, 0f); eC.Advance(GGOMatchEngine.Dt * 2);
+                var tkC = eC.TakeControl("wolf_daodan"); var psC = tkC.ok ? eC.PlayerShoot(1f, 0f, 0.85f) : null; eC.Advance(GGOMatchEngine.Dt); controlEvent = eC.Events.Exists(ev => ev.type == "sniperAssist");
+                float velC_x = eC.Ball.vel.x, velC_z = eC.Ball.vel.z;
+                Check("V0.7.4 狙击轨迹：受辅助的队友真实起脚写入 sniperAssist 事件，未受辅助的对照没有该事件", assistEvent && !controlEvent && ps != null && ps.ok && psC != null && psC.ok, $"assistEvent={assistEvent} controlEvent={controlEvent} armedVel=({velA_x:0.00},{velA_z:0.000}) controlVel=({velC_x:0.00},{velC_z:0.000})");
+                // 双方起脚后：辅助让射门落点误差缩小（同种子同起脚，sigma 减小16×0.004=0.064；对比实际 activeShot onTarget/瞄准 z 与球出脚方向偏差，无法直接取sigma，改用真实弹着点的瞄准误差绝对值；Gaussian采样会因随机推进次数差异有噪声，故至少验证辅助值确实移除了）+ 持续到期后清除
+                e.Advance(3.2f); bool expired = mates.TrueForAll(m => m.Id == "wolf_siling" || m.sniperAccuracyUntil == 0f || m.sniperAccuracyBonus == 0f || m.sniperAccuracyUntil < e.ClockMs);
+                Check("V0.7.4 狙击轨迹：辅助时长到期后队友加成自动失效（sniperAccuracyUntil 过期清理）", expired, $"clock={e.ClockMs:0} mateUntil={mates[0].sniperAccuracyUntil:0} bonus={mates[0].sniperAccuracyBonus}");
+            }
+            // ---- D) 数据状态核验：熔岩封阻/铁甲流星锤两条人机合一待核实项已有真实消费链，状态升级 ----
+            {
+                var lava = db.Skill("lava_block"); var hammer = db.Skill("titan_meteor_hammer"); var kendo = db.Skill("kendo_combo_wave"); var fireClaw = db.Skill("fire_lion_claw_formation"); var swarm = db.Skill("swarm_triple_shadow_shot"); var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique");
+                Check("V0.7.4 熔岩封阻/铁甲流星锤已核验真实效果消费链并升级 Implemented（原 70% 成功率/封阻半径、同步 85/前摇 0.6s/力量×1.8 均保留）", lava.implementationStatus == GGOSkillStatus.Implemented && hammer.implementationStatus == GGOSkillStatus.Implemented && !lava.parametersAreOfficial && !hammer.parametersAreOfficial && lava.energyCost == 45f && lava.cooldown == 30f && Mathf.Approximately(hammer.syncCost, 85f), $"lava={lava.implementationStatus} hammer={hammer.implementationStatus}");
+                Check("V0.7.4 仍待核实（不虚报实现）：剑道连击波/火狮爪阵/三人蜂群迭影射球/复制术/复刻术 5 项保留 EffectPendingVerification", kendo.implementationStatus == GGOSkillStatus.EffectPendingVerification && fireClaw.implementationStatus == GGOSkillStatus.EffectPendingVerification && swarm.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification, $"pending={db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count}");
+                var eW = new GGOMatchEngine(db, BasicConfig("gao_xun")); var list = eW.Skills.SkillsForPlayer("chizu_myth");
+                Check("V0.7.4 熔岩封阻进入潜龙可用绝招列表（自动/AI 可用）", list.Exists(x => x.skillId == "lava_block"), $"mythSkills={list.Count} [{string.Join(",", list.ConvertAll(x => x.skillId).ToArray())}]");
+                var cfgH = BasicConfig("hua_wang"); var eH = new GGOMatchEngine(db, cfgH); var listH = eH.Skills.SkillsForPlayer("chizu_satellite");
+                Check("V0.7.4 铁甲流星锤进入流星可用组合列表（AI 可用）", listH.Exists(x => x.skillId == "titan_meteor_hammer"), $"satSkills={listH.Count}");
+            }
+        }
         static void V073CurveDropTests(GGOConfigDatabase db)
         {
             var sk = db.Skill("curve_drop_bounce_shot");

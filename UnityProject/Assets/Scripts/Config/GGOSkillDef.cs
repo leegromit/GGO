@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -115,5 +115,15 @@ namespace GGO
         public float bounceSideKick = 0f;
         // 高于 0 时，球在第一次触地时保留额外垂直弹跳（与 BallBounceRestitution 相乘），并在门前略低；默认 1。
         public float bounceVYScale = 1f;
+        // V0.7.4 阶段4：防守类“自动拦截/自动抢断”增强参数（游戏设计建议，非官方）。
+        public float defenseAutoTackleSeconds = 0f;     // 贴身无球防守时自动抢断尝试频次倍率：1 + 该值（仅对 autoIntercept 防守生效）
+        public float defenseInterceptCatchBonus = 0f;   // 拦截来球（传球）时的接球/截断概率加成（按拦截技术缩放）
+        public float defenseReachMeters = 0f;           // 自动触及来球/持球人的额外物理半径（米）与释放时抢断延伸距离
+        // V0.7.4 阶段4：极地急转——带球高速移动中瞬间向空当侧变向的角度（0 表示不触发瞬间变向，仅用持续盘带参数）。
+        public float sharpCutDegrees = 0f;
+        // V0.7.4 阶段4：狙击轨迹——为队友提供射门精度辅助（markForwardShot=true 时生效）；sniperAccuracyBonus 同 accuracyBonus 量纲。
+        public bool sniperTrajectory = false;
+        public float sniperAccuracyBonus = 0f;          // 狙击轨迹：队友射门精度加成（同 accuracyBonus 量纲）
+        public float sniperRouteSeconds = 0f;           // 狙击轨迹：最佳角度/路线辅助持续秒数
     }
 }

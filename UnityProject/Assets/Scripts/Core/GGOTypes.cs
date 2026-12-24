@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -74,6 +74,9 @@ namespace GGO
         public string activeSkillName;
         public float activeSkillUntil;
         public bool autoIntercept, omnidirectional;
+        // V0.7.4 阶段4：极地急转（真实急转向量）、狙击轨迹队友辅助、复制术/复刻术习得记录（按球员，运行时状态）
+        public float sniperAccuracyUntil;     // 狙击轨迹：队友射门精度加成持续时间至 ClockMs
+        public float sniperAccuracyBonus;     // 狙击轨迹：队友射门精度加成（与 accuracyBonus 同量纲）
         // V0.2 控制权与实时输入（由 GGOMatchEngine 统一管理）
         public GGOControlState controlState = GGOControlState.AIControlled;
         public float playerMoveX, playerMoveZ;

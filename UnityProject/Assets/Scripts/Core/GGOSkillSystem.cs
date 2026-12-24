@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace GGO
@@ -198,6 +198,18 @@ namespace GGO
                     player.passBoostUntil = now + skill.duration * 1000f;
                     player.passSpeedBonus = skill.passSpeedBonus + GGOProficiency.Bonus(player.card, skill.skillId) * 0.4f;
                     player.passAccuracyBonus = skill.passAccuracyBonus + GGOProficiency.PassAccuracyBonus(player.card, skill.skillId);
+                    // V0.7.4 狙击轨迹：判断最佳射门角度，为队友标记进攻路线并短时提高队友射门精度（真实进入 ExecuteShot 误差项）。
+                    if (skill.sniperTrajectory)
+                    {
+                        float until = now + Mathf.Max(0.5f, skill.sniperRouteSeconds) * 1000f; int assisted = 0;
+                        foreach (var m in engine.Teams[player.team].players)
+                        {
+                            if (!m.isOnField || m.Id == player.Id) continue;
+                            m.sniperAccuracyUntil = until; m.sniperAccuracyBonus = Mathf.Max(m.sniperAccuracyUntil > now && m.sniperAccuracyBonus > 0f ? m.sniperAccuracyBonus : 0f, skill.sniperAccuracyBonus); assisted++;
+                        }
+                        engine.Emit("sniperTrajectory", player.team, player.Id, $"狙击轨迹：为 {assisted} 名队友规划进攻路线与最佳射门角度（射门精度 +{skill.sniperAccuracyBonus:0}）", skill.skillId, true);
+                        engine.PushFeed($"{player.Name} 释放「{skill.skillName}」：狙击轨迹已为队友标出最佳进攻路线与射门角度。", "good");
+                    }
                     if (player.HasBall) engine.ExecutePass(player, true, skill);
                     break;
                 case GGOSkillEffectKind.Dribble:
@@ -229,6 +241,27 @@ namespace GGO
                         p.omnidirectional = p.omnidirectional || skill.omnidirectional;
                         if (skill.feintInvulnerable > 0f) p.feintUntil = now + (skill.windup + skill.feintInvulnerable) * 1000f;
                         p.rotationAngle = 0f;
+                    }
+                    // V0.7.4 极地急转：带球高速移动中，向防守空当一侧瞬间变向 sharpCutDegrees（真实改变速度矢量）。
+                    if (skill.sharpCutDegrees > 0f && engine.CarrierId == player.Id)
+                    {
+                        V2 v0 = player.vel; float sp0 = v0.Length;
+                        V2 dir0 = sp0 > 1e-3f ? v0.Normalized : M.DirFromAngle(player.heading);
+                        float cutAngle = skill.sharpCutDegrees * (sp0 >= player.maxSpeed * 0.25f ? 1f : 0.5f) * Mathf.Deg2Rad;
+                        V2 candA = new V2(dir0.x * Mathf.Cos(cutAngle) - dir0.z * Mathf.Sin(cutAngle), dir0.x * Mathf.Sin(cutAngle) + dir0.z * Mathf.Cos(cutAngle));
+                        V2 candB = new V2(dir0.x * Mathf.Cos(cutAngle) + dir0.z * Mathf.Sin(cutAngle), -dir0.x * Mathf.Sin(cutAngle) + dir0.z * Mathf.Cos(cutAngle));
+                        float openA = 99f, openB = 99f;
+                        foreach (var o in engine.Teams[1 - player.team].players)
+                        {
+                            if (!o.isOnField) continue;
+                            openA = Mathf.Min(openA, V2.Dist(player.pos + candA * 0.35f, o.pos));
+                            openB = Mathf.Min(openB, V2.Dist(player.pos + candB * 0.35f, o.pos));
+                        }
+                        V2 chosen = openA >= openB ? candA : candB;
+                        float keepSpeed = Mathf.Max(sp0, player.maxSpeed * 0.55f) * Mathf.Clamp(player.maxSpeed * 1.25f / Mathf.Max(0.1f, player.maxSpeed), 1f, 1.25f);
+                        player.vel = chosen * Mathf.Min(keepSpeed, player.maxSpeed * 1.25f);
+                        engine.Emit("rapidTurn", player.team, player.Id, $"{player.Name} 极地急转：高速中瞬间变向 {Mathf.RoundToInt(skill.sharpCutDegrees)}°", skill.skillId, true);
+                        engine.PushFeed($"{player.Name} 施展「{skill.skillName}」：高速移动中突然急转，甩开防守。", "good");
                     }
                     break;
                 case GGOSkillEffectKind.Defense:
@@ -295,6 +328,7 @@ namespace GGO
                     if (p.keeperUntil > 0f && now >= p.keeperUntil) { p.keeperUntil = 0f; p.activeKeeper = null; p.activeSaveReachBonus = 0f; p.activeSaveSuccessBonus = 0f; p.keeperActiveAt = 0f; p.shieldSuccessChance = 0f; }
                     if (p.blockUntil > 0f && now >= p.blockUntil) { p.blockUntil = 0f; p.activeBlock = null; p.blockRadius = 0f; p.tackleRangeBonus = 0f; p.tackleSuccessBonus = 0f; p.tackleResistance = 0f; p.speedBoostUntil = 0f; p.speedBoostMult = 1f; p.blockActiveAt = 0f; p.blockSuccessChance = 0f; }
                     if (p.passBoostUntil > 0f && now >= p.passBoostUntil) { p.passBoostUntil = 0f; p.passSpeedBonus = 0f; p.passAccuracyBonus = 0f; }
+                    if (p.sniperAccuracyUntil > 0f && now >= p.sniperAccuracyUntil) { p.sniperAccuracyUntil = 0f; p.sniperAccuracyBonus = 0f; }
                     if (p.feintUntil > 0f && now >= p.feintUntil) p.feintUntil = 0f;
                 }
             }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -237,7 +237,7 @@ namespace GGO
                     p.actionLock = 0f; p.foulLock = 0f; p.tackleCooldown = 0f; p.shield = 0f; p.urgency = 0f;
                     p.reactUntil = 0f; p.keeperReadNoise = 0f; p.HasBall = false;
                     p.activeDribble = null; p.dribbleUntil = 0f; p.activeDefense = null; p.defenseUntil = 0f; p.activeKeeper = null; p.keeperUntil = 0f; p.activeBlock = null; p.blockUntil = 0f;
-                    p.speedBoostUntil = 0f; p.speedBoostMult = 1f; p.tackleResistance = 0f; p.controlRadiusBonus = 0f; p.orbitRadius = 0f; p.omnidirectional = false; p.tackleRangeBonus = 0f; p.tackleSuccessBonus = 0f; p.interceptRadiusBonus = 0f; p.autoIntercept = false; p.blockRadius = 0f; p.defenseKnockback = 0f; p.feintUntil = 0f; p.passBoostUntil = 0f; p.passSpeedBonus = 0f; p.passAccuracyBonus = 0f; p.activeSaveReachBonus = 0f; p.activeSaveSuccessBonus = 0f;
+                    p.speedBoostUntil = 0f; p.speedBoostMult = 1f; p.tackleResistance = 0f; p.controlRadiusBonus = 0f; p.orbitRadius = 0f; p.omnidirectional = false; p.tackleRangeBonus = 0f; p.tackleSuccessBonus = 0f; p.interceptRadiusBonus = 0f; p.autoIntercept = false; p.blockRadius = 0f; p.defenseKnockback = 0f; p.sniperAccuracyUntil = 0f; p.sniperAccuracyBonus = 0f; p.feintUntil = 0f; p.passBoostUntil = 0f; p.passSpeedBonus = 0f; p.passAccuracyBonus = 0f; p.activeSaveReachBonus = 0f; p.activeSaveSuccessBonus = 0f;
                     p.debugHold = DebugHold;
                 }
             }
@@ -982,7 +982,8 @@ namespace GGO
             foreach (var o in opp.players) if (!o.IsKeeper && V2.Dist(o.pos, p.pos) < 0.45f * Arena.AiDistanceScale && (o.pos.x - p.pos.x) * dirSign > 0.02f) blockers++;
             pressure += Mathf.Min(0.25f, blockers * 0.08f);
             float motionPenalty = M.Clamp01(p.vel.Length / Mathf.Max(0.1f, p.maxSpeed)) * 0.018f;
-        float sigma = Mathf.Max(0.004f, (1f - accuracy) * 0.102f + d * 0.036f * Arena.ShotDistanceScale + pressure * 0.05f + motionPenalty - (skill != null ? (skill.accuracyBonus + GGOProficiency.ShotAccuracyBonus(p.card, skill.skillId)) * 0.004f : 0f) - p.shotAccuracyBonus * 0.004f);
+        float sniperAssist = (p.sniperAccuracyUntil > ClockMs && p.sniperAccuracyBonus > 0f) ? p.sniperAccuracyBonus * 0.004f : 0f;
+            float sigma = Mathf.Max(0.004f, (1f - accuracy) * 0.102f + d * 0.036f * Arena.ShotDistanceScale + pressure * 0.05f + motionPenalty - (skill != null ? (skill.accuracyBonus + GGOProficiency.ShotAccuracyBonus(p.card, skill.skillId)) * 0.004f : 0f) - p.shotAccuracyBonus * 0.004f - sniperAssist);
             if (p.playerShootUseAim) { sigma *= 1.18f - 0.28f * p.playerShotCharge; if (p.vel.Length > p.maxSpeed * 0.45f) sigma *= 1.12f; }
             if (arrShot != null) sigma = Mathf.Max(0.004f, sigma - arrShot.shotAccuracyBonus * 0.05f);
             if (arrOpp != null) sigma += arrOpp.opponentShotAccuracyPenalty * 0.08f;
@@ -1011,6 +1012,7 @@ namespace GGO
             PendingPass = null; LastPasserId = null;
             p.actionLock = Mathf.Max(p.actionLock, 0.23f);
             if (participants != null) foreach (var q in participants) q.actionLock = Mathf.Max(q.actionLock, 0.2f);
+            if (sniperAssist > 0f) { Emit("sniperAssist", p.team, p.Id, $"{p.Name} 借助狙击轨迹路线起脚（射门精度 +{p.sniperAccuracyBonus:0}）", null, false, false, p.pos.x, p.pos.z); }
             LastKickAt = ClockMs; LastKickKind = skill != null ? "skill" : "shot"; LastKickX = p.pos.x; LastKickZ = p.pos.z; LastKickTeam = p.team;
             Emit("shot", p.team, p.Id, $"{p.Name} {(skill != null ? "释放「" + skill.skillName + "」" : "射门")}", skill != null ? skill.skillId : null, skill != null, onTarget, p.pos.x, p.pos.z);
             if (skill != null)
@@ -1068,7 +1070,7 @@ namespace GGO
                     float d = V2.Dist(p.pos, carrier.pos);
                     if (d < bd) { bd = d; best = p; }
                 }
-                float range = Arena.TackleRange + skill.tackleRangeBonus * Arena.SkillTackleRangeScale + 0.08f * Arena.SkillTackleRangeScale;
+                float range = Arena.TackleRange + skill.tackleRangeBonus * Arena.SkillTackleRangeScale + 0.08f * Arena.SkillTackleRangeScale + (skill.defenseReachMeters > 0f ? skill.defenseReachMeters : 0f);
                 if (best != null && bd <= range) { ResolveTackle(best, carrier, skill); return; }
             }
             PushFeed($"{player.Name} 进入「{skill.skillName}」防守姿态，下一次抢断/拦截获得强化。", "info");
@@ -1167,7 +1169,7 @@ namespace GGO
                     float d = V2.Dist(p.pos, new V2(Ball.pos.x, Ball.pos.z));
                     bool reachable = p.IsKeeper ? Ball.pos.y <= Arena.GoalHeight : Ball.pos.y <= Arena.BallRadius * 3.8f;
                     var arrReach = Teams[p.team].activeArray;
-                    if (!reachable || d > touchRadius + (p.IsKeeper ? Arena.BallTouchRadius * 0.25f : 0f) + (arrReach != null ? arrReach.interceptionRadiusBonus * 0.5f : 0f)) continue;
+                    if (!reachable || d > touchRadius + (p.IsKeeper ? Arena.BallTouchRadius * 0.25f : 0f) + (arrReach != null ? arrReach.interceptionRadiusBonus * 0.5f : 0f) + ActiveInterceptReachBonus(p)) continue;
                     if (d < bd) { bd = d; best = p; }
                 }
                 if (best != null)
@@ -1195,7 +1197,7 @@ namespace GGO
                     var arrD = Teams[o.team].activeArray;
                     float range = Arena.TackleRange + o.tackleRangeBonus + (arrD != null ? arrD.tackleRangeBonus : 0f);
                     if (d > range) continue;
-                    float attempt = M.Clamp01((0.34f + 0.55f * o.card.tackling / 100f + 0.25f * (o.card.playerType == "防守型" ? 0.15f : 0f)) * 0.085f * (o.intent != null && o.intent.type == GGOCommandType.Tackle ? 1.3f : 1f) * (0.85f + 0.15f * (Teams[o.team].def != null ? Teams[o.team].def.defenseAggression : 1f)) * GGOTactics.Get(Teams[o.team].tacticId).tackleAggression);
+                    float attempt = AutoTackleAttemptChance(o);
                     if (Rng.Next() < attempt)
                     {
                         o.tackleCooldown = 0.52f;
@@ -1235,19 +1237,43 @@ namespace GGO
                 float interceptSkill = p.card.interception / 100f * 0.55f + p.card.tacticalAwareness / 100f * 0.25f + p.card.agility / 100f * 0.2f;
                 var arrInt = Teams[p.team].activeArray;
                 // 慢速传球更容易被拦截，但原概率对慢球叠加过高；下调基础/技术/速度项，保留站位与拦截技能差异。
-                float catchP = M.Clamp(0.03f + 0.16f * interceptSkill + (speed < 1.7f * Arena.BallSpeedScale ? 0.08f : 0f) - speed * 0.012f + (arrInt != null ? arrInt.interceptionRadiusBonus * 1.5f : 0f), 0.02f, 0.32f);
+                float catchP = AutoInterceptCatchChance(p, speed, arrInt);
                 if (Rng.Next() < catchP) GainFromInterception(p); else DeflectBall(p, speed);
                 return;
             }
             if (Rng.Next() < 0.45f) GainLooseBall(p, true); else DeflectBall(p, speed);
         }
 
+        /// <summary>V0.7.4 阶段4：防守绝招在来球判定中的额外物理触及半径（米）：拦截半径加成 + 技能 defenseReachMeters。</summary>
+        public float ActiveInterceptReachBonus(GGOPlayerRuntime p)
+        {
+            if (p == null) return 0f;
+            return p.interceptRadiusBonus + (p.activeDefense != null ? Mathf.Max(0f, p.activeDefense.defenseReachMeters) : 0f);
+        }
+
+        /// <summary>V0.7.4：无球防守者每 tick 的自动抢断尝试概率（含 全弯月扫堂/弯月扫堂腿 的频次增强，仅 autoIntercept 生效）。</summary>
+        public float AutoTackleAttemptChance(GGOPlayerRuntime o)
+        {
+            bool defenseSkill = o.activeDefense != null && o.autoIntercept;
+            float autoTackleBoost = defenseSkill ? 1f + Mathf.Max(0f, o.activeDefense.defenseAutoTackleSeconds) : 1f;
+            return M.Clamp01((0.34f + 0.55f * o.card.tackling / 100f + 0.25f * (o.card.playerType == "防守型" ? 0.15f : 0f)) * 0.085f * autoTackleBoost * (o.intent != null && o.intent.type == GGOCommandType.Tackle ? 1.3f : 1f) * (0.85f + 0.15f * (Teams[o.team].def != null ? Teams[o.team].def.defenseAggression : 1f)) * GGOTactics.Get(Teams[o.team].tacticId).tackleAggression);
+        }
+
+        /// <summary>V0.7.4：拦截传球时的真实截断概率（含全弯月扫堂/弯月扫堂腿的接球加成；不用防守技能时与旧版一致）。</summary>
+        public float AutoInterceptCatchChance(GGOPlayerRuntime p, float speed, GGOBattleArrayDef arrInt = null)
+        {
+            float interceptSkill = p.card.interception / 100f * 0.55f + p.card.tacticalAwareness / 100f * 0.25f + p.card.agility / 100f * 0.2f;
+            bool defenseSkill = p.activeDefense != null && p.autoIntercept;
+            float defenseCatch = 0f; if (defenseSkill) defenseCatch = Mathf.Max(0f, p.activeDefense.defenseInterceptCatchBonus) * (0.6f + 0.4f * p.card.interception / 100f);
+            return M.Clamp(0.03f + 0.16f * interceptSkill + (speed < 1.7f * Arena.BallSpeedScale ? 0.08f : 0f) - speed * 0.012f + (arrInt != null ? arrInt.interceptionRadiusBonus * 1.5f : 0f) + defenseCatch, 0.02f, defenseSkill ? 0.55f : 0.32f);
+        }
         void DeflectBall(GGOPlayerRuntime p, float speed)
         {
             V2 d = new V2(Ball.pos.x - p.pos.x, Ball.pos.z - p.pos.z);
             if (d.Length < 1e-4f) d = new V2(Rng.Next() - 0.5f, Rng.Next() - 0.5f);
             V2 n = d.Normalized;
             float outSpeed = Mathf.Max(0.45f, Mathf.Min(speed * 0.45f, 1.5f)) * (0.65f + 0.35f * Rng.Next());
+        if (p.activeDefense != null && p.autoIntercept && p.activeDefense.knockback > 0f) outSpeed += p.activeDefense.knockback * Arena.SkillKnockbackScale * 0.5f; // V0.7.4 防守绝招扫出球更远（弯月扫堂/全弯月扫堂）
             Ball.vel = new V3(n.x * outSpeed + (Rng.Next() - 0.5f) * 0.5f, Mathf.Max(Ball.vel.y, 0.12f + Rng.Next() * 0.2f), n.z * outSpeed + (Rng.Next() - 0.5f) * 0.5f);
             Ball.spin *= 0.2f; Ball.lastTouchId = p.Id; Ball.lastTouchTeam = p.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
             p.stats.touches++; p.actionLock = Mathf.Max(p.actionLock, 0.09f);

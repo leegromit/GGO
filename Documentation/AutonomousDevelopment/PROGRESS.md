@@ -388,3 +388,12 @@
 - 新增 `-curvedropdemo` 运行时演示（真实构建，`GGOAppCurveDropDemo.cs`）：`artifacts/unity-curvedrop-smoke.log` **9/9 ok**（setup samba/siege/高迅；UI 路径选中并 CastSelectedSkill cast；离地飞行速度 5.19m/s、apex 0.062m；出脚后 167ms 首次弹地 `skillTrajectoryChange=1`；自然完赛 2×15s 3:0）。
 - V0.7.3 构建回归：autodemo 15/15、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2e 6/6、真实 e2erestart 2/2。全部演示不写用户存档：slot1 matches=0/金币100/仅 unlock_tango/档案2条 保持。
 - 剩余 `EffectPendingVerification` 技能 **11 项**；报告 `docs/GGO_CurveDropBounceShot_V073.md`；`docs/GGO_Player_Manual.md`、`docs/GGO_Configuration_Guide.md` 更新至 V0.7.3 并登记 `-curvedropdemo`。
+
+## 2026-12-25 V0.7.4 阶段4 第二批技能效果实现（待核实 11 → 5）
+- 极地急转 Implemented：`GGOSkillDef.sharpCutDegrees=120`；`GGOSkillSystem.Activate` Dribble 分支按速度方向生成 ±120° 两候选、选择离最近对手更远的空当侧真实改写 `player.vel`（上限 maxSpeed×1.25），写 `rapidTurn` 事件；沿用 1.8s 盘带速度×1.25/抗抢断 0.25/转向+95（turnRate×1.95）与到期恢复。实测 vel (1.2,0)→(-0.750,-1.299)，偏转 120°。
+- 全弯月扫堂/弯月扫堂腿 Implemented：把原先只存不用的防守字段接入真实判定——`GGOSkillDef` 新增 `defenseAutoTackleSeconds`（全弯月 0.6/扫堂腿 0.4）、`defenseInterceptCatchBonus`（0.08/0.05）、`defenseReachMeters`（0.08/0.05）；`GGOMatchEngine` 来球触及半径用 `ActiveInterceptReachBonus`、拦截传球接球概率用 `AutoInterceptCatchChance`、无球自动抢断概率用 `AutoTackleAttemptChance`、`DeflectBall` 在激活技能带 knockback 时加甩出球速、`ExecuteSkillTackle` 范围加 defenseReachMeters。实测（穿云箭）：全弯月 触及 0→0.240m、自动抢断概率 0.07345→0.11752(×1.60)、接球概率 0.232→0.309、抢断范围+0.192、成功率+0.300；扫堂腿 触及 0→0.146m、×1.40、0.232→0.280、+0.160/+0.250。
+- 狙击轨迹 Implemented：`GGOSkillDef.sniperTrajectory=true, sniperAccuracyBonus=16, sniperRouteSeconds=3.0`；释放后为队友设置 3.0s 精度辅助（`sniperAccuracyUntil/Bonus`），`ExecuteShot` σ 减 `bonus×0.004` 并写 `sniperAssist` 事件，`Skills.Update` 到期清除。实测 4 名队友 +16/约 3000ms；受辅助导弹真实起脚有 sniperAssist、对照组无；首脚横向 vel −0.011 vs −0.086；到期清零。
+- 熔岩封阻/铁甲流星锤 状态由 EffectPendingVerification 升为 Implemented（核验既有真实消费链：Block 前摇→TryBlockShots 真实封阻判定/成功后 counterBoostUntil 4s 反击窗口；双人组合同步 85/前摇 0.6s/力量×1.8/失败失衡）。升级后进入潜龙/流星的可用列表（分别 9 项含 lava_block 与 titan_meteor_hammer）。
+- 更新旧核心断言（V0.5 复制术/复刻术/狙击轨迹）：复制/复刻保留待核实，狙击轨迹改为已实现真实路线辅助参数校验。
+- 核心 **326/326 PASS**（V0.7.4 新增 14 项）；BuildAll OK；V0.7.4 Windows 构建 Succeeded 0 errors 71,146,744 bytes（bundleVersion 0.7.4）。V0.7.4 构建回归：autodemo 15/15、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9。全部演示后 slot1 未被写入（matches=0/金币100/仅 unlock_tango/档案2条）。
+- 剩余 `EffectPendingVerification` **5 项**：剑道连击波（二刀流）、火狮爪阵、三人蜂群迭影射球、复制术、复刻术。报告 `docs/GGO_SkillEffects_V074.md`。
