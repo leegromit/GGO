@@ -2,7 +2,7 @@
 
 ## 环境
 - Unity 2022.3.62f3c1；Windows x64；内置前向管线；自研确定性物理。
-- 构建：V0.5.31，Succeeded，0 errors，71,071,400 bytes。
+- 构建：V0.5.35，Succeeded，0 errors，71,076,008 bytes。
 
 ## 实测数据
 | 场景 | 结果 |
@@ -16,4 +16,4 @@
 ## 结论
 - 多场连续平均帧时间约 16.7ms（约 60fps），内存峰值在第二场后稳定。
 - 镜头频繁切换平均约 25.2ms（约 40fps），无异常；首帧启动开销需在正式发布说明中注明。
-- 新增 -longperfdemo 单场 2×45s 长时测试：avgMs=16.72、maxMs=3510.66（首帧启动）、samples=600、gcDelta=207、peakMemMB=11.3；long_perf_complete => ok。尚未完成：2×90s 多场、更多球队/赛事组合性能、正式发布性能验收。
+- 新增 -longperfdemo 单场 2×45s 长时测试：avgMs=16.72、maxMs=3510.66（首帧启动）、samples=600、gcDelta=207、peakMemMB=11.3；long_perf_complete => ok。新增 -longperfdemo90 单场 2×90s 长时测试：avgMs=16.75、maxMs=3473.65（首帧启动）、samples=600、gcDelta=387、peakMemMB=11.3；long_perf90_complete => ok。尚未完成：更多球队/赛事组合性能、正式发布性能验收。
