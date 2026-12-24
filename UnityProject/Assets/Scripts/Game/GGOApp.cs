@@ -713,13 +713,13 @@ namespace GGO
             var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 860, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.21：9 个任务需要更高面板（860；起始 -112、行距 76，第 9 项描述底部约 -772，返回按钮顶部约 -790）
             GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
-            float y = -98f; // V0.7.32：12 个任务按 56px 行距排列（面板 860；第 12 项标题 -714、描述 -742 底部约 -766，返回按钮顶部约 -790）
+            float y = -96f; // V0.7.33：13 个任务按 52px 行距排列（面板 860；第 13 项标题 -720、描述 -748 底部约 -772，返回按钮顶部约 -790）
             foreach (var q in GGOStorySystem.Quests)
             {
                 bool done = data.profile.completedQuestIds.Contains(q.questId);
                 GGOUiKit.Txt(panel.transform, "Q_" + q.questId, q.title + (done ? "  ✓ 已完成" : "  ○ 未完成"), 0, 1, 40, y, 420, 28, 18, done ? GGOUiKit.Good : GGOUiKit.Text, TextAnchor.UpperLeft);
                 GGOUiKit.Txt(panel.transform, "D_" + q.questId, q.description + $" · 奖励 {q.rewardCoins} 金币", 0, 1, 40, y - 28, 660, 24, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
-                y -= 56f;
+                y -= 52f;
             }
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }

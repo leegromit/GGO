@@ -240,8 +240,10 @@ namespace GGO
             int elCoinsAfterClaim = data.profile.coins;
             bool elOpenQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
             GGOSaveSystem.Load("slot1", out data, out err);
-            bool elQuestDone = data != null && data.profile.completedQuestIds.Contains("elite_champion") && data.profile.coins == elCoinsAfterClaim + 1000 && UiActive("Q_elite_champion");
+            bool elQuestDone = data != null && data.profile.completedQuestIds.Contains("elite_champion") && data.profile.completedQuestIds.Contains("all_events_master") && data.profile.coins == elCoinsAfterClaim + 2500 && UiActive("Q_elite_champion");
             LogChamp("quest_elite_champion_via_ui", elOpenQuests && elQuestDone, $"open={elOpenQuests} questUi={UiActive("Q_elite_champion")} coins={elCoinsAfterClaim}->{data?.profile.coins} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} hasEliteQuest={data?.profile.completedQuestIds.Contains("elite_champion")}");
+            bool allEventsQuest = data != null && data.profile.completedQuestIds.Contains("all_events_master") && UiActive("Q_all_events_master");
+            LogChamp("quest_all_events_master_via_ui", elOpenQuests && allEventsQuest, $"questUi={UiActive("Q_all_events_master")} hasAllEventsQuest={data?.profile.completedQuestIds.Contains("all_events_master")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15g-quests-11.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
