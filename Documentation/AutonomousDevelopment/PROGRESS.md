@@ -327,3 +327,15 @@
 - 2×30s 阵型榜：tango_bloom 31、demon_dragon 31、tango_rose 27、samba_siege 25、shura_mirror/ghost 24；垫底 phantom_illusion 5、baiyasi_iron 6、phantom_spark 9、lions_mirror_lunar/chizu_fortress 12。
 - 2×15s 与 2×30s 排名多处翻转（tango rose/bloom、shen_dun fortress/high_ball、wolf sniper/normandy、wheel counter/corner、chizu diamond/wings）；赤足默认 diamond 仅在短时 2×15s 明显偏弱，故暂不调默认阵型。柏亚斯两种时长均垫底。
 - 2×30s 合计（主队口径）：射门 4404（10.49/场）、射正 2942（66.8%）；传球 10189/成功 3861（37.9%）；抢断 2501/成功 1076（43.0%）；扑救 1644；技能 4181；战阵 759；犯规 165。神盾射正率 96.8%（2×15s 98.3%）为跨时长稳定观察项；飞轮/森巴/军狼/飞鸟抢断成功偏低原因未定位，待专项复测。
+
+## 2026-12-24 V0.6.9 阶段7 抢断成功转化率专项复测
+- 新增 GGOV068TackleProbeRunner（artifacts/unity-v068-tackleprobe.log）：15 队各作为主队 vs 其余 14 队（2×15s，seed 20260730，autoSkills=true，默认阵型）统计 tackle 事件与 summary。
+- 结果（14 场/队）：飞鸟 33 抢断 3 成功（9.1%）、飞轮 27/5（18.5%）、一清 32/6（18.8%）、幻影 50/9（18.0%）、柏亚斯 73/19（26.0%）、森巴 20/7（35.0%）、神盾 21/8（38.1%）、大黄蜂 38/15（39.5%）、多哈哥 85/37（43.5%）、军狼 18/8（44.4%）、三狮 35/16（45.7%）、恶魔之名 60/30（50.0%）、探戈 67/39（58.2%）、赤足 58/34（58.6%）、修罗门 73/46（63.0%）。
+- 理论自动抢断概率：飞鸟 7.6%、飞轮 15.5%、军狼 16.1%、森巴 18.7%、恶魔之名 22.4%、多哈哥 24.2%、探戈 23.4%、赤足 22.7%；防守属性均值（非门将）：飞鸟 tackling50.5/str68.5/def56.5 最低，飞轮 58.5/72.0/63.5，军狼 54.5/81.0，森巴 68.5/75.5。
+- 高成功队中有必成功技能抢断（修罗门 35/35、探戈 30/30、恶魔之名 24/24、赤足 22/22、多哈哥 22/22、柏亚斯 11/11）；飞鸟/飞轮/森巴/军狼/一清/幻影技能抢断=0（无已实现防守技能或复刻术未实现）。
+- 结论：抢断成功率偏低与防守属性+无已实现防守技能一致，非统计错误/引擎缺陷；为观察项（1 seed、14 场/队小样本），未改数值。
+
+## 2026-12-24 V0.6.10 阶段7 2×15s 阵型矩阵第二 seed + 两 seed 合并榜
+- 运行 GGO_BALANCE_FORMATIONS=1 seed 20260731（420 场，约 77s 完赛），输出 artifacts/unity-v05-balance-15s-form-seed20260731.json；发现首轮 form.json 被覆盖，按 seed 存档并重跑 seed 20260730 恢复（420 场，榜与 V0.6.7 一致）。
+- 两 seed 合并（每阵 28 场）积分榜存 artifacts/unity-v05-balance-15s-form-two-seeds-standings.json。前三并列 50：tango_bloom、samba_flow、wheel_corner；doha_lion_claw 48、tango_rose 46、lions_lunar_siege 46、shen_dun_high_ball 44。
+- 赤足三阵型 32/30/26（diamond 最高），柏亚斯 baiyasi_iron 14 分仍垫底集团；单 seed 排序波动大（demon_dragon 首 seed 28 → 两 seed 38；tango_bloom 首 26 → 两 seed 50），需合并多 seed 判断。未调参。
