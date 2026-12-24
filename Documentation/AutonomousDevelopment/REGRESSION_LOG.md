@@ -119,3 +119,5 @@
 | 2026-12-25 | V0.7.8 | 349/349（新增 4 项 V078AiCopyRuleTests） | 0 errors（71,175,068 bytes） | 15/15（3:0） | 14/14+complete | 9/9 | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13（副标题 V0.7.8）；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；三臂平衡 A/B 各 840 场（wheel 128→157、shura 198→178、合计 2196→2207） |
 
 | 2026-12-25 | V0.7.9 阴性 A/B（已回退） | 350/350（临时断言，回退后当前代码为 349 项） | 未重建（回退到 V0.7.8 构建 71,175,068 bytes） | scale 0.35 两 seed 840 场与 purposeful SHA256 完全相同 | scale 1.0 单 seed 420 场与 purposeful SHA256 完全相同 | wheel 157、shura 178、合计 2207 全部一致 | 结论：分支从未触发；临时改动已回退，V0.7.8 保持当前行为 |
+
+| 2026-12-25 | V0.7.8 30s 平衡两 seed | — | 30s 全战阵 420/420 ×2 = 840 场完赛 | tango 266 / shen_dun 204 / demon 199 / lions 199 / shura 181 / samba 175 / chizu 164 / hornet 163 / wheel 156 / doha 149 / wolf 132 / yiqing 125 / flying_bird 122 / baiyasi 57 / phantom 38 | 旧 30s 单 seed 基线 PPG：wheel 1.571→1.393、shura 1.732→1.616、tango 2.25→2.375、lions 1.25→1.777 | 只测量未调参；15s 与 30s 排序差异大，短半场噪声大 | `docs/GGO_Balance_V078_30s_TwoSeed.md` |

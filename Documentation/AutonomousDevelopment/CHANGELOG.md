@@ -226,3 +226,6 @@
 
 ## V0.7.9（2026-12-25，阴性实验，已回退，不改变当前版本行为）
 - 尝试“已学会后把复制术/复刻术当盘带技释放的概率缩放”（0.35 两 seed 840 场、1.0 单 seed 420 场）：结果与 V0.7.8 purposeful 基线逐字节相同（SHA256 一致），该分支在自动对局中从未触发（学会后 learnedSkillId 很快被 LearnedReuse 消耗）。临时改动已全部回退；当前代码/构建仍为 V0.7.8（71,175,068 bytes）。报告 `docs/GGO_Balance_V079_CopyDribbleScale.md`。
+
+## V0.7.8 补充（2026-12-25）：30s 半场两 seed 平衡复测
+- 30s 全战阵 × 两 seed（840 场）只测量未调参：tango 266（PPG 2.375）居首、phantom 38（0.339）垫底；wheel 156（1.393，旧 30s 基线 1.571，−0.179）、shura 181（1.616，旧 1.732，−0.116）；15s 与 30s 排序差异明显（shen_dun 第7→第2、lions 第5→并列第3、baiyasi PPG 0.965→0.663），短半场两 seed 噪声大。报告 `docs/GGO_Balance_V078_30s_TwoSeed.md`。
