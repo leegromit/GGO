@@ -253,3 +253,8 @@
 - 运行 15 队 vs 多哈哥 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-doha.json。
 - 结果：15 场全部完赛；多哈哥 7 胜 3 平 5 负。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.57 阶段7 15 队完整单循环 210 场基准
+- GGOV05BalanceRunner 新增 GGO_BALANCE_ALL=1 完整两两对阵；运行 15 队 × 14 场 = 210 场（2×15s，seed 20260730，applyGrowth=false），全部完赛。
+- 输出 artifacts/unity-v05-balance-15s-all.json（210 场）与 artifacts/unity-v05-balance-15s-all-standings.json（积分榜）。
+- 积分榜前列：探戈 32 分、森巴 30 分、修罗门 25 分、恶魔之名 24 分、飞轮 20 分；赤足 19 分（3 胜 10 平 1 负）第 6；柏亚斯/军狼/飞鸟垫底。
+- 局限：仅 1 seed、2×15s、默认阵型；平衡验收仍未完成。
