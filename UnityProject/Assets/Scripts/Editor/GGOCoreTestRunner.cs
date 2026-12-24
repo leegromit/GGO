@@ -49,6 +49,7 @@ namespace GGO.EditorTools
                 V05Stage6AudioTests();
                 V05Stage6AudioPoolTests();
                 V05Stage6PerformanceTests();
+                V05Stage4CollectionTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -645,6 +646,28 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
             Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
+        }
+
+        static void V05Stage4CollectionTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_collection_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var data = GGOSaveSystem.CreateNew(db, "collection_slot", "收集测试", "chizu");
+                GGOCollectionSystem.RecordTeamMatch(data, "chizu", 2, 1, "首战柏亚斯"); GGOCollectionSystem.RecordTeamMatch(data, "chizu", 0, 1, "负于森巴");
+                GGOCollectionSystem.RecordTeamMatch(data, "samba", 3, 0, "森巴大胜");
+                var chizu = GGOCollectionSystem.GetArchive(data, "chizu"); var samba = GGOCollectionSystem.GetArchive(data, "samba");
+                Check("V0.5 阶段4 球队历史：按球队隔离记录场次/胜平负/进失球/历史", chizu != null && samba != null && chizu.matches == 2 && chizu.wins == 1 && chizu.losses == 1 && chizu.goalsFor == 2 && chizu.goalsAgainst == 2 && chizu.history.Count == 2 && samba.matches == 1 && samba.wins == 1 && samba.goalsFor == 3 && samba.goalsAgainst == 0, $"chizu={chizu?.matches} samba={samba?.matches}");
+                bool p1 = GGOCollectionSystem.UnlockPlayer(data, "chizu", "tango_core"); bool p2 = GGOCollectionSystem.UnlockPlayer(data, "chizu", "tango_core");
+                bool s1 = GGOCollectionSystem.UnlockSkill(data, "chizu", "rose_dribble"); bool s2 = GGOCollectionSystem.UnlockSkill(data, "chizu", "rose_dribble");
+                GGOCollectionSystem.AddTrophy(data, "chizu", "新星杯");
+                Check("V0.5 阶段4 收集/解锁：球员/技能解锁去重，奖杯计入球队档案", p1 && !p2 && s1 && !s2 && data.profile.unlockedPlayerIds.Contains("tango_core") && data.profile.unlockedSkillIds.Contains("rose_dribble") && chizu.unlockedPlayerIds.Contains("tango_core") && chizu.unlockedSkillIds.Contains("rose_dribble") && chizu.trophies == 1 && chizu.history.Exists(h => h.Contains("新星杯")), $"trophies={chizu.trophies}");
+                string err; bool saved = GGOSaveSystem.Save("collection_slot", data, out err); bool loaded = GGOSaveSystem.Load("collection_slot", out var restored, out err);
+                var rc = restored != null ? GGOCollectionSystem.GetArchive(restored, "chizu", false) : null;
+                Check("V0.5 阶段4 球队档案/收集随统一存档恢复", saved && loaded && restored != null && rc != null && rc.matches == 2 && rc.trophies == 1 && rc.unlockedPlayerIds.Contains("tango_core") && restored.profile.unlockedSkillIds.Contains("rose_dribble"), err ?? "");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)
