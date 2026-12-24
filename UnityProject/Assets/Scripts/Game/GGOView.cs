@@ -142,6 +142,7 @@ namespace GGO
         public void Build(GGOConfigDatabase database)
         {
             db = database;
+            var swBuild = System.Diagnostics.Stopwatch.StartNew(); // V0.7.12：GGOView.Build 子阶段耗时定位（仅日志）
             Arena = Resources.Load<GGOArenaConfig>("GGOArenaConfig") ?? GGOArenaConfig.CreateDefault();
             L = Arena.ContainmentHalfL; W = Arena.ContainmentHalfW; GoalW = Arena.GoalHalfWidth; GoalH = Arena.GoalHeight; GoalD = Arena.GoalDepth;
             labelFont = null;
@@ -158,17 +159,26 @@ namespace GGO
             cyanMat = Std(new Color(0.25f, 0.85f, 0.95f), 0.2f, 0.6f, new Color(0.2f, 0.8f, 0.95f), 2.4f);
             glassMat = AlphaStd(new Color(0.45f, 0.9f, 1f, 0.085f), new Color(0.2f, 0.7f, 0.9f), 0.3f);
             ringTex = MakeRingTexture();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE materialsRingTex ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
 
             BuildEnvironment();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE environment ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildArena();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE arena ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildPitch();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE pitch ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildGoals();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE goals ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildBoxes();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE boxes ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildBall();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE ball ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             BuildPools();
+            Debug.Log($"GGO_VIEW_BUILD_PHASE pools ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
             SetupCamera();
             SetupPreviewCamera();
             UpdateCamera(0.5f, true);
+            Debug.Log($"GGO_VIEW_BUILD_PHASE cameras ms={swBuild.ElapsedMilliseconds}"); swBuild.Restart();
         }
 
         void BuildEnvironment()
@@ -252,8 +262,8 @@ namespace GGO
         }
         void BuildPitch()
         {
-            // 草皮：统一读取 GGOArenaConfig（8.0 × 5.0m），贴图 1024×640
-            var tex = MakePitchTexture(1024, 640);
+            // 草皮：统一读取 GGOArenaConfig（8.0 × 5.0m）；V0.7.12 贴图 1024×640 → 768×480（像素数 56%，双线性过滤下视觉差异小，生成耗时显著下降）
+            var tex = MakePitchTexture(768, 480);
             pitchMat = Std(Color.white, 0.05f, 0.32f);
             pitchMat.mainTexture = tex;
             var quad = Prim(PrimitiveType.Quad, ArenaRoot, new Vector3(0, 0.003f, 0), new Vector3(Arena.FieldLength, Arena.FieldWidth, 1f), pitchMat, Quaternion.Euler(90f, 0, 0), "Pitch");
@@ -286,20 +296,26 @@ namespace GGO
                 d = Mathf.Min(d, Mathf.Abs(wx));
                 d = Mathf.Min(d, Mathf.Abs(Mathf.Sqrt(wx * wx + wz * wz) - circleR));
                 d = Mathf.Min(d, Mathf.Sqrt(wx * wx + wz * wz) - 0.06f);
-                // 禁区（两端）
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, -paHalfW, halfL - paDepth, paHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, paHalfW, halfL, paHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, -paHalfW, halfL, -paHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, -paHalfW, -halfL + paDepth, paHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, paHalfW, -halfL, paHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, -paHalfW, -halfL, -paHalfW));
+                // V0.7.12：禁区/球门区线段只在像素靠近对应区域时才计算（远处不可能成为最小距离），大幅减少 SegDist/Sqrt 调用
+                if (ax > halfL - paDepth - 0.08f && az < paHalfW + 0.08f)
+                {
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, -paHalfW, halfL - paDepth, paHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, paHalfW, halfL, paHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - paDepth, -paHalfW, halfL, -paHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, -paHalfW, -halfL + paDepth, paHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, paHalfW, -halfL, paHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + paDepth, -paHalfW, -halfL, -paHalfW));
+                }
                 // 球门区（小禁区）
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, -gaHalfW, halfL - gaDepth, gaHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, gaHalfW, halfL, gaHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, -gaHalfW, halfL, -gaHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, -gaHalfW, -halfL + gaDepth, gaHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, gaHalfW, -halfL, gaHalfW));
-                d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, -gaHalfW, -halfL, -gaHalfW));
+                if (ax > halfL - gaDepth - 0.08f && az < gaHalfW + 0.08f)
+                {
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, -gaHalfW, halfL - gaDepth, gaHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, gaHalfW, halfL, gaHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, halfL - gaDepth, -gaHalfW, halfL, -gaHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, -gaHalfW, -halfL + gaDepth, gaHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, gaHalfW, -halfL, gaHalfW));
+                    d = Mathf.Min(d, SegDist(wx, wz, -halfL + gaDepth, -gaHalfW, -halfL, -gaHalfW));
+                }
                 // 点球点与角球弧
                 d = Mathf.Min(d, Mathf.Sqrt((ax - (halfL - spot)) * (ax - (halfL - spot)) + wz * wz) - 0.055f);
                 d = Mathf.Min(d, Mathf.Abs(Mathf.Sqrt((ax - halfL) * (ax - halfL) + (az - halfW) * (az - halfW)) - 0.25f));

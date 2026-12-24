@@ -98,6 +98,12 @@
 - 说明：`GGOView.Build`≈0.82s 只是延迟到首次进入部署/比赛时一次性发生，并未消除；主菜单阶段不再渲染 3D 球场背景（仅 UI 暗色遮罩），进入部署后正常显示；演示模式首帧仍≈3.47s（有意保留既有演示时序）。详见 `docs/GGO_Startup_V0711_LazyView.md`。
 - V0.7.11 构建全量运行时回归：autodemo 15/15（7:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13；perfdemo 3 场 avgMs 16.72/16.70/16.72、steadyAvgMs 16.89/16.80/16.77、steadyMaxMs 86.05、hitches 1/1/1、gcDelta 39/71/103、peakMem 12.0/16.4/16.4MB；camerademo avgMs 25.16、maxMs 3467.34、samples 422、steadyAvgMs 16.99、steadyMaxMs 86.46、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok；slot1 未被写入。
 
+### V0.7.12 阶段6 启动优化（二）：草皮贴图生成（2026-12-25）
+- `GGOView.Build` 子阶段计时定位 **pitch 783ms**（`MakePitchTexture(1024,640)` 对 655,360 像素逐像素 PerlinNoise + 约 20 次 SegDist，含 12 次禁区/球门区线段）；优化：① 禁区/球门区线段按像素区域早退（0.08m 余量 > 线宽/2+0.012 描边范围）；② 贴图 1024×640→768×480（像素数 56%，RGBA32 内存 2.6MB→1.47MB）。bundleVersion **0.7.12**，Windows 构建 **71,179,164 bytes，0 errors**；核心沿用 **352/352**。
+- 实测：pitch **174ms（uiflowdemo 延迟路径）/178ms（perfdemo、teamdemo）**，GGOView.Build 合计 **≈803→≈194ms（−约 609ms，约 −76%）**；teamdemo 截图（`artifacts/unity-team-shots/06-match-samba-vs-lions.png`）目视草皮条纹、边线/中线、中圈、禁区、球门区、点球点、角球弧均正常清晰。
+- 启动：正常启动首帧 **2629ms**（awakeDuration 116ms）；`-uiflowdemo` 延迟路径 **2623ms**（awakeDuration 111ms，写 35/35 读 13/13）；演示模式也受益：perfdemo **3472→2862ms**、camerademo **3467→2857ms**（Awake 961/958→350/351ms）。首次进入部署/比赛的一次性视图构建卡顿从 ≈0.82s 降到 ≈0.19s（未消除）。详见 `docs/GGO_Startup_V0712_PitchTexture.md`。
+- V0.7.12 构建全量运行时回归：autodemo 15/15（3:1）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8（截图 11 张）、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.12）；perfdemo 3 场 avgMs 16.72/16.70/16.71、steadyAvgMs 16.88/16.79/16.76、steadyMaxMs 85.88、hitches 1/1/1、gcDelta 39/66/98、peakMem 12.0/16.1/16.4MB；camerademo avgMs 23.71、maxMs 2856.85、samples 423、steadyAvgMs 16.99、steadyMaxMs 89.74、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok；slot1 未被写入。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -1,5 +1,11 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.12 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：bundleVersion=**0.7.12**；主菜单副标题 `单机版 · 选择入口 · V0.7.12`；Windows 构建 **71,179,164 bytes，0 errors**（`artifacts/unity-buildwin-v0712b.log`）。
+- 阶段6 启动优化（二）：`GGOView.Build` 子阶段计时定位 **pitch 783ms**（`MakePitchTexture(1024,640)` 对 655,360 像素逐像素 PerlinNoise + 约 20 次 SegDist，含 12 次禁区/球门区线段）；优化：① 禁区/球门区线段按像素区域早退（0.08m 余量 > 线宽/2+0.012 描边范围）；② 贴图 1024×640→768×480（像素数 56%，RGBA32 内存 2.6MB→1.47MB）。实测 pitch **174–178ms**、GGOView.Build **≈803→≈194ms（−约 609ms，约 −76%）**；teamdemo 截图目视草皮条纹、边线/中线、中圈、禁区、球门区、点球点、角球弧均正常清晰。详见 `GGO_Startup_V0712_PitchTexture.md`。
+- 启动：正常启动首帧 **2629ms**（awakeDuration 116ms）；`-uiflowdemo` 延迟路径 **2623ms**（awakeDuration 111ms，写 35/35 读 13/13）；演示模式也受益：perfdemo **3472→2862ms**、camerademo **3467→2857ms**（Awake 961/958→350/351ms）。首次进入部署/比赛的一次性视图构建卡顿从 ≈0.82s 降到 ≈0.19s（未消除）。
+- V0.7.12 构建全量运行时回归：`-autodemo -half=30` 15/15（3:1）、`-featuredemo` 14/14+complete、`-controldemo` 9/9（无 retry）、`-namedemo` 8/8、`-teamdemo` 8/8（截图 11 张）、`-e2edemo` 6/6、`-e2erestart` 2/2、`-curvedropdemo` 9/9、`-combodropdemo` 9/9、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.12）；性能：`-perfdemo` 3 场 avgMs 16.72/16.70/16.71、steadyAvgMs 16.88/16.79/16.76、steadyMaxMs 85.88、hitches 1/1/1、gcDelta 39/66/98、peakMem 12.0/16.1/16.4MB；`-camerademo` avgMs 23.71、maxMs 2856.85、samples 423、steadyAvgMs 16.99、steadyMaxMs 89.74、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok。核心沿用 **352/352**（未改核心逻辑）。slot1 未被写入。
+- 其余已知残余项同 V0.7.8–V0.7.11（人工桌面验收/签字未完成、阶段3 资料 BLOCKERS、非官方参数、平衡观察项、首次进入部署的一次性视图构建≈0.19s 未消除、push 待重试）。**本版本不是最终正式发布版**。
 ## V0.7.11 候选版（2026-12-25，当前最新；非最终正式发布）
 - 版本：bundleVersion=**0.7.11**；主菜单副标题 `单机版 · 选择入口 · V0.7.11`；Windows 构建 **71,178,140 bytes，0 errors**（`artifacts/unity-buildwin-v0711b.log`）。
 - 阶段6 启动优化：3D 视图延迟构建（`EnsureView`）——主菜单不预构建 GGOView，进入部署（`BuildSetup`）或比赛（`StartMatch`）时按需构建一次；`Awake` 仅演示/自动化模式预构建部署 UI，正常启动与 `-uiflowdemo` 先显示主菜单。实测正常启动首帧 **3481ms→2817ms（−664ms，约 −19%）**、Awake 967ms→290ms；`-uiflowdemo` 延迟路径首帧 **2628ms（−853ms，约 −24%）**、Awake 112ms，写 35/35 读 13/13 通过（副标题 V0.7.11）。`GGOView.Build`≈0.82s 只是延迟到首次进入部署/比赛（一次性卡顿，未消除）；主菜单阶段不再渲染 3D 球场背景（仅 UI 暗色遮罩），进入部署后正常显示；演示模式仍预构建（首帧≈3.47s）。详见 `GGO_Startup_V0711_LazyView.md`。
