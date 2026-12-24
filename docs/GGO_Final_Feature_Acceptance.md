@@ -68,6 +68,11 @@
 - **性能（V0.7.7 构建）**：`-perfdemo` 3 场连续 2×5s avgMs 16.73/16.72/16.71、maxMs 3482.49、peakMem 12.1/16.5/17.1MB；`-camerademo`（每 0.5s 切镜头×12）avgMs 25.25、maxMs 3490.36；`-longperfdemo` 2×45s avgMs 16.75、gcDelta 192、peakMem 11.6MB；`-longperfdemo90` 2×90s avgMs 16.76、gcDelta 382、peakMem 11.6MB；4 项全部 complete ok。常规/长时对局平均≈16.7ms（60fps）；镜头频繁切换 25.25ms（≈40fps）为已知较重负载未优化；maxMs≈3.5s 为启动/首帧加载峰值（未剔除首帧），如实保留。详见 `docs/GGO_Performance_V077_Acceptance.md`。
 - **平衡（15s 全战阵 × 两 seed = 840 场，只测量未调参）**：tango 232、shura 198、demon 177、samba 174、lions 174、shen_dun 172、chizu 154、hornet 153、doha 146、wheel 128、flying_bird 120、wolf 119、yiqing 106、baiyasi 84、phantom 59。wheel 164→128（绝招 0→192，AI 开始释放复刻术；射正 532→489）为下一轮优先 A/B 项；shura 182→198（射正 574→622）；doha 组合 0→35、hornet 组合 0→69。详见 `docs/GGO_Balance_V077_TwoSeed.md`。
 
+### V0.7.8 阶段4 平衡 A/B 与 AI 复制规则落地（2026-12-25）
+- 三臂 A/B（15s 全战阵 × 两 seed，每臂 840 场）：on（V0.7.7 原行为）/ off（AI 跳过复制+自动复刻）/ purposeful（V0.7.8 新规则：AI 仅在尚未学会任何招式且确有可观察对手进攻招式时才主动释放复制术/复刻术）。两 seed 合并积分 purposeful/on/off：wheel **157/128/161**（绝招 67/192/0，射正 459/489）、shura **178/198/191**（射正 548/622）、hornet 163/153/162、doha 147/146/148、tango 233/232/232、phantom 55/59/56；合计 2207/2196/2218。
+- 结论：wheel 下滑与 AI 释放 `wheel_copy_technique` 强相关（purposeful 相对 on +29、接近 off −4）；shura 在 purposeful 下降 20 分（其复制术同时是强力盘带技，限制释放后盘带收益减少；off 191 说明 198 可能含 RNG 偏高）；整体三臂 ±1% 属小样本/RNG 量级。落地 purposeful 规则为 V0.7.8 默认 AI 行为；**未改任何技能数值/概率**；shura 盘带收益权衡列为下一轮 A/B 项。详见 `docs/GGO_Balance_V078_AiCopyAB.md`。
+- 核心新增 4 项 `V078AiCopyRuleTests` → **349/349 PASS**；V0.7.8 构建（71,175,068 bytes，0 errors）combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15（3:0）、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.8）；slot1 未被写入。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -20,6 +20,7 @@ namespace GGO.EditorTools
             string allPairs = Environment.GetEnvironmentVariable("GGO_BALANCE_ALL");
             bool roundRobin = allPairs == "1";
             bool formations = Environment.GetEnvironmentVariable("GGO_BALANCE_FORMATIONS") == "1";
+            bool noCopyAi = Environment.GetEnvironmentVariable("GGO_BALANCE_NO_COPY_AI") == "1"; // V0.7.8 A/B：AI 跳过复制/复刻类技能
             var sb = new StringBuilder(); sb.Append($"{{\n  \"schema\": \"ggo.v05-balance/1.1\",\n  \"halfSeconds\": {half.ToString(System.Globalization.CultureInfo.InvariantCulture)},\n  \"seed\": {seed},\n  \"mode\": \"{(formations ? "formations" : roundRobin ? "round-robin" : "targeted")}\",\n  \"matches\": [\n");
             int idx = 0;
             foreach (var t in teams)
@@ -34,7 +35,7 @@ namespace GGO.EditorTools
                 else jobs.Add(new[] { !string.IsNullOrEmpty(fixedOpp) ? (t.teamId == fixedOpp ? "chizu" : fixedOpp) : (t.teamId == "chizu" ? "baiyasi" : "chizu"), t.defaultFormationId });
                 foreach (var job in jobs) {
                 var opp = job[0]; var formationId = job[1];
-                var cfg = new GGOMatchConfig { playerTeamId = t.teamId, opponentTeamId = opp, formationId = formationId, halfSeconds = half, seed = seed, applyGrowth = false, autoSkills = true, mode = GGOMatchMode.Exhibition, starters = new List<string>() };
+                var cfg = new GGOMatchConfig { playerTeamId = t.teamId, opponentTeamId = opp, formationId = formationId, halfSeconds = half, seed = seed, applyGrowth = false, autoSkills = true, aiSkipsCopySkills = noCopyAi, mode = GGOMatchMode.Exhibition, starters = new List<string>() };
                 for (int i = 0; i < t.playerIds.Count && i < 5; i++) cfg.starters.Add(t.playerIds[i]);
                 var e = new GGOMatchEngine(db, cfg); int guard = 0;
                 while (e.Stage == GGOStage.Playing && guard++ < 120 * 60) e.Advance(GGOMatchEngine.Dt);
@@ -49,7 +50,7 @@ namespace GGO.EditorTools
             sb.Append("\n  ]\n}\n");
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../artifacts")); Directory.CreateDirectory(dir);
             string oppTag = formations ? "-form" : (roundRobin ? "-all" : (string.IsNullOrEmpty(fixedOpp) ? "" : "-vs-" + fixedOpp));
-            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s{oppTag}-seed{seed}.json";
+            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s{oppTag}-seed{seed}{(noCopyAi ? "-nocopyai" : "")}.json";
             File.WriteAllText(Path.Combine(dir, outName), sb.ToString(), Encoding.UTF8);
             Debug.Log("GGO_V05_BALANCE_DONE matches=" + idx + " half=" + half + " seed=" + seed + " file=" + outName);
         }

@@ -164,6 +164,8 @@ namespace GGO
                 var skills = e.Skills.SkillsForPlayer(p.Id);
                 foreach (var s in skills)
                 {
+                    // V0.7.8：AI 仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才主动释放复制术/复刻术，避免无目标空放浪费能量/冷却（玩家手动不受限）
+                    if (s.learnsOpponentSkill && (e.Config.aiSkipsCopySkills || !string.IsNullOrEmpty(p.learnedSkillId) || !e.Skills.HasLearnableOpponentCast(e, p, s))) continue;
                     if (e.Skills.CheckEligibility(e, p, s) != null) continue;
                     float chance = 0f;
                     switch (s.effectKind)
@@ -193,7 +195,7 @@ namespace GGO
                 }
             }
             // V0.7.5：若已学会对手招式且复刻条件满足，按进攻倾向概率请求复刻（与自身技能独立；由引擎执行真实复刻）
-        if (e.Config.autoSkills && !string.IsNullOrEmpty(p.learnedSkillId) && e.Skills.CheckReuseEligibility(e, p) == null)
+        if (e.Config.autoSkills && !e.Config.aiSkipsCopySkills && !string.IsNullOrEmpty(p.learnedSkillId) && e.Skills.CheckReuseEligibility(e, p) == null)
         {
             var learned = e.Db.Skill(p.learnedSkillId);
             if (learned != null)

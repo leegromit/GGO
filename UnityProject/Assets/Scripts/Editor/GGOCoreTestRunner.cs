@@ -59,6 +59,7 @@ namespace GGO.EditorTools
                 V073CurveDropTests(db);
                 V074SkillEffectTests(db);
                 V075SkillEffectTests(db);
+                V078AiCopyRuleTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -686,6 +687,20 @@ namespace GGO.EditorTools
         /// <summary>V0.7.3 阶段4：曲坠弹地射球真实弹道——飞行中额外下坠、首次触地水平衰减与一次性侧偏（A/B 对照同种子同起脚）。</summary>
         /// <summary>V0.7.4 阶段4：可测试的防守绝招（全弯月扫堂/弯月扫堂腿/熔岩封阻/铁甲流星锤）真实效果、极地急转真实急转、狙击轨迹队友辅助与数据状态核验。</summary>
         /// <summary>V0.7.5 阶段4：三连招（剑道连击波/火狮爪阵/蜂群迭影）真实后续波与高弧线参数；复制术/复刻术真实观察学习与一次复刻；AI/UI 可用性。</summary>
+        /// <summary>V0.7.8 阶段4 平衡 A/B 后的 AI 规则：复制术/复刻术仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才由 AI 主动释放；aiSkipsCopySkills 默认 false。</summary>
+        static void V078AiCopyRuleTests(GGOConfigDatabase db)
+        {
+            var cfg = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "shura", starters = new List<string> { "shura_fuke", "shura_clone_satellite", "shura_clone_dynamo", "shura_clone_titan", "shura_clone_shadow" }, formationId = "shura_ghost", opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260820, applyGrowth = false, autoSkills = true };
+            var e = new GGOMatchEngine(db, cfg); e.DebugHoldAll(true);
+            var fuke = e.FindPlayer("shura_fuke"); var copy = db.Skill("copy_technique");
+            Check("V0.7.8 AI 复制规则：无对手招式记录时 HasLearnableOpponentCast=false（AI 不会空放复制术）", fuke != null && copy != null && !e.Skills.HasLearnableOpponentCast(e, fuke, copy), "");
+            e.DebugGiveBall("baiyasi_cobra", -1.0f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt); var r = e.CastSkill(1, "baiyasi_cobra", "cobra_shot"); e.Advance(GGOMatchEngine.Dt * 2);
+            e.DebugGiveBall("shura_fuke", -0.6f, 0.05f, 99f, 0f); e.Advance(GGOMatchEngine.Dt); e.DebugPlacePlayer("baiyasi_cobra", -1.0f, 0.05f); e.DebugPlacePlayer("shura_fuke", -0.66f, 0.05f);
+            Check("V0.7.8 AI 复制规则：对手真实释放 cobra_shot 且来源在观察半径内 → HasLearnableOpponentCast=true", r.ok && e.Skills.HasLearnableOpponentCast(e, fuke, copy), r.ok ? $"learned={fuke.learnedSkillId ?? "null"}" : r.reason);
+            e.DebugPlacePlayer("baiyasi_cobra", 2.8f, 0f); e.DebugPlacePlayer("shura_fuke", -2.9f, 0f);
+            Check("V0.7.8 AI 复制规则：来源超出观察半径（约 5.7m > 4.5m）→ HasLearnableOpponentCast=false", !e.Skills.HasLearnableOpponentCast(e, fuke, copy), $"dist={V2.Dist(e.FindPlayer("baiyasi_cobra").pos, fuke.pos):0.00}");
+            Check("V0.7.8 平衡 A/B 开关 aiSkipsCopySkills 默认 false（不改变默认玩家/AI 行为）", !new GGOMatchConfig().aiSkipsCopySkills, "");
+        }
         static void V075SkillEffectTests(GGOConfigDatabase db)
         {
             // 数据状态与参数（全部非官方参数）

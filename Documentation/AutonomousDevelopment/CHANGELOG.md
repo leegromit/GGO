@@ -220,3 +220,6 @@
 ## V0.7.7 补充（2026-12-25，同一构建）
 - 阶段6 性能复测：perfdemo 3 场 avgMs 16.71–16.73、camerademo avgMs 25.25、longperfdemo 2×45s avgMs 16.75、longperfdemo90 2×90s avgMs 16.76，全部 complete ok（maxMs≈3.5s 为启动/首帧峰值；镜头切换为较重负载）。报告 `docs/GGO_Performance_V077_Acceptance.md`。
 - 阶段4 平衡两 seed 复测（15s 全战阵 840 场）：tango 232 居首、phantom 59 垫底；wheel 164→128（绝招 0→192，AI 开始释放复刻术）、shura 182→198（射正 574→622）、doha 146（组合 0→35）、hornet 153（组合 0→69）。只测量未调参；报告 `docs/GGO_Balance_V077_TwoSeed.md`。
+
+## V0.7.8（2026-12-25）
+- 阶段4 平衡 A/B 落地：AI 仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才主动释放复制术/复刻术（`GGOSkillSystem.HasLearnableOpponentCast` + `GGOBrain.OnBall` 规则）；新增 `GGOMatchConfig.aiSkipsCopySkills` 默认 false 的 A/B 开关与 `GGO_BALANCE_NO_COPY_AI=1` runner 支持。三臂各 840 场：wheel 128→157（+29，绝招 192→67）、shura 198→178（−20）、合计 2196→2207；未改技能数值。核心 349/349（新增 4 项 V078AiCopyRuleTests）；V0.7.8 构建 71,175,068 bytes；全部运行时演示与 UI 流程回归通过。

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace GGO
@@ -334,6 +334,21 @@ namespace GGO
             player.learnedSkillPower = skill.learnedSkillPower; player.learnedShotScale = skill.learnedSkillPower;
             engine.Emit("skillLearned", player.team, player.Id, $"{player.Name} 用「{skill.skillName}」观察并学会了 {src?.Name ?? obs.playerId} 的「{learned.skillName}」（{skill.learnedSkillSeconds:0}s 内可复刻，威力 {skill.learnedSkillPower:0.00}×）", learned.skillId, true, false, player.pos.x, player.pos.z);
             if (player.team == 0 || src != null) engine.PushFeed($"{player.Name} 的「{skill.skillName}」学会了对手招式「{learned.skillName}」：只有一次复刻机会，威力 {skill.learnedSkillPower * 100f:0}%。", "good");
+        }
+
+        /// <summary>V0.7.8：AI 判断当前是否存在“可学习的对手最近真实进攻招式”（与 LearnFromOpponent 同一套条件：对方、未超龄、来源在观察半径内、射门/盘带类）。</summary>
+        public bool HasLearnableOpponentCast(GGOMatchEngine engine, GGOPlayerRuntime player, GGOSkillDef skill)
+        {
+            if (engine == null || player == null || skill == null) return false;
+            var obs = engine.LastObservedCast;
+            if (obs == null || string.IsNullOrEmpty(obs.skillId) || obs.team == player.team) return false;
+            if (obs.clockMs + skill.learnedSkillSeconds * 1000f < engine.ClockMs) return false;
+            var src = engine.FindPlayer(obs.playerId);
+            float radius = skill.learnRadiusMeters * engine.Arena.AiDistanceScale;
+            if (radius > 0.01f && (src == null || V2.Dist(src.pos, player.pos) > radius)) return false;
+            var learned = db.Skill(obs.skillId);
+            if (learned == null) return false;
+            return learned.effectKind == GGOSkillEffectKind.Shot || learned.effectKind == GGOSkillEffectKind.Dribble;
         }
 
         /// <summary>复刻条件校验（独立于原技能拥有者）：记录存在且未过期、未冷却、比赛进行中、已持球、能量足够。</summary>

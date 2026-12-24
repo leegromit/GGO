@@ -229,6 +229,8 @@ namespace GGO
         public int seed = 20260714;
         public float recoveryScale = 1f;
         public bool autoSkills = true;
+        // V0.7.8 平衡 A/B 开关：为 true 时 AI 不主动释放“观察学习类（复制术/复刻术）”技能，也不自动复刻已学招式（玩家手动不受影响）。
+        public bool aiSkipsCopySkills = false;
         public bool applyGrowth = true;
         public int halfCount = 2;
         public float goalRestartMs = 2200f;

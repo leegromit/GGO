@@ -115,3 +115,5 @@
 
 | 2026-12-25 | V0.7.7 性能复测 | — | 0 errors（71,174,552 bytes） | perfdemo 3 场 avgMs 16.73/16.72/16.71、maxMs 3482.49、peakMem 12.1/16.5/17.1MB | camerademo avgMs 25.25、maxMs 3490.36 | longperfdemo 2×45s avgMs 16.75、gcDelta 192 | longperfdemo90 2×90s avgMs 16.76、gcDelta 382 | 4 项全部 complete ok |
 | 2026-12-25 | V0.7.7 平衡两 seed | — | 15s 全战阵 420/420 ×2 = 840 场完赛 | tango 232 / shura 198 / demon 177 / samba 174 / lions 174 / shen_dun 172 / chizu 154 / hornet 153 / doha 146 / wheel 128 / flying_bird 120 / wolf 119 / yiqing 106 / baiyasi 84 / phantom 59 | 旧基线 wheel 164、shura 182、doha 161、hornet 150 | 只测量未调参；wheel 绝招 0→192 为优先 A/B 项 | `docs/GGO_Balance_V077_TwoSeed.md` |
+
+| 2026-12-25 | V0.7.8 | 349/349（新增 4 项 V078AiCopyRuleTests） | 0 errors（71,175,068 bytes） | 15/15（3:0） | 14/14+complete | 9/9 | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13（副标题 V0.7.8）；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；三臂平衡 A/B 各 840 场（wheel 128→157、shura 198→178、合计 2196→2207） |
