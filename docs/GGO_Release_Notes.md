@@ -1,5 +1,10 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.10 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：bundleVersion=**0.7.10**；主菜单副标题 `单机版 · 选择入口 · V0.7.10`；Windows 构建 **71,177,628 bytes，0 errors**（`artifacts/unity-buildwin-v0710b.log`）。
+- 阶段6 启动/首帧耗时定位（仅日志，不改行为/数值）：`GGO_STARTUP awakeStartRealtimeMs/awakeEndRealtimeMs/awakeDurationMs/firstUpdateRealtimeMs/firstFrameDeltaMs` + 9 个 `GGO_STARTUP_PHASE`（uiKit、dbLoadIndexSnapshot、loadGrowth、buildCanvas、buildView、loadSlot1Audio、ensureMusic、buildSetup、showMainMenu）。实测首帧≈3.48s = 引擎初始化≈2.01s（58%）+ Awake≈0.97s（28%，其中 **buildView≈0.82s** 占 Awake 85%）+ 场景启动/首帧准备≈0.51s（15%）；即使 Awake 全优化首帧也只能降到≈2.5s；`buildView` 延迟/分帧构建为下一轮优先项（本轮未实施）。正常启动 9s 后进程存活、主菜单正常、无异常日志。详见 `GGO_Startup_V0710_Breakdown.md`。
+- V0.7.10 构建全量运行时回归：`-autodemo -half=30` 15/15（3:1）、`-featuredemo` 14/14+complete、`-controldemo` 9/9（无 retry）、`-namedemo` 8/8、`-teamdemo` 8/8、`-e2edemo` 6/6、`-e2erestart` 2/2、`-curvedropdemo` 9/9、`-combodropdemo` 9/9、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.10）；性能：`-perfdemo` 3 场 avgMs 16.76/16.71/16.68、steadyAvgMs 16.91/16.83/16.79、steadyMaxMs 84.76、hitches 1/1/1、gcDelta 34/64/96、peakMem 11.5/16.4/16.5MB；`-camerademo` avgMs 25.16、maxMs 3473.01、samples 423、steadyAvgMs 16.99、steadyMaxMs 86.27、hitches 1、gcDelta 17、peakMem 11.5MB；均 complete ok。核心沿用 **352/352**（未改核心逻辑）。slot1 未被写入。
+- 其余已知残余项同 V0.7.8/V0.7.9（人工桌面验收/签字未完成、阶段3 资料 BLOCKERS、非官方参数、平衡观察项、启动/首帧长帧未优化、push 待重试）。**本版本不是最终正式发布版**。
 ## V0.7.9 候选版（2026-12-25，当前最新；非最终正式发布）
 - 版本：bundleVersion=**0.7.9**；主菜单副标题 `单机版 · 选择入口 · V0.7.9`；Windows 构建 **71,176,092 bytes，0 errors**（`artifacts/unity-buildwin-v079.log`）。
 - 阶段6 性能采样增强：`GGOPerformanceMonitor` 新增稳态帧时间指标 `steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`（自上次 Reset 起仅统计 `frameMs<=100ms` 的帧，>100ms 计为 hitch；原始 avgMs/maxMs/samples 保留）；`GGOApp` 5 处性能日志追加稳态字段；核心新增 3 项断言 → **352/352 PASS**（`artifacts/unity-tests-v079b.log`）。

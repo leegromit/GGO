@@ -87,6 +87,11 @@
 - 关键更正：此前 V0.7.7 的 `-camerademo` avgMs 25.25（≈40fps）主要是启动/首帧长帧（≈3.5s）被较短采样窗口（423 帧）摊薄所致；**镜头切换稳态平均帧时间 17.02ms（≈59fps）**，相对常规对局仅 +0.2–0.3ms，并非持续重负载。启动/首帧约 3.5s 长帧仍存在（未优化，列为残余观察项）；对局中稳态最大帧 80–95ms 偶发尖峰；长时对局 gcDelta 198/372 未优化。详见 `docs/GGO_Performance_V079_SteadyState.md`。
 - V0.7.9 构建运行时回归：combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15（4:0）、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.9）；slot1 未被写入。
 
+### V0.7.10 阶段6 启动/首帧耗时定位与全量回归（2026-12-25）
+- 仅新增启动耗时日志（`GGO_STARTUP` + 9 个 `GGO_STARTUP_PHASE`），未改行为/数值；bundleVersion **0.7.10**，Windows 构建 **71,177,628 bytes，0 errors**；核心沿用 **352/352**。
+- 启动拆解（正常启动/perfdemo/camerademo 三次一致）：引擎初始化→Awake 开始 **≈2.01s**；Awake 自身 **≈0.97s**，其中 **buildView≈0.82s**（占 Awake 85%、首帧约 24%），其余 uiKit 38ms、buildSetup 54ms、ensureMusic 14ms、loadGrowth 14ms、db 8ms、canvas 5ms、save 3ms、menu 2ms；Awake 结束→首次 Update ≈0.51s；首次 Update 实时 ≈3.49s；首帧 delta（监控 maxMs）≈3.48s。结论：首帧≈3.48s = 引擎初始化≈2.01s（58%）+ Awake≈0.97s（28%）+ 场景启动/首帧准备≈0.51s（15%）；即使 Awake 全优化首帧也只能降到≈2.5s；`buildView` 延迟/分帧构建为下一轮优先项（本轮未实施）。正常启动 9s 后进程存活、主菜单正常、无异常日志。详见 `docs/GGO_Startup_V0710_Breakdown.md`。
+- V0.7.10 构建全量运行时回归：autodemo 15/15（3:1）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.10）；perfdemo 3 场 avgMs 16.76/16.71/16.68、steadyAvgMs 16.91/16.83/16.79、steadyMaxMs 84.76、hitches 1/1/1、gcDelta 34/64/96、peakMem 11.5/16.4/16.5MB；camerademo avgMs 25.16、maxMs 3473.01、samples 423、steadyAvgMs 16.99、steadyMaxMs 86.27、hitches 1、gcDelta 17、peakMem 11.5MB；均 complete ok；slot1 未被写入。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -97,6 +97,7 @@ namespace GGO
         bool e2eDemo;
         string e2eRestartPhase = "";
         bool perfDemo;
+        bool startupLogged; // V0.7.10：首帧启动耗时日志只打印一次
         bool cameraDemo;
         bool longPerfDemo;
         bool longPerfDemo90;
@@ -120,13 +121,18 @@ namespace GGO
 
         void Awake()
         {
+            // V0.7.10 启动耗时定位：记录引擎初始化到 Awake 开始/结束的实时时间与 Awake 自身耗时（仅日志，不改变行为）
+            float awakeStartRealtime = Time.realtimeSinceStartup;
+            var swPhase = System.Diagnostics.Stopwatch.StartNew();
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             GGOUiKit.Init();
+            Debug.Log($"GGO_STARTUP_PHASE uiKit ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             db = Resources.Load<GGOConfigDatabase>("GGOConfigDatabase");
             if (db == null) { Debug.LogError("GGO_FATAL missing GGOConfigDatabase in Resources"); return; }
             db.BuildIndex();
             baselineGrowth = GGOProgressBridge.Snapshot(db);
+            Debug.Log($"GGO_STARTUP_PHASE dbLoadIndexSnapshot ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             // 解析命令行参数（用于自动化验收/低配/快速冒烟）
             var args = Environment.GetCommandLineArgs();
             foreach (var a in args)
@@ -153,15 +159,22 @@ namespace GGO
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
             LoadGrowth();
+            Debug.Log($"GGO_STARTUP_PHASE loadGrowth ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             BuildCanvas();
+            Debug.Log($"GGO_STARTUP_PHASE buildCanvas ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             buildView();
+            Debug.Log($"GGO_STARTUP_PHASE buildView ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             try { if (GGOSaveSystem.Load("slot1", out var savedAudio, out _) && savedAudio != null) { audioSettings = savedAudio.settings; ApplyAudioSettings(audioSettings); } } catch { }
+            Debug.Log($"GGO_STARTUP_PHASE loadSlot1Audio ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             EnsureMusic();
+            Debug.Log($"GGO_STARTUP_PHASE ensureMusic ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             for (int i = 0; i < 5; i++) boxInserted[i] = true;
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
             BuildSetup();
+            Debug.Log($"GGO_STARTUP_PHASE buildSetup ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             if (!(demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo)) ShowMainMenu();
+            Debug.Log($"GGO_STARTUP_PHASE showMainMenu ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             if (demoMode || headlessSmoke) StartCoroutine(RunAutoDemo());
             if (featureDemo) StartCoroutine(RunFeatureDemo());
             if (controlDemo) StartCoroutine(RunControlDemo());
@@ -178,6 +191,7 @@ namespace GGO
             if (comboDemo) StartCoroutine(RunComboDemo());
             if (learnedsDemo) StartCoroutine(RunLearnedsDemo());
             if (comboDropDemo) StartCoroutine(RunComboDropDemo());
+            Debug.Log($"GGO_STARTUP awakeStartRealtimeMs={awakeStartRealtime * 1000f:0} awakeEndRealtimeMs={Time.realtimeSinceStartup * 1000f:0} awakeDurationMs={(Time.realtimeSinceStartup - awakeStartRealtime) * 1000f:0}");
         }
 
         void buildView()
@@ -204,6 +218,7 @@ namespace GGO
         // 输入映射
         void Update()
         {
+            if (!startupLogged) { startupLogged = true; Debug.Log($"GGO_STARTUP firstUpdateRealtimeMs={Time.realtimeSinceStartup * 1000f:0} firstFrameDeltaMs={Time.unscaledDeltaTime * 1000f:0}"); }
             perfMonitor.Sample(Time.unscaledDeltaTime * 1000f, GC.CollectionCount(0), GC.GetTotalMemory(false));
             if (Time.unscaledTime > perfLogUntil)
             {

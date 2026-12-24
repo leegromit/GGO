@@ -235,3 +235,6 @@
 
 ## V0.7.9（2026-12-25，性能采样增强）
 - `GGOPerformanceMonitor` 新增稳态帧时间指标（`steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`，仅统计 ≤100ms 的帧，>100ms 计为 hitch；原始 avgMs/maxMs/samples 保留）；`GGOApp` 5 处性能日志追加稳态字段；核心新增 3 项断言 → 352/352。V0.7.9 构建 71,176,092 bytes，0 errors。复测：perfdemo steadyAvg 16.82/16.78/16.77、camerademo steadyAvg **17.02**（原始 avgMs 25.36 系启动长帧摊薄所致）、longperfdemo 2×45s steadyAvg 16.70、longperfdemo90 2×90s steadyAvg 16.69，全部 complete ok；启动/首帧约 3.5s 长帧仍为残余观察项。运行时回归 combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15、uiflow 写35/35读13/13（副标题 V0.7.9）。报告 `docs/GGO_Performance_V079_SteadyState.md`。
+
+## V0.7.10（2026-12-25，启动耗时定位）
+- 仅新增启动耗时日志：`GGO_STARTUP`（awakeStartRealtimeMs/awakeEndRealtimeMs/awakeDurationMs、firstUpdateRealtimeMs/firstFrameDeltaMs）与 9 个 `GGO_STARTUP_PHASE` 阶段耗时。实测首帧≈3.48s = 引擎初始化≈2.01s + Awake≈0.97s（其中 buildView≈0.82s）+ 场景启动≈0.51s；正常启动无异常。V0.7.10 构建 71,177,628 bytes，0 errors；全量运行时回归通过（autodemo 15/15、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.10；perfdemo steadyAvg 16.91/16.83/16.79、camerademo steadyAvg 16.99）。报告 `docs/GGO_Startup_V0710_Breakdown.md`。
