@@ -43,6 +43,7 @@ namespace GGO.EditorTools
                 V041AITests(db);
                 V05Stage1Stage2Tests(db);
                 V05Stage4SkillTests(db);
+                V05Stage5SaveTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -512,6 +513,40 @@ namespace GGO.EditorTools
             Check("V0.5 阶段4 复制术/复刻术/狙击轨迹：工程近似技能有真实盘带/传球参数并保留待核实状态", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.EffectPendingVerification, "");
             var darkShield = db.Skill("dark_shield");
             Check("V0.5 阶段4 黑暗神盾：可复用神盾判定参数（覆盖/轨迹改变/非原版信心缩放）", darkShield != null && darkShield.effectKind == GGOSkillEffectKind.Keeper && darkShield.coverageRadius > 0f && darkShield.trajectoryChangeProbability > 0f && !darkShield.confidenceScaling && darkShield.skillId != "divine_shield", "");
+        }
+
+        static void V05Stage5SaveTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_save_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride;
+            GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var data = GGOSaveSystem.CreateNew(db, "slot1", "测试领队", "chizu");
+                Check("V0.5 阶段5 新游戏：创建玩家档案/当前球队/15 队解锁列表", data != null && data.profile != null && data.profile.playerName == "测试领队" && data.profile.currentTeamId == "chizu" && data.profile.unlockedTeamIds.Count == 15 && data.version == GGOSaveSystem.CurrentVersion, $"teams={data?.profile?.unlockedTeamIds?.Count}");
+                string err; bool saved = GGOSaveSystem.Save("slot1", data, out err);
+                bool loaded = GGOSaveSystem.Load("slot1", out var loadedData, out err);
+                Check("V0.5 阶段5 保存/读取：校验和通过且档案字段恢复", saved && loaded && loadedData != null && loadedData.profile.playerName == "测试领队" && loadedData.profile.currentTeamId == "chizu" && !string.IsNullOrEmpty(loadedData.checksum), err ?? "");
+                GGOSaveSystem.RecordMatch(loadedData, new GGOMatchSummary { score = new[] { 2, 1 }, totalClockMs = 60000f });
+                GGOSaveSystem.Save("slot1", loadedData, out err); GGOSaveSystem.Load("slot1", out var afterMatch, out err);
+                Check("V0.5 阶段5 比赛结果写入档案：场次/胜/进失球/时长", afterMatch != null && afterMatch.profile.matches == 1 && afterMatch.profile.wins == 1 && afterMatch.profile.goalsFor == 2 && afterMatch.profile.goalsAgainst == 1 && afterMatch.profile.playSeconds >= 60f, $"matches={afterMatch?.profile?.matches}");
+                var data2 = GGOSaveSystem.CreateNew(db, "slot2", "第二档案", "samba"); GGOSaveSystem.Save("slot2", data2, out err);
+                var slots = GGOSaveSystem.ListSlots();
+                GGOSaveSystem.Load("slot1", out var s1, out err); GGOSaveSystem.Load("slot2", out var s2, out err);
+                Check("V0.5 阶段5 多存档互不干扰：slot1 赤足 / slot2 森巴", slots.Contains("slot1") && slots.Contains("slot2") && s1 != null && s2 != null && s1.profile.currentTeamId == "chizu" && s2.profile.currentTeamId == "samba" && s1.profile.playerName != s2.profile.playerName, string.Join(",", slots));
+                File.WriteAllText(GGOSaveSystem.SlotPath("slot1"), "{broken", Encoding.UTF8);
+                bool recovered = GGOSaveSystem.Load("slot1", out var recoveredData, out err);
+                Check("V0.5 阶段5 存档损坏：从 .bak 备份恢复且不崩溃", recovered && recoveredData != null && recoveredData.profile.playerName == "测试领队" && File.Exists(GGOSaveSystem.BackupPath("slot1")), err ?? "");
+                string tampered = File.ReadAllText(GGOSaveSystem.SlotPath("slot2"), Encoding.UTF8).Replace("第二档案", "被篡改");
+                File.WriteAllText(GGOSaveSystem.SlotPath("slot2"), tampered, Encoding.UTF8);
+                bool tamperLoad = GGOSaveSystem.Load("slot2", out var tamperData, out err);
+                Check("V0.5 阶段5 校验和防篡改：篡改内容不被接受（回退备份或拒绝）", !tamperLoad || tamperData == null || tamperData.profile.playerName != "被篡改", err ?? "");
+                var legacy = new GGOGrowthSave(); legacy.entries.Add(new GGOGrowthEntry { playerId = "chizu_titan", level = 3, xp = 12f });
+                File.WriteAllText(Path.Combine(root, "ggo_growth.json"), JsonUtility.ToJson(legacy), Encoding.UTF8);
+                var migrated = GGOSaveSystem.CreateNew(db, "slot3", "迁移档案", "chizu"); GGOSaveSystem.MigrateLegacyGrowth(migrated);
+                Check("V0.5 阶段5 旧版成长迁移：ggo_growth.json 条目进入新存档且旧文件保留", migrated.growth.entries.Count == 1 && migrated.growth.entries[0].playerId == "chizu_titan" && File.Exists(Path.Combine(root, "ggo_growth.json")), $"entries={migrated.growth.entries.Count}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)
