@@ -308,3 +308,10 @@
 - 2×30s 两 seed 合计：探戈 58、恶魔之名 53、修罗门 50、神盾 48、大黄蜂 47、飞轮 46、森巴 46、三狮 34、军狼 34、多哈哥 32、赤足 28、一清 24、飞鸟 24、柏亚斯 13、魔法幻影 12。
 - 新队战阵真实触发：2×15s 合计 356 次（三狮 72、神盾 56、修罗门 49、魔法幻影 49、大黄蜂 37、探戈 36、飞轮 33、军狼 24）；2×30s 合计 636 次（三狮 123、赤足 120、神盾 99、魔法幻影 87、修罗门 81、大黄蜂 69、飞轮 57、探戈 56、军狼 46）。
 - 柏亚斯两种时长均垫底（2×30s 2 胜 7 平 19 负、失 75）；带战阵球队普遍受益（仅修罗门 2×15s 明显下降）；平衡调参仍未实施。
+
+## 2026-12-24 V0.6.7 阶段7 阵型矩阵（30 套阵型 ×14 对手，420 场）
+- GGOV05BalanceRunner 新增 GGO_BALANCE_FORMATIONS=1（schema 1.1，新增 formationId/opponentFormationId/tackles/tacklesWon/interceptions/fouls/combos/hm/possMs 字段）；运行 2×15s seed 20260730，420/420 场完赛（约 87s）。输出 artifacts/unity-v05-balance-15s-form.json 与 unity-v05-balance-15s-form-standings.json。
+- 阵型榜前列：demon_dragon 28、tango_rose 27、hornet_triangle 27、tango_bloom 26、shura_mirror/samba_siege 24；垫底 baiyasi_iron 5、phantom_spark 7、wheel_counter 9、phantom_illusion 10、yiqing_vortex 10。
+- 关键发现：赤足默认 chizu_diamond 12 分 < chizu_wings 20 分（+8）；修罗门默认 shura_ghost 19 < shura_mirror 24；柏亚斯唯一阵型 5 分垫底（进 6 失 28）。
+- 球队指标（420 场）：总射门 2192（场均5.22）、射正率 63.8%；传球成功率 38.3%；抢断成功率 40.6%；扑救 755；技能 2211；战阵 419。
+- 异常：神盾射正率 98.3%（需复核）、神盾/飞轮技能使用近 0（待核实技能缺口）、飞轮/飞鸟抢断成功偏低；均记录待专项复测。
