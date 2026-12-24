@@ -358,6 +358,31 @@ namespace GGO
             bool atLegendTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "legend_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playLegend != null && GGOUiKit.LabelOf(playLegend).text.Contains("探戈");
             LogChamp("story_next_to_legend_tango_node", nextLegend && atLegendTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playLegend != null ? GGOUiKit.LabelOf(playLegend).text : "missing")}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "21-story-tango-node.png"); }
+
+            // 8h) V0.7.35：真实点击 Play 完成 legend_02（vs 探戈）与 legend_03（vs 神盾）两场剧情比赛，再到 legend_04 收官与任务结算
+            yield return PlayDeterministicStoryMatch("tango", "story_legend_02");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atLegendShenDun = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "legend_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shen_dun" && data.profile.completedStoryNodeIds.Contains("legend_02");
+            LogChamp("story_legend_02_won_to_shen_dun", atLegendShenDun, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            yield return PlayDeterministicStoryMatch("shen_dun", "story_legend_03");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atLegendFinale = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "legend_04" && data.profile.completedStoryNodeIds.Contains("legend_03");
+            LogChamp("story_legend_03_won_to_finale", atLegendFinale, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            int coinsBeforeLegendFinale = data != null ? data.profile.coins : 0;
+            bool nextLegendFinale = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool legendCompleted = data != null && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.LegendRoadChapterId) && data.profile.completedStoryNodeIds.Contains("legend_04") && data.profile.coins >= coinsBeforeLegendFinale + 1300 && data.profile.completedQuestIds.Contains("legend_road_done") && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_wushi") && data.profile.unlockedSkillIds.Contains("phantom_save");
+            LogChamp("story_legend_04_finale_rewards", nextLegendFinale && legendCompleted, $"coins={coinsBeforeLegendFinale}->{data?.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.LegendRoadChapterId)} unlocked={data?.profile.unlockedPlayerIds.Contains("phantom_wushi")} roadQuest={data?.profile.completedQuestIds.Contains("legend_road_done")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "22-story-legend-complete.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterLegendFinale = data != null ? data.profile.coins : 0;
+            bool openQ4 = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool legendRoadQuest = data != null && data.profile.completedQuestIds.Contains("legend_road_done") && data.profile.coins == coinsAfterLegendFinale && UiActive("Q_legend_road_done");
+            LogChamp("quest_legend_road_done_via_ui", openQ4 && legendRoadQuest, $"open={openQ4} coins={coinsAfterLegendFinale}->{data?.profile.coins} hasLegendRoadQuest={data?.profile.completedQuestIds.Contains("legend_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "23-quests-14.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
