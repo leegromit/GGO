@@ -79,6 +79,11 @@ namespace GGO
             { "shen_dun_intercept", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：截击、防守协作" } },
             { "shen_dun_yujun", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：御军、防守协作" } },
             { "shen_dun_break", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：破裂、防守协作" } },
+            { "yiqing_leiting", new Profile { shotAppetite = 1.2f, passFocus = 1.0f, dribbleFlair = 0.85f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.9f, holdBack = 0.05f, style = "一清前锋：异漩涡射球、异漩涡传球、长传团队配合" } },
+            { "yiqing_tianwang", new Profile { shotAppetite = 1.05f, passFocus = 1.05f, dribbleFlair = 0.95f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.08f, style = "一清翼锋：异漩涡射球、异漩涡传球、边路团队配合" } },
+            { "yiqing_xuanfeng", new Profile { shotAppetite = 0.75f, passFocus = 1.25f, dribbleFlair = 0.85f, pressDrive = 0.85f, riskTolerance = 0.85f, supportRun = 0.8f, holdBack = 0.4f, style = "一清中场：异漩涡射球、异漩涡传球、组织与长传" } },
+            { "yiqing_xunlei", new Profile { shotAppetite = 0.35f, passFocus = 1.0f, dribbleFlair = 0.55f, pressDrive = 0.95f, riskTolerance = 0.5f, supportRun = 0.35f, holdBack = 0.85f, style = "一清后卫：异漩涡射球、异漩涡传球、防守协作" } },
+            { "yiqing_fanshe", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "一清门将：详细技能待核实，基础守门" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

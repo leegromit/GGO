@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_yiqing
+  m_EditorClassIdentifier: 
+  teamId: yiqing
+  displayName: "\u4E00\u6E05\u961F"
+  shortName: "\u4E00\u6E05"
+  englishName: YIQING
+  colorHex: '#3A7BD5'
+  secondaryColorHex: '#E8E8E8'
+  description: "\u5168\u56FD\u5927\u8D5B\u56DB\u5F3A\u7403\u961F\uFF0C\u7531\u8FDE\u57CE\u6307\u6325\uFF1B\u6218\u672F\u6267\u884C\u529B\u5F3A\uFF0C\u64C5\u957F\u957F\u4F20\u548C\u56E2\u961F\u914D\u5408\uFF0C\u62E5\u6709\u5F02\u6F29\u6DA1\u7CFB\u5217\u6280\u80FD\u3002"
+  teamLogoText: "\u6E05"
+  coachId: pending
+  playStyle: "\u56E2\u961F\u578B \xB7 \u957F\u4F20\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E00\u90E8\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F\u8FDE\u57CE/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - yiqing_vortex
+  - yiqing_longpass
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  skillIds:
+  - vortex_shot
+  - vortex_pass
+  comboSkillIds: []
+  attackAggression: 1
+  defenseAggression: 1
+  passingPreference: 1.15
+  shootingPreference: 1
+  dribblePreference: 0.95
+  pressingPreference: 1
+  formationDiscipline: 1.1
+  counterAttackPreference: 1
+  isOpponent: 0
+  playerIds:
+  - yiqing_leiting
+  - yiqing_tianwang
+  - yiqing_xuanfeng
+  - yiqing_xunlei
+  - yiqing_fanshe
+  defaultFormationId: yiqing_vortex
+  battleArrayIds: []

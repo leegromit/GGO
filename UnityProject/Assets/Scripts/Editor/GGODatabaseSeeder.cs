@@ -346,6 +346,38 @@ namespace GGO.EditorTools
                 new float[] { 78, 80, 84, 78, 74, 70, 62, 60, 78, 76, 90, 88, 88, 84, 78, 8, 86, 82, 86 },
                 Sp("defensiveCover", "防守协作", 90, "游戏设计建议值"));
             breakCard.aiArchetype = "shen_dun_defender"; breakCard.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(breakCard);
+
+            // ===== V0.5 阶段3 第一部扩展：一清队（原作第三章 3.2）=====
+            var leiting = Card("yiqing_leiting", "雷霆", "Leiting", "yiqing", 10, "CF", "原作未注明代数", "强攻型", "待核实", "一清队前锋 · 异漩涡系列",
+                "一清队前锋；原作明确技能：异漩涡射球、异漩涡传球。领队连城（待接入）/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队连城/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.2：雷霆 前锋 10号；异漩涡射球、异漩涡传球。",
+                new float[] { 86, 86, 78, 84, 82, 82, 88, 86, 84, 82, 54, 48, 50, 82, 82, 8, 84, 82, 84 },
+                Sp("vortex", "异漩涡系列", 90, "游戏设计建议值"));
+            leiting.aiArchetype = "yiqing_striker"; list.Add(leiting);
+            var tianwang = Card("yiqing_tianwang", "天网", "Tianwang", "yiqing", 9, "WF", "原作未注明代数", "速度型", "待核实", "一清队翼锋 · 异漩涡系列",
+                "一清队翼锋；原作明确技能：异漩涡射球、异漩涡传球。领队连城（待接入）/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队连城/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.2：天网 翼锋 9号；异漩涡射球、异漩涡传球。",
+                new float[] { 88, 88, 68, 88, 84, 86, 82, 80, 82, 80, 56, 50, 52, 78, 82, 8, 82, 80, 82 },
+                Sp("vortex", "异漩涡系列", 90, "游戏设计建议值"));
+            tianwang.aiArchetype = "yiqing_winger"; list.Add(tianwang);
+            var xuanfeng = Card("yiqing_xuanfeng", "旋风", "Xuanfeng", "yiqing", 8, "DMF", "原作未注明代数", "组织型", "待核实", "一清队中场 · 异漩涡系列",
+                "一清队中场；原作明确技能：异漩涡射球、异漩涡传球。领队连城（待接入）/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队连城/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.2：旋风 中场 8号；异漩涡射球、异漩涡传球。",
+                new float[] { 82, 84, 74, 84, 86, 82, 76, 74, 88, 86, 76, 74, 78, 74, 80, 8, 86, 82, 86 },
+                Sp("vortex", "异漩涡系列", 90, "游戏设计建议值"));
+            xuanfeng.aiArchetype = "yiqing_midfielder"; list.Add(xuanfeng);
+            var xunlei = Card("yiqing_xunlei", "迅雷", "Xunlei", "yiqing", 3, "DF", "原作未注明代数", "防守型", "待核实", "一清队后卫 · 异漩涡系列",
+                "一清队后卫；原作明确技能：异漩涡射球、异漩涡传球。领队连城（待接入）/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队连城/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.2：迅雷 后卫 3号；异漩涡射球、异漩涡传球。",
+                new float[] { 80, 82, 82, 80, 76, 72, 66, 64, 82, 80, 86, 84, 84, 82, 78, 8, 86, 82, 84 },
+                Sp("vortex", "异漩涡系列", 88, "游戏设计建议值"));
+            xunlei.aiArchetype = "yiqing_defender"; list.Add(xunlei);
+            var fanshe = Card("yiqing_fanshe", "反射", "Fanshe", "yiqing", 1, "GK", "原作未注明代数", "防守型", "待核实", "一清队门将",
+                "一清队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.2：反射 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            fanshe.aiArchetype = "yiqing_keeper"; fanshe.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(fanshe);
             return list;
         }
 
@@ -617,6 +649,14 @@ namespace GGO.EditorTools
             s = Skill("dark_shield", "黑暗神盾", GGOSkillType.Keeper, GGOSkillEffectKind.Keeper, new[] { "shura_clone_shield" }, 22, 10,
                 "克隆战盾的黑暗神盾：展开黑暗盾面改变来球轨迹；与赤足战盾共享同一可复用神盾判定机制。", "原作明确（克隆战盾/黑暗神盾）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆战盾 门将；黑暗神盾。");
             s.controllerId = "pending"; s.duration = 1.1f; s.windup = 0.15f; s.recovery = 0.4f; s.jumpHeight = 0.8f; s.bodySpreadAngle = 150f; s.coverageRadius = 1.0f; s.trajectoryChangeProbability = 0.75f; s.successProbability = 0.75f; s.confidenceScaling = false; s.afterimage = false; s.blindRecovery = false; s.triggerCondition = "克隆战盾守门且对方射门/高速来球"; s.movementEffect = "黑暗神盾展开"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：一清队（原作第三章 3.2）=====
+            s = Skill("vortex_shot", "异漩涡射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "yiqing_leiting", "yiqing_tianwang", "yiqing_xuanfeng", "yiqing_xunlei" }, 26, 8,
+                "一清队的异漩涡射球：以异漩涡般的强烈弧线射门攻向球门。", "原作明确（一清队/异漩涡射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.2：雷霆/天网/旋风/迅雷均列有异漩涡射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.35f; s.powerMultiplier = 1.2f; s.curveAccel = 2.4f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "持球且进入前场射程"; s.ballPhysicsEffect = "异漩涡强弧线射门"; list.Add(s);
+            s = Skill("vortex_pass", "异漩涡传球", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "yiqing_leiting", "yiqing_tianwang", "yiqing_xuanfeng", "yiqing_xunlei" }, 18, 6,
+                "一清队的异漩涡传球：以异漩涡般的弧线把球送到队友跑动路线，适合长传团队配合。", "原作明确（一清队/异漩涡传球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.2：雷霆/天网/旋风/迅雷均列有异漩涡传球。");
+            s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.25f; s.passAccuracyBonus = 0.18f; s.curveAccel = 1.8f; s.triggerCondition = "持球且处于可传球位置"; s.ballPhysicsEffect = "异漩涡弧线传球"; list.Add(s);
             return list;
         }
 
@@ -807,6 +847,23 @@ namespace GGO.EditorTools
                     Slot("DF_C", "中后卫", "DF", 0.30f, 0f, "defend", "C"),
                     Slot("DF_R", "右后卫", "DF", 0.20f, 0.24f, "defend", "R"),
                     Slot("DMF", "中场", "DMF", 0.58f, 0f, "support", "C") } });
+            // V0.5 阶段3 第一部扩展：一清队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "yiqing_vortex", teamId = "yiqing", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "一清·异漩涡", shape = "1-1-2-1", style = "balanced",
+                description = "一清异漩涡阵：反射门将，迅雷后卫，旋风中场，天网翼锋，雷霆突前；强调异漩涡弧线、长传与团队配合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.42f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.60f, -0.32f, "support", "L"),
+                    Slot("CF", "前锋", "CF", 0.70f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "yiqing_longpass", teamId = "yiqing", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "一清·长传", shape = "1-1-2-1", style = "attacking",
+                description = "一清长传阵：迅雷拖后，旋风居中组织长传，天网右路前插，雷霆中路抢点，强调长传与团队配合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.58f, 0.32f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
 
@@ -980,6 +1037,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "ShenDunPrecision", "ShenDunHighBall" },
                 skillIds = new List<string> { "divine_shield" }, comboSkillIds = new List<string>(),
                 attackAggression = 0.9f, defenseAggression = 1.2f, passingPreference = 1.0f, shootingPreference = 0.95f, dribblePreference = 0.85f, pressingPreference = 1.1f, formationDiscipline = 1.2f, counterAttackPreference = 1.15f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：一清队（原作第三章 3.2）=====
+            list.Add(new GGOTeamDef { teamId = "yiqing", displayName = "一清队", shortName = "一清", englishName = "YIQING", teamLogoText = "清", colorHex = "#3A7BD5", secondaryColorHex = "#E8E8E8",
+                description = "全国大赛四强球队，由连城指挥；战术执行力强，擅长长传和团队配合，拥有异漩涡系列技能。", isOpponent = false, coachId = "pending", playStyle = "团队型 · 长传型", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能）；领队连城/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "yiqing_leiting", "yiqing_tianwang", "yiqing_xuanfeng", "yiqing_xunlei", "yiqing_fanshe" },
+                defaultFormationId = "yiqing_vortex", formationIds = new List<string> { "yiqing_vortex", "yiqing_longpass" },
+                tacticIds = new List<string>(genericTactics),
+                skillIds = new List<string> { "vortex_shot", "vortex_pass" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.15f, shootingPreference = 1.0f, dribblePreference = 0.95f, pressingPreference = 1.0f, formationDiscipline = 1.1f, counterAttackPreference = 1.0f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====

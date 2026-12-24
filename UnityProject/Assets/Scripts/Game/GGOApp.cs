@@ -1540,7 +1540,7 @@ namespace GGO
             if (captureEnabled) yield return Capture(shotDir, "01-setup-chizu.png");
             ShowTeamSelectOverlay(false); yield return new WaitForSecondsRealtime(0.45f);
             if (captureEnabled) yield return Capture(shotDir, "02-team-select.png");
-            LogTeamStep("team_select_overlay", db.teams.Count == 9 && db.teams.FindAll(t => t.isUnlocked).Count == 9 && db.teams.FindAll(t => !t.isUnlocked).Count == 0 ? "ok" : "fail");
+            LogTeamStep("team_select_overlay", db.teams.Count == 10 && db.teams.FindAll(t => t.isUnlocked).Count == 10 && db.teams.FindAll(t => !t.isUnlocked).Count == 0 ? "ok" : "fail");
             SelectPlayerTeam("samba"); yield return new WaitForSecondsRealtime(0.55f);
             LogTeamStep("select_samba", playerTeamIdChoice == "samba" && starters.Count == 5 && starters.TrueForAll(id => db.Card(id)?.teamId == "samba") && previewFormationId == "samba_siege" ? "ok" : "fail");
             if (captureEnabled) yield return Capture(shotDir, "03-setup-samba.png");

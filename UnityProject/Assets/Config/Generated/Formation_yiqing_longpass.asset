@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf29855f9810ed4a8b19a1066711442, type: 3}
+  m_Name: Formation_yiqing_longpass
+  m_EditorClassIdentifier: 
+  formationId: yiqing_longpass
+  teamId: yiqing
+  category: attacking
+  sourceStatus: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u539F\u4F5C\u672A\u7ED9\u51FA\u5177\u4F53\u9635\u578B\uFF09"
+  displayName: "\u4E00\u6E05\xB7\u957F\u4F20"
+  shape: 1-1-2-1
+  style: attacking
+  description: "\u4E00\u6E05\u957F\u4F20\u9635\uFF1A\u8FC5\u96F7\u62D6\u540E\uFF0C\u65CB\u98CE\u5C45\u4E2D\u7EC4\u7EC7\u957F\u4F20\uFF0C\u5929\u7F51\u53F3\u8DEF\u524D\u63D2\uFF0C\u96F7\u9706\u4E2D\u8DEF\u62A2\u70B9\uFF0C\u5F3A\u8C03\u957F\u4F20\u4E0E\u56E2\u961F\u914D\u5408\u3002"
+  slots:
+  - key: GK
+    label: "\u95E8\u5C06"
+    role: GK
+    x: 0.056
+    z: 0
+    duty: keeper
+    side: C
+  - key: DF
+    label: "\u540E\u536B"
+    role: DF
+    x: 0.2
+    z: 0
+    duty: defend
+    side: C
+  - key: DMF
+    label: "\u4E2D\u573A"
+    role: DMF
+    x: 0.4
+    z: 0
+    duty: anchor
+    side: C
+  - key: WF
+    label: "\u7FFC\u950B"
+    role: WF
+    x: 0.58
+    z: 0.32
+    duty: support
+    side: R
+  - key: CF
+    label: "\u524D\u950B"
+    role: CF
+    x: 0.72
+    z: 0
+    duty: striker
+    side: C

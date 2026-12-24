@@ -70,7 +70,9 @@ namespace GGO
             { "shura_clone_titan", new Color(0.45f, 0.85f, 0.6f) }, { "shura_clone_shadow", new Color(0.72f, 0.45f, 1f) }, { "shura_clone_swift", new Color(0.75f, 1f, 0.25f) },
             { "shura_clone_shield", new Color(0.2f, 0.9f, 0.85f) },
             { "shen_dun_air_boss", new Color(0.3f, 0.9f, 1f) }, { "shen_dun_block", new Color(0.65f, 0.85f, 0.95f) }, { "shen_dun_intercept", new Color(0.45f, 0.75f, 0.9f) },
-            { "shen_dun_yujun", new Color(0.55f, 0.8f, 0.95f) }, { "shen_dun_break", new Color(0.5f, 0.7f, 0.9f) }
+            { "shen_dun_yujun", new Color(0.55f, 0.8f, 0.95f) }, { "shen_dun_break", new Color(0.5f, 0.7f, 0.9f) },
+            { "yiqing_leiting", new Color(0.35f, 0.65f, 1f) }, { "yiqing_tianwang", new Color(0.45f, 0.8f, 1f) }, { "yiqing_xuanfeng", new Color(0.55f, 0.75f, 1f) },
+            { "yiqing_xunlei", new Color(0.65f, 0.85f, 1f) }, { "yiqing_fanshe", new Color(0.8f, 0.9f, 1f) }
         };
 
         class RobotView
