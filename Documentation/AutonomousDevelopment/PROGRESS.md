@@ -367,3 +367,16 @@
 - `-longperfdemo90`（2×90s，V0.7.0 构建）：avgMs=16.80 maxMs=3493.60 samples=600 gcDelta=378 peakMemMB=11.4；long_perf90_complete ok（约 200s）。
 - 正常主菜单启动 8 秒：无异常；`GGO_GROWTH loaded entries=79`；构建 0 errors，71,106,656 bytes；核心测试沿用 302/302（本轮未改运行时逻辑，仅文档/回归记录）。
 - 结论：V0.7.0 候选构建上所有演示与性能脚本均已**在当前构建实跑通过**（不再引用旧版本数据）；阶段7 仍未完成的是“真人在桌面 UI 上逐步点击”的人工验收与发布签字（API 会话无交互桌面人工验收条件，已记录为待办）。
+
+## 2026-12-25 V0.7.2 阶段7 UI 按钮驱动全流程验收（真实 Button.onClick）+ 发现并修复 3 项缺陷
+- 新增 GGOAppUiFlow.cs：`-uiflowdemo`（写阶段）与 `-uiflowdemo=read`（独立进程读阶段），通过 GameObject 查找活性按钮并调用真实 Button.onClick（不绕过 UI 校验/路由；注意并非真人桌面鼠标操作）。
+- 写阶段 35/35 ok（约 81s）：主菜单 9 入口可见且显示版本；点击开始新游戏→创建 slot1；球队选择覆盖层→点选森巴队卡（5 首发 samba_siege）；点守门员战卡看资料；ToggleBox 卸下/装回；点阵型 samba_flow；点领队高迅；点时长 2×30s；战箱库开/关；点 StartMatch 进入比赛（samba vs baiyasi）；点 Cmd_shoot 发教练射门指令；个人指令面板开/关；阵型按钮；切换战术 AllAttack→Standard；暂停→继续；点 TakeoverBtn 接管（samba_wuji/wuji）→W/Shift 移动冲刺（0.314m/stamina 78.9）→盘带→传球给无极（1.1m）→蓄力 85% 射门→释放控制权；点 UI 释放绝招成功；中场覆盖层→开始下半场→终场报告→点导出 JSON→返回部署界面。结算：玩家档案 matches=1（胜/平/负与字段一致）、成长 10 名球员有记录、球队档案 samba:1 + baiyasi:1；两进程真实退出后 read 读取 `uiflow_slot`：matches/W-D-L/GF-GA、球队档案 samba=1/all=2、成长 entries=79（10 人成长值恢复）均还原。
+- read 阶段 13/13 ok：主菜单→设置/赛事/剧情/任务/档案 5 个菜单按钮均可打开并返回；点击「继续游戏」→部署界面；读取 UI 验收槽记录一致（随后清理）。
+- **发现并修复的缺陷**：
+  1. `GGOMatchEngine.IssueCommand(0,null,Shoot)` 全队指令因 `HumanMachine.AddSync(targetId=null, 1.5f)` → Dictionary 空 key 抛 ArgumentNullException（被 GGOApp 日志/UI 静默）→ 修复：GGOHumanMachineSystem.AddSync 对空 playerId 直接返回；新增核心回归测试「全队射门指令不抛空引用并下发成功」306/306。
+  2. 正常游玩（非演示）终场从未调用 `GGOSaveSystem.RecordMatch`，档案 matches/胜平负/进球/失球/时长与「首胜/累计 3 球」任务不更新 → 新增 `RecordActiveProfileResult` 于终场写入档案并 RefreshQuests+保存；UI 流程实测 matches=1、W/D/L 一致、首胜/进球任务可解锁。
+  3. 脚本化演示模式结束后仍把演示比赛写入 slot1 档案/任务/球队档案，污染真实存档（实测 slot1 matches 0→1、任务 3 项）→ 终场记录用 `ScriptedDemoActive` 门控（仅 uiFlowDemo 写）；重新验证 `-controldemo`/`-autodemo` 后 slot1 保持 matches=0/金币100/仅解锁探戈任务。演示写 slot1 的临时记录已从备份还原（slot1 当前 matches=0, coins=100, quests=unlock_tango, archives=2）。
+  4. `-autodemo` 组合绝招步骤在前一段动作硬直未结束时就尝试释放 → 偶发 `combo_twin_star_shot => fail:动作硬直中`；添加 waits up to 2.5s for real actionLock/possession（不绕过校验）→ 复跑 15/15 通过。
+- 最终构建 V0.7.2：Succeeded，0 errors，71,131,232 bytes；bundleVersion 0.7.2，主菜单显示 V0.7.2。
+- V0.7.2 构建复跑：核心 306/306；autodemo 15/15；featuredemo 14/14+complete；controldemo 9/9（主动抢断成功）；namedemo 8/8；teamdemo 8/8；e2edemo 6/6；真实退出重启 2/2（GGO_GROWTH saved player count=17）；uiflow write 35/35、read 13/13；正常主菜单启动 8 秒无异常、无空引用。
+- 说明：此验收由 API 会话以真实 UI 按钮的 onClick 驱动，覆盖所有可点击控件路径与状态/存档校验；不等同于真人在交互桌面上的鼠标操作，最终「人工点击」签字项仍保留在发布清单。

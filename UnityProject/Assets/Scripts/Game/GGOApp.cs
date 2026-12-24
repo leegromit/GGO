@@ -100,6 +100,7 @@ namespace GGO
         bool cameraDemo;
         bool longPerfDemo;
         bool longPerfDemo90;
+        bool uiFlowDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -138,6 +139,8 @@ namespace GGO
                 if (a == "-camerademo") cameraDemo = true;
                 if (a == "-longperfdemo") longPerfDemo = true;
                 if (a == "-longperfdemo90") longPerfDemo90 = true;
+                if (a == "-uiflowdemo") uiFlowDemo = true;
+                if (a == "-uiflowdemo=read") { uiFlowDemo = true; uiFlowReadOnly = true; }
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -162,6 +165,7 @@ namespace GGO
             if (cameraDemo) StartCoroutine(RunCameraDemo());
             if (longPerfDemo) StartCoroutine(RunLongPerfDemo());
             if (longPerfDemo90) StartCoroutine(RunLongPerfDemo90());
+            if (uiFlowDemo) StartCoroutine(RunUiFlowDemo());
         }
 
         void buildView()
@@ -1329,7 +1333,23 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); SaveGrowth(); ShowReportOverlay(); }
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { if (!ScriptedDemoActive || uiFlowDemo) { RecordActiveProfileResult(); RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); } SaveGrowth(); ShowReportOverlay(); }
+        }
+
+        /// <summary>脚本化演示模式（非正常游玩）：不把演示比赛写入玩家档案/赛事/剧情/球队档案，避免污染用户存档。</summary>
+        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || !string.IsNullOrEmpty(e2eRestartPhase);
+        /// <summary>V0.7.2：真实比赛终场把结果写入玩家档案（场次/胜平负/进球/失球/时长），并刷新比赛类任务与保存 slot1。</summary>
+        void RecordActiveProfileResult()
+        {
+            if (engine == null || engine.Summary == null) return;
+            try
+            {
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) return;
+                GGOSaveSystem.RecordMatch(data, engine.Summary, 0);
+                GGOStorySystem.RefreshQuests(data);
+                GGOSaveSystem.Save("slot1", data, out err);
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_PROFILE_RECORD_FAILED " + e.Message); }
         }
 
         void RecordActiveEventResult()
@@ -1788,6 +1808,9 @@ namespace GGO
             var satP = engine.FindPlayer("chizu_satellite"); if (satP != null) { satP.energy = 90f; satP.skillCooldown = 0f; }
             yield return null; SelectTarget("chizu_satellite"); yield return null;
             var satSkills = engine.Skills.SkillsForPlayer("chizu_satellite"); int twinIdx = satSkills.FindIndex(s => s.skillId == "twin_star_shot"); if (twinIdx >= 0) selectedSkillIndex = twinIdx;
+            // V0.7.2 演示稳定性：等待前一段动作硬直结束（仅等待真实引擎状态，不绕过校验）
+            float comboWait = 0f; while (comboWait < 2.5f && (satP == null || satP.actionLock > 0.02f || engine.Stage != GGOStage.Playing || engine.CarrierId != "chizu_satellite")) { yield return new WaitForSecondsRealtime(0.05f); comboWait += 0.05f; }
+            if (satP != null) { satP.energy = 90f; satP.skillCooldown = 0f; } if (swP != null) { swP.energy = 90f; swP.skillCooldown = 0f; }
             CastSelectedSkill(); yield return new WaitForSecondsRealtime(0.12f);
             LogAutoStep("combo_twin_star_shot", engine.ActiveShot != null && engine.ActiveShot.combo && engine.ActiveShot.skillId == "twin_star_shot" ? "ok" : "fail:" + (engine.GetSkillEligibility("chizu_satellite", "twin_star_shot") ?? "no active combo shot"));
             if (capture) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "10-combo-twin-star.png"); }

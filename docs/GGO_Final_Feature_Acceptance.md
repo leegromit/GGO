@@ -2,12 +2,45 @@
 
 | 功能 | 状态 | 证据 |
 |---|---|---|
-| 主菜单/新游戏/继续/单场/训练/赛事/剧情/任务/设置 | 已实现；主菜单/新游戏/继续核心通过自动化，实机人工点击全流程未完成 | V0.5.16–V0.5.21；V0.7.0 正常启动 8 秒无异常 |
+| 主菜单/新游戏/继续/单场/训练/赛事/剧情/任务/设置 | 已实现；UI 按钮驱动全流程验收（-uiflowdemo 写 35/35、读 13/13）通过；真人桌面鼠标点击仍未完成 | V0.7.2 构建；见下方 UI 按钮驱动验收 |
 | 15 支球队选择/比赛 | 已验证 | 核心 302/302；多球队演示 8/8（V0.7.0 构建） |
-| 统一存档/校验/备份/多存档/旧成长迁移/成长与熟练度持久化 | 已验证 | 核心测试；真实退出重启 2/2 |
+| 统一存档/校验/备份/多存档/旧成长迁移/成长与熟练度持久化 | 已验证 | 核心测试；真实退出重启 2/2；V0.7.2 UI 写阶段后 restore slot1 原值与读阶段还原验证 |
 | 新星杯 4 队淘汰赛/群星挑战杯 8 队淘汰赛/结果自动回写/奖励 | 已验证（核心+入口） | 端到端 6/6（V0.7.0 构建）；赛事测试 |
 | 原创支线「新星杯之路」「挑战之路」/按章节进度/6 项任务/解锁 | 已验证（核心+菜单） | 剧情/任务测试；剧情比赛自动回写 |
 | 技能/组合/人机合一/战阵/成长 | 部分 | 96 技能/30 阵型/25 战阵（赤足 9 + 新队 16）；熟练度影响真实数值（专项 12/12）；新队战阵专项 24/24；部分技能 EffectPendingVerification |
 | 音频/性能/特效池 | 部分 | 混音/BGM/声部池/性能采样/多场连续/Flare 池/镜头切换/2×45s/2×90s；正式性能验收待补 |
 | 操作说明/配置说明/存档位置说明/发布说明 | 已提供（候选版 V0.7.0） | GGO_Player_Manual.md、GGO_Configuration_Guide.md、GGO_Save_Location.md、GGO_Release_Notes.md |
-| 正式发布验收 | 未完成 | 见 GGO_Final_Release_Checklist.md |
+| 正式发布验收 | 未完成（剩真人桌面点击/签字） | 见 GGO_Final_Release_Checklist.md；UI 按钮驱动验收已通过 |
+
+## V0.7.2 阶段7 UI 按钮驱动全流程验收报告（-uiflowdemo / -uiflowdemo=read，V0.7.2 构建）
+> 说明：本验收用程序在运行中的构建里查找活跃 UI 按钮并调用其真实 `Button.onClick`（含界面校验、状态切换、存档写入），写/读分两个真实进程；它不是真人桌面鼠标操作，人工桌面点击签字仍保留在发布清单。
+
+### 写阶段 35/35 ok（`artifacts/unity-uiflow-write.log`，约 81s）
+| 分类 | 步骤（均 ok） |
+|---|---|
+| 主菜单 | 9 入口可见 + 副标题显示 `V0.7.2`；点「开始新游戏」→创建 slot1、进入部署 |
+| 球队选择 | 点我方选择覆盖层 → 森巴队卡可见 → 卡上 Pick → 森巴 5 首发/阵型 samba_siege 生效 |
+| 球员/首发 | 点守门员战卡 → 资料面板显示；`ToggleBox` 卸下→装回，5 人且门将仍在 |
+| 配置 | 点阵型 samba_flow；点领队高迅；点时长 2×30s；战箱库打开/关闭 |
+| 开赛 | 点 StartMatch → `samba vs baiyasi`，领队高迅，进入比赛 |
+| 教练指令 | 点 `Cmd_shoot` 全队射门指令 → 真实 command 事件（修复空引用缺陷后）；个人指令面板开/关；阵型按钮；点 AllAttack 战术→点 Standard 恢复；暂停→继续 |
+| 接管 | 点 TakeoverBtn → 接管；W/Shift 移动冲刺（真实位移 0.314m、体能消耗）；盘带（主动盘带提速护球）；传球给无极 1.1m；蓄力 85% 射门（目标 z=-0.13m）；点按钮释放控制权 |
+| 绝招 | 经名单行点选持球者 + NextSkill + CastSkillMain2 → UI 驱动真实 skillCast 事件 |
+| 中场/终场 | 中场覆盖层显示 → 点开始下半场（half=2）→ 终场报告显示（含 Again/ExportJson 按钮）→ 点导出 JSON → 点返回部署 |
+| 结算/存档 | 玩家档案`matches=1`、胜平负与 match 数一致、进球/失球一致；10 名球员有成长日志；球队档案 samba:1、baiyasi:1；终场写入统一存档 |
+### 读阶段 13/13 ok（`artifacts/unity-uiflow-read.log`，独立进程，约 9s）
+- 主菜单显示 V0.7.2；读取写阶段进度副本：`matches=1`、W/D/L=1/0/0（与写阶段该次一致）、GF/GA、球队档案 samba=1/all=2、成长 entries=79（10 名成长球员值恢复、applied=79）。
+- 设置/赛事/剧情/任务/档案五个菜单：打开→按钮可见→返回主菜单全部 ok；点「继续游戏」→进入部署（`click_continue ok`）。
+- 写阶段把测试进度复制到独立槽供读阶段，并还原用户 slot1 备份（验证：演示/验收后 slot1 玩家「领队」，matches=0、金币 100、仅解锁探戈任务、档案 2 条）。
+### 同名构建上的其它回归（V0.7.2，71,131,232 bytes，0 errors）
+- 核心测试 **306/306**（新增 V0.7.2 回归 5 项：全队指令空引用、指定球员同步率、非搭档不加同步、RecordMatch 写入档案+任务）。
+- `-autodemo` 15/15（组合绝招步骤加等待硬直后稳定）；`-featuredemo` 14/14+complete；`-controldemo` 9/9（主动抢断成功）；`-namedemo` 8/8；`-teamdemo` 8/8；`-e2edemo` 6/6；真实 `-e2erestart=write/read` 2/2（两次进程退出，GGO_GROWTH loaded entries=79、退出 saved player count=17）。正常启动主菜单 8 秒无异常。
+### 本轮发现并修复的缺陷
+1. **全队指令空引用**：`IssueCommand(0,null,Shoot)` → `GGOHumanMachineSystem.AddSync(null,1.5f)` 用 null 作为 Dictionary key 抛 `ArgumentNullException`（此前被 UI 吞掉）→ AddSync 对空 id 直接返回；新增核心回归测试（306/306 通过）。
+2. **正常游玩终场不写玩家档案/任务**：原终场只写赛事/剧情/球队档案/成长，从未调 `GGOSaveSystem.RecordMatch` → 新增 `RecordActiveProfileResult()` 在终场写场次/胜平负/进失球/时长并 RefreshQuests（首胜/累计 3 球任务可解锁）；UI 实测通过。
+3. **脚本化演示污染真实存档**：`-autodemo`/`-controldemo` 等演示结束时把演示比赛写进 slot1 的档案/任务/球队档案（实测 UI 验收前的 slot1 被改为 matches=1、任务 3 项）→ 终场记录加 `ScriptedDemoActive` 门控（仅 `-uiflowdemo` 允许写）；复跑 controldemo/autodemo 后 slot1 保持 matches=0、金币 100、仅 unlock_tango 任务；本轮临时写入已从备份还原。
+4. **auto 演示偶发失败**：组合绝招 `twin_star_shot` 在上一步动作硬直未结束时释放偶发 `fail:动作硬直中` → 演示 step 加最多 2.5s 等待真实 actionLock/球权（不绕过校验）→ 复跑 15/15。
+### 局限
+- 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
+- `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。
+- slot1 当前保留用户原进度（matches=0）；验收副本在写阶段结束后复制到 uiflow_slot，读阶段验证后删除。

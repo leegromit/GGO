@@ -45,6 +45,7 @@ namespace GGO
 
         public void AddSync(string playerId, float amount)
         {
+            if (string.IsNullOrEmpty(playerId)) return; // 全队指令无指定球员（targetId == null）时不更新同步率
             if (!sync.ContainsKey(playerId)) return;
             float gain = amount * (Leader != null ? Leader.syncGain / 0.15f : 1f) * SyncGainMultiplier;
             sync[playerId] = M.Clamp(sync[playerId] + gain, 0f, 100f);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -55,6 +55,7 @@ namespace GGO.EditorTools
                 V06ChallengeCupTests(db);
                 V06SecondStoryTests(db);
                 V06NewBattleArraysTests(db);
+                V072TeamWideCommandTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -654,6 +655,31 @@ namespace GGO.EditorTools
         }
 
         /// <summary>V0.6.5 阶段3/4：新队独立战阵（8 队 16 套）配置完整性、数据互异、独立于赤足战阵。</summary>
+        /// <summary>V0.7.2 阶段7 UI 验收中发现的缺陷回归：未指定目标球员的全队指令（如射门）曾因 HumanMachine.AddSync(null) 空引用；同时验证终场记录写入玩家档案/任务。</summary>
+        static void V072TeamWideCommandTests(GGOConfigDatabase db)
+        {
+            var cfg = BasicConfig("gao_xun"); cfg.halfSeconds = 20f; cfg.applyGrowth = false;
+            var e = new GGOMatchEngine(db, cfg); e.DebugHoldAll(true); e.DebugGiveBall("chizu_dynamo", 0f, 0f, 80f); e.Advance(GGOMatchEngine.Dt * 2);
+            GGOCommandResult r = null; Exception ex = null;
+            try { r = e.IssueCommand(0, null, GGOCommandType.Shoot); } catch (Exception err) { ex = err; }
+            Check("V0.7.2 全队射门指令（targetId=null）不抛空引用并下发成功", ex == null && r != null && r.ok && e.Events.Exists(ev => ev.type == "command" && ev.playerId == null), ex != null ? ex.GetType().Name + ": " + ex.Message : (r?.reason ?? "null"));
+            // 指定单人（高迅可同步搭档潜龙）的指令仍正常更新同步率；不兼容球员不增加（原设计）
+            var eS = new GGOMatchEngine(db, cfg); eS.DebugHoldAll(true); eS.DebugGiveBall("chizu_myth", 0f, 0f, 80f); eS.Advance(GGOMatchEngine.Dt * 2);
+            float syncBefore = eS.HumanMachine.GetSync("chizu_myth");
+            var r2 = eS.IssueCommand(0, "chizu_myth", GGOCommandType.Pass);
+            Check("V0.7.2 对指定球员（高迅搭档潜龙）下指令仍更新同步率（个人信息未受修复影响）", r2.ok && eS.HumanMachine.GetSync("chizu_myth") > syncBefore && (eS.HumanMachine.GetSync("chizu_myth") - syncBefore) > 2.4f && (eS.HumanMachine.GetSync("chizu_myth") - syncBefore) < 2.6f, $"{syncBefore:0.00}->{eS.HumanMachine.GetSync("chizu_myth"):0.00}");
+            float dynBefore = e.HumanMachine.GetSync("chizu_dynamo"); var r3 = e.IssueCommand(0, "chizu_dynamo", GGOCommandType.Pass);
+            Check("V0.7.2 非高迅搭档的球员收到指定指令不产生同步率（保持原设计）", r3.ok && Mathf.Approximately(e.HumanMachine.GetSync("chizu_dynamo"), dynBefore), $"{dynBefore:0.00}->{e.HumanMachine.GetSync("chizu_dynamo"):0.00}");
+            // 终场：把 summary 写入玩家档案（RecordMatch）与任务刷新（与 GGOApp.RecordActiveProfileResult 同逻辑）
+            var e2 = new GGOMatchEngine(db, cfg); int guard = 0; while (e2.Stage == GGOStage.Playing && guard++ < 120 * 60) e2.Advance(GGOMatchEngine.Dt); if (e2.Stage == GGOStage.HalfTime) { e2.StartSecondHalf(); guard = 0; while (e2.Stage == GGOStage.Playing && guard++ < 120 * 60) e2.Advance(GGOMatchEngine.Dt); }
+            var sum = e2.Summary ?? e2.BuildSummary();
+            var data = GGOSaveSystem.CreateNew(db, "ui_profile_test", "UI档案回归", "samba"); data.profile.unlockedTeamIds.Remove("tango");
+            GGOSaveSystem.RecordMatch(data, sum, 0); var newly = GGOStorySystem.RefreshQuests(data);
+            bool win = sum.score[0] > sum.score[1];
+            var d2 = GGOSaveSystem.CreateNew(db, "ui_profile_test2", "UI档案回归2", "samba"); d2.profile.unlockedTeamIds.Remove("tango"); GGOSaveSystem.RecordMatch(d2, new GGOMatchSummary { score = new[] { 3, 0 } }); var q2 = GGOStorySystem.RefreshQuests(d2);
+            Check("V0.7.2 终场 RecordMatch 写入场次/胜平负/进失球/时长，并驱动首胜与进球任务", data.profile.matches == 1 && data.profile.goalsFor == sum.score[0] && data.profile.goalsAgainst == sum.score[1] && data.profile.playSeconds > 0f && ((win && data.profile.wins == 1) || (!win && sum.score[0] == sum.score[1] && data.profile.draws == 1) || (!win && sum.score[0] < sum.score[1] && data.profile.losses == 1)) && q2.Contains("first_win") && q2.Contains("score_three") && d2.profile.coins == 250, $"m={data.profile.matches} w/d/l={data.profile.wins}/{data.profile.draws}/{data.profile.losses} gf/ga={data.profile.goalsFor}/{data.profile.goalsAgainst} sec={data.profile.playSeconds:0.0} newly={string.Join(",", q2)}");
+        }
+
         static void V06NewBattleArraysTests(GGOConfigDatabase db)
         {
             var teams = new[] { "lions", "tango", "shura", "shen_dun", "phantom", "wheel", "wolf", "hornet" };
