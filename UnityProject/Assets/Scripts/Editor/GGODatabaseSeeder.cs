@@ -442,6 +442,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             tiemian.aiArchetype = "wheel_keeper"; tiemian.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tiemian);
+
+            // ===== V0.5 阶段3 第一部扩展：军狼队（原作第三章 3.7）=====
+            var zhongpao = Card("wolf_zhongpao", "重炮", "Zhongpao", "wolf", 10, "SW", "原作未注明代数", "强攻型", "待核实", "军狼队自由人 · 狙击射球",
+                "军狼队自由人；原作明确技能：狙击射球、狙击传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.7：重炮 自由人 10号；狙击射球、狙击传球。",
+                new float[] { 84, 84, 86, 80, 80, 78, 90, 88, 80, 78, 54, 48, 50, 84, 80, 8, 86, 82, 84 },
+                Sp("longShot", "强力远射", 94, "游戏设计建议值"));
+            zhongpao.aiArchetype = "wolf_sniper"; list.Add(zhongpao);
+            var siling = Card("wolf_siling", "司令", "Siling", "wolf", 9, "DMF", "原作未注明代数", "组织型", "待核实", "军狼队中场 · 狙击轨迹",
+                "军狼队中场；原作明确技能：狙击轨迹、狙击传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.7：司令 中场 9号；狙击轨迹、狙击传球。",
+                new float[] { 80, 82, 74, 82, 86, 82, 78, 76, 88, 86, 74, 72, 76, 76, 82, 8, 88, 84, 88 },
+                Sp("trajectory", "狙击轨迹辅助", 92, "游戏设计建议值"));
+            siling.aiArchetype = "wolf_commander"; list.Add(siling);
+            var daodan = Card("wolf_daodan", "导弹", "Daodan", "wolf", 8, "SW", "原作未注明代数", "强攻型", "待核实", "军狼队自由人 · 导弹射球",
+                "军狼队自由人；原作明确技能：导弹射球、狙击传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.7：导弹 自由人 8号；导弹射球、狙击传球。",
+                new float[] { 84, 84, 84, 80, 80, 78, 88, 86, 80, 78, 54, 48, 50, 84, 80, 8, 84, 82, 84 },
+                Sp("volley", "凌空进攻", 92, "游戏设计建议值"));
+            daodan.aiArchetype = "wolf_missile"; list.Add(daodan);
+            var yulei = Card("wolf_yulei", "鱼雷", "Yulei", "wolf", 5, "SW", "原作未注明代数", "技巧型", "待核实", "军狼队自由人 · 鱼雷射球",
+                "军狼队自由人；原作明确技能：鱼雷射球、狙击传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.7：鱼雷 自由人 5号；鱼雷射球、狙击传球。",
+                new float[] { 84, 84, 80, 84, 82, 80, 86, 84, 80, 78, 56, 50, 52, 82, 82, 8, 84, 82, 84 },
+                Sp("directionChange", "射门方向变化", 92, "游戏设计建议值"));
+            yulei.aiArchetype = "wolf_torpedo"; list.Add(yulei);
+            var leida = Card("wolf_leida", "雷达", "Leida", "wolf", 1, "GK", "原作未注明代数", "防守型", "待核实", "军狼队门将",
+                "军狼队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.7：雷达 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            leida.aiArchetype = "wolf_keeper"; leida.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(leida);
             return list;
         }
 
@@ -731,6 +763,23 @@ namespace GGO.EditorTools
             s = Skill("wheel_copy_technique", "复刻术", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "wheel_fuke" }, 22, 9,
                 "飞轮队复刻的复刻术：观察对手技术动作并尝试模仿；完整学习/复制对手技能尚未实现，当前以技术模仿盘带近似。", "原作明确（飞轮队/复刻/复刻术）；完整复制机制未实现，当前为工程近似；参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §3.6：复刻 前锋 10号；复刻术（观察/学习/复制对手技术）。");
             s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.25f; s.tackleResistance = 0.25f; s.curveAccel = 1.5f; s.turnAbility = 85f; s.triggerCondition = "飞轮复刻持球"; s.movementEffect = "技术模仿盘带（工程近似）"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：军狼队（原作第三章 3.7）=====
+            s = Skill("sniper_shot", "狙击射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "wolf_zhongpao" }, 26, 8,
+                "军狼队重炮的狙击射球：强力远射，足球高速直线运动。", "原作明确（重炮/狙击射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.7：重炮 自由人 10号；狙击射球（强力远射、高速直线）。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.4f; s.powerMultiplier = 1.25f; s.curveAccel = 0.4f; s.lift = 0.06f; s.accuracyBonus = 12f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.15f; s.maxRange = 3.2f; s.triggerCondition = "重炮持球且进入远射射程"; s.ballPhysicsEffect = "狙击高速直线远射"; list.Add(s);
+            s = Skill("sniper_pass", "狙击传球", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "wolf_zhongpao", "wolf_siling", "wolf_daodan", "wolf_yulei" }, 18, 6,
+                "军狼队的狙击传球：以精准直线长传把球送到队友跑动路线。", "原作明确（军狼队/狙击传球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.7：重炮/司令/导弹/鱼雷均列有狙击传球。");
+            s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.3f; s.passAccuracyBonus = 0.2f; s.curveAccel = 0.4f; s.triggerCondition = "持球且处于可传球位置"; s.ballPhysicsEffect = "狙击精准直线长传"; list.Add(s);
+            s = Skill("sniper_trajectory", "狙击轨迹", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "wolf_siling" }, 20, 7,
+                "军狼队司令的狙击轨迹：判断最佳射门角度并为队友提供进攻路线；当前以高精度轨迹传球近似。", "原作明确（司令/狙击轨迹）；完整轨迹辅助机制未实现，当前为工程近似；参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §3.7：司令 中场 9号；狙击轨迹（判断最佳射门角度、为队友提供进攻路线、狙击轨迹辅助）。");
+            s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.2f; s.passAccuracyBonus = 0.3f; s.curveAccel = 0.3f; s.triggerCondition = "司令持球且处于可传球位置"; s.ballPhysicsEffect = "狙击轨迹高精度路线传球（工程近似）"; list.Add(s);
+            s = Skill("missile_shot", "导弹射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "wolf_daodan" }, 26, 8,
+                "军狼队导弹的导弹射球：以凌空进攻方式射出强力高速球。", "原作明确（导弹/导弹射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.7：导弹 自由人 8号；导弹射球（特殊射门、配合凌空进攻）。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.35f; s.powerMultiplier = 1.3f; s.curveAccel = 0.8f; s.lift = 0.1f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.15f; s.maxRange = 3.0f; s.triggerCondition = "导弹持球且进入远射射程"; s.ballPhysicsEffect = "导弹凌空强力射门"; list.Add(s);
+            s = Skill("torpedo_shot", "鱼雷射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "wolf_yulei" }, 24, 7,
+                "军狼队鱼雷的鱼雷射球：射门方向变化、绕开防守的弧线射门。", "原作明确（鱼雷/鱼雷射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.7：鱼雷 自由人 5号；鱼雷射球（射门方向变化、绕开防守）。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.08f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.15f; s.maxRange = 2.8f; s.triggerCondition = "鱼雷持球且进入远射射程"; s.ballPhysicsEffect = "鱼雷变向弧线射门"; list.Add(s);
             return list;
         }
 
@@ -972,6 +1021,23 @@ namespace GGO.EditorTools
                     Slot("WF_L", "左翼锋", "WF", 0.58f, -0.34f, "striker", "L"),
                     Slot("WF_R", "右翼锋", "WF", 0.58f, 0.34f, "striker", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第一部扩展：军狼队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "wolf_normandy", teamId = "wolf", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "军狼·诺曼底", shape = "1-3-1", style = "balanced",
+                description = "军狼诺曼底阵：雷达门将，重炮/导弹/鱼雷三自由人，司令中场；军事化纪律、整体进攻与远距离攻击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("SW_L", "左自由人", "SW", 0.24f, -0.24f, "defend", "L"),
+                    Slot("SW_C", "中自由人", "SW", 0.30f, 0f, "defend", "C"),
+                    Slot("SW_R", "右自由人", "SW", 0.24f, 0.24f, "defend", "R"),
+                    Slot("DMF", "中场", "DMF", 0.52f, 0f, "support", "C") } });
+            list.Add(new GGOFormationDef { formationId = "wolf_sniper", teamId = "wolf", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "军狼·狙击轨迹", shape = "1-3-1", style = "attacking",
+                description = "军狼狙击轨迹阵：三自由人前压，司令居中提供狙击轨迹辅助，强调远距离攻击与整体进攻。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("SW_L", "左自由人", "SW", 0.28f, -0.26f, "support", "L"),
+                    Slot("SW_C", "中自由人", "SW", 0.34f, 0f, "support", "C"),
+                    Slot("SW_R", "右自由人", "SW", 0.28f, 0.26f, "support", "R"),
+                    Slot("DMF", "中场", "DMF", 0.56f, 0f, "support", "C") } });
             return list;
         }
 
@@ -1175,6 +1241,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "WheelCorner" },
                 skillIds = new List<string> { "wheel_copy_technique" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.0f, dribblePreference = 1.05f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.1f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：军狼队（原作第三章 3.7）=====
+            list.Add(new GGOTeamDef { teamId = "wolf", displayName = "军狼队", shortName = "军狼", englishName = "ARMY WOLF", teamLogoText = "狼", colorHex = "#6B7A8F", secondaryColorHex = "#D9D9D9",
+                description = "军事化纪律、严格执行战术、强调整体进攻、擅长远距离攻击；特色战阵 诺曼底战阵、狙击轨迹战阵。", isOpponent = false, coachId = "pending", playStyle = "纪律型 · 远射型", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/战阵名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "wolf_zhongpao", "wolf_siling", "wolf_daodan", "wolf_yulei", "wolf_leida" },
+                defaultFormationId = "wolf_normandy", formationIds = new List<string> { "wolf_normandy", "wolf_sniper" },
+                tacticIds = new List<string>(genericTactics) { "WolfNormandy", "WolfSniperTrajectory" },
+                skillIds = new List<string> { "sniper_shot", "sniper_pass", "sniper_trajectory", "missile_shot", "torpedo_shot" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.15f, dribblePreference = 0.9f, pressingPreference = 1.0f, formationDiscipline = 1.2f, counterAttackPreference = 1.0f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====

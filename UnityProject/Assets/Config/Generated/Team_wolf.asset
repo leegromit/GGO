@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_wolf
+  m_EditorClassIdentifier: 
+  teamId: wolf
+  displayName: "\u519B\u72FC\u961F"
+  shortName: "\u519B\u72FC"
+  englishName: ARMY WOLF
+  colorHex: '#6B7A8F'
+  secondaryColorHex: '#D9D9D9'
+  description: "\u519B\u4E8B\u5316\u7EAA\u5F8B\u3001\u4E25\u683C\u6267\u884C\u6218\u672F\u3001\u5F3A\u8C03\u6574\u4F53\u8FDB\u653B\u3001\u64C5\u957F\u8FDC\u8DDD\u79BB\u653B\u51FB\uFF1B\u7279\u8272\u6218\u9635
+    \u8BFA\u66FC\u5E95\u6218\u9635\u3001\u72D9\u51FB\u8F68\u8FF9\u6218\u9635\u3002"
+  teamLogoText: "\u72FC"
+  coachId: pending
+  playStyle: "\u7EAA\u5F8B\u578B \xB7 \u8FDC\u5C04\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E00\u90E8\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD/\u6218\u9635\u540D\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - wolf_normandy
+  - wolf_sniper
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - WolfNormandy
+  - WolfSniperTrajectory
+  skillIds:
+  - sniper_shot
+  - sniper_pass
+  - sniper_trajectory
+  - missile_shot
+  - torpedo_shot
+  comboSkillIds: []
+  attackAggression: 1.05
+  defenseAggression: 1
+  passingPreference: 1.1
+  shootingPreference: 1.15
+  dribblePreference: 0.9
+  pressingPreference: 1
+  formationDiscipline: 1.2
+  counterAttackPreference: 1
+  isOpponent: 0
+  playerIds:
+  - wolf_zhongpao
+  - wolf_siling
+  - wolf_daodan
+  - wolf_yulei
+  - wolf_leida
+  defaultFormationId: wolf_normandy
+  battleArrayIds: []

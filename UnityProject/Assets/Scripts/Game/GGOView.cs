@@ -76,7 +76,9 @@ namespace GGO
             { "phantom_huoshi", new Color(1f, 0.55f, 0.3f) }, { "phantom_huohua", new Color(1f, 0.75f, 0.35f) }, { "phantom_hongzha", new Color(0.75f, 0.45f, 0.85f) },
             { "phantom_huihuai", new Color(0.65f, 0.4f, 0.8f) }, { "phantom_wushi", new Color(0.85f, 0.75f, 1f) },
             { "wheel_fuke", new Color(0.35f, 0.85f, 0.75f) }, { "wheel_lieying", new Color(0.55f, 0.9f, 0.65f) }, { "wheel_shentou", new Color(0.45f, 0.8f, 0.85f) },
-            { "wheel_zhanfu", new Color(0.65f, 0.75f, 0.85f) }, { "wheel_tiemian", new Color(0.8f, 0.85f, 0.9f) }
+            { "wheel_zhanfu", new Color(0.65f, 0.75f, 0.85f) }, { "wheel_tiemian", new Color(0.8f, 0.85f, 0.9f) },
+            { "wolf_zhongpao", new Color(0.55f, 0.65f, 0.75f) }, { "wolf_siling", new Color(0.7f, 0.75f, 0.55f) }, { "wolf_daodan", new Color(0.65f, 0.7f, 0.8f) },
+            { "wolf_yulei", new Color(0.45f, 0.65f, 0.75f) }, { "wolf_leida", new Color(0.75f, 0.8f, 0.85f) }
         };
 
         class RobotView

@@ -94,6 +94,11 @@ namespace GGO
             { "wheel_shentou", new Profile { shotAppetite = 0.95f, passFocus = 0.9f, dribbleFlair = 1.05f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.08f, style = "飞轮队翼锋：渗透、边路内切；详细技能待核实" } },
             { "wheel_zhanfu", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "飞轮队后卫：战斧、防守协作；详细技能待核实" } },
             { "wheel_tiemian", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "飞轮队门将：铁面、基础守门；详细技能待核实" } },
+            { "wolf_zhongpao", new Profile { shotAppetite = 1.3f, passFocus = 0.9f, dribbleFlair = 0.7f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.85f, holdBack = 0.05f, style = "军狼自由人：狙击射球、狙击传球、强力远射" } },
+            { "wolf_siling", new Profile { shotAppetite = 0.8f, passFocus = 1.3f, dribbleFlair = 0.75f, pressDrive = 0.85f, riskTolerance = 0.9f, supportRun = 0.8f, holdBack = 0.35f, style = "军狼中场：狙击轨迹、狙击传球、判断最佳射门角度" } },
+            { "wolf_daodan", new Profile { shotAppetite = 1.2f, passFocus = 0.9f, dribbleFlair = 0.8f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "军狼自由人：导弹射球、狙击传球、凌空进攻" } },
+            { "wolf_yulei", new Profile { shotAppetite = 1.15f, passFocus = 0.9f, dribbleFlair = 0.85f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "军狼自由人：鱼雷射球、狙击传球、射门方向变化" } },
+            { "wolf_leida", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "军狼门将：雷达、基础守门；详细技能待核实" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_wolf_zhongpao
+  m_EditorClassIdentifier: 
+  playerId: wolf_zhongpao
+  displayName: "\u91CD\u70AE"
+  englishName: Zhongpao
+  teamId: wolf
+  jerseyNumber: 10
+  position: SW
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u5F3A\u653B\u578B"
+  controllerId: pending
+  personalityTitle: "\u519B\u72FC\u961F\u81EA\u7531\u4EBA \xB7 \u72D9\u51FB\u5C04\u7403"
+  personalityDescription: "\u519B\u72FC\u961F\u81EA\u7531\u4EBA\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u72D9\u51FB\u5C04\u7403\u3001\u72D9\u51FB\u4F20\u7403\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: wolf_zhongpao
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_WOLF_ZHONGPAO
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: wolf_sniper
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA73.7\uFF1A\u91CD\u70AE \u81EA\u7531\u4EBA
+    10\u53F7\uFF1B\u72D9\u51FB\u5C04\u7403\u3001\u72D9\u51FB\u4F20\u7403\u3002"
+  speed: 84
+  acceleration: 84
+  strength: 86
+  agility: 80
+  ballControl: 80
+  dribbling: 78
+  shooting: 90
+  shotAccuracy: 88
+  passing: 80
+  passAccuracy: 78
+  defense: 54
+  tackling: 48
+  interception: 50
+  jumping: 84
+  reaction: 80
+  goalkeeping: 8
+  stamina: 86
+  recovery: 82
+  tacticalAwareness: 84
+  specialAttributes:
+  - key: longShot
+    label: "\u5F3A\u529B\u8FDC\u5C04"
+    value: 94
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - sniper_shot
+  - sniper_pass
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []
