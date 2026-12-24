@@ -28,6 +28,21 @@ namespace GGO
             yield return new WaitForSecondsRealtime(0.25f); Application.Quit(0);
         }
 
+        /// <summary>V0.7.17：从剧情菜单真实点击 Play 启动剧情比赛；为演示确定性用 DebugSetScore(2,0)+DebugHoldAll+Time.timeScale=0 手动推进到终场（真实终场回写/报告 UI），随后清报告回主菜单。</summary>
+        IEnumerator PlayDeterministicStoryMatch(string oppId, string tag)
+        {
+            string d; bool clicked = ClickUi("Play", out d); yield return new WaitForSecondsRealtime(1.4f);
+            bool live = engine != null && engine.Stage == GGOStage.Playing && engine.Teams[0].def.teamId == "chizu" && engine.Teams[1].def.teamId == oppId;
+            LogChamp(tag + "_play_real_match", clicked && live, engine != null ? $"clicked={clicked} {engine.Teams[0].def.teamId} vs {engine.Teams[1].def.teamId} stage={engine.Stage} half={engine.Config.halfSeconds}" : "engine null");
+            if (!live) yield break;
+            Time.timeScale = 0f; engine.DebugHoldAll(true); engine.DebugSetScore(2, 0);
+            int guard = 0; while (engine.Stage == GGOStage.Playing && guard++ < 200000) engine.Advance(GGOMatchEngine.Dt);
+            if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); guard = 0; while (engine.Stage == GGOStage.Playing && guard++ < 200000) engine.Advance(GGOMatchEngine.Dt); }
+            Time.timeScale = 1f; yield return new WaitForSecondsRealtime(0.6f);
+            LogChamp(tag + "_fulltime_report", engine.Stage == GGOStage.FullTime && reportShown, $"stage={engine.Stage} reportShown={reportShown} score={engine.Teams[0].score}:{engine.Teams[1].score}");
+            ClearOverlay(); ShowMainMenu(); yield return new WaitForSecondsRealtime(0.3f);
+        }
+
         IEnumerator RunChampionsDemo()
         {
             string shotDir = Path.Combine(ArtifactsDir(), "unity-champions-shots"); Directory.CreateDirectory(shotDir);
@@ -148,6 +163,31 @@ namespace GGO
             bool atTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playBtn != null && GGOUiKit.LabelOf(playBtn).text.Contains("探戈");
             LogChamp("story_next_to_tango_match_node", nextOk && atTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playBtn != null ? GGOUiKit.LabelOf(playBtn).text : "missing")}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "08-story-tango-node.png"); }
+
+            // 8d) V0.7.17：真实点击 Play 完成 champions_02（vs 探戈）与 champions_03（vs 神盾）两场剧情比赛，再到 champions_04 收官与任务结算
+            yield return PlayDeterministicStoryMatch("tango", "story_champions_02");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atShen = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shen_dun" && data.profile.completedStoryNodeIds.Contains("champions_02");
+            LogChamp("story_champions_02_won_to_shen_dun", atShen, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            yield return PlayDeterministicStoryMatch("shen_dun", "story_champions_03");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atFinale = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_04" && data.profile.completedStoryNodeIds.Contains("champions_03");
+            LogChamp("story_champions_03_won_to_finale", atFinale, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            int coinsBeforeFinale = data != null ? data.profile.coins : 0;
+            bool nextFinale = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool completed = data != null && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChampionsRoadChapterId) && data.profile.completedStoryNodeIds.Contains("champions_04") && data.profile.coins >= coinsBeforeFinale + 800 && data.profile.completedQuestIds.Contains("champions_road_done") && data.profile.unlockedTeamIds.Contains("demon") && data.profile.unlockedPlayerIds.Contains("demon_heidi") && data.profile.unlockedSkillIds.Contains("demon_dragon_shot");
+            LogChamp("story_champions_04_finale_rewards", nextFinale && completed, $"coins={coinsBeforeFinale}->{data?.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChampionsRoadChapterId)} unlocked={data?.profile.unlockedPlayerIds.Contains("demon_heidi")} roadQuest={data?.profile.completedQuestIds.Contains("champions_road_done")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "09-story-complete.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterFinale = data != null ? data.profile.coins : 0;
+            bool openQ2 = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool roadQuest = data != null && data.profile.completedQuestIds.Contains("champions_road_done") && data.profile.coins == coinsAfterFinale && UiActive("Q_champions_road_done");
+            LogChamp("quest_champions_road_done_via_ui", openQ2 && roadQuest, $"open={openQ2} coins={coinsAfterFinale}->{data?.profile.coins} hasRoadQuest={data?.profile.completedQuestIds.Contains("champions_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "10-quests-8.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
 
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
