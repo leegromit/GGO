@@ -270,6 +270,50 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             dongjie.aiArchetype = "doha_keeper"; dongjie.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(dongjie);
+
+            // ===== V0.5 阶段3 第二批：浅三亚修罗门队（原作第四章 4.6）=====
+            var fuke = Card("shura_fuke", "复刻", "Fuke", "shura", 10, "CF", "原作未注明代数", "技巧型", "待核实", "修罗门核心 · 复刻前锋",
+                "浅三亚修罗门队核心前锋；原作明确技能：复制术、幽灵盘球、幽灵火焰射球、幽灵射球、幽灵战阵。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/技能/幽灵战阵）；领队/控制者/号码待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：复刻 前锋；复制术、幽灵盘球、幽灵火焰射球、幽灵射球、幽灵战阵。",
+                new float[] { 88, 90, 68, 90, 88, 90, 88, 86, 84, 82, 58, 52, 56, 80, 84, 8, 82, 80, 86 },
+                Sp("copyTechnique", "复制术（工程近似）", 90, "游戏设计建议值"));
+            fuke.aiArchetype = "shura_core"; list.Add(fuke);
+            var cloneSatellite = Card("shura_clone_satellite", "克隆流星", "Clone Satellite", "shura", 7, "WF", "克隆体", "速度型", "待核实", "修罗门克隆翼锋 · 黑暗引力盘球",
+                "修罗门克隆球员，原型为流星；原作明确技能：黑暗引力盘球。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆流星/黑暗引力盘球）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆流星 翼锋；黑暗引力盘球。",
+                new float[] { 90, 90, 64, 90, 84, 86, 80, 78, 76, 74, 52, 46, 48, 76, 82, 8, 78, 78, 80 },
+                Sp("darkGravity", "黑暗引力盘球", 90, "游戏设计建议值"));
+            cloneSatellite.aiArchetype = "shura_clone_winger"; list.Add(cloneSatellite);
+            var cloneDynamo = Card("shura_clone_dynamo", "克隆核能", "Clone Dynamo", "shura", 8, "DMF", "克隆体", "组织型", "待核实", "修罗门克隆中场 · 黑暗全方位拦截",
+                "修罗门克隆球员，原型为核能；原作明确技能：黑暗全方位拦截。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆核能/黑暗全方位拦截）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆核能 中场；黑暗全方位拦截。",
+                new float[] { 80, 82, 74, 82, 84, 80, 72, 70, 86, 84, 78, 76, 80, 74, 78, 8, 86, 82, 86 },
+                Sp("darkIntercept", "黑暗全方位拦截", 90, "游戏设计建议值"));
+            cloneDynamo.aiArchetype = "shura_clone_midfielder"; list.Add(cloneDynamo);
+            var cloneTitan = Card("shura_clone_titan", "克隆铁甲", "Clone Titan", "shura", 4, "DF", "克隆体", "防守型", "待核实", "修罗门克隆后卫 · 黑暗战车铲球",
+                "修罗门克隆球员，原型为铁甲；原作明确技能：黑暗战车铲球。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆铁甲/黑暗战车铲球）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆铁甲 后卫；黑暗战车铲球。",
+                new float[] { 78, 80, 82, 80, 76, 72, 62, 60, 80, 78, 88, 86, 86, 82, 78, 8, 86, 82, 84 },
+                Sp("darkTackle", "黑暗战车铲球", 90, "游戏设计建议值"));
+            cloneTitan.aiArchetype = "shura_clone_defender"; list.Add(cloneTitan);
+            var cloneShadow = Card("shura_clone_shadow", "克隆影眼", "Clone Shadow", "shura", 1, "GK", "克隆体", "防守型", "待核实", "修罗门克隆门将 · 黑暗残影扑救",
+                "修罗门克隆球员，原型为影眼；原作明确技能：黑暗残影扑救。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆影眼/黑暗残影扑救）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆影眼 门将；黑暗残影扑救。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("darkSave", "黑暗残影扑救", 90, "游戏设计建议值"));
+            cloneShadow.aiArchetype = "shura_clone_keeper"; list.Add(cloneShadow);
+            var cloneSwift = Card("shura_clone_swift", "克隆疾电", "Clone Swift", "shura", 18, "SW", "克隆体", "速度型", "待核实", "修罗门克隆自由人 · 黑暗零角度射球",
+                "修罗门克隆球员，原型为疾电；原作明确技能：黑暗零角度射球。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆疾电/黑暗零角度射球）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆疾电 自由人；黑暗零角度射球。",
+                new float[] { 92, 92, 64, 92, 86, 88, 84, 82, 78, 76, 56, 50, 52, 80, 84, 8, 80, 80, 82 },
+                Sp("darkZeroAngle", "黑暗零角度射球", 92, "游戏设计建议值"));
+            cloneSwift.aiArchetype = "shura_clone_free"; list.Add(cloneSwift);
+            var cloneShield = Card("shura_clone_shield", "克隆战盾", "Clone Shield", "shura", 12, "GK", "克隆体", "防守型", "待核实", "修罗门克隆门将 · 黑暗神盾",
+                "修罗门克隆球员，原型为战盾；原作明确技能：黑暗神盾。领队/控制者资料待核实。",
+                true, false, "原作明确（克隆战盾/黑暗神盾）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.6：克隆战盾 门将；黑暗神盾。",
+                new float[] { 68, 70, 78, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 86, 88, 92, 82, 82, 84 },
+                Sp("darkShield", "黑暗神盾", 92, "游戏设计建议值"));
+            cloneShield.aiArchetype = "shura_clone_keeper"; list.Add(cloneShield);
             return list;
         }
 
@@ -509,6 +553,38 @@ namespace GGO.EditorTools
             s = Skill("fire_lion_claw_formation", "火狮爪阵", GGOSkillType.Combo, GGOSkillEffectKind.ComboShot, new[] { "doha_dianji", "doha_qingshi", "doha_hanlei" }, 32, 12,
                 "多哈哥三人组合绝招：电极、青石、汉雷同时在场并靠近，以火狮爪阵发动高空团队射门。", "原作明确（多哈哥/火狮爪阵，电极/青石/汉雷）；效果参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §4.5：组合技能 火狮爪阵（电极、青石、汉雷）；具体动作/轨迹待核实，当前以高抬升+弧线组合射门近似。");
             s.controllerId = "pending"; s.comboParticipants = new List<string> { "doha_dianji", "doha_qingshi", "doha_hanlei" }; s.comboRange = 1.0f; s.windup = 0.15f; s.recovery = 0.25f; s.speedMultiplier = 1.45f; s.powerMultiplier = 1.35f; s.accuracyBonus = 14f; s.curveAccel = 1.5f; s.lift = 0.2f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.15f; s.maxRange = 2.6f; s.triggerCondition = "电极/青石/汉雷同时在场、彼此靠近且至少一人持球"; s.ballPhysicsEffect = "火狮爪阵高空团队射门（工程近似）"; list.Add(s);
+
+            // ===== V0.5 阶段3 第二批：浅三亚修罗门队（原作第四章 4.6）=====
+            s = Skill("copy_technique", "复制术", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "shura_fuke" }, 22, 9,
+                "修罗门复刻的复制术：观察并模仿对手技术动作；完整学习/复制对手技能尚未实现，当前以技术模仿盘带近似。", "原作明确（复刻/复制术）；完整复制机制未实现，当前为工程近似；参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §4.6：复刻 前锋；复制术。");
+            s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.25f; s.tackleResistance = 0.25f; s.curveAccel = 1.5f; s.turnAbility = 85f; s.triggerCondition = "复刻持球"; s.movementEffect = "技术模仿盘带（工程近似）"; list.Add(s);
+            s = Skill("ghost_dribble", "幽灵盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "shura_fuke" }, 20, 7,
+                "修罗门复刻的幽灵盘球：以幽灵般飘忽的连续变向摆脱防守。", "原作明确（复刻/幽灵盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；幽灵盘球。");
+            s.controllerId = "pending"; s.duration = 2.2f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.35f; s.tackleResistance = 0.3f; s.curveAccel = 2.2f; s.turnAbility = 85f; s.triggerCondition = "复刻持球"; s.movementEffect = "幽灵飘忽盘带"; list.Add(s);
+            s = Skill("ghost_flame_shot", "幽灵火焰射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "shura_fuke" }, 28, 9,
+                "修罗门复刻的幽灵火焰射球：以幽灵火焰般的高速弧线射门攻向球门。", "原作明确（复刻/幽灵火焰射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；幽灵火焰射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.4f; s.powerMultiplier = 1.3f; s.curveAccel = 1.8f; s.lift = 0.12f; s.accuracyBonus = 12f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "复刻持球且进入前场射程"; s.ballPhysicsEffect = "幽灵火焰高速弧线射门"; list.Add(s);
+            s = Skill("ghost_shot", "幽灵射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "shura_fuke" }, 24, 7,
+                "修罗门复刻的幽灵射球：以幽灵般难以预判的弧线射门攻向球门。", "原作明确（复刻/幽灵射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；幽灵射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.1f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "复刻持球且进入前场射程"; s.ballPhysicsEffect = "幽灵弧线射门"; list.Add(s);
+            s = Skill("dark_gravity_dribble", "黑暗引力盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "shura_clone_satellite" }, 20, 7,
+                "克隆流星的黑暗引力盘球：以引力般的旋转与变向摆脱防守。", "原作明确（克隆流星/黑暗引力盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆流星 翼锋；黑暗引力盘球。");
+            s.controllerId = "pending"; s.duration = 2.2f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.3f; s.tackleResistance = 0.3f; s.curveAccel = 2.2f; s.turnAbility = 85f; s.triggerCondition = "克隆流星持球"; s.movementEffect = "黑暗引力旋转盘带"; list.Add(s);
+            s = Skill("dark_omni_intercept", "黑暗全方位拦截", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "shura_clone_dynamo" }, 18, 6,
+                "克隆核能的黑暗全方位拦截：以全方位伸展扩大拦截范围。", "原作明确（克隆核能/黑暗全方位拦截）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆核能 中场；黑暗全方位拦截。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.22f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "黑暗全方位伸展拦截"; list.Add(s);
+            s = Skill("dark_chariot_tackle", "黑暗战车铲球", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "shura_clone_titan" }, 20, 7,
+                "克隆铁甲的黑暗战车铲球：以战车冲撞般的强力铲球夺回球权。", "原作明确（克隆铁甲/黑暗战车铲球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆铁甲 后卫；黑暗战车铲球。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.1f; s.recovery = 0.2f; s.tackleRangeBonus = 0.1f; s.tackleSuccessBonus = 0.28f; s.interceptRadiusBonus = 0.06f; s.autoIntercept = true; s.knockback = 0.2f; s.triggerCondition = "无球防守时"; s.movementEffect = "黑暗战车冲撞铲球"; list.Add(s);
+            s = Skill("dark_zero_angle_shot", "黑暗零角度射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "shura_clone_swift" }, 26, 8,
+                "克隆疾电的黑暗零角度射球：在极小角度以弧线射门攻向球门。", "原作明确（克隆疾电/黑暗零角度射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆疾电 自由人；黑暗零角度射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.1f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.05f; s.maxRange = 2.4f; s.triggerCondition = "克隆疾电持球且进入前场射程"; s.ballPhysicsEffect = "黑暗零角度弧线射门"; list.Add(s);
+            s = Skill("dark_afterimage_save", "黑暗残影扑救", GGOSkillType.Keeper, GGOSkillEffectKind.Keeper, new[] { "shura_clone_shadow" }, 22, 9,
+                "克隆影眼的黑暗残影扑救：以残影般的快速移动扩大扑救范围。", "原作明确（克隆影眼/黑暗残影扑救）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆影眼 门将；黑暗残影扑救。");
+            s.controllerId = "pending"; s.duration = 1.0f; s.windup = 0.1f; s.recovery = 0.3f; s.saveReachBonus = 0.1f; s.saveSuccessBonus = 0.25f; s.afterimage = true; s.blindRecovery = false; s.triggerCondition = "克隆影眼守门且对方射门在途"; s.movementEffect = "黑暗残影快速扑救"; list.Add(s);
+            s = Skill("dark_shield", "黑暗神盾", GGOSkillType.Keeper, GGOSkillEffectKind.Keeper, new[] { "shura_clone_shield" }, 22, 10,
+                "克隆战盾的黑暗神盾：展开黑暗盾面改变来球轨迹；与赤足战盾共享同一可复用神盾判定机制。", "原作明确（克隆战盾/黑暗神盾）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：克隆战盾 门将；黑暗神盾。");
+            s.controllerId = "pending"; s.duration = 1.1f; s.windup = 0.15f; s.recovery = 0.4f; s.jumpHeight = 0.8f; s.bodySpreadAngle = 150f; s.coverageRadius = 1.0f; s.trajectoryChangeProbability = 0.75f; s.successProbability = 0.75f; s.confidenceScaling = false; s.afterimage = false; s.blindRecovery = false; s.triggerCondition = "克隆战盾守门且对方射门/高速来球"; s.movementEffect = "黑暗神盾展开"; list.Add(s);
             return list;
         }
 
@@ -665,6 +741,23 @@ namespace GGO.EditorTools
                     Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
                     Slot("CF_L", "左前锋", "CF", 0.66f, -0.28f, "striker", "L"),
                     Slot("CF_R", "右前锋", "CF", 0.72f, 0.28f, "striker", "R") } });
+            // V0.5 阶段3 第二批：浅三亚修罗门队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "shura_ghost", teamId = "shura", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "修罗门·幽灵", shape = "1-1-2-1", style = "balanced",
+                description = "修罗门幽灵阵：克隆影眼门将，克隆铁甲后卫，克隆核能中场，克隆流星翼锋，复刻突前；强调幽灵换位与复制型技术。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.42f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.60f, -0.32f, "support", "L"),
+                    Slot("CF", "前锋", "CF", 0.70f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "shura_mirror", teamId = "shura", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "修罗门·镜像", shape = "1-1-2-1", style = "attacking",
+                description = "修罗门镜像阵：克隆流星右路内切，复刻中路突前，克隆核能组织，克隆铁甲拖后，强调镜像换位与幽灵反击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.58f, 0.32f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
 
@@ -820,6 +913,16 @@ namespace GGO.EditorTools
                 attackAggression = 1.15f, defenseAggression = 0.9f, passingPreference = 1.0f, shootingPreference = 1.15f, dribblePreference = 0.95f, pressingPreference = 1.05f, formationDiscipline = 0.95f, counterAttackPreference = 1.0f,
                 battleArrayIds = new List<string>() });
 
+            // ===== V0.5 阶段3 第二批：浅三亚修罗门队（原作第四章 4.6）=====
+            list.Add(new GGOTeamDef { teamId = "shura", displayName = "浅三亚修罗门队", shortName = "修罗门", englishName = "SHURA GATE", teamLogoText = "修", colorHex = "#7A3FB8", secondaryColorHex = "#1B1B2F",
+                description = "以复刻为核心、克隆球员为特色的技巧型球队；幽灵系列与黑暗系列技能，特色战术 幽灵战阵。", isOpponent = false, coachId = "pending", playStyle = "技巧型 · 复制型", unlockCondition = "默认解锁（第二批扩展）", sourceStatus = "原作明确（队名/球员/技能/幽灵战阵）；领队/控制者/号码/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "shura_fuke", "shura_clone_satellite", "shura_clone_dynamo", "shura_clone_titan", "shura_clone_shadow", "shura_clone_swift", "shura_clone_shield" },
+                defaultFormationId = "shura_ghost", formationIds = new List<string> { "shura_ghost", "shura_mirror" },
+                tacticIds = new List<string>(genericTactics) { "ShuraGhost" },
+                skillIds = new List<string> { "copy_technique", "ghost_dribble", "ghost_flame_shot", "ghost_shot", "dark_gravity_dribble", "dark_omni_intercept", "dark_chariot_tackle", "dark_zero_angle_shot", "dark_afterimage_save", "dark_shield" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.05f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 0.95f, counterAttackPreference = 1.05f,
+                battleArrayIds = new List<string>() });
+
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
             void Locked(string id, string name, string en, string logo, string color, string secondary, string note)
             {
@@ -827,7 +930,6 @@ namespace GGO.EditorTools
                     description = "后续阶段扩展球队，资料核实中，暂不可选。", isOpponent = false, coachId = "pending", playStyle = "待核实", unlockCondition = "后续阶段开放（需核实原作阵容/技能/领队）", sourceStatus = note, isUnlocked = false,
                     playerIds = new List<string>(), defaultFormationId = "", formationIds = new List<string>(), tacticIds = new List<string>(), skillIds = new List<string>(), comboSkillIds = new List<string>(), battleArrayIds = new List<string>() });
             }
-            Locked("shura", "浅三亚修罗门队", "SHURA GATE", "修", "#7A3FB8", "#1B1B2F", "待核实（后续阶段；克隆球员/黑暗技能尚未实现）");
             Locked("shen_dun", "神盾队", "SHEN DUN", "盾", "#2FD4E0", "#E8E8E8", "待核实（后续阶段；战盾已作为赤足队战卡实现，不复制共享成长数据的战卡）");
             return list;
         }

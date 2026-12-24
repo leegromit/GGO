@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_shura_fuke
+  m_EditorClassIdentifier: 
+  playerId: shura_fuke
+  displayName: "\u590D\u523B"
+  englishName: Fuke
+  teamId: shura
+  jerseyNumber: 10
+  position: CF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u6280\u5DE7\u578B"
+  controllerId: pending
+  personalityTitle: "\u4FEE\u7F57\u95E8\u6838\u5FC3 \xB7 \u590D\u523B\u524D\u950B"
+  personalityDescription: "\u6D45\u4E09\u4E9A\u4FEE\u7F57\u95E8\u961F\u6838\u5FC3\u524D\u950B\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u590D\u5236\u672F\u3001\u5E7D\u7075\u76D8\u7403\u3001\u5E7D\u7075\u706B\u7130\u5C04\u7403\u3001\u5E7D\u7075\u5C04\u7403\u3001\u5E7D\u7075\u6218\u9635\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: shura_fuke
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_SHURA_FUKE
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: shura_core
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u6280\u80FD/\u5E7D\u7075\u6218\u9635\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u53F7\u7801\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.6\uFF1A\u590D\u523B \u524D\u950B\uFF1B\u590D\u5236\u672F\u3001\u5E7D\u7075\u76D8\u7403\u3001\u5E7D\u7075\u706B\u7130\u5C04\u7403\u3001\u5E7D\u7075\u5C04\u7403\u3001\u5E7D\u7075\u6218\u9635\u3002"
+  speed: 88
+  acceleration: 90
+  strength: 68
+  agility: 90
+  ballControl: 88
+  dribbling: 90
+  shooting: 88
+  shotAccuracy: 86
+  passing: 84
+  passAccuracy: 82
+  defense: 58
+  tackling: 52
+  interception: 56
+  jumping: 80
+  reaction: 84
+  goalkeeping: 8
+  stamina: 82
+  recovery: 80
+  tacticalAwareness: 86
+  specialAttributes:
+  - key: copyTechnique
+    label: "\u590D\u5236\u672F\uFF08\u5DE5\u7A0B\u8FD1\u4F3C\uFF09"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - copy_technique
+  - ghost_dribble
+  - ghost_flame_shot
+  - ghost_shot
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_shura_clone_satellite
+  m_EditorClassIdentifier: 
+  playerId: shura_clone_satellite
+  displayName: "\u514B\u9686\u6D41\u661F"
+  englishName: Clone Satellite
+  teamId: shura
+  jerseyNumber: 7
+  position: WF
+  generation: "\u514B\u9686\u4F53"
+  playerType: "\u901F\u5EA6\u578B"
+  controllerId: pending
+  personalityTitle: "\u4FEE\u7F57\u95E8\u514B\u9686\u7FFC\u950B \xB7 \u9ED1\u6697\u5F15\u529B\u76D8\u7403"
+  personalityDescription: "\u4FEE\u7F57\u95E8\u514B\u9686\u7403\u5458\uFF0C\u539F\u578B\u4E3A\u6D41\u661F\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u9ED1\u6697\u5F15\u529B\u76D8\u7403\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: shura_clone_satellite
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_SHURA_CLONE_SATELLITE
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: shura_clone_winger
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u514B\u9686\u6D41\u661F/\u9ED1\u6697\u5F15\u529B\u76D8\u7403\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.6\uFF1A\u514B\u9686\u6D41\u661F \u7FFC\u950B\uFF1B\u9ED1\u6697\u5F15\u529B\u76D8\u7403\u3002"
+  speed: 90
+  acceleration: 90
+  strength: 64
+  agility: 90
+  ballControl: 84
+  dribbling: 86
+  shooting: 80
+  shotAccuracy: 78
+  passing: 76
+  passAccuracy: 74
+  defense: 52
+  tackling: 46
+  interception: 48
+  jumping: 76
+  reaction: 82
+  goalkeeping: 8
+  stamina: 78
+  recovery: 78
+  tacticalAwareness: 80
+  specialAttributes:
+  - key: darkGravity
+    label: "\u9ED1\u6697\u5F15\u529B\u76D8\u7403"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - dark_gravity_dribble
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

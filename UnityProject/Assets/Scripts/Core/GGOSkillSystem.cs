@@ -110,7 +110,7 @@ namespace GGO
                     break;
                 case GGOSkillEffectKind.Keeper:
                     if (!player.IsKeeper) return "只有守门员可以释放守门绝招";
-                    if (skill.skillId == "divine_shield")
+                    if (skill.coverageRadius > 0.01f)
                     {
                         bool incomingShot = engine.ActiveShot != null && engine.ActiveShot.team != player.team;
                         float bspeed = Mathf.Sqrt(engine.Ball.vel.x * engine.Ball.vel.x + engine.Ball.vel.z * engine.Ball.vel.z);
@@ -246,11 +246,11 @@ namespace GGO
                     player.keeperActiveAt = now + skill.windup * 1000f;
                     player.activeSaveReachBonus = Mathf.Max(player.activeSaveReachBonus, skill.saveReachBonus * engine.Arena.KeeperReachScale);
                     player.activeSaveSuccessBonus = Mathf.Max(player.activeSaveSuccessBonus, skill.saveSuccessBonus);
-                    if (skill.skillId == "divine_shield")
+                    if (skill.coverageRadius > 0.01f)
                     {
-                        float conf = engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : 0.5f;
+                        float conf = skill.confidenceScaling && engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : 0.5f;
                         player.shieldSuccessChance = skill.trajectoryChangeProbability * (0.7f + 0.3f * conf);
-                        engine.PushFeed($"{player.Name} 起跳展开「神盾」（覆盖半径 {skill.coverageRadius * engine.Arena.SkillCoverageRadiusScale:0.0}m，轨迹改变概率 {player.shieldSuccessChance * 100f:0}%）", "info");
+                        engine.PushFeed($"{player.Name} 起跳展开「{skill.skillName}」（覆盖半径 {skill.coverageRadius * engine.Arena.SkillCoverageRadiusScale:0.0}m，轨迹改变概率 {player.shieldSuccessChance * 100f:0}%）", "info");
                     }
                     if (skill.blindRecovery)
                     {

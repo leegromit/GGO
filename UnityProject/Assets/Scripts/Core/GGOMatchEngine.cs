@@ -1333,7 +1333,7 @@ namespace GGO
             int dir = AttackDir(ActiveShot.team);
             float ownX = dir * Arena.GoalLineX;
             if (Ball.vel.x * dir < 0f) return;
-            if (keeper.activeKeeper != null && keeper.activeKeeper.skillId == "divine_shield" && TotalClockMs >= keeper.keeperActiveAt)
+            if (keeper.activeKeeper != null && keeper.activeKeeper.coverageRadius > 0.01f && TotalClockMs >= keeper.keeperActiveAt)
             {
                 float coverDist = V2.Dist(keeper.pos, new V2(Ball.pos.x, Ball.pos.z));
                 if (coverDist <= keeper.activeKeeper.coverageRadius * Arena.SkillCoverageRadiusScale && Ball.pos.y <= keeper.activeKeeper.jumpHeight * Arena.SkillJumpHeightScale + 0.12f)
@@ -1401,9 +1401,9 @@ namespace GGO
                 Ball.vel = new V3(-dir * (1.5f + 0.5f * Rng.Next()) * Arena.BallSpeedScale, (0.35f + 0.2f * Rng.Next()) * Arena.ShotLiftScale, (keeper.pos.z >= 0f ? -1f : 1f) * (0.5f + 0.6f * Rng.Next()) * Arena.BallSpeedScale);
                 Ball.spin = 0f; Ball.lastTouchId = keeper.Id; Ball.lastTouchTeam = keeper.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
                 ActiveShot = null; CarrierId = null; CarrierTeam = -1;
-                HumanMachine.AddConfidence(8f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 4000f;
-                Emit("save", keeper.team, keeper.Id, "完美神盾！战盾展开身体将球挡出危险区域，发动反击", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
-                PushFeed($"完美神盾！战盾将球挡出危险区域，{Teams[keeper.team].def?.displayName} 获得反击机会。", "good");
+                if (skill.confidenceScaling) HumanMachine.AddConfidence(8f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 4000f;
+                Emit("save", keeper.team, keeper.Id, $"完美{skill.skillName}！{keeper.Name}展开身体将球挡出危险区域，发动反击", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
+                PushFeed($"完美{skill.skillName}！{keeper.Name}将球挡出危险区域，{Teams[keeper.team].def?.displayName} 获得反击机会。", "good");
             }
             else if (roll < chance)
             {
@@ -1411,17 +1411,17 @@ namespace GGO
                 Ball.vel = new V3(-dir * (0.45f + 0.35f * Rng.Next()) * Arena.BallSpeedScale, (0.22f + 0.2f * Rng.Next()) * Arena.ShotLiftScale, (keeper.pos.z >= 0f ? -1f : 1f) * (0.55f + 0.65f * Rng.Next()) * Arena.BallSpeedScale);
                 Ball.spin = 0f; Ball.lastTouchId = keeper.Id; Ball.lastTouchTeam = keeper.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
                 ActiveShot = null; CarrierId = null; CarrierTeam = -1;
-                HumanMachine.AddConfidence(3f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 2500f;
-                Emit("save", keeper.team, keeper.Id, "普通神盾：战盾改变来球方向，球落在门前/侧方", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
-                PushFeed("普通神盾：战盾改变了来球方向，球落在门前/侧方。", "info");
+                if (skill.confidenceScaling) HumanMachine.AddConfidence(3f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 2500f;
+                Emit("save", keeper.team, keeper.Id, $"普通{skill.skillName}：{keeper.Name}改变来球方向，球落在门前/侧方", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
+                PushFeed($"普通{skill.skillName}：{keeper.Name}改变了来球方向，球落在门前/侧方。", "info");
             }
             else
             {
                 // 失败神盾：未完全改变来球，仍可能进球或产生二次进攻
                 Ball.vel.x *= 0.82f; Ball.vel.z += (Rng.Next() - 0.5f) * 0.35f;
-                HumanMachine.AddConfidence(-6f);
-                Emit("shieldFail", keeper.team, keeper.Id, "失败神盾：战盾未能完全改变来球轨迹，仍有二次进攻机会", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
-                PushFeed("失败神盾：战盾未能完全改变来球，仍有进球/二次进攻机会！", "warn");
+                if (skill.confidenceScaling) HumanMachine.AddConfidence(-6f);
+                Emit("shieldFail", keeper.team, keeper.Id, $"失败{skill.skillName}：{keeper.Name}未能完全改变来球轨迹，仍有二次进攻机会", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
+                PushFeed($"失败{skill.skillName}：{keeper.Name}未能完全改变来球，仍有进球/二次进攻机会！", "warn");
             }
             keeper.actionLock = Mathf.Max(keeper.actionLock, skill.recovery);
             keeper.activeKeeper = null; keeper.keeperUntil = 0f; keeper.keeperActiveAt = 0f; keeper.shieldSuccessChance = 0f; keeper.activeSaveReachBonus = 0f; keeper.activeSaveSuccessBonus = 0f;

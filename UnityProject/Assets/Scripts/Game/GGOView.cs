@@ -65,7 +65,10 @@ namespace GGO
             { "flying_bird_hayabusa", new Color(0.95f, 0.95f, 1f) }, { "flying_bird_yingzhua", new Color(1f, 0.55f, 0.45f) }, { "flying_bird_fenghuang", new Color(1f, 0.75f, 0.35f) },
             { "flying_bird_tianhuo", new Color(1f, 0.45f, 0.35f) }, { "flying_bird_tieyu", new Color(0.8f, 0.85f, 0.95f) },
             { "doha_dianji", new Color(1f, 0.85f, 0.35f) }, { "doha_qingshi", new Color(0.55f, 0.85f, 0.75f) }, { "doha_hanlei", new Color(1f, 0.65f, 0.3f) },
-            { "doha_huoyan", new Color(1f, 0.45f, 0.25f) }, { "doha_dongjie", new Color(0.65f, 0.85f, 1f) }
+            { "doha_huoyan", new Color(1f, 0.45f, 0.25f) }, { "doha_dongjie", new Color(0.65f, 0.85f, 1f) },
+            { "shura_fuke", new Color(0.75f, 0.45f, 1f) }, { "shura_clone_satellite", new Color(0.9f, 0.35f, 0.75f) }, { "shura_clone_dynamo", new Color(0.35f, 0.65f, 1f) },
+            { "shura_clone_titan", new Color(0.45f, 0.85f, 0.6f) }, { "shura_clone_shadow", new Color(0.72f, 0.45f, 1f) }, { "shura_clone_swift", new Color(0.75f, 1f, 0.25f) },
+            { "shura_clone_shield", new Color(0.2f, 0.9f, 0.85f) }
         };
 
         class RobotView

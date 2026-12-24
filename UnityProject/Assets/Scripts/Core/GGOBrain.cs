@@ -67,6 +67,13 @@ namespace GGO
             { "doha_hanlei", new Profile { shotAppetite = 1.25f, passFocus = 0.7f, dribbleFlair = 0.8f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "多哈哥前锋：火狮头槌、高空争顶、抢点" } },
             { "doha_huoyan", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.9f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "多哈哥后卫：详细技能待核实，防守协作" } },
             { "doha_dongjie", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "多哈哥门将：详细技能待核实，基础守门" } },
+            { "shura_fuke", new Profile { shotAppetite = 1.2f, passFocus = 0.9f, dribbleFlair = 1.3f, pressDrive = 0.6f, riskTolerance = 1.1f, supportRun = 0.9f, holdBack = 0.05f, style = "修罗门复刻：幽灵盘球、幽灵火焰射球、幽灵射球、复制术（工程近似）" } },
+            { "shura_clone_satellite", new Profile { shotAppetite = 0.9f, passFocus = 0.75f, dribbleFlair = 1.35f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.08f, style = "克隆流星：黑暗引力盘球、边路突破" } },
+            { "shura_clone_dynamo", new Profile { shotAppetite = 0.5f, passFocus = 1.3f, dribbleFlair = 0.75f, pressDrive = 0.95f, riskTolerance = 0.75f, supportRun = 0.8f, holdBack = 0.5f, style = "克隆核能：黑暗全方位拦截、中场组织" } },
+            { "shura_clone_titan", new Profile { shotAppetite = 0.2f, passFocus = 0.7f, dribbleFlair = 0.25f, pressDrive = 0.95f, riskTolerance = 0.3f, supportRun = 0.15f, holdBack = 1f, style = "克隆铁甲：黑暗战车铲球、后防保护" } },
+            { "shura_clone_shadow", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.55f, style = "克隆影眼：黑暗残影扑救、门将" } },
+            { "shura_clone_swift", new Profile { shotAppetite = 0.9f, passFocus = 0.65f, dribbleFlair = 1.1f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.1f, style = "克隆疾电：黑暗零角度射球、极速自由人" } },
+            { "shura_clone_shield", new Profile { shotAppetite = 0f, passFocus = 0.72f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.35f, style = "克隆战盾：黑暗神盾、门将" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

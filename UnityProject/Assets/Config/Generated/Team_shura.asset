@@ -14,30 +14,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamId: shura
   displayName: "\u6D45\u4E09\u4E9A\u4FEE\u7F57\u95E8\u961F"
-  shortName: "\u6D45\u4E09\u4E9A\u4FEE\u7F57\u95E8"
+  shortName: "\u4FEE\u7F57\u95E8"
   englishName: SHURA GATE
   colorHex: '#7A3FB8'
   secondaryColorHex: '#1B1B2F'
-  description: "\u540E\u7EED\u9636\u6BB5\u6269\u5C55\u7403\u961F\uFF0C\u8D44\u6599\u6838\u5B9E\u4E2D\uFF0C\u6682\u4E0D\u53EF\u9009\u3002"
+  description: "\u4EE5\u590D\u523B\u4E3A\u6838\u5FC3\u3001\u514B\u9686\u7403\u5458\u4E3A\u7279\u8272\u7684\u6280\u5DE7\u578B\u7403\u961F\uFF1B\u5E7D\u7075\u7CFB\u5217\u4E0E\u9ED1\u6697\u7CFB\u5217\u6280\u80FD\uFF0C\u7279\u8272\u6218\u672F
+    \u5E7D\u7075\u6218\u9635\u3002"
   teamLogoText: "\u4FEE"
   coachId: pending
-  playStyle: "\u5F85\u6838\u5B9E"
-  unlockCondition: "\u540E\u7EED\u9636\u6BB5\u5F00\u653E\uFF08\u9700\u6838\u5B9E\u539F\u4F5C\u9635\u5BB9/\u6280\u80FD/\u9886\u961F\uFF09"
-  sourceStatus: "\u5F85\u6838\u5B9E\uFF08\u540E\u7EED\u9636\u6BB5\uFF1B\u514B\u9686\u7403\u5458/\u9ED1\u6697\u6280\u80FD\u5C1A\u672A\u5B9E\u73B0\uFF09"
-  isUnlocked: 0
-  formationIds: []
-  tacticIds: []
-  skillIds: []
+  playStyle: "\u6280\u5DE7\u578B \xB7 \u590D\u5236\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E8C\u6279\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u6280\u80FD/\u5E7D\u7075\u6218\u9635\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u53F7\u7801/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - shura_ghost
+  - shura_mirror
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - ShuraGhost
+  skillIds:
+  - copy_technique
+  - ghost_dribble
+  - ghost_flame_shot
+  - ghost_shot
+  - dark_gravity_dribble
+  - dark_omni_intercept
+  - dark_chariot_tackle
+  - dark_zero_angle_shot
+  - dark_afterimage_save
+  - dark_shield
   comboSkillIds: []
-  attackAggression: 1
+  attackAggression: 1.05
   defenseAggression: 1
-  passingPreference: 1
-  shootingPreference: 1
-  dribblePreference: 1
+  passingPreference: 1.05
+  shootingPreference: 1.05
+  dribblePreference: 1.15
   pressingPreference: 1
-  formationDiscipline: 1
-  counterAttackPreference: 1
+  formationDiscipline: 0.95
+  counterAttackPreference: 1.05
   isOpponent: 0
-  playerIds: []
-  defaultFormationId: 
+  playerIds:
+  - shura_fuke
+  - shura_clone_satellite
+  - shura_clone_dynamo
+  - shura_clone_titan
+  - shura_clone_shadow
+  - shura_clone_swift
+  - shura_clone_shield
+  defaultFormationId: shura_ghost
   battleArrayIds: []
