@@ -95,6 +95,7 @@ namespace GGO
         bool nameDemo;
         bool e2eDemo;
         string e2eRestartPhase = "";
+        bool perfDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -128,6 +129,7 @@ namespace GGO
                 if (a == "-namedemo") { nameDemo = true; }
                 if (a == "-e2edemo") { e2eDemo = true; }
                 if (a.StartsWith("-e2erestart=")) e2eRestartPhase = a.Substring("-e2erestart=".Length);
+                if (a == "-perfdemo") perfDemo = true;
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -148,6 +150,7 @@ namespace GGO
             if (nameDemo) StartCoroutine(RunNameDemo());
             if (e2eDemo) StartCoroutine(RunE2EDemo());
             if (!string.IsNullOrEmpty(e2eRestartPhase)) StartCoroutine(RunE2ERestartDemo());
+            if (perfDemo) StartCoroutine(RunPerfDemo());
         }
 
         void buildView()
@@ -1861,6 +1864,37 @@ namespace GGO
                 yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0); yield break;
             }
             LogE2ERestartStep("invalid_phase", "fail"); yield return new WaitForSecondsRealtime(0.2f); Application.Quit(1);
+        }
+
+        readonly List<string> perfLog = new List<string>();
+        void LogPerfStep(string name, string value)
+        {
+            string line = $"GGO_PERF_DEMO {name} => {value ?? "ok"}";
+            perfLog.Add(line); Debug.Log(line);
+            try { Directory.CreateDirectory(ArtifactsDir()); File.WriteAllLines(Path.Combine(ArtifactsDir(), "unity-perf-smoke.log"), perfLog, Encoding.UTF8); } catch { }
+        }
+        /// <summary>V0.5 阶段6 多场连续性能采样：3 场 2×5s 连续比赛，记录累计帧时间/GC/内存峰值。</summary>
+        IEnumerator RunPerfDemo()
+        {
+            yield return new WaitForSecondsRealtime(1.0f);
+            halfSecondsChoice = 5f; setupMode = GGOMatchMode.Exhibition; playerTeamIdChoice = "chizu"; opponentTeamIdChoice = "baiyasi";
+            var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
+            previewFormationId = "chizu_diamond"; StartMatchFromSetup(); yield return new WaitForSecondsRealtime(0.5f);
+            for (int m = 0; m < 3; m++)
+            {
+                int guard = 0;
+                while (engine != null && guard++ < 300)
+                {
+                    if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); yield return new WaitForSecondsRealtime(0.2f); continue; }
+                    if (engine.Stage == GGOStage.FullTime) break;
+                    yield return new WaitForSecondsRealtime(0.1f);
+                }
+                yield return new WaitForSecondsRealtime(0.3f);
+                LogPerfStep($"match_{m + 1}", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+                if (m < 2) { RestartMatch(); yield return new WaitForSecondsRealtime(0.5f); }
+            }
+            LogPerfStep("perf_demo_complete", "ok");
+            yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
 
         readonly List<string> teamLog = new List<string>();
