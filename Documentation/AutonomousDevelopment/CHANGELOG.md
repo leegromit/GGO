@@ -223,3 +223,6 @@
 
 ## V0.7.8（2026-12-25）
 - 阶段4 平衡 A/B 落地：AI 仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才主动释放复制术/复刻术（`GGOSkillSystem.HasLearnableOpponentCast` + `GGOBrain.OnBall` 规则）；新增 `GGOMatchConfig.aiSkipsCopySkills` 默认 false 的 A/B 开关与 `GGO_BALANCE_NO_COPY_AI=1` runner 支持。三臂各 840 场：wheel 128→157（+29，绝招 192→67）、shura 198→178（−20）、合计 2196→2207；未改技能数值。核心 349/349（新增 4 项 V078AiCopyRuleTests）；V0.7.8 构建 71,175,068 bytes；全部运行时演示与 UI 流程回归通过。
+
+## V0.7.9（2026-12-25，阴性实验，已回退，不改变当前版本行为）
+- 尝试“已学会后把复制术/复刻术当盘带技释放的概率缩放”（0.35 两 seed 840 场、1.0 单 seed 420 场）：结果与 V0.7.8 purposeful 基线逐字节相同（SHA256 一致），该分支在自动对局中从未触发（学会后 learnedSkillId 很快被 LearnedReuse 消耗）。临时改动已全部回退；当前代码/构建仍为 V0.7.8（71,175,068 bytes）。报告 `docs/GGO_Balance_V079_CopyDribbleScale.md`。

@@ -305,3 +305,8 @@
 - 三臂：on（V0.7.7 原行为）/ off（AI 跳过复制+自动复刻，`GGO_BALANCE_NO_COPY_AI=1`）/ purposeful（V0.7.8 新规则：AI 仅在尚未学会且确有可观察对手进攻招式时才主动释放复制/复刻类技能）。数据 `artifacts/unity-v05-balance-15s-form-seed*-v077-copyai-on.json`、`...-nocopyai.json`、`...seed20260730/31.json`（V0.7.8 重跑）；合并 `artifacts/unity-v05-balance-15s-form-v078-ab-copyai.json`。
 - 两 seed 合并积分 purposeful/on/off：tango 233/232/232、demon 179/177/176、shura 178/198/191、lions 176/174/174、samba 175/174/179、hornet 163/153/162、shen_dun 158/172/158、wheel 157/128/161、chizu 154/154/155、doha 147/146/148、flying_bird 121/120/122、wolf 116/119/115、yiqing 112/106/108、baiyasi 83/84/81、phantom 55/59/56；合计 2207/2196/2218。
 - wheel 绝招 67/192/0、射门 564/574、射正 459/489、进/失 75/55 vs on 62/53；shura 绝招 900/894/920、射正 548/622、进/失 73/26 vs on 80/24。结论：wheel 下滑与 AI 释放 `wheel_copy_technique` 强相关（purposeful 相对 on +29、接近 off −4）；shura 在 purposeful 下降 20 分（其复制术同时是强力盘带技，限制释放后盘带收益减少；off 191 说明 198 可能含 RNG 偏高）；整体三臂 ±1% 属小样本/RNG 量级。落地 purposeful 规则为 V0.7.8 默认 AI 行为；未改任何技能数值；shura 盘带收益权衡列为下一轮 A/B 项。详见 `docs/GGO_Balance_V078_AiCopyAB.md`。
+
+## V0.7.9 阴性 A/B（2026-12-25，已回退，不改变当前行为）
+- 假设：V0.7.8 purposeful 规则下 shura 少了复制术的盘带收益（−20），放宽“已学会后仍可当盘带技释放”的概率可恢复 shura。临时实现 `aiCopyDribbleAfterLearnScale`（默认 0.35）+ `GGO_BALANCE_COPY_DRIBBLE_SCALE` 环境变量。
+- 实测：scale 0.35 两 seed 840 场（`artifacts/unity-v05-balance-15s-form-seed20260730.json`、`...20260731.json`）与 purposeful 基线（`...-v078-purposeful.json`）**SHA256 完全相同**；scale 1.0 单 seed 420 场（`...seed20260730-copyscale1.json`）同样逐字节相同。wheel 157、shura 178、合计 2207 全部一致。
+- 原因：AI 学会后 `learnedSkillId` 很快被 `LearnedReuse` 消耗清空，等不到下一次“把复制术当盘带技释放”的决策；该分支在自动对局中从未触发。临时改动已全部回退，当前代码/构建仍为 V0.7.8；未改任何技能数值。详见 `docs/GGO_Balance_V079_CopyDribbleScale.md`。

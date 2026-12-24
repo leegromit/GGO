@@ -73,6 +73,9 @@
 - 结论：wheel 下滑与 AI 释放 `wheel_copy_technique` 强相关（purposeful 相对 on +29、接近 off −4）；shura 在 purposeful 下降 20 分（其复制术同时是强力盘带技，限制释放后盘带收益减少；off 191 说明 198 可能含 RNG 偏高）；整体三臂 ±1% 属小样本/RNG 量级。落地 purposeful 规则为 V0.7.8 默认 AI 行为；**未改任何技能数值/概率**；shura 盘带收益权衡列为下一轮 A/B 项。详见 `docs/GGO_Balance_V078_AiCopyAB.md`。
 - 核心新增 4 项 `V078AiCopyRuleTests` → **349/349 PASS**；V0.7.8 构建（71,175,068 bytes，0 errors）combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15（3:0）、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.8）；slot1 未被写入。
 
+### V0.7.9 阶段4 阴性 A/B（2026-12-25，已回退，不改变当前行为）
+- 尝试“已学会后把复制术/复刻术当盘带技释放的概率缩放”（0.35 两 seed 840 场、1.0 单 seed 420 场）：结果与 V0.7.8 purposeful 基线 **SHA256 完全相同**（逐字节一致），该分支在自动对局中从未触发（学会后 `learnedSkillId` 很快被 `LearnedReuse` 消耗清空）。临时改动已全部回退，当前代码/构建仍为 V0.7.8（71,175,068 bytes）；未改任何技能数值。详见 `docs/GGO_Balance_V079_CopyDribbleScale.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

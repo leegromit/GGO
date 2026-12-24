@@ -117,3 +117,5 @@
 | 2026-12-25 | V0.7.7 平衡两 seed | — | 15s 全战阵 420/420 ×2 = 840 场完赛 | tango 232 / shura 198 / demon 177 / samba 174 / lions 174 / shen_dun 172 / chizu 154 / hornet 153 / doha 146 / wheel 128 / flying_bird 120 / wolf 119 / yiqing 106 / baiyasi 84 / phantom 59 | 旧基线 wheel 164、shura 182、doha 161、hornet 150 | 只测量未调参；wheel 绝招 0→192 为优先 A/B 项 | `docs/GGO_Balance_V077_TwoSeed.md` |
 
 | 2026-12-25 | V0.7.8 | 349/349（新增 4 项 V078AiCopyRuleTests） | 0 errors（71,175,068 bytes） | 15/15（3:0） | 14/14+complete | 9/9 | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13（副标题 V0.7.8）；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；三臂平衡 A/B 各 840 场（wheel 128→157、shura 198→178、合计 2196→2207） |
+
+| 2026-12-25 | V0.7.9 阴性 A/B（已回退） | 350/350（临时断言，回退后当前代码为 349 项） | 未重建（回退到 V0.7.8 构建 71,175,068 bytes） | scale 0.35 两 seed 840 场与 purposeful SHA256 完全相同 | scale 1.0 单 seed 420 场与 purposeful SHA256 完全相同 | wheel 157、shura 178、合计 2207 全部一致 | 结论：分支从未触发；临时改动已回退，V0.7.8 保持当前行为 |
