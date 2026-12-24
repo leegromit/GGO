@@ -113,3 +113,6 @@
 ## 2026-12-24 V0.5.20 阶段5 端到端核心流程验收
 - 新增 -e2edemo：新游戏→保存/读取→新星杯半决赛/决赛/奖励→原创支线剧情→任务→再保存/读取；6/6 通过（new_game/save_load/event_flow/story_quest_flow/progress_persisted/e2e_complete）。
 - Windows 构建 0 errors，71,059,112 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 248/248。
+## 2026-12-24 V0.5.21 阶段5 任务列表/成就 UI
+- 主菜单新增“任务列表 / 成就”；显示 4 个任务完成状态/描述/奖励/金币；打开时自动 RefreshQuests 并保存。
+- Windows 构建 0 errors，71,060,648 bytes；正常启动 7 秒无异常；核心测试沿用 248/248。

@@ -381,7 +381,7 @@ namespace GGO
             CloseMainMenu();
             mainMenuRoot = GGOUiKit.Stretch("MainMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 820, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 880, new Color(0.04f, 0.07f, 0.098f, 0.99f));
             GGOUiKit.Img(panel.transform, "TopLine", 0.5f, 1, 0, -2, 720, 3, CGold, false);
             GGOUiKit.Txt(panel.transform, "Title", "GGO 超智能足球", 0.5f, 1, 0, -26, 700, 52, 38, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Sub", "单机版 · 选择入口", 0.5f, 1, 0, -82, 700, 26, 16, GGOUiKit.Dim, TextAnchor.MiddleCenter);
@@ -401,6 +401,8 @@ namespace GGO
             GGOUiKit.Btn(panel.transform, "Story", "剧情模式（原创支线）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowStoryMenu(); }, CBtn, 20, CGold); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Library", "球队/球员资料库", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); Toast("资料库：可在部署界面查看球队/球员/技能/成长", CAccent); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Settings", "设置", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 20, GGOUiKit.Text);
+            y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Quests", "任务列表 / 成就", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowQuestMenu(); }, CBtn, 20, CGold);
         }
 
         void ShowEventMenu()
@@ -503,6 +505,27 @@ namespace GGO
             GGOUiKit.Btn(panel.transform, "Mute", "静音：开 / 关", 0.5f, 1, 0, y, 520, 46, () => { data.settings.muted = !data.settings.muted; ApplySettings(data); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
             GGOUiKit.Btn(panel.transform, "Camera", "镜头：战术俯瞰 / 追球转播 / 场边直拍", 0.5f, 1, 0, y, 520, 46, () => { data.settings.cameraMode = (data.settings.cameraMode + 1) % 3; ApplySettings(data); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
             GGOUiKit.Btn(panel.transform, "Nameplates", "姓名牌：开 / 关", 0.5f, 1, 0, y, 520, 46, () => { data.settings.showNameplates = !data.settings.showNameplates; string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text);
+            GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+        }
+
+        void ShowQuestMenu()
+        {
+            string err; GGOSaveData data;
+            if (!GGOSaveSystem.Load("slot1", out data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+            var newly = GGOStorySystem.RefreshQuests(data); if (newly.Count > 0) GGOSaveSystem.Save("slot1", data, out err);
+            mainMenuRoot = GGOUiKit.Stretch("QuestMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 700, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            float y = -120f;
+            foreach (var q in GGOStorySystem.Quests)
+            {
+                bool done = data.profile.completedQuestIds.Contains(q.questId);
+                GGOUiKit.Txt(panel.transform, "Q_" + q.questId, q.title + (done ? "  ✓ 已完成" : "  ○ 未完成"), 0, 1, 40, y, 420, 28, 18, done ? GGOUiKit.Good : GGOUiKit.Text, TextAnchor.UpperLeft);
+                GGOUiKit.Txt(panel.transform, "D_" + q.questId, q.description + $" · 奖励 {q.rewardCoins} 金币", 0, 1, 40, y - 28, 660, 24, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
+                y -= 86f;
+            }
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
 
