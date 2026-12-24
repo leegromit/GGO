@@ -165,3 +165,6 @@
 
 ### 2026-12-25 V0.7.32 推送状态（仍待重试）
 - 本地提交：`6b5591d`…`3e4a15f`、`145ff8c`（V0.7.7–V0.7.31 报告与验收文档）、`7854d48`（V0.7.32 收官任务「传奇领队」+ 12 任务列表布局 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.32 RC 分发包推送状态（仍待重试）
+- 本地提交：`6b5591d`…`7854d48`、`74e8765`（V0.7.7–V0.7.32 报告与验收文档）、`e8de044`（V0.7.32 最终验收汇总报告 + RC 分发包说明 + 文档更新）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
