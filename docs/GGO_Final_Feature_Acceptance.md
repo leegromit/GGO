@@ -64,6 +64,10 @@
 - **`-autodemo` 稳定性修复**：V0.7.7 构建上曾连续两次 `combo_twin_star_shot => fail:动作硬直中`（固定等 0.12s 检查 ActiveShot，而组合绝招有前摇）；改为等待真实 ActiveShot 出现（最多 0.9s，不绕过校验）后，最终构建连续两次 **15/15 ok**（5:0 与 2:1）。
 - 核心 **345/345**；V0.7.7 构建（71,174,552 bytes，0 errors）combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15×2、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.7）；slot1 未被写入。详见 `docs/GGO_SkillEffects_V077_DropFollowUp.md`。
 
+### V0.7.7 阶段6 性能复测与阶段4 平衡两 seed 复测（2026-12-25）
+- **性能（V0.7.7 构建）**：`-perfdemo` 3 场连续 2×5s avgMs 16.73/16.72/16.71、maxMs 3482.49、peakMem 12.1/16.5/17.1MB；`-camerademo`（每 0.5s 切镜头×12）avgMs 25.25、maxMs 3490.36；`-longperfdemo` 2×45s avgMs 16.75、gcDelta 192、peakMem 11.6MB；`-longperfdemo90` 2×90s avgMs 16.76、gcDelta 382、peakMem 11.6MB；4 项全部 complete ok。常规/长时对局平均≈16.7ms（60fps）；镜头频繁切换 25.25ms（≈40fps）为已知较重负载未优化；maxMs≈3.5s 为启动/首帧加载峰值（未剔除首帧），如实保留。详见 `docs/GGO_Performance_V077_Acceptance.md`。
+- **平衡（15s 全战阵 × 两 seed = 840 场，只测量未调参）**：tango 232、shura 198、demon 177、samba 174、lions 174、shen_dun 172、chizu 154、hornet 153、doha 146、wheel 128、flying_bird 120、wolf 119、yiqing 106、baiyasi 84、phantom 59。wheel 164→128（绝招 0→192，AI 开始释放复刻术；射正 532→489）为下一轮优先 A/B 项；shura 182→198（射正 574→622）；doha 组合 0→35、hornet 组合 0→69。详见 `docs/GGO_Balance_V077_TwoSeed.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -112,3 +112,6 @@
 | 2026-12-25 | V0.7.6 | 345/345 | 0 errors（71,170,456 bytes） | 15/15 | 14/14 | 9/9（首跑 8 ok+1 retry，复跑 9/9） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13；新增 combodemo 8/8、learnedsdemo 10/10 |
 
 | 2026-12-25 | V0.7.7 | 345/345 | 0 errors（71,174,552 bytes） | 15/15 ×2（修复前 14 ok+1 fail:动作硬直中） | 14/14（V0.7.6 构建） | 9/9（V0.7.6 构建复跑） | 8/8（V0.7.6 构建） | 8/8（V0.7.6 构建） | e2e 6/6、e2erestart 2/2、curvedrop 9/9（V0.7.6 构建）；uiflow 写35/35读13/13；新增 combodropdemo 9/9（脱手→第二波实证）、combodemo 8/8、learnedsdemo 10/10 |
+
+| 2026-12-25 | V0.7.7 性能复测 | — | 0 errors（71,174,552 bytes） | perfdemo 3 场 avgMs 16.73/16.72/16.71、maxMs 3482.49、peakMem 12.1/16.5/17.1MB | camerademo avgMs 25.25、maxMs 3490.36 | longperfdemo 2×45s avgMs 16.75、gcDelta 192 | longperfdemo90 2×90s avgMs 16.76、gcDelta 382 | 4 项全部 complete ok |
+| 2026-12-25 | V0.7.7 平衡两 seed | — | 15s 全战阵 420/420 ×2 = 840 场完赛 | tango 232 / shura 198 / demon 177 / samba 174 / lions 174 / shen_dun 172 / chizu 154 / hornet 153 / doha 146 / wheel 128 / flying_bird 120 / wolf 119 / yiqing 106 / baiyasi 84 / phantom 59 | 旧基线 wheel 164、shura 182、doha 161、hornet 150 | 只测量未调参；wheel 绝招 0→192 为优先 A/B 项 | `docs/GGO_Balance_V077_TwoSeed.md` |

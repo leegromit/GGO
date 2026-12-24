@@ -295,3 +295,8 @@
   - **柏亚斯唯一 `baiyasi_iron` 两 seed 合计 14 分（4-2-22，进 6 失 52）仍垫底集团**；`phantom_illusion` 12、`yiqing_vortex` 10 更低。柏亚斯 4 胜全部来自第二 seed（第一 seed 1 胜）→ 跨 seed 胜场波动大。
   - 示例（第一 seed 与两 seed 合并）：demon_dragon 28→38、tango_bloom 26→50、wheel_corner 17→50、doha_lion_claw 20→48、chizu_diamond 12→32、chizu_wings 20→30 —— 单 seed 排序波动大，**需合并多 seed 判断**。
   - 样本：2 seed × 420 = 840 场（每阵 28 场）。仍未做第三 seed、2×30s 多 seed、战术矩阵；调参未实施。
+
+## V0.7.7 复测（2026-12-25，15s 全战阵 × 两 seed = 840 场，只测量未调参）
+- 新数据：`artifacts/unity-v05-balance-15s-form-seed20260730.json`、`...20260731.json`；积分榜 `artifacts/unity-v05-balance-15s-form-v077-two-seeds-standings.json`；旧基线备份 `artifacts/pre-v077-unity-v05-balance-15s-form-seed*.json`。
+- 两 seed 合并积分（新/旧）：tango 232/226、shura 198/182、demon 177/200、samba 174/187、lions 174/172、shen_dun 172/175、chizu 154/153、hornet 153/150、doha 146/161、wheel 128/164、flying_bird 120/128、wolf 119/94、yiqing 106/99、baiyasi 84/74、phantom 59/54。
+- 关键观察：wheel 绝招次数 0→192（`wheel_copy_technique` 升级 Implemented 后进入 AI 自动释放），射门 605→574、射正 532→489、被扑救 210→226，积分 −36；shura 射正 574→622、积分 +16；doha 组合 0→35、hornet 组合 0→69；demon 行为计数接近（射门 976→951、射正 586→585）积分 −23 更可能为 RNG/相对强弱变化。**本轮未调任何平衡数值**；wheel 的 AI 复制技释放收益列为下一轮优先 A/B 项。详见 `docs/GGO_Balance_V077_TwoSeed.md`。

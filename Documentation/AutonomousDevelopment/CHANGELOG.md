@@ -216,3 +216,7 @@
 
 ## V0.7.7（2026-12-25）
 - 新增 `-combodropdemo`（9/9）：真实构建运行时逐 seed 重开比赛，首次实证“门将脱手扑出 → 0.18s 后剑道连击波第二波 comboWave”（seed 20260866，saveTick=162→waveTick=184，22 ticks）与“门将抱住 → 取消”（seed 20260817，pending=0）。修复 `-autodemo` 组合绝招步骤固定 0.12s 等待导致的前摇误报（改为等待真实 ActiveShot，最多 0.9s），修复后 autodemo 连续两次 15/15。核心 345/345；V0.7.7 构建 71,174,552 bytes；combodropdemo/combodemo/learnedsdemo/autodemo/uiflow 回归通过。
+
+## V0.7.7 补充（2026-12-25，同一构建）
+- 阶段6 性能复测：perfdemo 3 场 avgMs 16.71–16.73、camerademo avgMs 25.25、longperfdemo 2×45s avgMs 16.75、longperfdemo90 2×90s avgMs 16.76，全部 complete ok（maxMs≈3.5s 为启动/首帧峰值；镜头切换为较重负载）。报告 `docs/GGO_Performance_V077_Acceptance.md`。
+- 阶段4 平衡两 seed 复测（15s 全战阵 840 场）：tango 232 居首、phantom 59 垫底；wheel 164→128（绝招 0→192，AI 开始释放复刻术）、shura 182→198（射正 574→622）、doha 146（组合 0→35）、hornet 153（组合 0→69）。只测量未调参；报告 `docs/GGO_Balance_V077_TwoSeed.md`。
