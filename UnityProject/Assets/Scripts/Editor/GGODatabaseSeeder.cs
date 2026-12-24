@@ -780,7 +780,7 @@ namespace GGO.EditorTools
 
             // ===== V0.5 阶段3 第二批：浅三亚修罗门队（原作第四章 4.6）=====
             s = Skill("copy_technique", "复制术", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "shura_fuke" }, 22, 9,
-                "修罗门复刻的复制术：观察并模仿对手技术动作。", "原作明确（复刻/复制术）；V0.7.5 实现为真实学习/复刻机制：发动时观察 1.8m×场地缩放范围内对手最近真实释放的射门或盘带招式并记录（12s 有效、仅 1 次复刻、模仿威力 80%、复刻后 5s 冷却）；保留自身盘带强化。仅能复制本场已实际出现的招式；具体距离/时长/威力为游戏设计建议，待原动画核对。", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；复制术；V0.7.5 观察学习/一次复刻（非官方数值）。");
+                "修罗门复刻的复制术：观察并模仿对手技术动作。", "原作明确（复刻/复制术）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；复制术；V0.7.5 实现为真实学习/复刻机制：发动时观察 1.8m×场地缩放范围内对手最近真实释放的射门或盘带招式并记录（12s 有效、仅 1 次复刻、模仿威力 80%、复刻后 5s 冷却）；保留自身盘带强化。仅能复制本场已实际出现的招式；具体距离/时长/威力为游戏设计建议，待原动画核对。");
             s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.25f; s.tackleResistance = 0.25f; s.curveAccel = 1.5f; s.turnAbility = 85f; s.learnsOpponentSkill = true; s.learnRadiusMeters = 1.8f; s.learnedSkillSeconds = 12f; s.learnedSkillPower = 0.8f; s.learnedSkillCooldownSeconds = 5f; s.triggerCondition = "复刻持球（观察范围内对手刚释放进攻招式后可复刻一次）"; s.movementEffect = "技术模仿盘带 + 观察学习对手招式"; list.Add(s);
             s = Skill("ghost_dribble", "幽灵盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "shura_fuke" }, 20, 7,
                 "修罗门复刻的幽灵盘球：以幽灵般飘忽的连续变向摆脱防守。", "原作明确（复刻/幽灵盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.6：复刻 前锋；幽灵盘球。");
@@ -825,7 +825,7 @@ namespace GGO.EditorTools
 
             // ===== V0.5 阶段3 第一部扩展：飞轮队（原作第三章 3.6）=====
             s = Skill("wheel_copy_technique", "复刻术", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "wheel_fuke" }, 22, 9,
-                "飞轮队复刻的复刻术：观察对手技术动作并尝试模仿。", "原作明确（飞轮队/复刻/复刻术）；V0.7.5 实现为真实学习/复刻机制：发动时观察 1.8m×场地缩放范围内对手最近真实释放的射门或盘带招式并记录（12s 有效、仅 1 次复刻、模仿威力 80%、复刻后 5s 冷却）；保留自身盘带强化。仅能复制本场已实际出现的招式；具体距离/时长/威力为游戏设计建议，待原动画核对。", GGOSkillStatus.Implemented, "设定文档 §3.6：复刻 前锋 10号；复刻术（观察/学习/复制对手技术）；V0.7.5 观察学习/一次复刻（非官方数值）。");
+                "飞轮队复刻的复刻术：观察对手技术动作并尝试模仿。", "原作明确（飞轮队/复刻/复刻术）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.6：复刻 前锋 10号；复刻术（观察/学习/复制对手技术）；V0.7.5 实现为真实学习/复刻机制：发动时观察 1.8m×场地缩放范围内对手最近真实释放的射门或盘带招式并记录（12s 有效、仅 1 次复刻、模仿威力 80%、复刻后 5s 冷却）；保留自身盘带强化。仅能复制本场已实际出现的招式；具体距离/时长/威力为游戏设计建议，待原动画核对。");
             s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.25f; s.tackleResistance = 0.25f; s.curveAccel = 1.5f; s.turnAbility = 85f; s.learnsOpponentSkill = true; s.learnRadiusMeters = 1.8f; s.learnedSkillSeconds = 12f; s.learnedSkillPower = 0.8f; s.learnedSkillCooldownSeconds = 5f; s.triggerCondition = "飞轮复刻持球（观察范围内对手刚释放进攻招式后可复刻一次）"; s.movementEffect = "技术模仿盘带 + 观察学习对手招式"; list.Add(s);
 
             // ===== V0.5 阶段3 第一部扩展：军狼队（原作第三章 3.7）=====

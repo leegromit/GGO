@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -102,6 +102,8 @@ namespace GGO
         bool longPerfDemo90;
         bool uiFlowDemo;
         bool curveDropDemo;
+        bool comboDemo;
+        bool learnedsDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -142,6 +144,8 @@ namespace GGO
                 if (a == "-longperfdemo90") longPerfDemo90 = true;
                 if (a == "-uiflowdemo") uiFlowDemo = true;
                 if (a == "-curvedropdemo") curveDropDemo = true;
+                if (a == "-combodemo") comboDemo = true;
+                if (a == "-learnedsdemo") learnedsDemo = true;
                 if (a == "-uiflowdemo=read") { uiFlowDemo = true; uiFlowReadOnly = true; }
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
@@ -169,6 +173,8 @@ namespace GGO
             if (longPerfDemo90) StartCoroutine(RunLongPerfDemo90());
             if (uiFlowDemo) StartCoroutine(RunUiFlowDemo());
             if (curveDropDemo) StartCoroutine(RunCurveDropDemo());
+            if (comboDemo) StartCoroutine(RunComboDemo());
+            if (learnedsDemo) StartCoroutine(RunLearnedsDemo());
         }
 
         void buildView()
@@ -1364,7 +1370,7 @@ namespace GGO
         }
 
         /// <summary>脚本化演示模式（非正常游玩）：不把演示比赛写入玩家档案/赛事/剧情/球队档案，避免污染用户存档。</summary>
-        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || !string.IsNullOrEmpty(e2eRestartPhase);
+        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || !string.IsNullOrEmpty(e2eRestartPhase);
         /// <summary>V0.7.2：真实比赛终场把结果写入玩家档案（场次/胜平负/进球/失球/时长），并刷新比赛类任务与保存 slot1。</summary>
         void RecordActiveProfileResult()
         {

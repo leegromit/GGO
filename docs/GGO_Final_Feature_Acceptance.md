@@ -53,6 +53,12 @@
 - **复制术/复刻术** Implemented：观察范围内对手最近真实释放的射门/盘带招式（1.8m×AiDistanceScale≈4.5m，12s 有效，一次复刻，模仿威力 0.8，复刻冷却 5s）；玩家底栏“复刻 (K)”按钮 + AI 概率复用；实测学习 fire_shot / cobra_dribble，复刻 cobra_shot power=1.040 真实出脚、再次复刻被拒。原盘带强化保留。
 - 技能库 96 项全部 Implemented；EffectPendingVerification=0；核心 **345/345**；V0.7.5 构建（71,160,240 bytes，0 errors）全部演示与 UI 流程回归通过，slot1 未被写入。详见 `docs/GGO_SkillEffects_V075.md`。
 
+### V0.7.6 阶段4 运行时演示与 UI 实测（2026-12-25）
+- **`-combodemo` 8/8 ok**：飞鸟队真实部署/开赛，真实底栏按钮释放剑道连击波（skillCast 0→1）；出脚时后续波排队 queueAtLaunch=1/total=1；轨迹最高 **0.811m**（门框 0.5m）、最大垂直速度 4.30m/s；真实判定下本场 **1:0**，门将未触碰 → 后续波按规则取消（无凭空追加攻门）。
+- **`-learnedsdemo` 10/10 ok**：修罗门真实部署/开赛；对手眼镜蛇真实释放 cobra_shot；真实底栏按钮释放复制术 → `learnedSkillId=cobra_shot`、来源 baiyasi_cobra、有效至 13629ms、`skillLearned` 事件；约 0.45s 后底栏“复刻”按钮就绪（label=`复刻:魔蛇射球 (K)`、interactable=True）；**真实点击 `ReuseLearned` 按钮** → `skillReused` 0→1、ActiveShot.skillId=cobra_shot、**power=1.040**、记录消耗；按钮随后 label=`复刻 (K)`、interactable=False。
+- 修复 UI 缺陷：复制术/复刻术长说明从 `sourceStatus` 移入 `verificationNote`，解决 1600×900 技能卡文字溢出压住“释放选中绝招（R）”按钮的问题（截图确认）。
+- 核心 **345/345**；V0.7.6 构建（71,170,456 bytes，0 errors）全部演示与 UI 流程回归通过；slot1 未被写入。详见 `docs/GGO_SkillEffects_V076_Runtime.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。
