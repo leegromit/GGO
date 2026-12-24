@@ -301,3 +301,6 @@
 
 ## V0.7.26（2026-12-25，阶段6 绝招列表按球员缓存）
 - `GGOSkillSystem` 新增 `skillCache`/`skillCachePending` 两个字典；`SkillsForPlayer` 命中缓存直接返回同一 List 实例，未命中按原逻辑构建并缓存，未知球员空列表缓存；调用方均只读。核心新增 `V091SkillListCacheTests` 1 项 → 395/395 PASS。V0.7.26 构建 71,208,348 bytes，0 errors。性能对比 V0.7.25：perfdemo gcDelta 178→177（−1）、camerademo 15→16（+1）、longperfdemo 171→166（−5，−2.9%）、longperfdemo90 329→325（−4，−1.2%），均在噪声范围，无显著变化；相对 V0.7.17 基线 203/385 累计下降约 18.2%/15.6%；稳态平均帧时间 16.68–16.99ms 未变；全部尖峰仍与 GC 计数变化同帧。全量运行时回归通过（uiflow 写35/35读13/13 副标题 V0.7.26、championsdemo 35/35、autodemo 首跑 14 ok+1 fail manual_fire_shot_cast 复跑 15/15（3:2）、featuredemo 14/14+complete、controldemo 9/9（无 retry，20s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0726_SkillListCache.md`。
+
+## V0.7.26 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0726.md`（V0.7.26 汇总）；生成 `artifacts/GGOArena_V0.7.26_Windows_x64_RC.zip`（27,040,314 bytes，SHA256 `2EDA98C3F4033E2F797BBD6F91C5DA4B2287C9DA55A3B3A2B344F4830FC34EB8`，141 条目：126 构建文件 + README_RC.txt + Docs 13 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 111、firstFrameDeltaMs 2626）；解压后 `-championsdemo -capture` **35/35 ok**（27s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0726_Package.md`。
