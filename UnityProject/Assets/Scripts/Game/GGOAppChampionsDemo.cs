@@ -387,6 +387,47 @@ namespace GGO
             LogChamp("quest_all_quests_master_via_ui", openQ4 && allQuestsMaster, $"questUi={UiActive("Q_all_quests_master")} hasAllQuestsMaster={data?.profile.completedQuestIds.Contains("all_quests_master")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
+            // 8i) V0.7.37：第六条原创支线「巅峰之路」完整 UI 流程——完成传奇之路后，真实点击 Story → PickPeakRoad → Next → Play peak_02（vs 探戈）→ peak_03（vs 神盾）→ peak_04 收官 → Quests 16/16
+            bool openStory4 = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button ppr = null; var pprGo = GameObject.Find("PickPeakRoad"); if (pprGo != null) ppr = pprGo.GetComponent<Button>();
+            bool peakRoadUnlocked = ppr != null && GGOUiKit.LabelOf(ppr).text.Contains("巅峰之路（4 节点）");
+            LogChamp("story_peak_unlocked_button", openStory4 && peakRoadUnlocked && UiActive("StoryMenuRoot"), $"open={openStory4} label={(ppr != null ? GGOUiKit.LabelOf(ppr).text : "missing")}");
+            if (ppr != null) ppr.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pickedPeak = data != null && data.profile.storyChapterId == GGOStorySystem.PeakRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "peak_01";
+            LogChamp("story_pick_peak_road", pickedPeak, $"chapter={data?.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "24-story-peak-road.png"); }
+            bool nextPeak = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            Button playPeak = null; var playPeakGo = GameObject.Find("Play"); if (playPeakGo != null) playPeak = playPeakGo.GetComponent<Button>();
+            bool atPeakTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "peak_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playPeak != null && GGOUiKit.LabelOf(playPeak).text.Contains("探戈");
+            LogChamp("story_next_to_peak_tango_node", nextPeak && atPeakTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playPeak != null ? GGOUiKit.LabelOf(playPeak).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "25-story-peak-tango-node.png"); }
+            yield return PlayDeterministicStoryMatch("tango", "story_peak_02");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atPeakShenDun = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "peak_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shen_dun" && data.profile.completedStoryNodeIds.Contains("peak_02");
+            LogChamp("story_peak_02_won_to_shen_dun", atPeakShenDun, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            yield return PlayDeterministicStoryMatch("shen_dun", "story_peak_03");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atPeakFinale = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "peak_04" && data.profile.completedStoryNodeIds.Contains("peak_03");
+            LogChamp("story_peak_03_won_to_finale", atPeakFinale, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            int coinsBeforePeakFinale = data != null ? data.profile.coins : 0;
+            bool nextPeakFinale = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool peakCompleted = data != null && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.PeakRoadChapterId) && data.profile.completedStoryNodeIds.Contains("peak_04") && data.profile.coins >= coinsBeforePeakFinale + 1600 && data.profile.completedQuestIds.Contains("peak_road_done") && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_wushi") && data.profile.unlockedSkillIds.Contains("phantom_save");
+            LogChamp("story_peak_04_finale_rewards", nextPeakFinale && peakCompleted, $"coins={coinsBeforePeakFinale}->{data?.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.PeakRoadChapterId)} unlocked={data?.profile.unlockedPlayerIds.Contains("phantom_wushi")} roadQuest={data?.profile.completedQuestIds.Contains("peak_road_done")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "26-story-peak-complete.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterPeakFinale = data != null ? data.profile.coins : 0;
+            bool openQ5 = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool peakRoadQuest = data != null && data.profile.completedQuestIds.Contains("peak_road_done") && data.profile.coins == coinsAfterPeakFinale && UiActive("Q_peak_road_done");
+            LogChamp("quest_peak_road_done_via_ui", openQ5 && peakRoadQuest, $"open={openQ5} coins={coinsAfterPeakFinale}->{data?.profile.coins} hasPeakRoadQuest={data?.profile.completedQuestIds.Contains("peak_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "27-quests-16.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;
