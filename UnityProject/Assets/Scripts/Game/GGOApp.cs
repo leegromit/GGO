@@ -415,7 +415,7 @@ namespace GGO
             var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 880, new Color(0.04f, 0.07f, 0.098f, 0.99f));
             GGOUiKit.Img(panel.transform, "TopLine", 0.5f, 1, 0, -2, 720, 3, CGold, false);
             GGOUiKit.Txt(panel.transform, "Title", "GGO 超智能足球", 0.5f, 1, 0, -26, 700, 52, 38, CGold, TextAnchor.MiddleCenter);
-            GGOUiKit.Txt(panel.transform, "Sub", "单机版 · 选择入口", 0.5f, 1, 0, -82, 700, 26, 16, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Sub", $"单机版 · 选择入口 · V{Application.version}", 0.5f, 1, 0, -82, 700, 26, 16, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             float y = -140f;
             GGOUiKit.Btn(panel.transform, "NewGame", "开始新游戏", 0.5f, 1, 0, y, 420, 56, () => {
                 var data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");

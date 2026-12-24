@@ -339,3 +339,16 @@
 - 运行 GGO_BALANCE_FORMATIONS=1 seed 20260731（420 场，约 77s 完赛），输出 artifacts/unity-v05-balance-15s-form-seed20260731.json；发现首轮 form.json 被覆盖，按 seed 存档并重跑 seed 20260730 恢复（420 场，榜与 V0.6.7 一致）。
 - 两 seed 合并（每阵 28 场）积分榜存 artifacts/unity-v05-balance-15s-form-two-seeds-standings.json。前三并列 50：tango_bloom、samba_flow、wheel_corner；doha_lion_claw 48、tango_rose 46、lions_lunar_siege 46、shen_dun_high_ball 44。
 - 赤足三阵型 32/30/26（diamond 最高），柏亚斯 baiyasi_iron 14 分仍垫底集团；单 seed 排序波动大（demon_dragon 首 seed 28 → 两 seed 38；tango_bloom 首 26 → 两 seed 50），需合并多 seed 判断。未调参。
+
+## 2026-12-24 V0.7.0 阶段7 正式版本号/主菜单版本显示与玩家操作说明
+- PlayerSettings.bundleVersion 1.0 → 0.7.0（GGOArena_Data/app.info 实测 version 0.7.0）；主菜单副标题显示 `单机版 · 选择入口 · V0.7.0`（Application.version）。
+- 新增 docs/GGO_Player_Manual.md：启动/主菜单/赛事/剧情/任务说明、对局热键（通用/未接管教练指令/接管实时操控）、流程要点与已知限制；热键逐条核对 GGOApp.cs 输入段。
+- Windows 构建 0 errors，71,106,656 bytes（V0.7.0）；正常启动 8 秒无异常；多球队演示 8/8；端到端演示 6/6。
+
+## 2026-12-24 V0.7.0 阶段7 发布文档补充（操作/配置/存档位置/发布说明）
+- 新增 docs/GGO_Player_Manual.md、docs/GGO_Configuration_Guide.md、docs/GGO_Save_Location.md；GGO_Release_Notes.md 追加 V0.7.0 候选版条目（版本号/bundleVersion/app.info 实测、构建 126 文件 71,106,656 bytes、测试、内容摘要、已知问题、候选声明）。
+- 确认 `%USERPROFILE%\AppData\LocalLow\GGO Prototype\GGO 超智能足球\` 实际存档目录存在 ggo_save_slot1.json/.bak、ggo_growth.json、reports/。
+
+## 2026-12-24 V0.7.0 阶段7 验收文档同步 + 构建产物核对
+- GGO_Final_Feature_Acceptance.md 更新为 V0.7.0 候选状态；GGO_Release_Notes.md 重写为 V0.7.0 候选版；GGO_Final_Release_Checklist.md 勾选平衡基准/候选构建/说明文档，保留“最终人工点击全流程验收/最终回归与正式发布签字”未完成。
+- 核对构建目录：126 文件、71,106,656 bytes；app.info 为 GGO Prototype / GGO 超智能足球（bundleVersion 0.7.0 已在 ProjectSettings 中）。
