@@ -425,7 +425,7 @@ namespace GGO
             GGOUiKit.Btn(panel.transform, "Practice", "训练模式", 0.5f, 1, 0, y, 420, 56, () => { setupMode = GGOMatchMode.Practice; CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Events", "赛事模式（新星杯）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowEventMenu(); }, CBtn, 20, CGold); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Story", "剧情模式（原创支线）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowStoryMenu(); }, CBtn, 20, CGold); y -= 72f;
-            GGOUiKit.Btn(panel.transform, "Library", "球队/球员资料库", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); Toast("资料库：可在部署界面查看球队/球员/技能/成长", CAccent); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Library", "球队档案 / 资料库", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowArchiveMenu(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Settings", "设置", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 20, GGOUiKit.Text);
             y -= 72f;
             GGOUiKit.Btn(panel.transform, "Quests", "任务列表 / 成就", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowQuestMenu(); }, CBtn, 20, CGold);
@@ -593,6 +593,30 @@ namespace GGO
                 GGOUiKit.Txt(panel.transform, "D_" + q.questId, q.description + $" · 奖励 {q.rewardCoins} 金币", 0, 1, 40, y - 28, 660, 24, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
                 y -= 86f;
             }
+            GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+        }
+
+        void ShowArchiveMenu()
+        {
+            string err; GGOSaveData data;
+            if (!GGOSaveSystem.Load("slot1", out data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+            mainMenuRoot = GGOUiKit.Stretch("ArchiveMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 820, 720, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Txt(panel.transform, "Title", "球队档案 / 收藏", 0.5f, 1, 0, -24, 760, 44, 30, CGold, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Info", $"金币 {data.profile.coins} · 已解锁球员 {data.profile.unlockedPlayerIds.Count} · 已解锁技能 {data.profile.unlockedSkillIds.Count} · 已完成任务 {data.profile.completedQuestIds.Count}", 0.5f, 1, 0, -76, 760, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            float y = -120f; int shown = 0;
+            if (data.teamArchives != null)
+            {
+                foreach (var a in data.teamArchives)
+                {
+                    if (shown >= 6) break; var t = db.Team(a.teamId);
+                    GGOUiKit.Txt(panel.transform, "A_" + a.teamId, $"{t?.displayName ?? a.teamId}  {a.matches} 场 · {a.wins}胜{a.draws}平{a.losses}负 · 进{a.goalsFor}/失{a.goalsAgainst} · 奖杯{a.trophies}", 0, 1, 40, y, 740, 28, 17, GGOUiKit.Text, TextAnchor.UpperLeft);
+                    GGOUiKit.Txt(panel.transform, "B_" + a.teamId, $"解锁球员 {a.unlockedPlayerIds.Count} · 解锁技能 {a.unlockedSkillIds.Count} · 历史 {a.history.Count} 条", 0, 1, 40, y - 26, 740, 22, 12, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
+                    y -= 78f; shown++;
+                }
+            }
+            if (shown == 0) GGOUiKit.Txt(panel.transform, "Empty", "暂无球队比赛档案。完成一场比赛后会自动记录。", 0.5f, 1, 0, -180, 700, 40, 17, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
 
