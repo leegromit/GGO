@@ -42,6 +42,7 @@ namespace GGO.EditorTools
                 MultiTeamTests(db);
                 V041AITests(db);
                 V05Stage1Stage2Tests(db);
+                V05Stage4SkillTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -497,6 +498,20 @@ namespace GGO.EditorTools
             Check("V0.5 阶段1 换人次数上限：超过 maxSubstitutions 被拒绝", !sub2.ok && sub2.reason.Contains("次数已用完"), sub2.reason ?? "");
             e.Advance(0.1f); var s = e.BuildSummary();
             Check("V0.5 阶段1 比赛统计：换人/出场时间/犯规/任意球/助攻字段进入 summary", s.substitutions[1] == 1 && s.players.TrueForAll(p => p.minutesMs > 0f) && s.fouls != null && s.freeKicks != null && s.assists != null, $"subs={s.substitutions[1]} minutes={s.players[0].minutesMs:0}");
+        }
+
+        static void V05Stage4SkillTests(GGOConfigDatabase db)
+        {
+            var curve = db.Skill("curve_drop_bounce_shot"); var polar = db.Skill("polar_rapid_turn"); var fullSweep = db.Skill("full_crescent_sweep"); var sweepKick = db.Skill("crescent_sweep_kick");
+            Check("V0.5 阶段4 曲坠弹地射球：真实射门参数（抬升/弧线/球速/射程）非空壳", curve != null && curve.effectKind == GGOSkillEffectKind.Shot && curve.lift > 0f && curve.curveAccel > 0f && curve.speedMultiplier > 1f && curve.maxRange > 0f, curve != null ? $"lift={curve.lift} curve={curve.curveAccel} speed={curve.speedMultiplier}" : "null");
+            Check("V0.5 阶段4 极地急转：真实盘带参数（速度/转向/抗抢断）非空壳", polar != null && polar.effectKind == GGOSkillEffectKind.Dribble && polar.dribbleSpeedMultiplier > 1f && polar.turnAbility > 0f && polar.tackleResistance > 0f, polar != null ? $"speed={polar.dribbleSpeedMultiplier} turn={polar.turnAbility} resist={polar.tackleResistance}" : "null");
+            Check("V0.5 阶段4 全弯月扫堂/弯月扫堂腿：真实防守参数（范围/成功率/拦截半径）非空壳", fullSweep != null && sweepKick != null && fullSweep.effectKind == GGOSkillEffectKind.Defense && sweepKick.effectKind == GGOSkillEffectKind.Defense && fullSweep.tackleRangeBonus > 0f && fullSweep.tackleSuccessBonus > 0f && fullSweep.interceptRadiusBonus > 0f && sweepKick.tackleRangeBonus > 0f && sweepKick.tackleSuccessBonus > 0f, "");
+            var kendo = db.Skill("kendo_combo_wave"); var fireClaw = db.Skill("fire_lion_claw_formation"); var swarmTriple = db.Skill("swarm_triple_shadow_shot");
+            Check("V0.5 阶段4 剑道连击波/火狮爪阵/三人蜂群迭影射球：组合/射门参数真实且参与人数正确", kendo != null && kendo.effectKind == GGOSkillEffectKind.Shot && kendo.speedMultiplier > 1f && kendo.curveAccel > 0f && kendo.lift > 0f && fireClaw != null && fireClaw.effectKind == GGOSkillEffectKind.ComboShot && fireClaw.comboParticipants.Count == 3 && fireClaw.speedMultiplier > 1f && fireClaw.lift > 0f && swarmTriple != null && swarmTriple.effectKind == GGOSkillEffectKind.ComboShot && swarmTriple.comboParticipants.Count == 3 && swarmTriple.speedMultiplier > 1f && swarmTriple.curveAccel > 0f, "");
+            var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique"); var sniperTraj = db.Skill("sniper_trajectory");
+            Check("V0.5 阶段4 复制术/复刻术/狙击轨迹：工程近似技能有真实盘带/传球参数并保留待核实状态", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.EffectPendingVerification, "");
+            var darkShield = db.Skill("dark_shield");
+            Check("V0.5 阶段4 黑暗神盾：可复用神盾判定参数（覆盖/轨迹改变/非原版信心缩放）", darkShield != null && darkShield.effectKind == GGOSkillEffectKind.Keeper && darkShield.coverageRadius > 0f && darkShield.trajectoryChangeProbability > 0f && !darkShield.confidenceScaling && darkShield.skillId != "divine_shield", "");
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)
