@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -117,6 +117,56 @@ namespace GGO
             yield return FinishV076();
         }
 
+        /// <summary>V0.7.6 阶段4：运行时演示“门将脱手扑出 → 剑道连击波第二波”真实分支。
+        /// 用 Time.timeScale=0 冻结实时循环，由演示手动 engine.Advance 驱动（确定性）；逐个 seed 重开真实比赛，直到真实 SaveByKeeper 脱手分支触发 comboWave。
+        /// 不绕过任何判定：出脚走 engine.CastSkill（与 UI 同一入口），门将扑救/脱手/后续波全部由引擎真实计算。</summary>
+        IEnumerator RunComboDropDemo()
+        {
+            string shotDir = Path.Combine(ArtifactsDir(), "unity-combodrop-shots"); Directory.CreateDirectory(shotDir);
+            yield return new WaitForSecondsRealtime(1.2f);
+            var team = db.Team("flying_bird");
+            bool found = false; int foundSeed = 0; string foundDetail = "";
+            for (int attempt = 0; attempt < 90 && !found; attempt++)
+            {
+                int seed = 20260810 + attempt;
+                var cfg2 = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "flying_bird", starters = new List<string>(team.playerIds), formationId = team.defaultFormationId, opponentTeamId = "baiyasi", halfSeconds = 30f, seed = seed, applyGrowth = false, autoSkills = false, mode = GGOMatchMode.Exhibition };
+                StartMatch(cfg2); yield return null; yield return null;
+                Time.timeScale = 0f; // 冻结实时推进，改由本协程手动 Advance（确定性）
+                engine.DebugHoldAll(true);
+                // 门将保持开球默认站位（不移动）；不同 seed 改变射门误差，寻找真实门将扑救（脱手/抱住）分支
+                engine.DebugGiveBall("flying_bird_hayabusa", 1.0f, 0.05f, 95f, 0f); engine.Advance(GGOMatchEngine.Dt * 2);
+                var r = engine.CastSkill(0, "flying_bird_hayabusa", "kendo_combo_wave");
+                bool launched = false, sawSave = false, sawDrop = false, sawHold = false, sawGoal = false, sawWave = false; int waveCount = 0; float maxY = 0f; int saveTick = -1, waveTick = -1;
+                for (int i = 0; i < 300 && engine.Stage == GGOStage.Playing; i++)
+                {
+                    engine.Advance(GGOMatchEngine.Dt);
+                    if (engine.ActiveShot != null && engine.ActiveShot.skillId == "kendo_combo_wave") { launched = true; maxY = Mathf.Max(maxY, engine.Ball.pos.y); }
+                    if (!sawSave && engine.Events.Exists(e => e.type == "save")) { sawSave = true; saveTick = i; if (engine.CarrierId != null) sawHold = true; else sawDrop = true; }
+                    if (engine.Events.Exists(e => e.type == "goal")) sawGoal = true;
+                    int wc = engine.Events.FindAll(e => e.type == "comboWave").Count;
+                    if (wc > waveCount) { waveCount = wc; sawWave = true; if (waveTick < 0) waveTick = i; }
+                    if (sawWave) break;
+                    if (sawSave && sawHold) break;
+                    if (sawGoal) break;
+                    if (sawSave && sawDrop && i - saveTick > 60) break; // 脱手后 0.5s 内应触发；未触发则记录
+                }
+                string outcome = $"seed={seed} cast={(r.ok ? "ok" : r.reason)} launched={launched} maxY={maxY:0.000} save={sawSave} drop={sawDrop} hold={sawHold} goal={sawGoal} wave={sawWave} waveCount={waveCount} saveTick={saveTick} waveTick={waveTick} pending={engine.ComboFollowUpsPending} wavesDone={engine.ComboWavesDone} score={engine.Teams[0].score}:{engine.Teams[1].score}";
+                Debug.Log("GGO_V076_DROP_TRY " + outcome);
+                if (sawWave && sawDrop && waveCount >= 1)
+                {
+                    found = true; foundSeed = seed; foundDetail = outcome;
+                    LogV076("drop_branch_found", true, outcome);
+                    LogV076("drop_save_then_wave", waveTick > saveTick && saveTick >= 0 && waveTick - saveTick >= 1, $"saveTick={saveTick} waveTick={waveTick} gapTicks={waveTick - saveTick} (0.18s≈{Mathf.RoundToInt(0.18f / GGOMatchEngine.Dt)} ticks)");
+                    LogV076("second_wave_is_real_shot", engine.Events.FindAll(e => e.type == "comboWave" && e.skillId == "kendo_combo_wave").Count >= 1 && engine.Events.FindAll(e => e.type == "skillLaunch" && e.skillId == "kendo_combo_wave").Count >= 1, $"comboWaveEvents={engine.Events.FindAll(e => e.type == "comboWave").Count} skillLaunchEvents={engine.Events.FindAll(e => e.type == "skillLaunch" && e.skillId == "kendo_combo_wave").Count} wavesDone={engine.ComboWavesDone}");
+                    if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "01-drop-followup-wave.png"); }
+                }
+                else if (attempt < 3 || sawSave) LogV076("drop_try_" + attempt, true, outcome);
+                Time.timeScale = 1f;
+            }
+            LogV076("drop_branch_summary", found, found ? $"found at seed={foundSeed}: {foundDetail}" : "no drop-save scenario found in 90 seeds (honest: branch covered by core state-machine tests only)");
+            Time.timeScale = 1f;
+            yield return FinishV076();
+        }
         IEnumerator FinishV076()
         {
             LogV076("skill_v076_demo_complete", true, "done");

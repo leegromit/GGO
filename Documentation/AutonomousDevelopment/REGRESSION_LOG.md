@@ -110,3 +110,5 @@
 | 2026-12-25 | V0.7.5 | 345/345 | 0 errors（71,160,240 bytes） | 15/15（5:0） | 14/14 | 9/9 | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13；新增 V0.7.5 19 项核心检查 |
 
 | 2026-12-25 | V0.7.6 | 345/345 | 0 errors（71,170,456 bytes） | 15/15 | 14/14 | 9/9（首跑 8 ok+1 retry，复跑 9/9） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；uiflow 写35/35读13/13；新增 combodemo 8/8、learnedsdemo 10/10 |
+
+| 2026-12-25 | V0.7.7 | 345/345 | 0 errors（71,174,552 bytes） | 15/15 ×2（修复前 14 ok+1 fail:动作硬直中） | 14/14（V0.7.6 构建） | 9/9（V0.7.6 构建复跑） | 8/8（V0.7.6 构建） | 8/8（V0.7.6 构建） | e2e 6/6、e2erestart 2/2、curvedrop 9/9（V0.7.6 构建）；uiflow 写35/35读13/13；新增 combodropdemo 9/9（脱手→第二波实证）、combodemo 8/8、learnedsdemo 10/10 |

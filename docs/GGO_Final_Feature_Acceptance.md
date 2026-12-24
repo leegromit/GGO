@@ -59,6 +59,11 @@
 - 修复 UI 缺陷：复制术/复刻术长说明从 `sourceStatus` 移入 `verificationNote`，解决 1600×900 技能卡文字溢出压住“释放选中绝招（R）”按钮的问题（截图确认）。
 - 核心 **345/345**；V0.7.6 构建（71,170,456 bytes，0 errors）全部演示与 UI 流程回归通过；slot1 未被写入。详见 `docs/GGO_SkillEffects_V076_Runtime.md`。
 
+### V0.7.7 阶段4 运行时补证：门将脱手 → 第二波（2026-12-25）
+- **`-combodropdemo` 9/9 ok**：Time.timeScale=0 手动确定性推进，逐 seed 重开真实比赛（飞鸟 vs 柏亚斯，autoSkills=false，DebugHoldAll，门将默认站位），engine.CastSkill 真实释放剑道连击波。多数 seed 门将未触碰/未进球→无 comboWave；**seed 20260817 save=True hold=True → wave=False pending=0（抱住即取消）**；**seed 20260866 save=True drop=True hold=False → wave=True waveCount=1，saveTick=162、waveTick=184，间隔 22 ticks≈0.18s，comboWaveEvents=1、skillLaunchEvents=1、wavesDone=1、pending=0、比分 0:0**。首次在真实构建运行时实证“脱手→第二波 / 抱住→取消”正反两例。
+- **`-autodemo` 稳定性修复**：V0.7.7 构建上曾连续两次 `combo_twin_star_shot => fail:动作硬直中`（固定等 0.12s 检查 ActiveShot，而组合绝招有前摇）；改为等待真实 ActiveShot 出现（最多 0.9s，不绕过校验）后，最终构建连续两次 **15/15 ok**（5:0 与 2:1）。
+- 核心 **345/345**；V0.7.7 构建（71,174,552 bytes，0 errors）combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15×2、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.7）；slot1 未被写入。详见 `docs/GGO_SkillEffects_V077_DropFollowUp.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

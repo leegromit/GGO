@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -104,6 +104,7 @@ namespace GGO
         bool curveDropDemo;
         bool comboDemo;
         bool learnedsDemo;
+        bool comboDropDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -146,6 +147,7 @@ namespace GGO
                 if (a == "-curvedropdemo") curveDropDemo = true;
                 if (a == "-combodemo") comboDemo = true;
                 if (a == "-learnedsdemo") learnedsDemo = true;
+                if (a == "-combodropdemo") comboDropDemo = true;
                 if (a == "-uiflowdemo=read") { uiFlowDemo = true; uiFlowReadOnly = true; }
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
@@ -175,6 +177,7 @@ namespace GGO
             if (curveDropDemo) StartCoroutine(RunCurveDropDemo());
             if (comboDemo) StartCoroutine(RunComboDemo());
             if (learnedsDemo) StartCoroutine(RunLearnedsDemo());
+            if (comboDropDemo) StartCoroutine(RunComboDropDemo());
         }
 
         void buildView()
@@ -1370,7 +1373,7 @@ namespace GGO
         }
 
         /// <summary>脚本化演示模式（非正常游玩）：不把演示比赛写入玩家档案/赛事/剧情/球队档案，避免污染用户存档。</summary>
-        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || !string.IsNullOrEmpty(e2eRestartPhase);
+        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || !string.IsNullOrEmpty(e2eRestartPhase);
         /// <summary>V0.7.2：真实比赛终场把结果写入玩家档案（场次/胜平负/进球/失球/时长），并刷新比赛类任务与保存 slot1。</summary>
         void RecordActiveProfileResult()
         {
@@ -1844,7 +1847,9 @@ namespace GGO
             // V0.7.2 演示稳定性：等待前一段动作硬直结束（仅等待真实引擎状态，不绕过校验）
             float comboWait = 0f; while (comboWait < 2.5f && (satP == null || satP.actionLock > 0.02f || engine.Stage != GGOStage.Playing || engine.CarrierId != "chizu_satellite")) { yield return new WaitForSecondsRealtime(0.05f); comboWait += 0.05f; }
             if (satP != null) { satP.energy = 90f; satP.skillCooldown = 0f; } if (swP != null) { swP.energy = 90f; swP.skillCooldown = 0f; }
-            CastSelectedSkill(); yield return new WaitForSecondsRealtime(0.12f);
+            CastSelectedSkill();
+            // V0.7.7 演示稳定性：组合绝招有前摇（windup），需等待真实 ActiveShot 出现再判定（此前固定 0.12s 在 windup 未结束时误报“动作硬直中”）
+            float comboCastWait = 0f; while (comboCastWait < 0.9f && engine.ActiveShot == null && engine.Stage == GGOStage.Playing) { yield return new WaitForSecondsRealtime(0.03f); comboCastWait += 0.03f; }
             LogAutoStep("combo_twin_star_shot", engine.ActiveShot != null && engine.ActiveShot.combo && engine.ActiveShot.skillId == "twin_star_shot" ? "ok" : "fail:" + (engine.GetSkillEligibility("chizu_satellite", "twin_star_shot") ?? "no active combo shot"));
             if (capture) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "10-combo-twin-star.png"); }
             yield return new WaitForSecondsRealtime(0.25f);

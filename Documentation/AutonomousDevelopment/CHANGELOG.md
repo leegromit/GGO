@@ -213,3 +213,6 @@
 
 ## V0.7.6（2026-12-25）
 - 新增 `-combodemo`（8/8）与 `-learnedsdemo`（10/10）真实构建运行时演示：真实 UI 按钮释放剑道连击波（高弧线 0.811m、后续波排队=1、真实判定 1:0）；真实 UI 释放复制术学习 cobra_shot，再点击底栏“复刻”按钮真实出脚（power 1.040、记录消耗、按钮就绪/禁用状态切换）。修复复制术/复刻术技能卡文字溢出（长说明从 sourceStatus 移入 verificationNote）。核心 345/345；V0.7.6 构建 71,170,456 bytes；全部演示与 UI 流程回归通过。
+
+## V0.7.7（2026-12-25）
+- 新增 `-combodropdemo`（9/9）：真实构建运行时逐 seed 重开比赛，首次实证“门将脱手扑出 → 0.18s 后剑道连击波第二波 comboWave”（seed 20260866，saveTick=162→waveTick=184，22 ticks）与“门将抱住 → 取消”（seed 20260817，pending=0）。修复 `-autodemo` 组合绝招步骤固定 0.12s 等待导致的前摇误报（改为等待真实 ActiveShot，最多 0.9s），修复后 autodemo 连续两次 15/15。核心 345/345；V0.7.7 构建 71,174,552 bytes；combodropdemo/combodemo/learnedsdemo/autodemo/uiflow 回归通过。
