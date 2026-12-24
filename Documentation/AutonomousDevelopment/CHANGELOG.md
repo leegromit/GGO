@@ -313,3 +313,6 @@
 
 ## V0.7.28（2026-12-25，阶段5 世界之路完整运行时 UI 流程）
 - `-championsdemo` 扩展第 8f 步（共 46 步）：真实点击 Play 完成 world_02（chizu vs phantom，2:0）与 world_03（chizu vs shura，2:0）两场剧情比赛（DebugSetScore(2,0)+DebugHoldAll+Time.timeScale=0 手动推进到终场，真实终场报告/RecordActiveStoryResult 节点推进/奖励发放），到 world_04 点击 Next 收官（+600 金币 + 解锁 phantom/phantom_huohua/starlight_shot；RefreshQuests 结算 world_road_done +400），回主菜单真实点击 Quests 显示 10 项任务（completedQuests=10/10，金币不二次增加）；用户 slot1 未被写入。总 **46/46 ok**，截图 19 张（`19-quests-10.png` 目视 10 项无重叠）。V0.7.28 构建 71,214,492 bytes，0 errors；核心沿用 409/409；全量运行时回归通过（autodemo 15/15（3:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry，29s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.28）。报告 `docs/GGO_WorldRoad_V0728_Runtime.md`。
+
+## V0.7.28 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0728.md`（V0.7.28 汇总）；生成 `artifacts/GGOArena_V0.7.28_Windows_x64_RC.zip`（27,051,339 bytes，SHA256 `E0D5D33F7047A3570596BCBCD32FE28AE4E6D6D78E2E8ADEF01C58C68EAC1CC2`，143 条目：126 构建文件 + README_RC.txt + Docs 15 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 111、firstFrameDeltaMs 2625）；解压后 `-championsdemo -capture` **46/46 ok**（35s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0728_Package.md`。
