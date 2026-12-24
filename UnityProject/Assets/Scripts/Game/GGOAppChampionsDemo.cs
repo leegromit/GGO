@@ -193,6 +193,14 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15-quests-9.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
+            // 8b4) V0.7.30：第五项原创单机赛事「精英联赛」解锁按钮检查（完成世界冠军杯并领取奖励后开放）
+            bool openElite = ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button pe = null; var peGo = GameObject.Find("PickElite"); if (peGo != null) pe = peGo.GetComponent<Button>();
+            bool eliteUnlocked = pe != null && GGOUiKit.LabelOf(pe).text.Contains("精英联赛（8 队）");
+            LogChamp("elite_league_unlocked_button", openElite && eliteUnlocked && UiActive("EventMenuRoot"), $"open={openElite} label={(pe != null ? GGOUiKit.LabelOf(pe).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15b-elite-league.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
             GGOSaveSystem.Load("slot1", out data, out err);
             if (data != null)

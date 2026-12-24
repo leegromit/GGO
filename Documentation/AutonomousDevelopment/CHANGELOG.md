@@ -325,3 +325,6 @@
 
 ## V0.7.29 RC 分发包扩展复验（2026-12-25）
 - 解压 RC zip 后直接运行 `GGOArena.exe -uiflowdemo` → 35/35 ok、`-uiflowdemo=read` → 13/13 ok（副标题 V0.7.29）；再次解压运行 `-autodemo -half=30` → 15/15 ok（1:2；manual_fire_shot_cast ok、combo_twin_star_shot ok）；SHA256 复核一致；临时目录已删除。报告 `docs/GGO_ReleaseCandidate_V0729_Package.md` 已更新。
+
+## V0.7.30（2026-12-25，阶段5 第五项原创单机赛事「精英联赛」）
+- 新增第五项原创单机赛事「精英联赛」（`elite_league`，8 队 knockout8，明确原创非官方原作赛事；完成世界冠军杯并领取奖励后开放）：teamIds tango/shura/demon/shen_dun/hornet/wheel/wolf/phantom；奖励 3000 金币 + 解锁 phantom/phantom_wushi（巫师）/phantom_save（魅影扑救，图鉴解锁）；新增任务 `elite_champion`“精英联赛冠军”（完成 elite_league，奖励 1000 金币，游戏设计建议）；任务总数 10→11。赛事菜单新增 `PickElite` 按钮并调整五赛事布局（PickElite -320；State -364；PlayNext -402；Start -456/-402；Claim -456；面板 760）；UiFlow 赛事菜单检查含 PickElite。任务列表 11 项布局：起始 -104、行距 62、面板 860（截图目视无重叠）。核心新增 15 项 `V093EliteLeagueTests` → **424/424 PASS**；V0.7.30 构建 71,217,052 bytes，0 errors；`-championsdemo` 扩展第 8b4 步（真实点击 Events→检查 PickElite 解锁标签→Back）总 47/47 ok，截图 20 张；全量运行时回归通过（autodemo 首跑 14 ok+1 fail manual_fire_shot_cast 复跑 15/15（2:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry，29s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.30）。报告 `docs/GGO_EliteLeague_V0730.md`。
