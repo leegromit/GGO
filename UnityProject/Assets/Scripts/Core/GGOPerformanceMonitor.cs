@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace GGO
 {
@@ -13,6 +13,11 @@ namespace GGO
         int steadyCount, hitchFrames;
         int gcBase;
         bool hasGcBase;
+        // V0.7.19：稳态尖峰归因——统计 50ms<frame<=100ms 的偶发尖峰帧数，以及其中采样时 GC 计数发生变化的帧数（GC 是否在该帧区间内发生）。
+        int spikeFrames, spikeWithGc, lastGcCount;
+        bool hasLastGc;
+        public int spikeCount { get { return spikeFrames; } }
+        public int spikeWithGcCount { get { return spikeWithGc; } }
         public long peakMemoryBytes { get; private set; }
         public int gcDelta { get; private set; }
         public int sampleCount { get { return count; } }
@@ -33,11 +38,13 @@ namespace GGO
             if (frameMs <= 100f) { steadySum += frameMs; steadyCount++; if (frameMs > steadyMax) steadyMax = frameMs; } else hitchFrames++;
             if (!hasGcBase) { gcBase = gcCount; hasGcBase = true; }
             gcDelta = Math.Max(0, gcCount - gcBase);
+            if (frameMs > 50f && frameMs <= 100f) { spikeFrames++; if (hasLastGc && gcCount != lastGcCount) spikeWithGc++; }
+            lastGcCount = gcCount; hasLastGc = true;
             if (memoryBytes > peakMemoryBytes) peakMemoryBytes = memoryBytes;
         }
         public void Reset()
         {
-            count = 0; next = 0; sum = 0f; max = 0f; steadySum = 0f; steadyMax = 0f; steadyCount = 0; hitchFrames = 0; gcBase = 0; hasGcBase = false; gcDelta = 0; peakMemoryBytes = 0;
+            count = 0; next = 0; sum = 0f; max = 0f; steadySum = 0f; steadyMax = 0f; steadyCount = 0; hitchFrames = 0; gcBase = 0; hasGcBase = false; gcDelta = 0; spikeFrames = 0; spikeWithGc = 0; lastGcCount = 0; hasLastGc = false; peakMemoryBytes = 0;
             Array.Clear(samples, 0, samples.Length);
         }
     }

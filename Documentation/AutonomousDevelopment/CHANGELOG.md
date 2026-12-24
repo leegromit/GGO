@@ -274,3 +274,6 @@
 
 ## V0.7.18 RC 分发包端到端复验（2026-12-25）
 - 解压 RC zip 后直接运行 `GGOArena.exe -championsdemo -capture` → 26/26 ok（24s 正常退出，无异常；用户 slot1 未被写入）；SHA256 复核一致。报告 `docs/GGO_ReleaseCandidate_V0718_Package.md` 已更新。
+
+## V0.7.19（2026-12-25，阶段6 稳态尖峰 GC 归因诊断）
+- `GGOPerformanceMonitor` 新增 `spikeCount`（50ms<frame≤100ms 尖峰帧）与 `spikeWithGcCount`（其中 GC 计数变化帧）；性能日志追加 `spikes`/`spikeGc`；核心新增 1 项断言 → 380/380 PASS。V0.7.19 构建 71,198,108 bytes，0 errors。归因结果：perfdemo 3 场 spikes 3/3/3、spikeGc 3/3/3、steadyAvg 16.89/16.83/16.79、steadyMax 87.35、gcDelta 37/66/91；camerademo spikes 2、spikeGc 2、steadyAvg 16.99、steadyMax 87.99、gcDelta 17；longperfdemo 2×45s spikes 3、spikeGc 3、steadyAvg 16.70、steadyMax 86.07、gcDelta 184；longperfdemo90 2×90s spikes 3、spikeGc 3、steadyAvg 16.68、steadyMax 86.62、gcDelta 348；4 项 complete ok。结论：11/11 稳态尖峰与 GC 计数变化同帧（GC 暂停所致）；稳态平均帧时间 16.68–16.99ms 未变；本轮只做归因未进一步优化。全量运行时回归通过（uiflow 写35/35读13/13 副标题 V0.7.19、championsdemo 26/26、autodemo 15/15（2:0）、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0719_SpikeAttribution.md`。

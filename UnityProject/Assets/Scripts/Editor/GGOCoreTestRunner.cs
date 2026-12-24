@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -658,8 +658,11 @@ namespace GGO.EditorTools
             Check("V0.7.9 性能采样稳态指标：16/20/12ms 三帧 → steadyAvg=16、steadyMax=20、steadySamples=3、hitches=0", Mathf.Approximately(m.steadyAverageMs, 16f) && Mathf.Approximately(m.steadyMaxMs, 20f) && m.steadySamples == 3 && m.hitchCount == 0, $"steadyAvg={m.steadyAverageMs} steadyMax={m.steadyMaxMs} n={m.steadySamples} hitches={m.hitchCount}");
             m.Sample(3500f, 2, 300);
             Check("V0.7.9 性能采样稳态指标：加入 3500ms 启动/长帧后 avgMs 被拉高但 steadyAvg 仍为 16、hitches=1", m.averageMs > 100f && Mathf.Approximately(m.steadyAverageMs, 16f) && Mathf.Approximately(m.steadyMaxMs, 20f) && m.steadySamples == 3 && m.hitchCount == 1, $"avg={m.averageMs:0.0} steadyAvg={m.steadyAverageMs} hitches={m.hitchCount}");
+            // V0.7.19：稳态尖峰归因（50ms<frame<=100ms 的尖峰帧，及其中采样时 GC 计数发生变化的帧）
+            var sp = new GGOPerformanceMonitor(8); sp.Sample(16f, 5, 100); sp.Sample(60f, 6, 100); sp.Sample(70f, 6, 100); sp.Sample(80f, 7, 100); sp.Sample(120f, 8, 100);
+            Check("V0.7.19 性能采样尖峰归因：60/70/80ms 三帧计入尖峰（120ms 长帧不计），其中 GC 计数变化的 2 帧计入 spikeWithGc", sp.spikeCount == 3 && sp.spikeWithGcCount == 2 && sp.hitchCount == 1, $"spikes={sp.spikeCount} spikeGc={sp.spikeWithGcCount} hitches={sp.hitchCount}");
             m.Reset();
-            Check("V0.7.9 性能采样 Reset 同时清空稳态指标与长帧计数", m.steadySamples == 0 && m.steadyAverageMs == 0f && m.steadyMaxMs == 0f && m.hitchCount == 0, "");
+            Check("V0.7.9 性能采样 Reset 同时清空稳态指标与长帧计数", m.steadySamples == 0 && m.steadyAverageMs == 0f && m.steadyMaxMs == 0f && m.hitchCount == 0 && m.spikeCount == 0 && m.spikeWithGcCount == 0, $"spikes={m.spikeCount}");
             m.Reset();
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);

@@ -235,7 +235,7 @@ namespace GGO
             if (Time.unscaledTime > perfLogUntil)
             {
                 perfLogUntil = Time.unscaledTime + 5f;
-                Debug.Log($"GGO_PERF avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+                Debug.Log($"GGO_PERF avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} spikes={perfMonitor.spikeCount} spikeGc={perfMonitor.spikeWithGcCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
             }
             if (engine == null)
             {
@@ -2093,7 +2093,7 @@ namespace GGO
                     yield return new WaitForSecondsRealtime(0.1f);
                 }
                 yield return new WaitForSecondsRealtime(0.3f);
-                LogPerfStep($"match_{m + 1}", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+                LogPerfStep($"match_{m + 1}", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} spikes={perfMonitor.spikeCount} spikeGc={perfMonitor.spikeWithGcCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
                 if (m < 2) { RestartMatch(); yield return new WaitForSecondsRealtime(0.5f); }
             }
             LogPerfStep("perf_demo_complete", "ok");
@@ -2115,7 +2115,7 @@ namespace GGO
             var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
             previewFormationId = "chizu_diamond"; StartMatchFromSetup(); yield return new WaitForSecondsRealtime(0.5f);
             for (int i = 0; i < 12; i++) { if (view != null) view.SetCameraMode(i % 3); yield return new WaitForSecondsRealtime(0.5f); }
-            LogCameraStep("camera_switches", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            LogCameraStep("camera_switches", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} spikes={perfMonitor.spikeCount} spikeGc={perfMonitor.spikeWithGcCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
             LogCameraStep("camera_demo_complete", "ok");
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
@@ -2135,7 +2135,7 @@ namespace GGO
                 yield return new WaitForSecondsRealtime(0.1f);
             }
             yield return new WaitForSecondsRealtime(0.3f);
-            LogPerfStep("long_match_45", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            LogPerfStep("long_match_45", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} spikes={perfMonitor.spikeCount} spikeGc={perfMonitor.spikeWithGcCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
             LogPerfStep("long_perf_complete", "ok");
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
@@ -2155,7 +2155,7 @@ namespace GGO
                 yield return new WaitForSecondsRealtime(0.1f);
             }
             yield return new WaitForSecondsRealtime(0.3f);
-            LogPerfStep("long_match_90", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            LogPerfStep("long_match_90", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} steadyAvgMs={perfMonitor.steadyAverageMs:0.00} steadyMaxMs={perfMonitor.steadyMaxMs:0.00} steadySamples={perfMonitor.steadySamples} hitches={perfMonitor.hitchCount} spikes={perfMonitor.spikeCount} spikeGc={perfMonitor.spikeWithGcCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
             LogPerfStep("long_perf90_complete", "ok");
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }

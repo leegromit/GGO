@@ -18,8 +18,8 @@
 - 音频混音为程序化：`GGOAudioMix` 钳制 0..1，Menu/Match/Report 背景音乐按场景调整音高。
 
 ## 玩家设置与版本
-- `PlayerSettings`: companyName=`GGO Prototype`，productName=`GGO 超智能足球`，bundleVersion=`0.7.18`。
-- 主菜单副标题显示 `Application.version`（V0.7.18）。
+- `PlayerSettings`: companyName=`GGO Prototype`，productName=`GGO 超智能足球`，bundleVersion=`0.7.19`。
+- 主菜单副标题显示 `Application.version`（V0.7.19）。
 
 ## 存档位置
 - Unity `Application.persistentDataPath`（Windows）：`%USERPROFILE%\AppData\LocalLow\GGO Prototype\GGO 超智能足球\`
