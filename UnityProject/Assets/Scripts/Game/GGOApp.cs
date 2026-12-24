@@ -75,6 +75,7 @@ namespace GGO
         string uiLastArrayId; int uiLastArrayTenths = -999;
         float uiLastSlowTime = -999f;
         string uiLastSkillMainName, uiLastAceId;
+        string uiLastReuseSkillId; bool uiLastReuseReady, uiLastReuseHasLearned;
         RectTransform setupRoot, gameRoot, reportRoot; Image overlayRoot;
         RectTransform boxLibraryRoot; Image subRoot;
         Button btnSub, btnPracticeReset, btnPracticeEnd;
@@ -867,7 +868,7 @@ namespace GGO
         }
         void BuildGameUiInner()
         {
-            rowNames.Clear();
+            rowNames.Clear(); rowStatusRects.Clear();
             nameplateRoot = null; nameplateTexts.Clear();
             ClosePersonalOverlay();
             if (gameRoot != null) Destroy(gameRoot.gameObject);
@@ -1344,6 +1345,7 @@ namespace GGO
                 uiLastHomeDef = null; uiLastAwayDef = null; uiLastLeaderName = null; uiLastLeaderStyle = null;
                 uiLastSelTargetId = "__INIT__"; uiLastSelSkillId = null; uiLastSelWhy = null; uiLastSelSkillIndex = -1; uiLastSelControlled = false;
                 uiLastTacticId = null; uiLastTacticRemain = -1; uiLastArrayId = null; uiLastArrayTenths = -999; uiLastSlowTime = -999f; uiLastSkillMainName = null; uiLastAceId = null;
+                uiLastReuseSkillId = null; uiLastReuseReady = false; uiLastReuseHasLearned = false;
             }
             if (uiLastHomeDef != me.def) { uiLastHomeDef = me.def; if (uiHomeName != null) uiHomeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队"; if (uiLeftTitle != null) uiLeftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员"; }
             if (uiLastAwayDef != opp.def) { uiLastAwayDef = opp.def; if (uiAwayName != null) uiAwayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队"; }
@@ -1466,10 +1468,16 @@ namespace GGO
             if (btnReuseSkill != null)
             {
                 // V0.7.5：复刻按钮状态——已学会且未过期/未冷却/已持球/能量足 → 显示“复刻：技能名”；学会但暂不可用给出原因；未学会隐藏/禁用
-                string reuseLabel = "复刻 (K)"; bool reuseReady = false, hasLearned = false;
-                string reuseReason = "";
-                if (me != null) foreach (var rp in me.players) { if (!string.IsNullOrEmpty(rp.learnedSkillId) && rp.isOnField) { hasLearned = true; reuseReason = engine.Skills.CheckReuseEligibility(engine, rp) ?? ""; var lsk = db.Skill(rp.learnedSkillId); reuseLabel = $"复刻:{lsk?.skillName ?? rp.learnedSkillId}"; reuseReady = reuseReason == ""; break; } }
-                if (uiReuseLabel != null) uiReuseLabel.text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
+                // V0.7.25：仅当已学技能/就绪状态变化时才重建标签字符串
+                bool reuseReady = false, hasLearned = false; string learnedId = null;
+                if (me != null) foreach (var rp in me.players) { if (!string.IsNullOrEmpty(rp.learnedSkillId) && rp.isOnField) { hasLearned = true; learnedId = rp.learnedSkillId; reuseReady = (engine.Skills.CheckReuseEligibility(engine, rp) ?? "") == ""; break; } }
+                if (uiLastReuseHasLearned != hasLearned || uiLastReuseReady != reuseReady || uiLastReuseSkillId != learnedId)
+                {
+                    uiLastReuseHasLearned = hasLearned; uiLastReuseReady = reuseReady; uiLastReuseSkillId = learnedId;
+                    string reuseLabel = "复刻 (K)";
+                    if (hasLearned) { var lsk = db.Skill(learnedId); reuseLabel = $"复刻:{lsk?.skillName ?? learnedId}"; }
+                    if (uiReuseLabel != null) uiReuseLabel.text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
+                }
                 GGOUiKit.SetBtn(btnReuseSkill, reuseReady, reuseReady ? new Color(0.38f, 0.25f, 0.58f, 0.98f) : new Color(0.1f, 0.12f, 0.17f, 0.9f), reuseReady ? Color.white : GGOUiKit.Dim);
             }
             for (int i = 0; i < camButtons.Length; i++) GGOUiKit.Bg(camButtons[i]).color = view.CameraMode == i ? CBtnHot : CBtn;
@@ -1558,13 +1566,19 @@ namespace GGO
         string SkillShortName(GGOPlayerRuntime p, int index) { var sk = engine.Skills.SkillsForPlayer(p.Id); if (sk.Count == 0) return "无"; return sk[index % sk.Count].skillName; }
 
         readonly Dictionary<string, Text> rowNames = new Dictionary<string, Text>();
+        readonly Dictionary<string, RectTransform> rowStatusRects = new Dictionary<string, RectTransform>(); // V0.7.25：缓存 RowStatus RectTransform，避免每次刷新 Find/GetComponent
         void PlaceRowName(Image row, GGOPlayerRuntime p)
         {
             if (!rowNames.TryGetValue(row.name, out var t))
             {
                 t = GGOUiKit.Txt(row.transform, "RowName", "", 0, 1, 44, 5, 190, 20, 14, GGOUiKit.Text, TextAnchor.UpperLeft, FontStyle.Normal, false); rowNames[row.name] = t;
             }
-            t.text = $"{p.Name}"; var st = row.transform.Find("RowStatus"); if (st != null) { st.GetComponent<RectTransform>().anchoredPosition = new Vector2(44, -12); st.GetComponent<RectTransform>().sizeDelta = new Vector2(190, 16); }
+            if (t.text != p.Name) t.text = p.Name;
+            if (!rowStatusRects.TryGetValue(row.name, out var st))
+            {
+                var stT = row.transform.Find("RowStatus"); st = stT != null ? stT.GetComponent<RectTransform>() : null; rowStatusRects[row.name] = st;
+                if (st != null) { st.anchoredPosition = new Vector2(44, -12); st.sizeDelta = new Vector2(190, 16); }
+            }
         }
 
         static string ModeName(GGOBrainMode m)
