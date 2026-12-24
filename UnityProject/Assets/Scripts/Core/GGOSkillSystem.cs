@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GGO
@@ -11,13 +11,18 @@ namespace GGO
     public class GGOSkillSystem
     {
         readonly GGOConfigDatabase db;
+        // V0.7.26：按球员缓存可用绝招列表（db 不可变；调用方只读/遍历，不修改返回列表），避免 AI 与 UI 每帧重复 new List/AddRange 造成托管分配
+        readonly Dictionary<string, List<GGOSkillDef>> skillCache = new Dictionary<string, List<GGOSkillDef>>();
+        readonly Dictionary<string, List<GGOSkillDef>> skillCachePending = new Dictionary<string, List<GGOSkillDef>>();
         public GGOSkillSystem(GGOConfigDatabase db) { this.db = db; }
 
         public List<GGOSkillDef> SkillsForPlayer(string playerId, bool includePending = false)
         {
+            var cache = includePending ? skillCachePending : skillCache;
+            if (playerId != null && cache.TryGetValue(playerId, out var cached)) return cached;
             var list = new List<GGOSkillDef>();
             var card = db.Card(playerId);
-            if (card == null) return list;
+            if (card == null) { if (playerId != null) cache[playerId] = list; return list; }
             var ids = new List<string>();
             ids.AddRange(card.skillIds); ids.AddRange(card.comboSkillIds); ids.AddRange(card.humanMachineSkillIds);
             foreach (var id in ids)
@@ -27,6 +32,7 @@ namespace GGO
                 if (!includePending && s.implementationStatus != GGOSkillStatus.Implemented) continue;
                 list.Add(s);
             }
+            if (playerId != null) cache[playerId] = list;
             return list;
         }
 

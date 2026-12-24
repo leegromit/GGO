@@ -63,6 +63,7 @@ namespace GGO.EditorTools
                 V086ChampionsCupTests(db);
                 V089ChampionsRoadTests(db);
                 V090WorldCupTests(db);
+                V091SkillListCacheTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -701,6 +702,15 @@ namespace GGO.EditorTools
         /// <summary>V0.7.5 阶段4：三连招（剑道连击波/火狮爪阵/蜂群迭影）真实后续波与高弧线参数；复制术/复刻术真实观察学习与一次复刻；AI/UI 可用性。</summary>
         /// <summary>V0.7.8 阶段4 平衡 A/B 后的 AI 规则：复制术/复刻术仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才由 AI 主动释放；aiSkipsCopySkills 默认 false。</summary>
         /// <summary>V0.7.13 阶段5：第三项原创单机赛事“冠军联赛杯”（8 队淘汰赛，完成群星挑战杯并领取奖励后开放；奖励 1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁）。</summary>
+        /// <summary>V0.7.26 阶段6：绝招列表按球员缓存（同一实例重复查询返回同一 List，避免 AI/UI 每帧 new List/AddRange 分配；Implemented 与 includePending 分开缓存；未知球员空列表缓存）。</summary>
+        static void V091SkillListCacheTests(GGOConfigDatabase db)
+        {
+            var e = new GGOMatchEngine(db, BasicConfig("gao_xun"));
+            var a = e.Skills.SkillsForPlayer("chizu_myth"); var b = e.Skills.SkillsForPlayer("chizu_myth");
+            var p = e.Skills.SkillsForPlayer("chizu_myth", true); var p2 = e.Skills.SkillsForPlayer("chizu_myth", true);
+            var none = e.Skills.SkillsForPlayer("no_such_player"); var none2 = e.Skills.SkillsForPlayer("no_such_player");
+            Check("V0.7.26 绝招列表缓存：同一球员重复查询返回同一列表实例（Implemented 与 includePending 分开缓存），未知球员返回空列表并缓存", ReferenceEquals(a, b) && ReferenceEquals(p, p2) && !ReferenceEquals(a, p) && a.Count > 0 && none.Count == 0 && ReferenceEquals(none, none2), $"a={a.Count} p={p.Count} none={none.Count}");
+        }
         /// <summary>V0.7.21 阶段5：第四项原创单机赛事「世界冠军杯」（8 队 knockout8，完成冠军联赛杯并领取奖励后开放；奖励 2000 金币 + 魔法幻影/火石/闪星射球；任务 world_champion 800 金币）。</summary>
         static void V090WorldCupTests(GGOConfigDatabase db)
         {
