@@ -370,3 +370,6 @@
 
 ## V0.7.36（2026-12-25，阶段5 全任务达成终极收官任务）
 - 新增任务 `all_quests_master`“全任务达成”（完成全部 14 项前置任务，奖励 2000 金币，游戏设计建议；原创任务非官方原作任务）；任务总数 14→15；`RefreshQuests` 新增 case；完成全部 14 项后与最后一项任务同次结算（legend_road_done +500、all_quests_master +2000），只发一次。任务列表 15 项布局：面板 860→900、起始 -84、行距 48（截图目视无重叠）。核心新增 6 项 `V097AllQuestsMasterTests` → **456/456 PASS**；V0.7.36 构建 71,230,876 bytes，0 errors；`-championsdemo` 扩展至 69 步（新增 `quest_all_quests_master_via_ui`）总 69/69 ok，截图 29 张；全量运行时回归通过（autodemo 15/15（6:1）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry:out_of_range complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.36）。报告 `docs/GGO_AllQuestsMaster_V0736.md`。
+
+## V0.7.36 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0736.md`（V0.7.36 汇总）；生成 `artifacts/GGOArena_V0.7.36_Windows_x64_RC.zip`（27,092,338 bytes，SHA256 `A02FBAAD335B72CF3453ABA8A247CA0F820F0D14905D0842CEB48F95DB6958FC`，151 条目：126 构建文件 + README_RC.txt + Docs 23 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 110、firstFrameDeltaMs 2624）；解压后 `-championsdemo -capture` **69/69 ok**（50s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0736_Package.md`。
