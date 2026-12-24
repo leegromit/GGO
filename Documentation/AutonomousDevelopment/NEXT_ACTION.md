@@ -120,3 +120,6 @@
 
 ### 2026-12-25 V0.7.24 推送状态（仍待重试）
 - 本地提交：`6b5591d`…`c6ae6cf`、`ecf5b57`（V0.7.7–V0.7.23 报告与验收文档）、`bfd4d25`（V0.7.24 扩大 UI 文本脏检查 + 人机合一/对手分析节流 + 性能对比 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.25 推送状态（仍待重试）
+- 本地提交：`6b5591d`…`bfd4d25`、`f3d3214`（V0.7.7–V0.7.24 报告与验收文档）、`3842bfa`（V0.7.25 RowStatus 引用缓存 + 复刻标签脏检查 + 性能对比 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
