@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -43,6 +43,16 @@ namespace GGO
         public float LastTurnoverMs = -1e9f;
         public GGOPendingPass PendingPass;
         public GGOActiveShot ActiveShot;
+        // V0.7.5 阶段4：最近一次真实释放的绝招（供复制术/复刻术观察学习）与连击/连携射门后续波的调度状态
+        public GGOObservedSkillCast LastObservedCast;
+        public int ComboFollowUpsPending;
+        public string ComboFollowUpSkillId = "";
+        public string ComboFollowUpShooterId = "";
+        public int ComboFollowUpTeam = -1;
+        public float ComboNextWaveAt;
+        public int ComboWavesDone;
+        public int ComboWavesTotal;
+        public bool ComboWaveArmed; // 仅当上一波被门将脱手扑出/被封阻改变方向后才置 true，下一波触发后复位
         public string LastPasserId;
         public int LastPassTeam = -1;
         public int EventSeq, FeedSeq;
@@ -220,6 +230,7 @@ namespace GGO
 
         public void PlaceForKickoff(int kickoffTeam)
         {
+            CancelComboFollowUps(); // V0.7.5：中圈重新开球/半场重置后不保留上一波的连击后续
             Ball.pos = new V3(0f, Arena.BallRadius, 0f); Ball.vel = new V3(0, 0, 0); Ball.spin = 0f; Ball.lastTouchId = null; Ball.lastTouchTeam = -1; Ball.lastTouchKind = "loose"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
             CarrierId = null; CarrierTeam = -1; PendingPass = null; ActiveShot = null; LastPasserId = null; LastPassTeam = -1;
             for (int ti = 0; ti < 2; ti++)
@@ -345,6 +356,7 @@ namespace GGO
             UpdatePossessionState(dt);
             RunBrainsAndPhysics(dt);
             UpdateBallPhysics(dt, true);
+            ProcessComboFollowUps();
             ResolveBallInteractions(dt);
             CheckGoal();
             // 控球时间
@@ -535,6 +547,7 @@ namespace GGO
                     var sk = Db.Skill(o.skillId);
                     if (sk != null) Skills.Activate(this, p, sk);
                 }
+                else if (o.request == GGOBrainRequest.LearnedReuse) Skills.ReuseLearnedSkill(this, p);
                 if (p.intent != null && (p.intent.type == GGOCommandType.Pass || p.intent.type == GGOCommandType.Shoot) && o.request != GGOBrainRequest.None) p.intent = null;
             }
             foreach (var p in AllPlayers())
@@ -919,6 +932,8 @@ namespace GGO
         {
             if (CarrierId != p.Id || PauseReason != null || Stage != GGOStage.Playing) return;
             bool reverse = skill != null && skill.reversePass;
+            // V0.7.5：传球/出脚不再属于原射门 → 连击/连携后续波取消（球权已转移）
+            if (PendingPass == null && ComboFollowUpsPending > 0) CancelComboFollowUps();
             var options = EvaluatePassOptions(p, forced, reverse ? false : p.IsKeeper);
             if (options.Count == 0) { if (forced) PushFeed($"{p.Name} 找不到安全的传球点，继续控球", "warn"); return; }
             var best = preferred ?? options[0];
@@ -974,6 +989,9 @@ namespace GGO
             if (p.playerShootUseAim) power *= p.playerShotPower;
         float speedMult = skill != null ? skill.speedMultiplier : 1f;
         if (skill != null) speedMult *= GGOProficiency.ShotSpeedMultiplier(p.card, skill.skillId);
+        // V0.7.5：复制/复刻来的招式按模仿威力缩放（出脚时一次性消费，之后恢复；普通射门不受影响）
+        float borrowedShot = p.learnedShotScale > 0f && p.learnedShotScale < 0.999f ? p.learnedShotScale : 1f;
+        if (borrowedShot < 0.999f) { power *= borrowedShot; speedMult *= 0.6f + 0.4f * borrowedShot; p.learnedShotScale = 1f; }
             var arrShot = Teams[p.team].activeArray; var arrOpp = Teams[1 - p.team].activeArray;
             float speed = (1.95f + 0.74f * shooting + 0.4f * p.card.strength / 100f) * power * speedMult * (1.06f - M.Clamp(d / (3.2f * Arena.ShotDistanceScale), 0f, 0.24f)) * (1f + (arrShot != null ? arrShot.shotPowerBonus : 0f)) * Arena.ShotSpeedScale;
             float nearestOpp = NearestOppDist(p, opp.players);
@@ -993,6 +1011,9 @@ namespace GGO
             V2 aim = new V2(gx, aimZ);
             V2 dir = (aim - p.pos).Normalized;
             float lift = (0.06f + 0.11f * shooting + 0.05f * accuracy + 0.04f * M.Clamp01(d / (2.5f * Arena.ShotDistanceScale)) + (skill != null ? skill.lift : 0f)) * Arena.ShotLiftScale;
+            // V0.7.5：高空/连携射门（剑道连击波/火狮爪阵/蜂群）真实自定义起脚垂直速度与水平速度缩放，改变抛物线顶高与滞空
+            if (skill != null && skill.launchHorizontalScale > 0f && skill.launchHorizontalScale < 0.999f) speed *= skill.launchHorizontalScale;
+            if (skill != null && skill.launchVY > 0f) lift = skill.launchVY;
             float spin = 0f;
             if (skill != null && Mathf.Abs(skill.curveAccel) > 0.001f)
             {
@@ -1008,8 +1029,11 @@ namespace GGO
             bool onTarget = float.IsFinite(tHit) && Mathf.Abs(lz) < Arena.GoalHalfWidth && ly < Arena.GoalHeight;
             p.stats.shots++; if (onTarget) p.stats.shotsOnTarget++;
             Teams[p.team].shots++; if (onTarget) Teams[p.team].shotsOnTarget++;
-            ActiveShot = new GGOActiveShot { shooterId = p.Id, team = p.team, skillId = skill != null ? skill.skillId : null, onTarget = onTarget, special = skill != null, combo = skill != null && skill.skillType == GGOSkillType.Combo, humanMachine = skill != null && skill.skillType == GGOSkillType.HumanMachine, keeperPenalty = skill != null ? skill.keeperReactionPenalty : 0f, power = power, knockback = skill != null ? skill.knockback * Arena.SkillKnockbackScale : 0f, startedAt = TotalClockMs, dropGravity = skill != null ? Mathf.Max(0f, skill.dropGravity) : 0f, bounceDamp = skill != null ? Mathf.Max(0f, skill.bounceDamp) : 0f, bounceSideKick = skill != null ? skill.bounceSideKick : 0f, bounceVYScale = skill != null && skill.bounceVYScale > 0f ? skill.bounceVYScale : 1f, bounceDone = false };
+            ActiveShot = new GGOActiveShot { shooterId = p.Id, team = p.team, skillId = skill != null ? skill.skillId : null, onTarget = onTarget, special = skill != null, combo = skill != null && skill.skillType == GGOSkillType.Combo, humanMachine = skill != null && skill.skillType == GGOSkillType.HumanMachine, keeperPenalty = skill != null ? skill.keeperReactionPenalty : 0f, power = power, knockback = skill != null ? skill.knockback * Arena.SkillKnockbackScale : 0f, startedAt = TotalClockMs, dropGravity = skill != null && skill.launchVY > 0f && skill.launchExtraGravity > 0f ? skill.launchExtraGravity : (skill != null ? Mathf.Max(0f, skill.dropGravity) : 0f), bounceDamp = skill != null ? Mathf.Max(0f, skill.bounceDamp) : 0f, bounceSideKick = skill != null ? skill.bounceSideKick : 0f, bounceVYScale = skill != null && skill.bounceVYScale > 0f ? skill.bounceVYScale : 1f, bounceDone = false };
             PendingPass = null; LastPasserId = null;
+            // V0.7.5：连击/连携射门后续波排队（只有门将脱手扑出或球被封阻改变方向时才会触发；抱球/进球即取消）
+            if (skill != null && skill.multiHitFollowUps > 0) { ComboFollowUpsPending = skill.multiHitFollowUps; ComboWavesDone = 0; ComboWavesTotal = skill.multiHitFollowUps; ComboFollowUpSkillId = skill.skillId; ComboFollowUpShooterId = p.Id; ComboFollowUpTeam = p.team; ComboWaveArmed = false; ComboNextWaveAt = ClockMs + Mathf.Max(0.10f, skill.multiHitIntervalSeconds) * 1000f; }
+            else { CancelComboFollowUps(); }
             p.actionLock = Mathf.Max(p.actionLock, 0.23f);
             if (participants != null) foreach (var q in participants) q.actionLock = Mathf.Max(q.actionLock, 0.2f);
             if (sniperAssist > 0f) { Emit("sniperAssist", p.team, p.Id, $"{p.Name} 借助狙击轨迹路线起脚（射门精度 +{p.sniperAccuracyBonus:0}）", null, false, false, p.pos.x, p.pos.z); }
@@ -1305,6 +1329,7 @@ namespace GGO
             Ball.vel = new V3(0, 0, 0); Ball.spin = 0f;
             SetCarrier(p, "dribble"); p.shield = 0.36f; p.energy = Mathf.Min(100f, p.energy + 6f);
             p.stats.interceptions++; Teams[p.team].interceptions++;
+            CancelComboFollowUps(); // V0.7.5：球被控制（拦截/接住）后不追加连击后续波
             if (PendingPass != null && PendingPass.team != p.team)
             {
                 string from = PendingPass.fromId; FailPass(p.Id);
@@ -1319,6 +1344,7 @@ namespace GGO
         {
             Ball.vel = new V3(0, 0, 0); Ball.spin = 0f;
             SetCarrier(p, "dribble"); p.shield = 0.3f; p.energy = Mathf.Min(100f, p.energy + 2f);
+            CancelComboFollowUps(); // V0.7.5：有人控制住球后不追加连击后续波
             if (PendingPass != null && PendingPass.team != p.team) FailPass(p.Id);
             ActiveShot = null;
         }
@@ -1330,6 +1356,42 @@ namespace GGO
             Emit("passLost", pp.team, pp.fromId, "传球被断");
             var from = FindPlayer(pp.fromId);
             if (pp.team == 0) PushFeed($"传球被断：{from?.Name} 的传球被对手破坏", "warn");
+        }
+
+        /// <summary>V0.7.5 阶段4：连击/连携后续波取消（门将抱住、进球、开球、有效封阻/拦截改变球权时）。</summary>
+        public void CancelComboFollowUps()
+        {
+            ComboFollowUpsPending = 0; ComboWavesDone = 0; ComboWavesTotal = 0; ComboNextWaveAt = 0f; ComboWaveArmed = false;
+            ComboFollowUpSkillId = ""; ComboFollowUpShooterId = ""; ComboFollowUpTeam = -1;
+        }
+
+        /// <summary>V0.7.5 阶段4：剑道连击波（二刀流）/火狮爪阵/蜂群连携的真实后续波。
+        /// 仅当前一波被门将扑出但脱手（SaveByKeeper 的脱手分支）或射门被封阻改变方向时保留后续波；门将抱住、封阻失败/进球、开球都会取消。
+        /// 每一波由原射手在门前危险区重新起脚（沿用同一技能定义，威力略衰减），写入 comboWave 事件并重新进入正常的门将/封阻/进球判定。</summary>
+        public void ProcessComboFollowUps()
+        {
+            if (ComboFollowUpsPending <= 0 || Stage != GGOStage.Playing || PauseReason != null) return;
+            if (!ComboWaveArmed || ClockMs < ComboNextWaveAt) return;
+            if (CarrierId != null || RestartTimerMs > 0f) { CancelComboFollowUps(); return; }
+            var sk = Db.Skill(ComboFollowUpSkillId); var shooter = FindPlayer(ComboFollowUpShooterId);
+            if (sk == null || shooter == null || !shooter.isOnField) { CancelComboFollowUps(); return; }
+            ComboWaveArmed = false;
+            int dir = AttackDir(ComboFollowUpTeam); float gx = dir * Arena.GoalLineX;
+            float z = M.Clamp(Ball.pos.z + (Rng.Next() - 0.5f) * 0.30f, -Arena.GoalHalfWidth + 0.10f, Arena.GoalHalfWidth - 0.10f);
+            float sx = gx - dir * (0.72f + 0.30f * Rng.Next());
+            float decay = ComboWavesDone >= 1 ? 0.93f : 1f;
+            float speed = (1.95f + 0.74f * shooter.card.shooting / 100f + 0.4f * shooter.card.strength / 100f) * sk.powerMultiplier * sk.speedMultiplier * Arena.ShotSpeedScale * 0.90f * decay;
+            float lift = sk.launchVY > 0f ? sk.launchVY * 0.86f : Mathf.Max(0.08f, sk.lift * Arena.ShotLiftScale);
+            Ball.pos = new V3(sx, Arena.BallRadius, z); Ball.vel = new V3(dir * speed, lift, (Rng.Next() - 0.5f) * 0.45f);
+            Ball.spin = sk.curveAccel > 0f ? sk.curveAccel * 0.4f * dir * Arena.CurveScale : 0f; Ball.keeperNoise = 0f; Ball.sinceTouch = 0f;
+            Ball.lastTouchId = shooter.Id; Ball.lastTouchTeam = ComboFollowUpTeam; Ball.lastTouchKind = "skill";
+            PendingPass = null; CarrierId = null; CarrierTeam = -1;
+            ActiveShot = new GGOActiveShot { shooterId = shooter.Id, team = ComboFollowUpTeam, skillId = sk.skillId, onTarget = true, special = true, combo = sk.skillType == GGOSkillType.Combo, humanMachine = false, keeperPenalty = sk.keeperReactionPenalty, power = sk.powerMultiplier, knockback = sk.knockback * Arena.SkillKnockbackScale, startedAt = TotalClockMs, dropGravity = sk.launchVY > 0f && sk.launchExtraGravity > 0f ? sk.launchExtraGravity : Mathf.Max(0f, sk.dropGravity), bounceDamp = Mathf.Max(0f, sk.bounceDamp), bounceSideKick = sk.bounceSideKick, bounceVYScale = sk.bounceVYScale > 0f ? sk.bounceVYScale : 1f, bounceDone = false, followUpsLeft = 0 };
+            ComboFollowUpsPending--; ComboWavesDone++; ComboNextWaveAt = ClockMs + Mathf.Max(0.10f, sk.multiHitIntervalSeconds) * 1000f;
+            Teams[ComboFollowUpTeam].shots++; shooter.stats.shots++; Teams[ComboFollowUpTeam].shotsOnTarget++; shooter.stats.shotsOnTarget++;
+            LastSkillAt = ClockMs; LastSkillName = sk.skillName; LastSkillTeam = ComboFollowUpTeam; LastSkillX = shooter.pos.x; LastSkillZ = shooter.pos.z;
+            Emit("comboWave", ComboFollowUpTeam, shooter.Id, $"{shooter.Name}「{sk.skillName}」第 {ComboWavesDone + 1} 波连击/连携继续攻门！", sk.skillId, true, true, sx, z);
+            PushFeed($"{shooter.Name} 的「{sk.skillName}」第 {ComboWavesDone + 1} 波继续攻门！", ComboFollowUpTeam == 0 ? "good" : "warn");
         }
 
         /// <summary>熔岩封阻：在有效半径内对进入区域的对方射门进行封堵判定；成功后允许触发反击。</summary>
@@ -1350,6 +1412,8 @@ namespace GGO
                     Ball.spin = 0f; Ball.lastTouchId = p.Id; Ball.lastTouchTeam = p.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f;
                     ActiveShot = null; PendingPass = null; CarrierId = null; CarrierTeam = -1;
                     Teams[p.team].counterBoostUntil = TotalClockMs + 4000f;
+                    // V0.7.5：被封阻改变方向且未形成控球 → 带后续波的连击/连携射门可继续下一波；封阻失败或对手控制球会另行取消
+                    if (ComboFollowUpsPending > 0) { ComboWaveArmed = true; ComboNextWaveAt = ClockMs + Mathf.Max(0.10f, Db.Skill(ComboFollowUpSkillId) != null ? Db.Skill(ComboFollowUpSkillId).multiHitIntervalSeconds : 0.16f) * 1000f; }
                     HumanMachine.AddSync(p.Id, 5f); BattleArrays.AddEnergy(this, p.team, 5f);
                     Emit("block", p.team, p.Id, $"熔岩封阻成功！{p.Name} 封堵了对方射门，反击机会！", p.activeBlock.skillId, true, false, p.pos.x, p.pos.z);
                     PushFeed($"熔岩封阻成功！{p.Name} 封堵射门，{Teams[p.team].def.displayName} 获得反击机会。", "good");
@@ -1416,6 +1480,7 @@ namespace GGO
             if (r > 0.55f)
             {
                 Ball.vel = new V3(0, 0, 0); Ball.spin = 0f; SetCarrier(keeper, "dribble"); keeper.shield = 0.45f; LastTurnoverMs = HalfClockMs;
+                CancelComboFollowUps(); // V0.7.5：门将稳稳抱住 → 连击/连携后续波取消
             }
             else
             {
@@ -1424,6 +1489,8 @@ namespace GGO
                 Ball.spin = 0f; Ball.lastTouchId = keeper.Id; Ball.lastTouchTeam = keeper.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
                 keeper.stats.touches++; keeper.actionLock = Mathf.Max(keeper.actionLock, 0.22f);
                 CarrierId = null; CarrierTeam = -1;
+                // V0.7.5：门将脱手 → 若母球是带后续波的连击/连携射门，允许下一波继续攻门（由 ProcessComboFollowUps 在间隔后执行）
+                if (ComboFollowUpsPending > 0) { ComboWaveArmed = true; ComboNextWaveAt = ClockMs + Mathf.Max(0.10f, Db.Skill(ComboFollowUpSkillId) != null ? Db.Skill(ComboFollowUpSkillId).multiHitIntervalSeconds : 0.16f) * 1000f; }
             }
             keeper.activeKeeper = null; keeper.keeperUntil = 0f; keeper.activeSaveReachBonus = 0f; keeper.activeSaveSuccessBonus = 0f;
         }
@@ -1443,6 +1510,7 @@ namespace GGO
                 Ball.vel = new V3(-dir * (1.5f + 0.5f * Rng.Next()) * Arena.BallSpeedScale, (0.35f + 0.2f * Rng.Next()) * Arena.ShotLiftScale, (keeper.pos.z >= 0f ? -1f : 1f) * (0.5f + 0.6f * Rng.Next()) * Arena.BallSpeedScale);
                 Ball.spin = 0f; Ball.lastTouchId = keeper.Id; Ball.lastTouchTeam = keeper.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
                 ActiveShot = null; CarrierId = null; CarrierTeam = -1;
+                CancelComboFollowUps(); // V0.7.5：神盾完美挡出危险区域，连击后续波终止
                 if (skill.confidenceScaling) HumanMachine.AddConfidence(8f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 4000f;
                 Emit("save", keeper.team, keeper.Id, $"完美{skill.skillName}！{keeper.Name}展开身体将球挡出危险区域，发动反击", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
                 PushFeed($"完美{skill.skillName}！{keeper.Name}将球挡出危险区域，{Teams[keeper.team].def?.displayName} 获得反击机会。", "good");
@@ -1453,6 +1521,8 @@ namespace GGO
                 Ball.vel = new V3(-dir * (0.45f + 0.35f * Rng.Next()) * Arena.BallSpeedScale, (0.22f + 0.2f * Rng.Next()) * Arena.ShotLiftScale, (keeper.pos.z >= 0f ? -1f : 1f) * (0.55f + 0.65f * Rng.Next()) * Arena.BallSpeedScale);
                 Ball.spin = 0f; Ball.lastTouchId = keeper.Id; Ball.lastTouchTeam = keeper.team; Ball.lastTouchKind = "deflect"; Ball.sinceTouch = 0f; Ball.keeperNoise = 0f;
                 ActiveShot = null; CarrierId = null; CarrierTeam = -1;
+                // V0.7.5：普通神盾把球改变方向落在门前/侧方（脱手）→ 带后续波的连击/连携射门可继续下一波，重新进入正常判定
+                if (ComboFollowUpsPending > 0) { ComboWaveArmed = true; ComboNextWaveAt = ClockMs + Mathf.Max(0.10f, Db.Skill(ComboFollowUpSkillId) != null ? Db.Skill(ComboFollowUpSkillId).multiHitIntervalSeconds : 0.16f) * 1000f; }
                 if (skill.confidenceScaling) HumanMachine.AddConfidence(3f); Teams[keeper.team].counterBoostUntil = TotalClockMs + 2500f;
                 Emit("save", keeper.team, keeper.Id, $"普通{skill.skillName}：{keeper.Name}改变来球方向，球落在门前/侧方", skill.skillId, true, false, keeper.pos.x, keeper.pos.z);
                 PushFeed($"普通{skill.skillName}：{keeper.Name}改变了来球方向，球落在门前/侧方。", "info");
@@ -1492,6 +1562,7 @@ namespace GGO
             PushFeed(LastGoalText, scoringTeam == 0 ? "good" : "warn");
             if (shooter != null) { HumanMachine.AddSync(shooter.Id, 8f); BattleArrays.AddEnergy(this, scoringTeam, 10f); }
             RestartTimerMs = Config.goalRestartMs; PauseReason = "goal"; KickoffTeam = 1 - scoringTeam;
+            CancelComboFollowUps(); // V0.7.5：进球后连击/连携后续波取消（不得在进球后额外追加攻门）
             PendingPass = null; ActiveShot = null; CarrierId = null; CarrierTeam = -1;
             foreach (var p in AllPlayers()) p.HasBall = false;
         }

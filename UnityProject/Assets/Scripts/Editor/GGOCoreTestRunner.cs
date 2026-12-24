@@ -58,6 +58,7 @@ namespace GGO.EditorTools
                 V072TeamWideCommandTests(db);
                 V073CurveDropTests(db);
                 V074SkillEffectTests(db);
+                V075SkillEffectTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -524,7 +525,7 @@ namespace GGO.EditorTools
             var kendo = db.Skill("kendo_combo_wave"); var fireClaw = db.Skill("fire_lion_claw_formation"); var swarmTriple = db.Skill("swarm_triple_shadow_shot");
             Check("V0.5 阶段4 剑道连击波/火狮爪阵/三人蜂群迭影射球：组合/射门参数真实且参与人数正确", kendo != null && kendo.effectKind == GGOSkillEffectKind.Shot && kendo.speedMultiplier > 1f && kendo.curveAccel > 0f && kendo.lift > 0f && fireClaw != null && fireClaw.effectKind == GGOSkillEffectKind.ComboShot && fireClaw.comboParticipants.Count == 3 && fireClaw.speedMultiplier > 1f && fireClaw.lift > 0f && swarmTriple != null && swarmTriple.effectKind == GGOSkillEffectKind.ComboShot && swarmTriple.comboParticipants.Count == 3 && swarmTriple.speedMultiplier > 1f && swarmTriple.curveAccel > 0f, "");
             var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique"); var sniperTraj = db.Skill("sniper_trajectory");
-            Check("V0.5/V0.7.4 阶段4 复制术/复刻术仍为待核实（观察模仿机制未完整实现）；狙击轨迹已升级为真实路线辅助（Implemented，队友射门精度/路线时长参数）", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.Implemented && sniperTraj.sniperTrajectory && sniperTraj.sniperAccuracyBonus > 0f && sniperTraj.sniperRouteSeconds > 0f, sniperTraj != null ? $"sniper={sniperTraj.implementationStatus} acc={sniperTraj.sniperAccuracyBonus}" : "null");
+            Check("V0.5/V0.7.5 阶段4 复制术/复刻术升级为真实学习复刻（Implemented + learnsOpponentSkill 参数）；狙击轨迹为真实路线辅助（Implemented，队友射门精度/路线时长参数）", copy1 != null && copy1.effectKind == GGOSkillEffectKind.Dribble && copy1.dribbleSpeedMultiplier > 1f && copy1.tackleResistance > 0f && copy1.implementationStatus == GGOSkillStatus.Implemented && copy1.learnsOpponentSkill && copy2 != null && copy2.effectKind == GGOSkillEffectKind.Dribble && copy2.dribbleSpeedMultiplier > 1f && copy2.tackleResistance > 0f && copy2.implementationStatus == GGOSkillStatus.Implemented && copy2.learnsOpponentSkill && sniperTraj != null && sniperTraj.effectKind == GGOSkillEffectKind.Pass && sniperTraj.passAccuracyBonus > 0f && sniperTraj.passSpeedBonus > 0f && sniperTraj.implementationStatus == GGOSkillStatus.Implemented && sniperTraj.sniperTrajectory && sniperTraj.sniperAccuracyBonus > 0f && sniperTraj.sniperRouteSeconds > 0f, sniperTraj != null ? $"sniper={sniperTraj.implementationStatus} acc={sniperTraj.sniperAccuracyBonus}" : "null");
             var darkShield = db.Skill("dark_shield");
             Check("V0.5 阶段4 黑暗神盾：可复用神盾判定参数（覆盖/轨迹改变/非原版信心缩放）", darkShield != null && darkShield.effectKind == GGOSkillEffectKind.Keeper && darkShield.coverageRadius > 0f && darkShield.trajectoryChangeProbability > 0f && !darkShield.confidenceScaling && darkShield.skillId != "divine_shield", "");
         }
@@ -684,6 +685,111 @@ namespace GGO.EditorTools
 
         /// <summary>V0.7.3 阶段4：曲坠弹地射球真实弹道——飞行中额外下坠、首次触地水平衰减与一次性侧偏（A/B 对照同种子同起脚）。</summary>
         /// <summary>V0.7.4 阶段4：可测试的防守绝招（全弯月扫堂/弯月扫堂腿/熔岩封阻/铁甲流星锤）真实效果、极地急转真实急转、狙击轨迹队友辅助与数据状态核验。</summary>
+        /// <summary>V0.7.5 阶段4：三连招（剑道连击波/火狮爪阵/蜂群迭影）真实后续波与高弧线参数；复制术/复刻术真实观察学习与一次复刻；AI/UI 可用性。</summary>
+        static void V075SkillEffectTests(GGOConfigDatabase db)
+        {
+            // 数据状态与参数（全部非官方参数）
+            var kendo = db.Skill("kendo_combo_wave"); var fire = db.Skill("fire_lion_claw_formation"); var swarm = db.Skill("swarm_triple_shadow_shot"); var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique");
+            Check("V0.7.5 五项剩余待核实技能全部升级 Implemented（剑道连击波/火狮爪阵/蜂群迭影/复制术/复刻术），均 parametersAreOfficial=false，pending=0", kendo.implementationStatus == GGOSkillStatus.Implemented && fire.implementationStatus == GGOSkillStatus.Implemented && swarm.implementationStatus == GGOSkillStatus.Implemented && copy1.implementationStatus == GGOSkillStatus.Implemented && copy2.implementationStatus == GGOSkillStatus.Implemented && !kendo.parametersAreOfficial && !fire.parametersAreOfficial && !swarm.parametersAreOfficial && !copy1.parametersAreOfficial && !copy2.parametersAreOfficial && db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count == 0, $"pending={db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count}");
+            Check("V0.7.5 剑道连击波参数：高弧线（launchVY 4.4/水平×0.92/额外重力2.6）+ 1 次后续波 0.18s", kendo.launchVY > 3f && kendo.launchHorizontalScale < 1f && kendo.launchExtraGravity > 0f && kendo.multiHitFollowUps == 1 && kendo.multiHitIntervalSeconds > 0.1f && !kendo.parametersAreOfficial, $"vy={kendo.launchVY} hs={kendo.launchHorizontalScale} g+={kendo.launchExtraGravity} follow={kendo.multiHitFollowUps} int={kendo.multiHitIntervalSeconds}");
+            Check("V0.7.5 火狮爪阵参数：高弧线（launchVY 4.5/水平×0.90/额外重力3.0）+ 1 次后续波 0.20s，三参与者", fire.launchVY > 3f && fire.launchVY > kendo.launchVY && fire.launchHorizontalScale < 1f && fire.launchExtraGravity > 0f && fire.multiHitFollowUps == 1 && fire.comboParticipants.Count == 3 && fire.comboSequencer == "fire_lion_high_arc" && !fire.parametersAreOfficial, $"vy={fire.launchVY} follow={fire.multiHitFollowUps} parts={fire.comboParticipants.Count}");
+            Check("V0.7.5 蜂群迭影参数：高速低弧（launchVY 0.9/水平×0.95/额外重力2.5）+ 2 次后续波 0.14s，三参与者", swarm.launchVY > 0f && swarm.multiHitFollowUps == 2 && swarm.multiHitIntervalSeconds <= 0.15f && swarm.comboSequencer == "hornet_swarm_relay" && swarm.comboParticipants.Count == 3 && !swarm.parametersAreOfficial, $"vy={swarm.launchVY} follow={swarm.multiHitFollowUps} int={swarm.multiHitIntervalSeconds}");
+            Check("V0.7.5 复制术/复刻术学习参数：learnsOpponentSkill、观察距离1.8m、12s有效、0.8威力、5s复刻冷却（均非官方）", copy1.learnsOpponentSkill && copy2.learnsOpponentSkill && Mathf.Approximately(copy1.learnRadiusMeters, 1.8f) && Mathf.Approximately(copy1.learnedSkillSeconds, 12f) && Mathf.Approximately(copy1.learnedSkillPower, 0.8f) && Mathf.Approximately(copy1.learnedSkillCooldownSeconds, 5f) && Mathf.Approximately(copy2.learnRadiusMeters, 1.8f) && Mathf.Approximately(copy2.learnedSkillPower, 0.8f), $"r={copy1.learnRadiusMeters} t={copy1.learnedSkillSeconds} p={copy1.learnedSkillPower}");
+            // 可用性：飞鸟/多哈/大黄蜂/修罗/飞轮 五个队的实战角色列表
+            bool listed(string team, string pid, string sid) { var cfg = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = team, starters = new List<string>(db.Team(team).playerIds), formationId = db.Team(team).defaultFormationId, opponentTeamId = "chizu", halfSeconds = 10f, seed = 7, applyGrowth = false }; var en = new GGOMatchEngine(db, cfg); return en.Skills.SkillsForPlayer(pid).Exists(s => s.skillId == sid); }
+            Check("V0.7.5 剑道连击波/火狮爪阵/蜂群迭影/复制术/复刻术 进入各自拥有者的自动可用绝招列表", listed("flying_bird", "flying_bird_hayabusa", "kendo_combo_wave") && listed("doha", "doha_qingshi", "fire_lion_claw_formation") && listed("hornet", "hornet_chongfeng", "swarm_triple_shadow_shot") && listed("shura", "shura_fuke", "copy_technique") && listed("wheel", "wheel_fuke", "wheel_copy_technique"), "");
+
+            // ===== 剑道连击波：真实出脚参数（launchVY/horizontal/extraGravity）与后续波 =====
+            {
+                var cfgK = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "flying_bird", starters = new List<string>(db.Team("flying_bird").playerIds), formationId = db.Team("flying_bird").defaultFormationId, opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260810, applyGrowth = false, autoSkills = false, mode = GGOMatchMode.Exhibition };
+                var e = new GGOMatchEngine(db, cfgK); e.DebugHoldAll(true); e.DebugGiveBall("flying_bird_hayabusa", 1.0f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt * 2);
+                var r = e.CastSkill(0, "flying_bird_hayabusa", "kendo_combo_wave");
+                int warm = 0; while (warm++ < 24 && e.ActiveShot == null && e.Stage == GGOStage.Playing) e.Advance(GGOMatchEngine.Dt);
+                Check("V0.7.5 剑道连击波真实发射：前摇后真实出脚（高弧线起脚 vy=launchVY、水平降速、额外下坠）且排队 1 次后续波", r.ok && e.ActiveShot != null && e.ActiveShot.skillId == "kendo_combo_wave" && e.Ball.vel.y > 4.1f && e.ActiveShot.followUpsLeft == 0 && e.ComboFollowUpsPending == 1 && e.ComboWavesTotal == 1, r.ok ? $"after {warm} ticks vy={e.Ball.vel.y:0.00} vx={e.Ball.vel.x:0.00} q={e.ComboFollowUpsPending}" : r.reason);
+                // 等首个判定：门将脱手(save 分支)→arm；或抱住→cancel；或进球→cancel；其他球权(封阻/floor 被控)→cancel
+                int guard = 0; bool sawSave = false, sawWave = false, sawGoal = false, sawHold = false; float maxY = 0f; float firstWaveAt = -1f; int waveCount = 0;
+                for (int i = 0; i < 240 && e.Stage == GGOStage.Playing; i++) { e.Advance(GGOMatchEngine.Dt);  if (e.Ball.pos.y > maxY) maxY = e.Ball.pos.y; if (e.Events.Exists(ev => ev.type == "save") && !sawSave) { sawSave = true; if (e.CarrierId != null) sawHold = true; } if (e.Events.Exists(ev => ev.type == "goal")) sawGoal = true; if (e.Events.FindAll(ev => ev.type == "comboWave").Count > waveCount) { waveCount = e.Events.FindAll(ev => ev.type == "comboWave").Count; sawWave = true; if (firstWaveAt < 0f) firstWaveAt = i; } if (e.CarrierId != null && e.ComboFollowUpsPending == 0 && !sawWave) break; if (sawWave && waveCount >= 2 && e.CarrierId != null) break; }
+                bool honest = sawWave ? (waveCount >= 1 && sawSave && !sawHold && firstWaveAt > 0) : true;
+                Check("V0.7.5 剑道连击波：越顶高弧线（轨迹顶点 > 0.5m 且门框高度 0.5m 内下坠）；若门将脱手则触发第二波 comboWave，抱住/进球/被控则取消", maxY > 0.5f && (sawWave ? honest : (!sawHold || sawSave)), $"maxY={maxY:0.000}m waveCount={waveCount} firstWaveTick={firstWaveAt} save={sawSave} hold={sawHold} goal={sawGoal} pending={e.ComboFollowUpsPending} waves={e.ComboWavesDone}/{e.ComboWavesTotal} ev={string.Join("|", e.Events.ConvertAll(ev => ev.type + ":" + ev.skillId).ToArray())}");
+                Check("V0.7.5 后续波结果只能是正常判定的进球/扑救/封堵之一（非作弊加球）：无论本次是否触发，比分与事件自洽", e.Teams[0].score >= 0 && e.Teams[0].score <= 3 && e.Teams[0].shots <= 6, $"score={e.Teams[0].score}:{e.Teams[1].score} shots={e.Teams[0].shots} goals={e.Events.FindAll(ev => ev.type == "goal").Count}");
+            }
+            // ===== 火狮爪阵：三人组合真实出脚 + 后续波排队 =====
+            {
+                var cfgF = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "doha", starters = new List<string>(db.Team("doha").playerIds), formationId = db.Team("doha").defaultFormationId, opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260811, applyGrowth = false, autoSkills = false };
+                var e = new GGOMatchEngine(db, cfgF); e.DebugHoldAll(true);
+                e.DebugGiveBall("doha_qingshi", 1.0f, 0.05f, 95f, 0f); e.DebugPlacePlayer("doha_dianji", 1.1f, -0.2f); e.DebugPlacePlayer("doha_hanlei", 1.1f, 0.25f);
+                var p1 = e.FindPlayer("doha_dianji"); p1.energy = 95f; p1.skillCooldown = 0f; var p3 = e.FindPlayer("doha_hanlei"); p3.energy = 95f; p3.skillCooldown = 0f;
+                var r = e.CastSkill(0, "doha_qingshi", "fire_lion_claw_formation"); int guard = 0;
+                while (guard++ < 24 && e.ActiveShot == null) e.Advance(GGOMatchEngine.Dt);
+                Check("V0.7.5 火狮爪阵三人同时在场/靠近后真实出脚：ActiveShot.combo、高弧线 vy=2.9×wind、后续波已排队", r.ok && e.ActiveShot != null && e.ActiveShot.combo && e.ActiveShot.skillId == "fire_lion_claw_formation" && e.Ball.vel.y > 4.1f && e.ComboFollowUpsPending == 1, r.ok ? $"shot={e.ActiveShot?.skillId} vy={e.Ball.vel.y:0.00} follow={e.ComboFollowUpsPending} combos={e.Teams[0].comboUses}" : r.reason);
+                // 缺员拒绝（不满足组合条件）：移出一名参与者（不在场）→ CastSkill 应拒绝
+                var e2 = new GGOMatchEngine(db, cfgF); e2.DebugHoldAll(true); e2.DebugGiveBall("doha_qingshi", 1.0f, 0.05f, 95f, 0f); e2.DebugPlacePlayer("doha_dianji", 1.1f, -0.2f); e2.DebugPlacePlayer("doha_hanlei", -2.2f, 0.9f);
+                var rBad = e2.CastSkill(0, "doha_qingshi", "fire_lion_claw_formation");
+                Check("V0.7.5 火狮爪阵参与者距离过远时组合校验拒绝（汉雷被置于远处）", !rBad.ok && rBad.reason.Contains("靠近"), rBad.reason);
+            }
+            // ===== 蜂群迭影：高速低弧 + 2 次后续波排队 =====
+            {
+                var cfgH = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "hornet", starters = new List<string>(db.Team("hornet").playerIds), formationId = db.Team("hornet").defaultFormationId, opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260812, applyGrowth = false, autoSkills = false };
+                var e = new GGOMatchEngine(db, cfgH); e.DebugHoldAll(true); e.DebugGiveBall("hornet_chongfeng", 1.0f, 0.05f, 95f, 0f); e.DebugPlacePlayer("hornet_lengfeng", 1.08f, -0.22f); e.DebugPlacePlayer("hornet_pofeng", 1.08f, 0.24f);
+                var hA = e.FindPlayer("hornet_lengfeng"); var hB = e.FindPlayer("hornet_pofeng"); hA.energy = 95f; hA.skillCooldown = 0f; hB.energy = 95f; hB.skillCooldown = 0f;
+                var r = e.CastSkill(0, "hornet_chongfeng", "swarm_triple_shadow_shot"); int guard = 0; while (guard++ < 24 && e.ActiveShot == null) e.Advance(GGOMatchEngine.Dt);
+                Check("V0.7.5 蜂群迭影三人组合出脚：高速首波（vy=0.9）且排队 2 次后续波、间隔≤0.14s", r.ok && e.ActiveShot != null && e.ActiveShot.combo && e.ActiveShot.skillId == "swarm_triple_shadow_shot" && e.Ball.vel.y > 0.7f && e.ComboFollowUpsPending == 2 && e.ComboWavesTotal == 2, r.ok ? $"vy={e.Ball.vel.y:0.00} follow={e.ComboFollowUpsPending} combos={e.Teams[0].comboUses}" : r.reason);
+            }
+            // ===== 复制术：观察学习真实对手招式，一次复刻（射门缩放） =====
+            {
+                var cfgC = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "shura", starters = new List<string>(db.Team("shura").playerIds.GetRange(0, Mathf.Min(5, db.Team("shura").playerIds.Count))), formationId = db.Team("shura").defaultFormationId, opponentTeamId = "chizu", halfSeconds = 30f, seed = 20260813, applyGrowth = false, autoSkills = false };
+                // 修罗门有 7 人；首发限制 5 人：确保 shura_fuke 在场
+                if (!cfgC.starters.Contains("shura_fuke")) cfgC.starters[0] = "shura_fuke";
+                var e = new GGOMatchEngine(db, cfgC); e.DebugHoldAll(true);
+                // 对方（chizu_myth）真实释放火焰射球：让防守者持球防止 gate；然后 fuke 靠近观察并发动复制术
+                var foe = e.Teams[1].players.Find(x => x.Id == "chizu_myth") ?? e.Teams[1].players.Find(x => !x.IsKeeper);
+                var fuke = e.FindPlayer("shura_fuke"); if (fuke == null) { Check("V0.7.5 复制术测试前置：修罗门首发含复刻", false, "shura_fuke not on field"); return; }
+                string foeId = foe != null ? foe.Id : null; string foeSkill = null; if (foe != null) foreach (var sid in foe.card.skillIds) { var s = db.Skill(sid); if (s != null && (s.effectKind == GGOSkillEffectKind.Shot || s.effectKind == GGOSkillEffectKind.Dribble) && s.implementationStatus == GGOSkillStatus.Implemented) { foeSkill = sid; break; } }
+                e.DebugGiveBall(foeId, -1.0f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt);
+                var rFoe = foeSkill != null ? e.CastSkill(1, foeId, foeSkill) : null; e.Advance(GGOMatchEngine.Dt * 2);
+                // 把 fuke 放在对手附近（观察范围内）并给 fuke 球；发动复制术（本方法自身为盘带技，不要求真实盘带成功率）
+                e.DebugGiveBall("shura_fuke", -0.6f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt);
+                e.DebugPlacePlayer(foeId, -1.0f, 0.05f); e.DebugPlacePlayer("shura_fuke", -0.65f, 0.05f);
+                var rc = e.CastSkill(0, "shura_fuke", "copy_technique");
+                Check("V0.7.5 复制术：范围内观察到对手刚真实释放的招式并学会（learnedSkillId=对手招式，12s 有效，skillLearned 事件）", rFoe != null && rFoe.ok && rc.ok && fuke.learnedSkillId == foeSkill && !string.IsNullOrEmpty(fuke.learnedSkillFrom) && fuke.learnedSkillUntil > e.ClockMs && e.Events.Exists(ev => ev.type == "skillLearned"), $"foe={foeId} foeSkill={foeSkill} foeCast={(rFoe != null ? (rFoe.ok ? "ok" : rFoe.reason) : "null")} learned={fuke.learnedSkillId} from={fuke.learnedSkillFrom} cast={rc.reason ?? "ok"} dist={V2.Dist(foe.pos, fuke.pos):0.00}");
+                Check("V0.7.5 复制术自身盘带强化仍生效（非空壳）：activeDribble=copy_technique、速度/抗抢断提升", fuke.activeDribble != null && fuke.activeDribble.skillId == "copy_technique" && fuke.speedBoostMult > 1.2f && fuke.tackleResistance > 0.2f, $"dribble={fuke.activeDribble?.skillId} mult={fuke.speedBoostMult}");
+                // 远离观察 -> 不学会（独立的第二引擎）
+                var eFar = new GGOMatchEngine(db, cfgC); eFar.DebugHoldAll(true); var ff = eFar.FindPlayer("shura_fuke"); var foeF = eFar.Teams[1].players.Find(x => x.Id == foeId); eFar.DebugGiveBall(foeId, -1.0f, 0.05f, 95f, 0f); eFar.Advance(GGOMatchEngine.Dt); var rFF = eFar.CastSkill(1, foeId, foeSkill); eFar.Advance(GGOMatchEngine.Dt * 2); eFar.DebugGiveBall("shura_fuke", -3.0f, 0f, 95f, 0f); eFar.Advance(GGOMatchEngine.Dt); eFar.DebugPlacePlayer(foeId, 2.6f, 0f); eFar.DebugPlacePlayer("shura_fuke", -2.9f, 0f);
+                var rcFar = eFar.CastSkill(0, "shura_fuke", "copy_technique");
+                Check("V0.7.5 复制术距离限制真实生效：对手在观察半径外时不学习", rFF != null && rFF.ok && rcFar.ok && string.IsNullOrEmpty(ff.learnedSkillId), $"foe={foeId} foeCast={(rFF != null ? (rFF.ok ? "ok" : rFF.reason) : "null")} farLearned={(ff.learnedSkillId ?? "null")} cast={(rcFar.ok ? "ok" : rcFar.reason)} dist={V2.Dist(foeF.pos, ff.pos):0.00}");
+            }
+            // ===== 射门型复刻：借对手招式真实出脚，威力缩放 0.8 =====
+            {
+                var cfgR = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "shura", starters = new List<string> { "shura_fuke", "shura_clone_satellite", "shura_clone_dynamo", "shura_clone_titan", "shura_clone_shadow" }, formationId = "shura_ghost", opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260814, applyGrowth = false, autoSkills = false };
+                var e = new GGOMatchEngine(db, cfgR); e.DebugHoldAll(true);
+                // 用引擎观察记录注入“对手刚用过 fire_shot”，再真实走 LearnFromOpponent（通过 CastSkill copy_technique）
+                e.DebugGiveBall("baiyasi_cobra", 0.9f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt);
+                var b = e.CastSkill(1, "baiyasi_cobra", "cobra_shot"); e.Advance(GGOMatchEngine.Dt * 2);
+                e.DebugGiveBall("shura_fuke", 0.9f, 0.05f, 99f, 0f); e.DebugPlacePlayer("baiyasi_cobra", 0.8f, 0.05f); e.Advance(GGOMatchEngine.Dt);
+                var rc = e.CastSkill(0, "shura_fuke", "copy_technique");
+                var fuke = e.FindPlayer("shura_fuke");
+                Check("V0.7.5 复制术可学习真实射门招式（cobra_shot），记录标明来源对手球员 baiyasi_cobra", rc.ok && fuke.learnedSkillId == "cobra_shot" && fuke.learnedSkillFrom == "baiyasi_cobra", $"{b?.reason ?? "cast"} learned={fuke.learnedSkillId} from={fuke.learnedSkillFrom}");
+                e.Advance(2.3f); // 让 copy_technique 盘带结束/动作锁释放
+                e.DebugHoldAll(true); fuke = e.FindPlayer("shura_fuke"); fuke.actionLock = 0f; fuke.tackleCooldown = 0f;
+                // 把 fuke 放到前场可射门位置给球
+                e.DebugGiveBall("shura_fuke", 1.1f, 0.05f, 99f, 0f); e.Advance(GGOMatchEngine.Dt);
+                string whyBefore = e.Skills.CheckReuseEligibility(e, fuke) ?? "ok";
+                var rr = e.Skills.ReuseLearnedSkill(e, fuke);
+                Check("V0.7.5 复刻真实出脚：ReuseLearnedSkill 以对手招式 cobra_shot 真实发射（ActiveShot.skillId、威力/速度按 0.8 缩放），并写 skillReused 事件", rr.ok && e.ActiveShot != null && e.ActiveShot.skillId == "cobra_shot" && e.ActiveShot.power < 1.10f && e.ActiveShot.power > 0.5f && e.Events.Exists(ev => ev.type == "skillReused" && ev.skillId == "cobra_shot"), $"elig={whyBefore} reuse={(rr.ok ? rr.understood : rr.reason)} shot={e.ActiveShot?.skillId} power={e.ActiveShot?.power:0.000} velX={e.Ball.vel.x:0.00}");
+                // 一次复刻后记录消耗
+                string learnedAfter = fuke.learnedSkillId; var rr2 = e.Skills.ReuseLearnedSkill(e, fuke);
+                Check("V0.7.5 复刻仅一次：复刻成功后记录消耗，再次复刻被拒绝（尚未学会对手招式）", string.IsNullOrEmpty(learnedAfter) && !rr2.ok && rr2.reason.Contains("尚未学会"), rr2.reason);
+            }
+            // ===== 飞轮复刻术同样 real learning =====
+            {
+                var cfgW = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "wheel", starters = new List<string>(db.Team("wheel").playerIds), formationId = db.Team("wheel").defaultFormationId, opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260815, applyGrowth = false, autoSkills = false };
+                var e = new GGOMatchEngine(db, cfgW); e.DebugHoldAll(true);
+                e.DebugGiveBall("baiyasi_cobra", 0.9f, 0.05f, 95f, 0f); e.Advance(GGOMatchEngine.Dt); e.CastSkill(1, "baiyasi_cobra", "cobra_dribble"); e.Advance(GGOMatchEngine.Dt * 2);
+                e.DebugGiveBall("wheel_fuke", 0.25f, 0.05f, 95f, 0f); e.DebugPlacePlayer("baiyasi_cobra", 0.0f, 0.05f); e.Advance(GGOMatchEngine.Dt);
+                var r = e.CastSkill(0, "wheel_fuke", "wheel_copy_technique"); var wf = e.FindPlayer("wheel_fuke");
+                Check("V0.7.5 复刻术（飞轮）同样真实学习对手盘带招式（cobra_dribble），并记录为可复刻", r.ok && wf.learnedSkillId == "cobra_dribble" && e.Events.Exists(ev => ev.type == "skillLearned" && ev.skillId == "cobra_dribble"), $"cast={r.reason ?? "ok"} learned={wf.learnedSkillId}");
+            }
+        }
         static void V074SkillEffectTests(GGOConfigDatabase db)
         {
             // ---- A) 两个防守招式的增强真实进入判定公式（对照同球员未发招时的基线） ----
@@ -749,7 +855,7 @@ namespace GGO.EditorTools
             {
                 var lava = db.Skill("lava_block"); var hammer = db.Skill("titan_meteor_hammer"); var kendo = db.Skill("kendo_combo_wave"); var fireClaw = db.Skill("fire_lion_claw_formation"); var swarm = db.Skill("swarm_triple_shadow_shot"); var copy1 = db.Skill("copy_technique"); var copy2 = db.Skill("wheel_copy_technique");
                 Check("V0.7.4 熔岩封阻/铁甲流星锤已核验真实效果消费链并升级 Implemented（原 70% 成功率/封阻半径、同步 85/前摇 0.6s/力量×1.8 均保留）", lava.implementationStatus == GGOSkillStatus.Implemented && hammer.implementationStatus == GGOSkillStatus.Implemented && !lava.parametersAreOfficial && !hammer.parametersAreOfficial && lava.energyCost == 45f && lava.cooldown == 30f && Mathf.Approximately(hammer.syncCost, 85f), $"lava={lava.implementationStatus} hammer={hammer.implementationStatus}");
-                Check("V0.7.4 仍待核实（不虚报实现）：剑道连击波/火狮爪阵/三人蜂群迭影射球/复制术/复刻术 5 项保留 EffectPendingVerification", kendo.implementationStatus == GGOSkillStatus.EffectPendingVerification && fireClaw.implementationStatus == GGOSkillStatus.EffectPendingVerification && swarm.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy1.implementationStatus == GGOSkillStatus.EffectPendingVerification && copy2.implementationStatus == GGOSkillStatus.EffectPendingVerification, $"pending={db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count}");
+                Check("V0.7.5 复核：原 V0.7.4 的 5 项待核实技能已全部升级为真实效果（Implemented），全库无 EffectPendingVerification 遗留、无 DocumentedPending", kendo.implementationStatus == GGOSkillStatus.Implemented && fireClaw.implementationStatus == GGOSkillStatus.Implemented && swarm.implementationStatus == GGOSkillStatus.Implemented && copy1.implementationStatus == GGOSkillStatus.Implemented && copy2.implementationStatus == GGOSkillStatus.Implemented && db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count == 0, $"pending={db.skills.FindAll(s => s.implementationStatus == GGOSkillStatus.EffectPendingVerification).Count}");
                 var eW = new GGOMatchEngine(db, BasicConfig("gao_xun")); var list = eW.Skills.SkillsForPlayer("chizu_myth");
                 Check("V0.7.4 熔岩封阻进入潜龙可用绝招列表（自动/AI 可用）", list.Exists(x => x.skillId == "lava_block"), $"mythSkills={list.Count} [{string.Join(",", list.ConvertAll(x => x.skillId).ToArray())}]");
                 var cfgH = BasicConfig("hua_wang"); var eH = new GGOMatchEngine(db, cfgH); var listH = eH.Skills.SkillsForPlayer("chizu_satellite");

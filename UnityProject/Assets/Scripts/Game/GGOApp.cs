@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -51,7 +51,7 @@ namespace GGO
         readonly Button[] tacticButtons = new Button[9];
         readonly Text[] tacticNames = new Text[9];
         readonly Button[] formationButtons = new Button[3];
-        Button btnTeamAll, btnAce, btnPause, btnAudio, btnVoice, btnCamera, btnSkillMain;
+        Button btnTeamAll, btnAce, btnPause, btnAudio, btnVoice, btnCamera, btnSkillMain, btnReuseSkill;
         readonly Button[] camButtons = new Button[3];
         Text skillCardTitle, skillCardBody, tacticSummary, arrayStatusText, hmText, intelText, hpSyncText;
         Image hmSyncFill, arrayEnergyFill, focusEnergyFill;
@@ -283,6 +283,7 @@ namespace GGO
             if (Input.GetKeyDown(KeyCode.H)) IssueCommand(GGOCommandType.Recover); if (Input.GetKeyDown(KeyCode.J)) IssueCommand(GGOCommandType.Keeper);
             if (Input.GetKeyDown(KeyCode.T)) SelectAce();
             if (Input.GetKeyDown(KeyCode.R)) CastSelectedSkill();
+            if (Input.GetKeyDown(KeyCode.K)) TryReuseLearnedSkill(); // V0.7.5：复刻已学会的对手招式
             if (Input.GetKeyDown(KeyCode.Z)) CycleFormation();
             if (Input.GetKeyDown(KeyCode.M)) ToggleAudio();
             KeyCode[] tk = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4, KeyCode.Alpha5, KeyCode.Alpha6, KeyCode.Alpha7, KeyCode.Alpha8 };
@@ -914,6 +915,8 @@ namespace GGO
             btnAce = GGOUiKit.Btn(bottom.transform, "TargetAce", "王牌 (T)", 0, 1, 394, -28, 140, 30, () => SelectAce(), new Color(0.38f, 0.23f, 0.09f, 0.96f), 13, CGold);
             btnSkillMain = GGOUiKit.Btn(bottom.transform, "CastSkillMain", "释放绝招 (R)", 0, 1, 326, -62, 140, 30, CastSelectedSkill, new Color(0.36f, 0.23f, 0.08f, 0.96f), 13, CGold);
             GGOUiKit.Btn(bottom.transform, "NextSkill", "换绝招 ▸", 0, 1, 470, -62, 64, 30, () => { selectedSkillIndex++; }, CBtn, 11);
+            // V0.7.5：复刻已学会的对手招式（仅对拥有复制术/复刻术且已学会招式的球员显示可点击；一次复刻后恢复不可用）
+            btnReuseSkill = GGOUiKit.Btn(bottom.transform, "ReuseLearned", "复刻 (K)", 0, 1, 326, -94, 140, 30, () => TryReuseLearnedSkill(), new Color(0.22f, 0.16f, 0.34f, 0.96f), 12, GGOUiKit.Text);
             // 12 指令按钮（2 行各 6）
             for (int i = 0; i < 12; i++)
             {
@@ -1071,6 +1074,18 @@ namespace GGO
             var r = engine.CastSkill(0, pid, skill.skillId);
             if (!r.ok) { Toast($"无法释放「{skill.skillName}」：{r.reason}", GGOUiKit.Warn); }
             else { Toast($"{p.Name} 释放「{skill.skillName}」", CGold); lastSkillShownAt = Time.time; }
+            RefreshGameUi();
+        }
+
+        /// <summary>V0.7.5：复刻已学会的对手招式（真实复用，见 GGOSkillSystem.ReuseLearnedSkill；按钮由 RefreshGameUi 按记录/冷却更新可点击态）。</summary>
+        public void TryReuseLearnedSkill()
+        {
+            if (engine == null) return;
+            string pid = engine.ControlledPlayerId ?? commandTargetId ?? (engine.CarrierId != null && engine.CarrierTeam == 0 ? engine.CarrierId : (engine.Teams[0].players.Find(x => !x.IsKeeper)?.Id ?? engine.Teams[0].players[0].Id));
+            var p = engine.FindPlayer(pid); if (p == null || p.team != 0) { Toast("先选中一名己方球员或王牌", GGOUiKit.Warn); return; }
+            var r = engine.Skills.ReuseLearnedSkill(engine, p);
+            if (!r.ok) Toast("无法复刻：" + r.reason, GGOUiKit.Warn);
+            else { Toast($"{p.Name} 复刻成功：{r.understood}", CGold); lastSkillShownAt = Time.time; }
             RefreshGameUi();
         }
 
@@ -1324,6 +1339,15 @@ namespace GGO
             var aceP = me.players.Find(p => p.Id == "chizu_myth") ?? me.players.Find(p => !p.IsKeeper) ?? (me.players.Count > 0 ? me.players[0] : null);
             if (aceP != null) btnAce.GetComponentInChildren<Text>().text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)";
             var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; GGOUiKit.LabelOf(btnSkillMain).text = $"释放：{selSkillName} (R)";
+            if (btnReuseSkill != null)
+            {
+                // V0.7.5：复刻按钮状态——已学会且未过期/未冷却/已持球/能量足 → 显示“复刻：技能名”；学会但暂不可用给出原因；未学会隐藏/禁用
+                string reuseLabel = "复刻 (K)"; bool reuseReady = false, hasLearned = false;
+                string reuseReason = "";
+                if (me != null) foreach (var rp in me.players) { if (!string.IsNullOrEmpty(rp.learnedSkillId) && rp.isOnField) { hasLearned = true; reuseReason = engine.Skills.CheckReuseEligibility(engine, rp) ?? ""; var lsk = db.Skill(rp.learnedSkillId); reuseLabel = $"复刻:{lsk?.skillName ?? rp.learnedSkillId}"; reuseReady = reuseReason == ""; break; } }
+                GGOUiKit.LabelOf(btnReuseSkill).text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
+                GGOUiKit.SetBtn(btnReuseSkill, reuseReady, reuseReady ? new Color(0.38f, 0.25f, 0.58f, 0.98f) : new Color(0.1f, 0.12f, 0.17f, 0.9f), reuseReady ? Color.white : GGOUiKit.Dim);
+            }
             for (int i = 0; i < camButtons.Length; i++) GGOUiKit.Bg(camButtons[i]).color = view.CameraMode == i ? CBtnHot : CBtn;
             // 横幅 / 提示
             var banner = gameRoot.Find("BannerRoot"); if (banner != null)

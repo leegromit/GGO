@@ -1,9 +1,9 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace GGO
 {
-    public enum GGOBrainRequest { None, Pass, Shoot, Skill }
+    public enum GGOBrainRequest { None, Pass, Shoot, Skill, LearnedReuse }
 
     public class GGOBrainOutput
     {
@@ -192,7 +192,18 @@ namespace GGO
                     }
                 }
             }
-            float shootVal = EvaluateShotDesire(e, p, prof, tactic, leader);
+            // V0.7.5：若已学会对手招式且复刻条件满足，按进攻倾向概率请求复刻（与自身技能独立；由引擎执行真实复刻）
+        if (e.Config.autoSkills && !string.IsNullOrEmpty(p.learnedSkillId) && e.Skills.CheckReuseEligibility(e, p) == null)
+        {
+            var learned = e.Db.Skill(p.learnedSkillId);
+            if (learned != null)
+            {
+                bool shot = learned.effectKind == GGOSkillEffectKind.Shot || learned.effectKind == GGOSkillEffectKind.ComboShot;
+                float reuseChance = shot ? 0.20f * prof.shotAppetite : 0.14f * prof.dribbleFlair;
+                if (e.Rng.Next() < reuseChance) { o.mode = GGOBrainMode.Skill; o.reason = $"复刻机会 → 模仿对手的「{learned.skillName}」"; o.request = GGOBrainRequest.LearnedReuse; o.skillId = learned.skillId; return o; }
+            }
+        }
+        float shootVal = EvaluateShotDesire(e, p, prof, tactic, leader);
             var passOpts = e.EvaluatePassOptions(p, false, false);
             var bestPass = passOpts.Count > 0 ? passOpts[0] : null;
             if (canDecide)

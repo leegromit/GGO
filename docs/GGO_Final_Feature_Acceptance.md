@@ -48,6 +48,11 @@
 - 核心 **326/326 PASS**（新增 14 项 V0.7.4）；BuildAll OK；V0.7.4 构建（71,146,744 bytes，0 errors）全部演示回归通过；用户存档未被写入。详见 `docs/GGO_SkillEffects_V074.md`。
 - 剩余 `EffectPendingVerification` **5 项**：剑道连击波、火狮爪阵、三人蜂群迭影射球、复制术、复刻术（如实保留，未虚报）。
 
+### V0.7.5 阶段4 第三批技能真实效果（2026-12-25）
+- **剑道连击波/火狮爪阵/三人蜂群迭影射球** Implemented：高弧线（自定义 launchVY + 水平缩放 + 额外重力进入 StepBall）；真实后续波只在门将脱手扑出或封阻改变方向时触发（最多 1/1/2 波，间隔 0.18/0.20/0.14s），门将抱住/进球/开球/被控即取消；逐波由原射手门前重新起脚并进入正常判定（非直接加分）。核心实测：剑道轨迹顶点 0.812m（越门框下坠）；火狮爪阵前摇后 vy≈4.39、汉雷远离拒绝组合；蜂群 vy≈0.80、follow=2。
+- **复制术/复刻术** Implemented：观察范围内对手最近真实释放的射门/盘带招式（1.8m×AiDistanceScale≈4.5m，12s 有效，一次复刻，模仿威力 0.8，复刻冷却 5s）；玩家底栏“复刻 (K)”按钮 + AI 概率复用；实测学习 fire_shot / cobra_dribble，复刻 cobra_shot power=1.040 真实出脚、再次复刻被拒。原盘带强化保留。
+- 技能库 96 项全部 Implemented；EffectPendingVerification=0；核心 **345/345**；V0.7.5 构建（71,160,240 bytes，0 errors）全部演示与 UI 流程回归通过，slot1 未被写入。详见 `docs/GGO_SkillEffects_V075.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

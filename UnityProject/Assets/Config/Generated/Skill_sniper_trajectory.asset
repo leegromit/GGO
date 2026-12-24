@@ -113,3 +113,14 @@ MonoBehaviour:
   sniperTrajectory: 1
   sniperAccuracyBonus: 16
   sniperRouteSeconds: 3
+  learnsOpponentSkill: 0
+  learnRadiusMeters: 1.8
+  learnedSkillSeconds: 12
+  learnedSkillPower: 0.8
+  learnedSkillCooldownSeconds: 5
+  launchVY: 0
+  launchHorizontalScale: 1
+  launchExtraGravity: 0
+  multiHitFollowUps: 0
+  multiHitIntervalSeconds: 0.16
+  comboSequencer: 

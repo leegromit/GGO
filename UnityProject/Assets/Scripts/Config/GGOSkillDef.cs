@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -125,5 +125,19 @@ namespace GGO
         public bool sniperTrajectory = false;
         public float sniperAccuracyBonus = 0f;          // 狙击轨迹：队友射门精度加成（同 accuracyBonus 量纲）
         public float sniperRouteSeconds = 0f;           // 狙击轨迹：最佳角度/路线辅助持续秒数
+        // V0.7.5 阶段4：复制术/复刻术——观察并学习对手最近真实释放的进攻类招式（游戏设计建议参数，非官方）。
+        public bool learnsOpponentSkill = false;
+        public float learnRadiusMeters = 1.8f;          // 观察距离（米；按场地的 AiDistanceScale 缩放，0 表示不限距离）
+        public float learnedSkillSeconds = 12f;         // 学到的招式可复刻有效期（秒）
+        public float learnedSkillPower = 0.8f;          // 复刻他招的威力缩放（模仿不完美）
+        public float learnedSkillCooldownSeconds = 5f;  // 复刻一次后的冷却（秒）
+        // V0.7.5 阶段4：高空/连携射门——自定义起脚垂直速度与水平缩放，真实改变抛物线（剑道连击波/火狮爪阵/蜂群）。
+        public float launchVY = 0f;                     // >0 时覆盖默认升力直接给起脚垂直速度（m/s）
+        public float launchHorizontalScale = 1f;        // 起脚水平速度缩放（<1 换取更长的滞空/更高弧线）
+        public float launchExtraGravity = 0f;           // 起脚后额外重力（m/s²），让高弧线在门前下坠回到门框内
+        // V0.7.5 阶段4：连击/连携后续波——主射门被门将脱手扑出或被封阻后，按间隔继续打出 follow-ups 次真实攻门。
+        public int multiHitFollowUps = 0;               // 后续波次数（0=单次）
+        public float multiHitIntervalSeconds = 0.16f;   // 相邻波间隔（秒）
+        public string comboSequencer = "";              // 编排标记：kendo_double_wave / fire_lion_high_arc / hornet_swarm_relay
     }
 }

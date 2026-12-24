@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -77,6 +77,13 @@ namespace GGO
         // V0.7.4 阶段4：极地急转（真实急转向量）、狙击轨迹队友辅助、复制术/复刻术习得记录（按球员，运行时状态）
         public float sniperAccuracyUntil;     // 狙击轨迹：队友射门精度加成持续时间至 ClockMs
         public float sniperAccuracyBonus;     // 狙击轨迹：队友射门精度加成（与 accuracyBonus 同量纲）
+        // V0.7.5 阶段4：复制术/复刻术真实学习记录（观察对手最近真实释放的进攻招式；本场仅可复刻一次，到期/复刻后清空）
+        public string learnedSkillId;          // 学会的技能 id（空 = 未学会/已用尽/已过期）
+        public string learnedSkillFrom;        // 被观察的对手球员 id
+        public float learnedSkillUntil;        // 记录有效至 ClockMs
+        public float learnedSkillPower = 1f;   // 复刻的威力缩放（模仿不完美）
+        public float learnedSkillCooldownUntil; // 复刻后的冷却至 ClockMs
+        public float learnedShotScale = 1f;    // 复刻射门的下一次威力缩放（ExecuteShot 消费后重置为 1）
         // V0.2 控制权与实时输入（由 GGOMatchEngine 统一管理）
         public GGOControlState controlState = GGOControlState.AIControlled;
         public float playerMoveX, playerMoveZ;
@@ -153,6 +160,17 @@ namespace GGO
         public float bounceSideKick = 0f;
         public float bounceVYScale = 1f;
         public bool bounceDone = false;
+        // V0.7.5 阶段4：连击/连携射门的后续波（0=单次；由引擎 ComboFollowUpsPending 统一调度并重新进入正常判定）
+        public int followUpsLeft = 0;
+    }
+
+    /// <summary>V0.7.5：观测到的技能释放记录（供复制术/复刻术真实学习对手最近使用的招式）。</summary>
+    public class GGOObservedSkillCast
+    {
+        public string skillId;
+        public string playerId;
+        public int team;
+        public float clockMs;
     }
 
     [Serializable]
