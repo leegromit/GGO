@@ -569,6 +569,11 @@ namespace GGO.EditorTools
                 Check("V0.5 阶段5 赛事奖励/解锁：金币/球队/球员/技能/完成记录且不可重复领取", claimed && data.profile.coins == 500 && data.profile.unlockedTeamIds.Contains("tango") && data.profile.unlockedPlayerIds.Contains("tango_core") && data.profile.unlockedSkillIds.Contains("rose_dribble") && data.profile.completedEventIds.Contains("rookie_cup") && !GGOEventSystem.ClaimRewards(data), $"coins={data.profile.coins}");
                 string err; bool saved = GGOSaveSystem.Save("event_slot", data, out err); bool loaded = GGOSaveSystem.Load("event_slot", out var restored, out err);
                 Check("V0.5 阶段5 赛事进度持久化：冠军/奖励/完成记录随存档恢复", saved && loaded && restored != null && restored.activeEvent != null && restored.activeEvent.stage == "Completed" && restored.activeEvent.championTeamId == "chizu" && restored.activeEvent.rewardsClaimed && restored.profile.coins == 500 && restored.profile.completedEventIds.Contains("rookie_cup"), err ?? "");
+                var autoData = GGOSaveSystem.CreateNew(db, "auto_event", "自动回写测试", "chizu"); GGOEventSystem.StartEvent(autoData, "rookie_cup");
+                bool r1 = GGOEventSystem.RecordMatchResult(autoData, new GGOMatchSummary { score = new[] { 2, 1 } }, "chizu", "baiyasi");
+                bool r2 = GGOEventSystem.RecordMatchResult(autoData, new GGOMatchSummary { score = new[] { 1, 0 } }, "samba", "lions");
+                bool r3 = GGOEventSystem.RecordMatchResult(autoData, new GGOMatchSummary { score = new[] { 0, 1 } }, "chizu", "samba");
+                Check("V0.5 阶段5 实际比赛结果自动回写赛事：半决赛/决赛/冠军", r1 && r2 && r3 && autoData.activeEvent.stage == "Completed" && autoData.activeEvent.championTeamId == "samba", $"stage={autoData.activeEvent.stage} champion={autoData.activeEvent.championTeamId}");
             }
             finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }

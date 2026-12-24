@@ -125,5 +125,26 @@ namespace GGO
 
         public static bool IsCompleted(GGOSaveData data) { return data != null && data.activeEvent != null && data.activeEvent.stage == "Completed"; }
         public static string GetChampion(GGOSaveData data) { return data != null && data.activeEvent != null ? data.activeEvent.championTeamId : ""; }
+
+        public static bool NextFixture(GGOSaveData data, out int fixtureIndex, out GGOEventFixture fixture)
+        {
+            fixtureIndex = -1; fixture = null;
+            if (data == null || data.activeEvent == null || string.IsNullOrEmpty(data.activeEvent.eventId) || data.activeEvent.stage == "Completed") return false;
+            for (int i = 0; i < data.activeEvent.fixtures.Count; i++) if (!data.activeEvent.fixtures[i].played) { fixtureIndex = i; fixture = data.activeEvent.fixtures[i]; return true; }
+            return false;
+        }
+
+        /// <summary>把实际比赛结果回写当前赛事：按玩家球队/对手匹配未赛场次，自动推进半决赛/决赛。</summary>
+        public static bool RecordMatchResult(GGOSaveData data, GGOMatchSummary summary, string playerTeamId, string opponentTeamId)
+        {
+            if (data == null || summary == null || summary.score == null || summary.score.Length < 2) return false;
+            if (!NextFixture(data, out int idx, out var f)) return false;
+            bool playerIsHome = f.homeTeamId == playerTeamId && f.awayTeamId == opponentTeamId;
+            bool playerIsAway = f.homeTeamId == opponentTeamId && f.awayTeamId == playerTeamId;
+            if (!playerIsHome && !playerIsAway) return false;
+            int homeGoals = playerIsHome ? summary.score[0] : summary.score[1];
+            int awayGoals = playerIsHome ? summary.score[1] : summary.score[0];
+            return RecordResult(data, idx, homeGoals, awayGoals);
+        }
     }
 }

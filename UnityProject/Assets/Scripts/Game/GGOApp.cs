@@ -406,16 +406,34 @@ namespace GGO
             var def = GGOEventSystem.Find("rookie_cup");
             mainMenuRoot = GGOUiKit.Stretch("EventMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 620, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 700, new Color(0.04f, 0.07f, 0.098f, 0.99f));
             GGOUiKit.Txt(panel.transform, "Title", "赛事模式 · " + (def != null ? def.name : "新星杯"), 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Desc", def != null ? def.description : "", 0.5f, 1, 0, -76, 680, 44, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Teams", def != null ? "参赛：" + string.Join(" / ", def.teamIds) : "", 0.5f, 1, 0, -126, 680, 26, 14, GGOUiKit.Text, TextAnchor.MiddleCenter);
             bool active = data.activeEvent != null && !string.IsNullOrEmpty(data.activeEvent.eventId);
             GGOUiKit.Txt(panel.transform, "State", active ? $"当前进度：{data.activeEvent.stage} · 第 {data.activeEvent.round} 轮 · 冠军 {(string.IsNullOrEmpty(data.activeEvent.championTeamId) ? "未决出" : data.activeEvent.championTeamId)}" : "尚未开始赛事", 0.5f, 1, 0, -170, 680, 26, 15, active ? CAccent : GGOUiKit.Dim, TextAnchor.MiddleCenter);
-            GGOUiKit.Btn(panel.transform, "Start", active ? "继续赛事（查看进度）" : "开始新星杯", 0.5f, 1, 0, -220, 420, 54, () => {
+            bool hasNext = GGOEventSystem.NextFixture(data, out int nextIdx, out var nextFixture);
+            if (hasNext)
+            {
+                string homeId = nextFixture.homeTeamId, awayId = nextFixture.awayTeamId; int fixtureIdx = nextIdx;
+                GGOUiKit.Btn(panel.transform, "PlayNext", $"进行下一场：{db.Team(homeId)?.shortName} vs {db.Team(awayId)?.shortName}", 0.5f, 1, 0, -220, 520, 54, () => {
+                    playerTeamIdChoice = homeId; opponentTeamIdChoice = awayId;
+                    var home = db.Team(homeId); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
+                    previewFormationId = home != null ? home.defaultFormationId : "chizu_diamond"; setupMode = GGOMatchMode.Exhibition; halfSecondsChoice = 30f;
+                    CloseMainMenu(); StartMatchFromSetup();
+                }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
+            }
+            GGOUiKit.Btn(panel.transform, "Start", active ? "继续赛事（查看进度）" : "开始新星杯", 0.5f, 1, 0, hasNext ? -284 : -220, 420, 54, () => {
                 if (!active) { GGOEventSystem.StartEvent(data, "rookie_cup"); string e; GGOSaveSystem.Save("slot1", data, out e); }
                 CloseMainMenu(); ShowEventMenu();
             }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
+            if (active && data.activeEvent.stage == "Completed" && !data.activeEvent.rewardsClaimed)
+            {
+                GGOUiKit.Btn(panel.transform, "Claim", "领取赛事奖励", 0.5f, 1, 0, -284, 420, 54, () => {
+                    if (GGOEventSystem.ClaimRewards(data)) { string e; GGOSaveSystem.Save("slot1", data, out e); Toast("已领取：500 金币 + 探戈队/核心/玫瑰盘球解锁", GGOUiKit.Good); }
+                    CloseMainMenu(); ShowEventMenu();
+                }, new Color(0.2f, 0.45f, 0.3f, 0.98f), 19, Color.white);
+            }
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
 
@@ -1064,7 +1082,22 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) ShowReportOverlay();
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); ShowReportOverlay(); }
+        }
+
+        void RecordActiveEventResult()
+        {
+            if (engine == null || engine.Summary == null) return;
+            try
+            {
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) return;
+                if (GGOEventSystem.RecordMatchResult(data, engine.Summary, engine.Teams[0].def.teamId, engine.Teams[1].def.teamId))
+                {
+                    GGOSaveSystem.Save("slot1", data, out err);
+                    Toast("赛事结果已回写：" + data.activeEvent.stage + (string.IsNullOrEmpty(data.activeEvent.championTeamId) ? "" : " · 冠军 " + data.activeEvent.championTeamId), CAccent);
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_EVENT_RECORD_FAILED " + e.Message); }
         }
 
         string NamesOf(List<string> ids) { var l = new List<string>(); foreach (var id in ids) { var c = db.Card(id); l.Add(c != null ? c.displayName : id); } return string.Join("、", l); }
