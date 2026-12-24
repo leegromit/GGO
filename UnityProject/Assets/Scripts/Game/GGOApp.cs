@@ -76,6 +76,8 @@ namespace GGO
         float uiLastSlowTime = -999f;
         string uiLastSkillMainName, uiLastAceId;
         string uiLastReuseSkillId; bool uiLastReuseReady, uiLastReuseHasLearned;
+        // V0.7.29：缓存按钮背景 Image 与阵型 id，避免周期刷新重复 GetComponent<Image>() 与 name.Replace 字符串分配
+        Image[] uiTacticBg, uiFormationBg, uiCamBg; Image uiTakeoverBg, uiTeamAllBg, uiReuseBg; string[] uiFormationIds;
         RectTransform setupRoot, gameRoot, reportRoot; Image overlayRoot;
         RectTransform boxLibraryRoot; Image subRoot;
         Button btnSub, btnPracticeReset, btnPracticeEnd;
@@ -1353,6 +1355,11 @@ namespace GGO
                 uiLastSelTargetId = "__INIT__"; uiLastSelSkillId = null; uiLastSelWhy = null; uiLastSelSkillIndex = -1; uiLastSelControlled = false;
                 uiLastTacticId = null; uiLastTacticRemain = -1; uiLastArrayId = null; uiLastArrayTenths = -999; uiLastSlowTime = -999f; uiLastSkillMainName = null; uiLastAceId = null;
                 uiLastReuseSkillId = null; uiLastReuseReady = false; uiLastReuseHasLearned = false;
+                // V0.7.29：缓存按钮背景 Image 与阵型 id（随 gameRoot 重建刷新）
+                int tn = tacticButtons.Length; uiTacticBg = new Image[tn]; for (int i = 0; i < tn; i++) uiTacticBg[i] = tacticButtons[i] != null ? GGOUiKit.Bg(tacticButtons[i]) : null;
+                int fn = formationButtons.Length; uiFormationBg = new Image[fn]; uiFormationIds = new string[fn]; for (int i = 0; i < fn; i++) { if (formationButtons[i] == null) continue; uiFormationBg[i] = GGOUiKit.Bg(formationButtons[i]); uiFormationIds[i] = formationButtons[i].name.Replace("Formation_", ""); }
+                int cn = camButtons.Length; uiCamBg = new Image[cn]; for (int i = 0; i < cn; i++) uiCamBg[i] = camButtons[i] != null ? GGOUiKit.Bg(camButtons[i]) : null;
+                uiTakeoverBg = btnTakeover != null ? GGOUiKit.Bg(btnTakeover) : null; uiTeamAllBg = btnTeamAll != null ? GGOUiKit.Bg(btnTeamAll) : null; uiReuseBg = btnReuseSkill != null ? GGOUiKit.Bg(btnReuseSkill) : null;
             }
             if (uiLastHomeDef != me.def) { uiLastHomeDef = me.def; if (uiHomeName != null) uiHomeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队"; if (uiLeftTitle != null) uiLeftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员"; }
             if (uiLastAwayDef != opp.def) { uiLastAwayDef = opp.def; if (uiAwayName != null) uiAwayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队"; }
@@ -1419,9 +1426,9 @@ namespace GGO
             float tacRemain = float.IsFinite(me.tacticUntil) ? Mathf.Max(0f, (me.tacticUntil - engine.TotalClockMs) / 1000f) : 0f;
             int tacKey = tacRemain > 0f ? Mathf.Max(1, Mathf.FloorToInt(tacRemain + 0.5f)) : 0;
             if (uiLastTacticId != tactic.id || uiLastTacticRemain != tacKey) { uiLastTacticId = tactic.id; uiLastTacticRemain = tacKey; tacticSummary.text = $"当前：<color=#FFBE6B>{tactic.name}</color>{(tacRemain > 0f ? $"（剩 {tacRemain:0}s）" : "")}\n{tactic.summary}"; }
-            for (int i = 0; i < 8; i++) { bool act = me.tacticId == GGOTactics.CommandOrder[i]; GGOUiKit.Bg(tacticButtons[i]).color = act ? new Color(0.36f, 0.25f, 0.12f, 0.98f) : CBtn; tacticNames[i].color = act ? CGold : GGOUiKit.Text; }
-            GGOUiKit.Bg(tacticButtons[8]).color = me.tacticId == GGOTacticId.Standard ? new Color(0.2f, 0.3f, 0.34f, 0.96f) : new Color(0.11f, 0.16f, 0.2f, 0.95f);
-            for (int i = 0; i < formationButtons.Length; i++) { if (formationButtons[i] == null) continue; var f = db.Formation(formationButtons[i].name.Replace("Formation_", "")); bool act = me.formation != null && f != null && me.formation.formationId == f.formationId; GGOUiKit.Bg(formationButtons[i]).color = act ? CBtnHot : CBtn; }
+            for (int i = 0; i < 8; i++) { bool act = me.tacticId == GGOTactics.CommandOrder[i]; if (uiTacticBg != null && uiTacticBg[i] != null) uiTacticBg[i].color = act ? new Color(0.36f, 0.25f, 0.12f, 0.98f) : CBtn; tacticNames[i].color = act ? CGold : GGOUiKit.Text; }
+            if (uiTacticBg != null && uiTacticBg[8] != null) uiTacticBg[8].color = me.tacticId == GGOTacticId.Standard ? new Color(0.2f, 0.3f, 0.34f, 0.96f) : new Color(0.11f, 0.16f, 0.2f, 0.95f);
+            for (int i = 0; i < formationButtons.Length; i++) { if (formationButtons[i] == null) continue; var f = db.Formation(uiFormationIds != null && i < uiFormationIds.Length ? uiFormationIds[i] : formationButtons[i].name.Replace("Formation_", "")); bool act = me.formation != null && f != null && me.formation.formationId == f.formationId; if (uiFormationBg != null && uiFormationBg[i] != null) uiFormationBg[i].color = act ? CBtnHot : CBtn; }
             // 战阵状态
             var arr = me.activeArray;
             int arrTenths = arr != null ? Mathf.FloorToInt(Mathf.Max(0f, (me.activeArrayUntil - engine.TotalClockMs) / 1000f) * 10f + 0.5f) : -1;
@@ -1453,7 +1460,7 @@ namespace GGO
             if (btnPracticeEnd != null) btnPracticeEnd.gameObject.SetActive(practice);
             bool controlledNow = engine.ControlledPlayerId != null;
             if (selSubText != null) selSubText.text = controlledNow ? "实时接管 · WASD按镜头方向移动 Shift加速 F传 G射 V抢 B拦 空格盘带 R绝招 E释放" : "按 E 自动接管持球者/最近球员；点选后 E 接管；Tab 智能切换 / Q 手动切换";
-            if (btnTakeover != null) { if (uiTakeoverLabel != null) uiTakeoverLabel.text = controlledNow ? "释放 (E)" : "接管 (E)"; GGOUiKit.Bg(btnTakeover).color = controlledNow ? new Color(0.42f, 0.25f, 0.1f, 0.96f) : new Color(0.12f, 0.22f, 0.28f, 0.96f); }
+            if (btnTakeover != null) { if (uiTakeoverLabel != null) uiTakeoverLabel.text = controlledNow ? "释放 (E)" : "接管 (E)"; if (uiTakeoverBg != null) uiTakeoverBg.color = controlledNow ? new Color(0.42f, 0.25f, 0.1f, 0.96f) : new Color(0.12f, 0.22f, 0.28f, 0.96f); }
             if (btnFollow != null && uiFollowLabel != null) uiFollowLabel.text = view != null && view.FollowControlled ? "镜头跟随：开" : "镜头跟随：关";
             // 战报流（V0.7.23：仅当 Feed 条数变化时重建 3 行文本）
             if (engine.Feed.Count != uiLastFeedCount)
@@ -1468,7 +1475,7 @@ namespace GGO
             }
             // 底部高亮
             var targetIsAll = commandTargetId == null;
-            if (uiTeamAllLabel != null) uiTeamAllLabel.color = targetIsAll ? CGold : GGOUiKit.Text; GGOUiKit.Bg(btnTeamAll).color = targetIsAll ? new Color(0.24f, 0.31f, 0.34f, 0.96f) : CBtn;
+            if (uiTeamAllLabel != null) uiTeamAllLabel.color = targetIsAll ? CGold : GGOUiKit.Text; if (uiTeamAllBg != null) uiTeamAllBg.color = targetIsAll ? new Color(0.24f, 0.31f, 0.34f, 0.96f) : CBtn;
             var aceP = me.players.Find(p => p.Id == "chizu_myth") ?? me.players.Find(p => !p.IsKeeper) ?? (me.players.Count > 0 ? me.players[0] : null);
             if (aceP != null && uiAceLabel != null && uiLastAceId != aceP.Id) { uiLastAceId = aceP.Id; uiAceLabel.text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)"; }
             var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; if (uiSkillMainLabel != null && uiLastSkillMainName != selSkillName) { uiLastSkillMainName = selSkillName; uiSkillMainLabel.text = $"释放：{selSkillName} (R)"; }
@@ -1485,9 +1492,9 @@ namespace GGO
                     if (hasLearned) { var lsk = db.Skill(learnedId); reuseLabel = $"复刻:{lsk?.skillName ?? learnedId}"; }
                     if (uiReuseLabel != null) uiReuseLabel.text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
                 }
-                GGOUiKit.SetBtn(btnReuseSkill, reuseReady, reuseReady ? new Color(0.38f, 0.25f, 0.58f, 0.98f) : new Color(0.1f, 0.12f, 0.17f, 0.9f), reuseReady ? Color.white : GGOUiKit.Dim);
+                if (btnReuseSkill != null) { btnReuseSkill.interactable = reuseReady; if (uiReuseBg != null) uiReuseBg.color = reuseReady ? new Color(0.38f, 0.25f, 0.58f, 0.98f) : new Color(0.1f, 0.12f, 0.17f, 0.9f); if (uiReuseLabel != null) uiReuseLabel.color = reuseReady ? Color.white : GGOUiKit.Dim; }
             }
-            for (int i = 0; i < camButtons.Length; i++) GGOUiKit.Bg(camButtons[i]).color = view.CameraMode == i ? CBtnHot : CBtn;
+            for (int i = 0; i < camButtons.Length; i++) { if (uiCamBg != null && uiCamBg[i] != null) uiCamBg[i].color = view.CameraMode == i ? CBtnHot : CBtn; }
             // 横幅 / 提示
             var banner = uiBannerRoot; if (banner != null)
             {

@@ -316,3 +316,6 @@
 
 ## V0.7.28 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
 - 新增 `docs/GGO_Final_Acceptance_Report_V0728.md`（V0.7.28 汇总）；生成 `artifacts/GGOArena_V0.7.28_Windows_x64_RC.zip`（27,051,339 bytes，SHA256 `E0D5D33F7047A3570596BCBCD32FE28AE4E6D6D78E2E8ADEF01C58C68EAC1CC2`，143 条目：126 构建文件 + README_RC.txt + Docs 15 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 111、firstFrameDeltaMs 2625）；解压后 `-championsdemo -capture` **46/46 ok**（35s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0728_Package.md`。
+
+## V0.7.29（2026-12-25，阶段6 按钮背景 Image 与阵型 id 缓存）
+- `GGOApp` 缓存战术/阵型/镜头/接管/全队/复刻按钮背景 Image 与阵型 id（随 gameRoot 重建刷新）；周期刷新不再调用 GGOUiKit.Bg/SetBtn 的 GetComponent<Image>() 与 name.Replace("Formation_", "")；复刻按钮直接设置 interactable/背景色/标签色。V0.7.29 构建 71,215,004 bytes，0 errors；核心沿用 409/409。性能对比 V0.7.26：perfdemo gcDelta 177→174（−3）、camerademo 16→16、longperfdemo 166→167（+1）、longperfdemo90 325→318（−7，−2.2%），均在噪声范围，无显著变化；相对 V0.7.17 基线 203/385 累计下降约 17.7%/17.4%；稳态平均帧时间 16.68–16.99ms 未变；全部尖峰仍与 GC 计数变化同帧。全量运行时回归通过（uiflow 写35/35读13/13 副标题 V0.7.29、championsdemo 46/46、autodemo 首跑 14 ok+1 fail manual_fire_shot_cast 复跑 15/15（4:0）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0729_UiBgCache.md`。
