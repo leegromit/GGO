@@ -1,5 +1,11 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.13 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：bundleVersion=**0.7.13**；主菜单副标题 `单机版 · 选择入口 · V0.7.13`；Windows 构建 **71,180,188 bytes，0 errors**（`artifacts/unity-buildwin-v0713.log`）。
+- 阶段5 内容扩展：新增第三项**原创单机赛事“冠军联赛杯”**（`champions_cup`，8 队 knockout8：tango/demon/shen_dun/hornet/wheel/wolf/yiqing/flying_bird；完成群星挑战杯并领取奖励后开放；奖励 1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁；原创单机赛事非官方原作赛事，奖励数值为游戏设计建议）。赛程：1/4 决赛 探戈vs恶魔之名、神盾vs大黄蜂、飞轮vs军狼、一清vs飞鸟 → 半决赛 2 场 → 决赛 1 场 → 冠军；平局不推进、已赛场次不可重复记录、奖励不可重复领取。赛事菜单新增 `PickChampions` 按钮（未解锁灰显并提示；已解锁高亮切换），并调整 State/PlayNext/Start/Claim 位置；Start/Claim 提示新增分支；UiFlow 赛事菜单检查含 PickChampions。详见 `GGO_ChampionsCup_V0713.md`。
+- 核心新增 12 项 `V086ChampionsCupTests`（配置/门控/新存档与仅新星杯均不能开始/开始生成 4 场 1/4 决赛/四场后生成半决赛/重复记录拒绝/半决赛后生成决赛/决赛冠军完成/奖励 1200 金币+解锁+完成记录/不可重复领取/存档恢复/RecordMatchResult 自动回写）→ **364/364 PASS**（`artifacts/unity-tests-v0713b.log`）。
+- V0.7.13 构建运行时回归：`-autodemo -half=30` 15/15（5:1）、`-featuredemo` 14/14+complete、`-controldemo` 首跑 8 ok+1 retry:out_of_range（抢断距离窗口抖动）复跑 9/9（无 retry）、`-namedemo` 8/8、`-teamdemo` 8/8、`-e2edemo` 6/6、`-e2erestart` 2/2、`-curvedropdemo` 9/9、`-combodropdemo` 9/9、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.13；赛事菜单检查含 PickChampions）；slot1 未被写入。
+- 局限：冠军联赛杯为原创单机赛事（非官方原作赛事），名称/参赛队/奖励数值为游戏设计建议；尚未做冠军联赛杯运行时 UI 全流程演示（点击 PickChampions→Start→PlayNext→真实比赛→终场回写→Claim），列为下一轮候选；未新增冠军联赛杯专属任务/剧情节点。其余已知残余项同 V0.7.8–V0.7.12（人工桌面验收/签字未完成、阶段3 资料 BLOCKERS、非官方参数、平衡观察项、push 待重试）。**本版本不是最终正式发布版**。
 ## V0.7.12 候选版（2026-12-25，当前最新；非最终正式发布）
 - 版本：bundleVersion=**0.7.12**；主菜单副标题 `单机版 · 选择入口 · V0.7.12`；Windows 构建 **71,179,164 bytes，0 errors**（`artifacts/unity-buildwin-v0712b.log`）。
 - 阶段6 启动优化（二）：`GGOView.Build` 子阶段计时定位 **pitch 783ms**（`MakePitchTexture(1024,640)` 对 655,360 像素逐像素 PerlinNoise + 约 20 次 SegDist，含 12 次禁区/球门区线段）；优化：① 禁区/球门区线段按像素区域早退（0.08m 余量 > 线宽/2+0.012 描边范围）；② 贴图 1024×640→768×480（像素数 56%，RGBA32 内存 2.6MB→1.47MB）。实测 pitch **174–178ms**、GGOView.Build **≈803→≈194ms（−约 609ms，约 −76%）**；teamdemo 截图目视草皮条纹、边线/中线、中圈、禁区、球门区、点球点、角球弧均正常清晰。详见 `GGO_Startup_V0712_PitchTexture.md`。

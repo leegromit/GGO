@@ -104,6 +104,13 @@
 - 启动：正常启动首帧 **2629ms**（awakeDuration 116ms）；`-uiflowdemo` 延迟路径 **2623ms**（awakeDuration 111ms，写 35/35 读 13/13）；演示模式也受益：perfdemo **3472→2862ms**、camerademo **3467→2857ms**（Awake 961/958→350/351ms）。首次进入部署/比赛的一次性视图构建卡顿从 ≈0.82s 降到 ≈0.19s（未消除）。详见 `docs/GGO_Startup_V0712_PitchTexture.md`。
 - V0.7.12 构建全量运行时回归：autodemo 15/15（3:1）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8（截图 11 张）、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.12）；perfdemo 3 场 avgMs 16.72/16.70/16.71、steadyAvgMs 16.88/16.79/16.76、steadyMaxMs 85.88、hitches 1/1/1、gcDelta 39/66/98、peakMem 12.0/16.1/16.4MB；camerademo avgMs 23.71、maxMs 2856.85、samples 423、steadyAvgMs 16.99、steadyMaxMs 89.74、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok；slot1 未被写入。
 
+### V0.7.13 阶段5 内容扩展：第三项原创单机赛事“冠军联赛杯”（2026-12-25）
+- `GGOEventSystem.BuildEvents` 新增 `champions_cup` 冠军联赛杯：format `knockout8`（复用既有 8 队淘汰赛状态机，7 场），8 队 tango/demon/shen_dun/hornet/wheel/wolf/yiqing/flying_bird；rewardCoins **1200**（游戏设计建议）、rewardTeamId `demon`、rewardPlayerId `demon_heidi`（黑帝）、rewardSkillId `demon_dragon_shot`（鬼龙卷射球）；unlockCondition“完成群星挑战杯并领取奖励后开放”；description 明确“原创单机赛事（非官方原作赛事）”。门控：`StartEvent` 对 champions_cup 要求 `completedEventIds.Contains("challenge_cup")`（ClaimRewards 时写入）。赛程：1/4 决赛 探戈vs恶魔之名、神盾vs大黄蜂、飞轮vs军狼、一清vs飞鸟 → 半决赛 2 场 → 决赛 1 场 → 冠军；平局不推进、已赛场次不可重复记录、奖励不可重复领取。
+- 赛事菜单 UI（`GGOApp.ShowEventMenu`）：新增按钮 `PickChampions`（y=-244；未解锁灰显并提示“需先完成群星挑战杯并领取奖励”；已解锁高亮“切换：冠军联赛杯（8 队）”，点击 selectedEventId="champions_cup" 并重建菜单）；为容纳第三入口，State -250→-296、PlayNext -292→-338、Start（有下一场 -352→-398 / 否则 -292→-338）、Claim -352→-398；Start 失败提示新增冠军联赛杯分支；Claim 成功提示新增“已领取：1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁”；`GGOAppUiFlow` 赛事菜单检查新增 `UiActive("PickChampions")`。
+- 核心新增 `V086ChampionsCupTests` 12 项（配置/门控/新存档与仅新星杯均不能开始/开始生成 4 场 1/4 决赛/四场后生成半决赛/重复记录拒绝/半决赛后生成决赛/决赛冠军完成/奖励 1200 金币+解锁+完成记录/不可重复领取/存档恢复/RecordMatchResult 自动回写）→ 核心 **364/364 PASS**（`artifacts/unity-tests-v0713b.log`）。bundleVersion **0.7.13**，Windows 构建 **71,180,188 bytes，0 errors**。
+- V0.7.13 构建运行时回归：autodemo 15/15（5:1）、featuredemo 14/14+complete、controldemo 首跑 8 ok+1 retry:out_of_range（抢断距离窗口抖动）复跑 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.13；赛事菜单检查含 PickChampions）；slot1 未被写入。详见 `docs/GGO_ChampionsCup_V0713.md`。
+- 局限：冠军联赛杯为原创单机赛事（非官方原作赛事），名称/参赛队/奖励数值为游戏设计建议；尚未做冠军联赛杯运行时 UI 全流程演示（点击 PickChampions→Start→PlayNext→真实比赛→终场回写→Claim），列为下一轮候选；未新增冠军联赛杯专属任务/剧情节点。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -60,6 +60,7 @@ namespace GGO.EditorTools
                 V074SkillEffectTests(db);
                 V075SkillEffectTests(db);
                 V078AiCopyRuleTests(db);
+                V086ChampionsCupTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -694,6 +695,55 @@ namespace GGO.EditorTools
         /// <summary>V0.7.4 阶段4：可测试的防守绝招（全弯月扫堂/弯月扫堂腿/熔岩封阻/铁甲流星锤）真实效果、极地急转真实急转、狙击轨迹队友辅助与数据状态核验。</summary>
         /// <summary>V0.7.5 阶段4：三连招（剑道连击波/火狮爪阵/蜂群迭影）真实后续波与高弧线参数；复制术/复刻术真实观察学习与一次复刻；AI/UI 可用性。</summary>
         /// <summary>V0.7.8 阶段4 平衡 A/B 后的 AI 规则：复制术/复刻术仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才由 AI 主动释放；aiSkipsCopySkills 默认 false。</summary>
+        /// <summary>V0.7.13 阶段5：第三项原创单机赛事“冠军联赛杯”（8 队淘汰赛，完成群星挑战杯并领取奖励后开放；奖励 1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁）。</summary>
+        static void V086ChampionsCupTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_champions_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var def = GGOEventSystem.Find("champions_cup");
+                Check("V0.7.13 赛事配置：冠军联赛杯 8 队淘汰赛（原创单机赛事）/奖励 1200 金币 + 恶魔之名·黑帝·鬼龙卷射球/解锁条件", GGOEventSystem.Events.Count >= 3 && def != null && def.name == "冠军联赛杯" && def.format == "knockout8" && def.teamIds.Count == 8 && def.teamIds.TrueForAll(id => db.Team(id) != null) && def.rewardCoins == 1200 && def.rewardTeamId == "demon" && def.rewardPlayerId == "demon_heidi" && def.rewardSkillId == "demon_dragon_shot" && db.Card("demon_heidi") != null && db.Skill("demon_dragon_shot") != null && !string.IsNullOrEmpty(def.unlockCondition), def != null ? $"teams={string.Join(",", def.teamIds)} coins={def.rewardCoins}" : "null");
+                var data = GGOSaveSystem.CreateNew(db, "champions_slot", "冠军联赛杯测试", "chizu");
+                bool blocked0 = GGOEventSystem.StartEvent(data, "champions_cup");
+                Check("V0.7.13 解锁条件：新存档不能直接开始冠军联赛杯", !blocked0 && string.IsNullOrEmpty(data.activeEvent.eventId), $"event={data.activeEvent?.eventId}");
+                // 完成并领取新星杯（仍不足以开放冠军联赛杯）
+                GGOEventSystem.StartEvent(data, "rookie_cup"); GGOEventSystem.RecordResult(data, 0, 2, 1); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 1, 0); GGOEventSystem.ClaimRewards(data);
+                bool blocked1 = GGOEventSystem.StartEvent(data, "champions_cup");
+                Check("V0.7.13 解锁条件：仅完成新星杯仍不能开始冠军联赛杯（需完成群星挑战杯并领取奖励）", !blocked1 && data.activeEvent.eventId == "rookie_cup" && data.activeEvent.stage == "Completed", $"event={data.activeEvent?.eventId} stage={data.activeEvent?.stage}");
+                // 完成并领取群星挑战杯
+                GGOEventSystem.StartEvent(data, "challenge_cup"); GGOEventSystem.RecordResult(data, 0, 2, 0); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 1, 0); GGOEventSystem.RecordResult(data, 4, 2, 1); GGOEventSystem.RecordResult(data, 5, 1, 0); GGOEventSystem.RecordResult(data, 6, 3, 2); GGOEventSystem.ClaimRewards(data);
+                bool started = GGOEventSystem.StartEvent(data, "champions_cup");
+                Check("V0.7.13 开始冠军联赛杯：生成四分之一决赛 4 场（探戈vs恶魔之名、神盾vs大黄蜂、飞轮vs军狼、一清vs飞鸟）并写入档案", started && data.activeEvent.eventId == "champions_cup" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.round == 1 && data.activeEvent.fixtures.Count == 4 && data.activeEvent.fixtures[0].homeTeamId == "tango" && data.activeEvent.fixtures[0].awayTeamId == "demon" && data.activeEvent.fixtures[1].homeTeamId == "shen_dun" && data.activeEvent.fixtures[1].awayTeamId == "hornet" && data.activeEvent.fixtures[2].homeTeamId == "wheel" && data.activeEvent.fixtures[2].awayTeamId == "wolf" && data.activeEvent.fixtures[3].homeTeamId == "yiqing" && data.activeEvent.fixtures[3].awayTeamId == "flying_bird" && data.profile.activeEventId == "champions_cup", $"event={data.activeEvent?.eventId} stage={data.activeEvent?.stage} n={data.activeEvent?.fixtures.Count}");
+                // 四场 1/4 决赛：探戈 2:1 恶魔之名、神盾 1:0 大黄蜂、飞轮 3:1 军狼、一清 0:2 飞鸟
+                GGOEventSystem.RecordResult(data, 0, 2, 1); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 0, 2);
+                var sf = data.activeEvent;
+                Check("V0.7.13 四场 1/4 决赛完成→半决赛 2 场生成（探戈vs神盾、飞轮vs飞鸟）", sf.stage == "Semifinal" && sf.round == 2 && sf.fixtures.Count == 6 && sf.fixtures[4].round == "Semifinal" && sf.fixtures[4].homeTeamId == "tango" && sf.fixtures[4].awayTeamId == "shen_dun" && sf.fixtures[5].homeTeamId == "wheel" && sf.fixtures[5].awayTeamId == "flying_bird", $"stage={sf.stage} n={sf.fixtures.Count}");
+                bool dup = GGOEventSystem.RecordResult(data, 0, 9, 0);
+                Check("V0.7.13 已赛场次不可重复记录（比分不变）", !dup && sf.fixtures[0].homeGoals == 2 && sf.fixtures[0].awayGoals == 1, "");
+                // 半决赛：探戈 1:0 神盾、飞轮 2:1 飞鸟
+                GGOEventSystem.RecordResult(data, 4, 1, 0); GGOEventSystem.RecordResult(data, 5, 2, 1);
+                Check("V0.7.13 半决赛完成→决赛生成（探戈vs飞轮，第 7 场）", data.activeEvent.stage == "Final" && data.activeEvent.round == 3 && data.activeEvent.fixtures.Count == 7 && data.activeEvent.fixtures[6].round == "Final" && data.activeEvent.fixtures[6].homeTeamId == "tango" && data.activeEvent.fixtures[6].awayTeamId == "wheel", $"stage={data.activeEvent.stage} n={data.activeEvent.fixtures.Count}");
+                GGOEventSystem.RecordResult(data, 6, 2, 1);
+                Check("V0.7.13 决赛结果→冠军/完成（探戈 2:1 飞轮，round=4）", data.activeEvent.stage == "Completed" && data.activeEvent.round == 4 && data.activeEvent.championTeamId == "tango" && GGOEventSystem.IsCompleted(data) && GGOEventSystem.GetChampion(data) == "tango", $"stage={data.activeEvent.stage} champ={data.activeEvent.championTeamId}");
+                int coinsBefore = data.profile.coins;
+                bool claimed = GGOEventSystem.ClaimRewards(data);
+                Check("V0.7.13 冠军奖励：1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁，完成记录写入", claimed && data.profile.coins == coinsBefore + 1200 && data.profile.unlockedTeamIds.Contains("demon") && data.profile.unlockedPlayerIds.Contains("demon_heidi") && data.profile.unlockedSkillIds.Contains("demon_dragon_shot") && data.profile.completedEventIds.Contains("champions_cup"), $"coins={coinsBefore}->{data.profile.coins}");
+                bool claimedAgain = GGOEventSystem.ClaimRewards(data);
+                Check("V0.7.13 奖励不可重复领取（金币不二次增加）", !claimedAgain && data.profile.coins == coinsBefore + 1200, $"coins={data.profile.coins}");
+                string err; bool saved = GGOSaveSystem.Save("champions_slot", data, out err); bool loaded = GGOSaveSystem.Load("champions_slot", out var restored, out err);
+                Check("V0.7.13 赛事进度持久化：冠军联赛杯冠军/7 场记录/奖励/解锁随存档恢复", saved && loaded && restored != null && restored.activeEvent != null && restored.activeEvent.eventId == "champions_cup" && restored.activeEvent.stage == "Completed" && restored.activeEvent.championTeamId == "tango" && restored.activeEvent.fixtures.Count == 7 && restored.activeEvent.rewardsClaimed && restored.profile.completedEventIds.Contains("champions_cup") && restored.profile.unlockedPlayerIds.Contains("demon_heidi"), err ?? "");
+                // 自动回写接口：RecordMatchResult 按未赛场次匹配玩家球队/对手
+                var auto = GGOSaveSystem.CreateNew(db, "champions_auto", "自动回写", "chizu");
+                GGOEventSystem.StartEvent(auto, "rookie_cup"); GGOEventSystem.RecordResult(auto, 0, 2, 1); GGOEventSystem.RecordResult(auto, 1, 1, 0); GGOEventSystem.RecordResult(auto, 2, 1, 0); GGOEventSystem.ClaimRewards(auto);
+                GGOEventSystem.StartEvent(auto, "challenge_cup"); GGOEventSystem.RecordResult(auto, 0, 2, 0); GGOEventSystem.RecordResult(auto, 1, 1, 0); GGOEventSystem.RecordResult(auto, 2, 3, 1); GGOEventSystem.RecordResult(auto, 3, 1, 0); GGOEventSystem.RecordResult(auto, 4, 2, 1); GGOEventSystem.RecordResult(auto, 5, 1, 0); GGOEventSystem.RecordResult(auto, 6, 3, 2); GGOEventSystem.ClaimRewards(auto);
+                GGOEventSystem.StartEvent(auto, "champions_cup");
+                bool wrong = GGOEventSystem.RecordMatchResult(auto, new GGOMatchSummary { score = new[] { 2, 0 } }, "chizu", "baiyasi");
+                bool right = GGOEventSystem.RecordMatchResult(auto, new GGOMatchSummary { score = new[] { 2, 0 } }, "tango", "demon");
+                Check("V0.7.13 自动回写：不匹配当前场次的球队组合被拒绝；探戈 2:0 恶魔之名写入第 1 场", !wrong && right && auto.activeEvent.fixtures[0].played && auto.activeEvent.fixtures[0].homeGoals == 2 && auto.activeEvent.fixtures[0].awayGoals == 0, $"wrong={wrong} right={right}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
+        }
         static void V078AiCopyRuleTests(GGOConfigDatabase db)
         {
             var cfg = new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "shura", starters = new List<string> { "shura_fuke", "shura_clone_satellite", "shura_clone_dynamo", "shura_clone_titan", "shura_clone_shadow" }, formationId = "shura_ghost", opponentTeamId = "baiyasi", halfSeconds = 30f, seed = 20260820, applyGrowth = false, autoSkills = true };

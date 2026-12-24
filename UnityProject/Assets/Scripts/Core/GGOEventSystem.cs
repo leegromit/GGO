@@ -59,6 +59,12 @@ namespace GGO
                 eventId = "challenge_cup", name = "群星挑战杯", description = "八支球队单场淘汰赛：四分之一决赛→半决赛→决赛。玩家需依次完成三场，夺冠后可领取奖励。", format = "knockout8",
                 teamIds = new List<string> { "chizu", "baiyasi", "samba", "lions", "tango", "flying_bird", "doha", "shura" }, rewardCoins = 800, rewardTeamId = "shura", rewardPlayerId = "shura_fuke", rewardSkillId = "copy_technique", unlockCondition = "完成新星杯后开放"
             });
+            // V0.7.13 阶段5：第三项可选赛事——冠军联赛杯（8 队淘汰赛，原创单机赛事，非官方原作赛事；完成群星挑战杯并领取奖励后开放）
+            list.Add(new GGOEventDef
+            {
+                eventId = "champions_cup", name = "冠军联赛杯", description = "八支球队单场淘汰赛：四分之一决赛→半决赛→决赛。完成群星挑战杯后开放；原创单机赛事（非官方原作赛事），奖励为游戏设计建议。", format = "knockout8",
+                teamIds = new List<string> { "tango", "demon", "shen_dun", "hornet", "wheel", "wolf", "yiqing", "flying_bird" }, rewardCoins = 1200, rewardTeamId = "demon", rewardPlayerId = "demon_heidi", rewardSkillId = "demon_dragon_shot", unlockCondition = "完成群星挑战杯并领取奖励后开放"
+            });
             return list;
         }
 
@@ -72,6 +78,7 @@ namespace GGO
         {
             var def = Find(eventId); if (data == null || def == null || def.teamIds.Count < 4) return false;
             if (eventId == "challenge_cup" && !data.profile.completedEventIds.Contains("rookie_cup")) return false;
+            if (eventId == "champions_cup" && !data.profile.completedEventIds.Contains("challenge_cup")) return false; // V0.7.13：冠军联赛杯需先完成群星挑战杯并领取奖励
             if (def.teamIds.Count >= 8)
             {
                 var big = new GGOEventState { eventId = eventId, stage = "QuarterFinal", round = 1 };
