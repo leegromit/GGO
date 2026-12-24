@@ -428,6 +428,47 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "27-quests-16.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
+            // 8j) V0.7.38：第七条原创支线「荣耀之路」完整 UI 流程——完成巅峰之路后，真实点击 Story → PickGloryRoad → Next → Play glory_02（vs 探戈）→ glory_03（vs 神盾）→ glory_04 收官 → Quests 17/17
+            bool openStory5 = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button pgr = null; var pgrGo = GameObject.Find("PickGloryRoad"); if (pgrGo != null) pgr = pgrGo.GetComponent<Button>();
+            bool gloryRoadUnlocked = pgr != null && GGOUiKit.LabelOf(pgr).text.Contains("荣耀之路（4 节点）");
+            LogChamp("story_glory_unlocked_button", openStory5 && gloryRoadUnlocked && UiActive("StoryMenuRoot"), $"open={openStory5} label={(pgr != null ? GGOUiKit.LabelOf(pgr).text : "missing")}");
+            if (pgr != null) pgr.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pickedGlory = data != null && data.profile.storyChapterId == GGOStorySystem.GloryRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "glory_01";
+            LogChamp("story_pick_glory_road", pickedGlory, $"chapter={data?.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "28-story-glory-road.png"); }
+            bool nextGlory = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            Button playGlory = null; var playGloryGo = GameObject.Find("Play"); if (playGloryGo != null) playGlory = playGloryGo.GetComponent<Button>();
+            bool atGloryTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "glory_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playGlory != null && GGOUiKit.LabelOf(playGlory).text.Contains("探戈");
+            LogChamp("story_next_to_glory_tango_node", nextGlory && atGloryTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playGlory != null ? GGOUiKit.LabelOf(playGlory).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "29-story-glory-tango-node.png"); }
+            yield return PlayDeterministicStoryMatch("tango", "story_glory_02");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atGloryShenDun = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "glory_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shen_dun" && data.profile.completedStoryNodeIds.Contains("glory_02");
+            LogChamp("story_glory_02_won_to_shen_dun", atGloryShenDun, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            yield return PlayDeterministicStoryMatch("shen_dun", "story_glory_03");
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool atGloryFinale = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "glory_04" && data.profile.completedStoryNodeIds.Contains("glory_03");
+            LogChamp("story_glory_03_won_to_finale", atGloryFinale, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data?.profile.coins}");
+            ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            int coinsBeforeGloryFinale = data != null ? data.profile.coins : 0;
+            bool nextGloryFinale = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool gloryCompleted = data != null && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.GloryRoadChapterId) && data.profile.completedStoryNodeIds.Contains("glory_04") && data.profile.coins >= coinsBeforeGloryFinale + 1900 && data.profile.completedQuestIds.Contains("glory_road_done") && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_wushi") && data.profile.unlockedSkillIds.Contains("phantom_save");
+            LogChamp("story_glory_04_finale_rewards", nextGloryFinale && gloryCompleted, $"coins={coinsBeforeGloryFinale}->{data?.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.GloryRoadChapterId)} unlocked={data?.profile.unlockedPlayerIds.Contains("phantom_wushi")} roadQuest={data?.profile.completedQuestIds.Contains("glory_road_done")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "30-story-glory-complete.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterGloryFinale = data != null ? data.profile.coins : 0;
+            bool openQ6 = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool gloryRoadQuest = data != null && data.profile.completedQuestIds.Contains("glory_road_done") && data.profile.coins == coinsAfterGloryFinale && UiActive("Q_glory_road_done");
+            LogChamp("quest_glory_road_done_via_ui", openQ6 && gloryRoadQuest, $"open={openQ6} coins={coinsAfterGloryFinale}->{data?.profile.coins} hasGloryRoadQuest={data?.profile.completedQuestIds.Contains("glory_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "31-quests-17.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;
