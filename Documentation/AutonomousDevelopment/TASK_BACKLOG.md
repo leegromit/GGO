@@ -7,7 +7,7 @@
 | P1-01 | 1 | 可配置规则（半场/换人/死球恢复/加时点球警告） | VERIFIED | GGOMatchRules；测试通过 |
 | P1-02 | 1 | 统一换人接口（双方球队/次数上限/位置继承） | VERIFIED | Substitute(teamIndex)；测试通过 |
 | P1-03 | 1 | 统计扩展（犯规/任意球/助攻/换人/出场时间） | VERIFIED | summary 字段；测试通过 |
-| P1-04 | 1 | 多球队多随机种子平衡矩阵 | VERIFIED（36 场） | artifacts/unity-v041-matrix.json |
+| P1-04 | 1 | 多球队多随机种子平衡矩阵 | VERIFIED（36 场） | artifacts/unity-v041-matrix.json |`n| P1-05 | 1 | 实时操控演示抢断追击修复 | VERIFIED | V0.5.2 操控演示 9/9 |
 | P2-01 | 2 | 球队/球员统一数据校验 | VERIFIED | GGOTeamDataValidator；errors=0 |
 | P2-02 | 2 | 数据编辑/导出工作流 | VERIFIED（菜单工具） | GGO/Data/Validate Team Database / Export Team Data JSON |
 | P2-03 | 2 | 现有球队迁移审计 | VERIFIED（4 可玩 + 5 锁定统一结构） | GGO_Phase2_Migration_Report.md |

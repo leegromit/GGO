@@ -1675,8 +1675,15 @@ namespace GGO
                 if (engine.CarrierTeam != 1 || string.IsNullOrEmpty(engine.CarrierId)) continue;
                 var carrierNow = engine.FindPlayer(engine.CarrierId);
                 if (carrierNow == null || carrierNow.IsKeeper) { yield return new WaitForSecondsRealtime(0.35f); continue; }
-                string rec = engine.RecommendSwitchId(); engine.TakeControl(rec); SelectTarget(rec); yield return new WaitForSecondsRealtime(0.12f);
+                // 选择最接近持球者未来位置的可操作己方球员（优先球门侧/前方拦截，而不是只按当前最近）。
+                var own = new List<GGOPlayerRuntime>();
+                foreach (var q in engine.Teams[0].players) if (!q.IsKeeper && q.isOnField && engine.IsOperable(q)) own.Add(q);
+                V2 future = carrierNow.pos + carrierNow.vel * 0.25f;
+                own.Sort((a, b) => V2.Dist(a.pos, future).CompareTo(V2.Dist(b.pos, future)));
+                string rec = own.Count > 0 ? own[0].Id : engine.RecommendSwitchId();
+                engine.TakeControl(rec); SelectTarget(rec); yield return new WaitForSecondsRealtime(0.12f);
                 if (engine.ControlledPlayerId != rec) continue;
+                for (float t = 0f; t < 0.5f && engine.FindPlayer(engine.ControlledPlayerId)?.actionLock > 0.02f; t += 0.05f) yield return new WaitForSecondsRealtime(0.05f);
                 bool inRange = false;
                 for (float t = 0f; t < 4.8f; t += 0.06f)
                 {
