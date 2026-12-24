@@ -162,8 +162,8 @@ namespace GGO
             Debug.Log($"GGO_STARTUP_PHASE loadGrowth ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             BuildCanvas();
             Debug.Log($"GGO_STARTUP_PHASE buildCanvas ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
-            buildView();
-            Debug.Log($"GGO_STARTUP_PHASE buildView ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
+            // V0.7.11：3D 视图延迟到进入部署/比赛时按需构建（EnsureView），主菜单首帧不再承担 GGOView.Build ≈0.82s
+            Debug.Log($"GGO_STARTUP_PHASE buildViewDeferred ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             try { if (GGOSaveSystem.Load("slot1", out var savedAudio, out _) && savedAudio != null) { audioSettings = savedAudio.settings; ApplyAudioSettings(audioSettings); } } catch { }
             Debug.Log($"GGO_STARTUP_PHASE loadSlot1Audio ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             EnsureMusic();
@@ -171,8 +171,10 @@ namespace GGO
             for (int i = 0; i < 5; i++) boxInserted[i] = true;
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
-            BuildSetup();
-            Debug.Log($"GGO_STARTUP_PHASE buildSetup ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
+            // V0.7.11：仅演示/自动化模式在 Awake 里预构建部署 UI（含 EnsureView）；正常启动与 -uiflowdemo 先显示主菜单，点击入口后再 RebuildSetup→EnsureView（uiflowdemo 因此可验证延迟构建路径）
+            bool demoLike = demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || !string.IsNullOrEmpty(e2eRestartPhase);
+            if (demoLike) BuildSetup();
+            Debug.Log($"GGO_STARTUP_PHASE buildSetup ms={swPhase.ElapsedMilliseconds} deferred={!demoLike}"); swPhase.Restart();
             if (!(demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo)) ShowMainMenu();
             Debug.Log($"GGO_STARTUP_PHASE showMainMenu ms={swPhase.ElapsedMilliseconds}"); swPhase.Restart();
             if (demoMode || headlessSmoke) StartCoroutine(RunAutoDemo());
@@ -196,6 +198,13 @@ namespace GGO
 
         void buildView()
         {
+            EnsureView();
+        }
+
+        /// <summary>V0.7.11：延迟构建 3D 视图（GGOView.Build 约 0.82s）。主菜单仅 UI，不阻塞首帧；进入部署（BuildSetup）或比赛（StartMatch）时按需构建一次。</summary>
+        void EnsureView()
+        {
+            if (view != null) return;
             var vg = new GameObject("GGOView"); vg.transform.SetParent(transform, false);
             view = vg.AddComponent<GGOView>();
             view.HighFx = !headlessSmoke && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
@@ -789,6 +798,7 @@ namespace GGO
 
         public void StartMatch(GGOMatchConfig config)
         {
+            EnsureView(); // V0.7.11：若从赛事/剧情等入口直接开赛，确保 3D 视图已构建
             cfg = config; cfg.starters = new List<string>(config.starters);
             if (setupRoot != null) { Destroy(setupRoot.gameObject); setupRoot = null; }
             CurrentScreen = Screen.Game; paused = false; reportShown = false; demoStep = 0;

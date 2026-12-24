@@ -238,3 +238,6 @@
 
 ## V0.7.10（2026-12-25，启动耗时定位）
 - 仅新增启动耗时日志：`GGO_STARTUP`（awakeStartRealtimeMs/awakeEndRealtimeMs/awakeDurationMs、firstUpdateRealtimeMs/firstFrameDeltaMs）与 9 个 `GGO_STARTUP_PHASE` 阶段耗时。实测首帧≈3.48s = 引擎初始化≈2.01s + Awake≈0.97s（其中 buildView≈0.82s）+ 场景启动≈0.51s；正常启动无异常。V0.7.10 构建 71,177,628 bytes，0 errors；全量运行时回归通过（autodemo 15/15、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.10；perfdemo steadyAvg 16.91/16.83/16.79、camerademo steadyAvg 16.99）。报告 `docs/GGO_Startup_V0710_Breakdown.md`。
+
+## V0.7.11（2026-12-25，启动优化：3D 视图延迟构建）
+- `EnsureView()` 延迟构建 GGOView（主菜单不预构建；进入部署 `BuildSetup` 或 `StartMatch` 时按需构建一次）；`Awake` 仅演示/自动化模式预构建部署 UI，正常启动与 `-uiflowdemo` 先显示主菜单。实测正常启动首帧 **3481ms→2817ms（−664ms，−19%）**、Awake 967ms→290ms；`-uiflowdemo` 延迟路径首帧 **2628ms（−853ms，−24%）**、Awake 112ms，写 35/35 读 13/13 通过。`GGOView.Build`≈0.82s 只是延迟到首次进入部署/比赛（未消除）；主菜单不再渲染 3D 球场背景。V0.7.11 构建 71,178,140 bytes，0 errors；全量运行时回归通过（autodemo 15/15（7:0）、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.11；perfdemo steadyAvg 16.89/16.80/16.77、camerademo steadyAvg 16.99）。报告 `docs/GGO_Startup_V0711_LazyView.md`。

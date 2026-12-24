@@ -127,3 +127,5 @@
 | 2026-12-25 | V0.7.9 | 352/352（新增 3 项稳态指标断言） | 0 errors（71,176,092 bytes） | 15/15（4:0） | — | — | — | — | combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13（副标题 V0.7.9）；性能：perfdemo steadyAvg 16.82/16.78/16.77、camerademo steadyAvg 17.02（原始 avgMs 25.36）、longperfdemo 2×45s steadyAvg 16.70、longperfdemo90 2×90s steadyAvg 16.69，全部 complete ok |
 
 | 2026-12-25 | V0.7.10 | 352/352（沿用，未改核心逻辑） | 0 errors（71,177,628 bytes） | 15/15（3:1） | 14/14+complete | 9/9（无 retry） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；uiflow 写35/35读13/13（副标题 V0.7.10）；perfdemo steadyAvg 16.91/16.83/16.79、camerademo steadyAvg 16.99；启动拆解：引擎初始化≈2.01s + Awake≈0.97s（buildView≈0.82s）+ 场景启动≈0.51s = 首帧≈3.48s |
+
+| 2026-12-25 | V0.7.11 | 352/352（沿用，未改核心逻辑） | 0 errors（71,178,140 bytes） | 15/15（7:0） | 14/14+complete | 9/9（无 retry） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；uiflow 写35/35读13/13（副标题 V0.7.11，延迟视图路径）；perfdemo steadyAvg 16.89/16.80/16.77、camerademo steadyAvg 16.99；启动：正常启动首帧 3481→2817ms（−664ms）、uiflowdemo 延迟路径 2628ms（−853ms） |

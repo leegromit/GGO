@@ -1,5 +1,10 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.11 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：bundleVersion=**0.7.11**；主菜单副标题 `单机版 · 选择入口 · V0.7.11`；Windows 构建 **71,178,140 bytes，0 errors**（`artifacts/unity-buildwin-v0711b.log`）。
+- 阶段6 启动优化：3D 视图延迟构建（`EnsureView`）——主菜单不预构建 GGOView，进入部署（`BuildSetup`）或比赛（`StartMatch`）时按需构建一次；`Awake` 仅演示/自动化模式预构建部署 UI，正常启动与 `-uiflowdemo` 先显示主菜单。实测正常启动首帧 **3481ms→2817ms（−664ms，约 −19%）**、Awake 967ms→290ms；`-uiflowdemo` 延迟路径首帧 **2628ms（−853ms，约 −24%）**、Awake 112ms，写 35/35 读 13/13 通过（副标题 V0.7.11）。`GGOView.Build`≈0.82s 只是延迟到首次进入部署/比赛（一次性卡顿，未消除）；主菜单阶段不再渲染 3D 球场背景（仅 UI 暗色遮罩），进入部署后正常显示；演示模式仍预构建（首帧≈3.47s）。详见 `GGO_Startup_V0711_LazyView.md`。
+- V0.7.11 构建全量运行时回归：`-autodemo -half=30` 15/15（7:0）、`-featuredemo` 14/14+complete、`-controldemo` 9/9（无 retry）、`-namedemo` 8/8、`-teamdemo` 8/8、`-e2edemo` 6/6、`-e2erestart` 2/2、`-curvedropdemo` 9/9、`-combodropdemo` 9/9、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.11）；性能：`-perfdemo` 3 场 avgMs 16.72/16.70/16.72、steadyAvgMs 16.89/16.80/16.77、steadyMaxMs 86.05、hitches 1/1/1、gcDelta 39/71/103、peakMem 12.0/16.4/16.4MB；`-camerademo` avgMs 25.16、maxMs 3467.34、samples 422、steadyAvgMs 16.99、steadyMaxMs 86.46、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok。核心沿用 **352/352**（未改核心逻辑）。slot1 未被写入。
+- 其余已知残余项同 V0.7.8–V0.7.10（人工桌面验收/签字未完成、阶段3 资料 BLOCKERS、非官方参数、平衡观察项、首次进入部署的一次性视图构建≈0.82s 未消除、push 待重试）。**本版本不是最终正式发布版**。
 ## V0.7.10 候选版（2026-12-25，当前最新；非最终正式发布）
 - 版本：bundleVersion=**0.7.10**；主菜单副标题 `单机版 · 选择入口 · V0.7.10`；Windows 构建 **71,177,628 bytes，0 errors**（`artifacts/unity-buildwin-v0710b.log`）。
 - 阶段6 启动/首帧耗时定位（仅日志，不改行为/数值）：`GGO_STARTUP awakeStartRealtimeMs/awakeEndRealtimeMs/awakeDurationMs/firstUpdateRealtimeMs/firstFrameDeltaMs` + 9 个 `GGO_STARTUP_PHASE`（uiKit、dbLoadIndexSnapshot、loadGrowth、buildCanvas、buildView、loadSlot1Audio、ensureMusic、buildSetup、showMainMenu）。实测首帧≈3.48s = 引擎初始化≈2.01s（58%）+ Awake≈0.97s（28%，其中 **buildView≈0.82s** 占 Awake 85%）+ 场景启动/首帧准备≈0.51s（15%）；即使 Awake 全优化首帧也只能降到≈2.5s；`buildView` 延迟/分帧构建为下一轮优先项（本轮未实施）。正常启动 9s 后进程存活、主菜单正常、无异常日志。详见 `GGO_Startup_V0710_Breakdown.md`。

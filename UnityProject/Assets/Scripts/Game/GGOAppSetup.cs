@@ -10,6 +10,7 @@ namespace GGO
     {
         public void BuildSetup()
         {
+            EnsureView(); // V0.7.11：进入部署时按需构建 3D 视图（主菜单不预构建）
             engine = null; CurrentScreen = Screen.Setup; paused = false; reportShown = false;
             CloseTeamSelect();
             if (gameRoot != null) Destroy(gameRoot.gameObject); gameRoot = null;

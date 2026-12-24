@@ -92,6 +92,12 @@
 - 启动拆解（正常启动/perfdemo/camerademo 三次一致）：引擎初始化→Awake 开始 **≈2.01s**；Awake 自身 **≈0.97s**，其中 **buildView≈0.82s**（占 Awake 85%、首帧约 24%），其余 uiKit 38ms、buildSetup 54ms、ensureMusic 14ms、loadGrowth 14ms、db 8ms、canvas 5ms、save 3ms、menu 2ms；Awake 结束→首次 Update ≈0.51s；首次 Update 实时 ≈3.49s；首帧 delta（监控 maxMs）≈3.48s。结论：首帧≈3.48s = 引擎初始化≈2.01s（58%）+ Awake≈0.97s（28%）+ 场景启动/首帧准备≈0.51s（15%）；即使 Awake 全优化首帧也只能降到≈2.5s；`buildView` 延迟/分帧构建为下一轮优先项（本轮未实施）。正常启动 9s 后进程存活、主菜单正常、无异常日志。详见 `docs/GGO_Startup_V0710_Breakdown.md`。
 - V0.7.10 构建全量运行时回归：autodemo 15/15（3:1）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.10）；perfdemo 3 场 avgMs 16.76/16.71/16.68、steadyAvgMs 16.91/16.83/16.79、steadyMaxMs 84.76、hitches 1/1/1、gcDelta 34/64/96、peakMem 11.5/16.4/16.5MB；camerademo avgMs 25.16、maxMs 3473.01、samples 423、steadyAvgMs 16.99、steadyMaxMs 86.27、hitches 1、gcDelta 17、peakMem 11.5MB；均 complete ok；slot1 未被写入。
 
+### V0.7.11 阶段6 启动优化：3D 视图延迟构建（2026-12-25）
+- `EnsureView()` 延迟构建 GGOView（主菜单不预构建；进入部署 `BuildSetup` 或 `StartMatch` 时按需构建一次）；`Awake` 仅演示/自动化模式预构建部署 UI，正常启动与 `-uiflowdemo` 先显示主菜单。bundleVersion **0.7.11**，Windows 构建 **71,178,140 bytes，0 errors**；核心沿用 **352/352**。
+- 实测：正常启动首帧 **3481ms→2817ms（−664ms，约 −19%）**、Awake 967ms→290ms（uiKit 194、db 13、loadGrowth 19、buildCanvas 8、buildViewDeferred 0、loadSlot1Audio 2、ensureMusic 17、buildSetup 0 deferred=True、showMainMenu 29）；`-uiflowdemo` 延迟路径首帧 **2628ms（−853ms，约 −24%）**、Awake 112ms，写 35/35 读 13/13 通过（副标题 V0.7.11）。演示模式仍预构建（perfdemo buildSetup 872ms deferred=False、firstFrameDelta 3472；camerademo 870ms、3467）。
+- 说明：`GGOView.Build`≈0.82s 只是延迟到首次进入部署/比赛时一次性发生，并未消除；主菜单阶段不再渲染 3D 球场背景（仅 UI 暗色遮罩），进入部署后正常显示；演示模式首帧仍≈3.47s（有意保留既有演示时序）。详见 `docs/GGO_Startup_V0711_LazyView.md`。
+- V0.7.11 构建全量运行时回归：autodemo 15/15（7:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13；perfdemo 3 场 avgMs 16.72/16.70/16.72、steadyAvgMs 16.89/16.80/16.77、steadyMaxMs 86.05、hitches 1/1/1、gcDelta 39/71/103、peakMem 12.0/16.4/16.4MB；camerademo avgMs 25.16、maxMs 3467.34、samples 422、steadyAvgMs 16.99、steadyMaxMs 86.46、hitches 1、gcDelta 18、peakMem 11.5MB；均 complete ok；slot1 未被写入。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。
