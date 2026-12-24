@@ -374,30 +374,30 @@ namespace GGO
             CloseTeamSelect();
             teamSelectRoot = GGOUiKit.Stretch("TeamSelectRoot", setupRoot, 0, 0, 0, 0);
             GGOUiKit.Fill(teamSelectRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.88f));
-            var panel = GGOUiKit.Img(teamSelectRoot, "Panel", 0.5f, 0.5f, 0, 0, 1240, 800, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(teamSelectRoot, "Panel", 0.5f, 0.5f, 0, 0, 1240, 820, new Color(0.04f, 0.07f, 0.098f, 0.99f));
             GGOUiKit.Txt(panel.transform, "Title", opponent ? "选择对手球队" : "选择我方球队", 0, 1, 26, -16, 700, 38, 28, CGold, TextAnchor.UpperLeft);
-            GGOUiKit.Txt(panel.transform, "Sub", "V0.3 多球队：赤足队 / 柏亚斯队 / 巴西森巴队 / 英格兰三狮队可选；其余球队仅显示锁定状态与解锁条件，不生成虚构球员或技能。", 0, 1, 28, -54, 1160, 22, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
+            GGOUiKit.Txt(panel.transform, "Sub", "V0.5 多球队：赤足队 / 柏亚斯队 / 巴西森巴队 / 英格兰三狮队 / 阿根廷探戈队可选；其余球队仅显示锁定状态与解锁条件，不生成虚构球员或技能。", 0, 1, 28, -54, 1160, 22, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
             int idx = 0;
             foreach (var t in db.teams)
             {
                 if (opponent && t.teamId == playerTeamIdChoice) continue;
                 int col = idx % 3, row = idx / 3; idx++;
-                float x = 26 + col * 400f, y = -92 - row * 214f;
+                float x = 26 + col * 400f, y = -92 - row * 172f;
                 bool selectable = t.isUnlocked && t.playerIds.Count >= 5;
-                var card = GGOUiKit.Img(panel.transform, "TeamCard_" + t.teamId, 0, 1, x, y, 384, 198, selectable ? new Color(0.065f, 0.1f, 0.13f, 0.96f) : new Color(0.04f, 0.055f, 0.07f, 0.9f));
+                var card = GGOUiKit.Img(panel.transform, "TeamCard_" + t.teamId, 0, 1, x, y, 384, 160, selectable ? new Color(0.065f, 0.1f, 0.13f, 0.96f) : new Color(0.04f, 0.055f, 0.07f, 0.9f));
                 GGOUiKit.Img(card.transform, "Stripe", 0, 1, 0, 0, 384, 5, GGOUiKit.Hex(t.colorHex), false);
                 GGOUiKit.Img(card.transform, "LogoBg", 0, 1, 14, -18, 52, 52, GGOUiKit.Hex(t.colorHex) * 0.35f, false);
                 GGOUiKit.Txt(card.transform, "Logo", t.teamLogoText, 0, 1, 14, -18, 52, 52, 26, GGOUiKit.Hex(t.colorHex), TextAnchor.MiddleCenter, FontStyle.Bold, false);
                 GGOUiKit.Txt(card.transform, "Name", t.displayName, 0, 1, 78, -18, 290, 30, 22, selectable ? GGOUiKit.Text : GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
                 GGOUiKit.Txt(card.transform, "Style", t.playStyle + " · " + t.playerIds.Count + " 名球员", 0, 1, 78, -48, 290, 20, 12, GGOUiKit.Hex(t.colorHex), TextAnchor.UpperLeft, FontStyle.Normal, false);
-                GGOUiKit.Txt(card.transform, "Desc", t.description, 0, 1, 14, -82, 356, 54, 11, new Color(0.72f, 0.8f, 0.84f), TextAnchor.UpperLeft, FontStyle.Normal, true);
+                GGOUiKit.Txt(card.transform, "Desc", t.description, 0, 1, 14, -78, 356, 38, 10, new Color(0.72f, 0.8f, 0.84f), TextAnchor.UpperLeft, FontStyle.Normal, true);
                 string state = selectable ? (t.teamId == playerTeamIdChoice ? "● 当前我方球队" : (t.teamId == opponentTeamIdChoice ? "● 当前对手" : "○ 已解锁 · 点击选择")) : "锁定：" + t.unlockCondition;
-                GGOUiKit.Txt(card.transform, "State", state, 0, 1, 14, -142, 250, 20, 11, selectable ? GGOUiKit.Good : GGOUiKit.Warn, TextAnchor.UpperLeft, FontStyle.Normal, false);
-                GGOUiKit.Txt(card.transform, "Source", t.sourceStatus, 0, 1, 14, -164, 250, 28, 10, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, true);
+                GGOUiKit.Txt(card.transform, "State", state, 0, 1, 14, -118, 250, 20, 10, selectable ? GGOUiKit.Good : GGOUiKit.Warn, TextAnchor.UpperLeft, FontStyle.Normal, false);
+                GGOUiKit.Txt(card.transform, "Source", t.sourceStatus, 0, 1, 14, -138, 250, 22, 9, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, true);
                 if (selectable)
                 {
                     string tid = t.teamId;
-                    GGOUiKit.Btn(card.transform, "Pick", opponent ? "设为对手" : "使用该队", 1, 0, -12, 10, 120, 32, () => { if (opponent) SelectOpponentTeam(tid); else SelectPlayerTeam(tid); }, new Color(0.42f, 0.28f, 0.1f, 0.96f), 13, CGold);
+                    GGOUiKit.Btn(card.transform, "Pick", opponent ? "设为对手" : "使用该队", 1, 0, -12, 8, 120, 30, () => { if (opponent) SelectOpponentTeam(tid); else SelectPlayerTeam(tid); }, new Color(0.42f, 0.28f, 0.1f, 0.96f), 12, CGold);
                 }
             }
             GGOUiKit.Btn(panel.transform, "CloseTeamSelect", "关闭", 0.5f, 0, 0, 16, 220, 40, CloseTeamSelect, CBtn, 16);
@@ -1540,7 +1540,7 @@ namespace GGO
             if (captureEnabled) yield return Capture(shotDir, "01-setup-chizu.png");
             ShowTeamSelectOverlay(false); yield return new WaitForSecondsRealtime(0.45f);
             if (captureEnabled) yield return Capture(shotDir, "02-team-select.png");
-            LogTeamStep("team_select_overlay", db.teams.Count == 9 && db.teams.FindAll(t => t.isUnlocked).Count == 4 && db.teams.FindAll(t => !t.isUnlocked).Count == 5 ? "ok" : "fail");
+            LogTeamStep("team_select_overlay", db.teams.Count == 9 && db.teams.FindAll(t => t.isUnlocked).Count == 5 && db.teams.FindAll(t => !t.isUnlocked).Count == 4 ? "ok" : "fail");
             SelectPlayerTeam("samba"); yield return new WaitForSecondsRealtime(0.55f);
             LogTeamStep("select_samba", playerTeamIdChoice == "samba" && starters.Count == 5 && starters.TrueForAll(id => db.Card(id)?.teamId == "samba") && previewFormationId == "samba_siege" ? "ok" : "fail");
             if (captureEnabled) yield return Capture(shotDir, "03-setup-samba.png");
@@ -1569,7 +1569,7 @@ namespace GGO
             BackToSetup(); yield return new WaitForSecondsRealtime(0.55f);
             ShowTeamSelectOverlay(false); yield return new WaitForSecondsRealtime(0.45f);
             if (captureEnabled) yield return Capture(shotDir, "11-team-select-locked.png");
-            LogTeamStep("locked_teams_displayed", db.teams.FindAll(t => !t.isUnlocked).Count == 5 ? "ok" : "fail");
+            LogTeamStep("locked_teams_displayed", db.teams.FindAll(t => !t.isUnlocked).Count == 4 ? "ok" : "fail");
             CloseTeamSelect();
             LogTeamStep("team_demo_complete", "ok");
             if (captureEnabled) { yield return new WaitForSecondsRealtime(0.4f); Application.Quit(0); }

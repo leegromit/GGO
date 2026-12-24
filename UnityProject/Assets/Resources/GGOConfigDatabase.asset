@@ -35,6 +35,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 53abd11055ba5ea428483d424cfb77c4, type: 2}
   - {fileID: 11400000, guid: 0febeca3a7790ec45b4bf2a6e5131ec3, type: 2}
   - {fileID: 11400000, guid: 309539371f2a2114eb57d8457650187a, type: 2}
+  - {fileID: 11400000, guid: 462f2d19f4e4ec546aef181ae675103a, type: 2}
+  - {fileID: 11400000, guid: 1f5b752fb5137b44b84015ae2aea2454, type: 2}
+  - {fileID: 11400000, guid: 754bf05498ebbe9448a7d128697846e0, type: 2}
+  - {fileID: 11400000, guid: e0b4ccc5058714a40a57540379f5471e, type: 2}
+  - {fileID: 11400000, guid: b04580da29a4a56418e375c889ce857f, type: 2}
   skills:
   - {fileID: 11400000, guid: 219a616940b18d0439e6dfde365d6aa1, type: 2}
   - {fileID: 11400000, guid: 271a8483a21a15a48a6e35543a172543, type: 2}
@@ -88,6 +93,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c3ed3c4b9a28ee4ab18055b075b2d3e, type: 2}
   - {fileID: 11400000, guid: 4230b795298109e48a0e35393db6e970, type: 2}
   - {fileID: 11400000, guid: 9c647a659b1795a49baa80a710f2856f, type: 2}
+  - {fileID: 11400000, guid: d7a059ca16eb11d48b5ad8bb79121519, type: 2}
+  - {fileID: 11400000, guid: 1af57362068b3f44a886bdccdb79b8d9, type: 2}
+  - {fileID: 11400000, guid: b52a6b427d5c591449cd7615b04bc266, type: 2}
+  - {fileID: 11400000, guid: b2d9629bcb1299d4eb7638f319297985, type: 2}
+  - {fileID: 11400000, guid: 3661855c7622d7a419421dc4609ba9e5, type: 2}
   leaders:
   - {fileID: 11400000, guid: 69b04e2180caad542970d28de073235b, type: 2}
   - {fileID: 11400000, guid: beff8a8a5803fb34198fe34fce45cbac, type: 2}
@@ -104,6 +114,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b05989c74143de94ab83d70756171a96, type: 2}
   - {fileID: 11400000, guid: 9170bd9135327f94b8d86783843f5fce, type: 2}
   - {fileID: 11400000, guid: 0ca43442fe992514f89140c42966ef58, type: 2}
+  - {fileID: 11400000, guid: 7be7c8303b0ce2740a76482b26a267e1, type: 2}
+  - {fileID: 11400000, guid: 96cc97acad8112f4e84295264d7e8572, type: 2}
   battleArrays:
   - {fileID: 11400000, guid: 5062697db938eac41a9c190838946eb1, type: 2}
   - {fileID: 11400000, guid: 5a4c8e12fa62c8d4f92b7b3e5cca4d40, type: 2}

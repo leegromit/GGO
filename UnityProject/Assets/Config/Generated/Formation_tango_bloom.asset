@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf29855f9810ed4a8b19a1066711442, type: 3}
+  m_Name: Formation_tango_bloom
+  m_EditorClassIdentifier: 
+  formationId: tango_bloom
+  teamId: tango
+  category: attacking
+  sourceStatus: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u539F\u4F5C\u672A\u7ED9\u51FA\u5177\u4F53\u9635\u578B\uFF1B\u6218\u672F\u540D\u6765\u81EA\u8BBE\u5B9A\u6587\u6863\uFF09"
+  displayName: "\u63A2\u6208\xB7\u82B1\u74E3\u7EFD\u653E"
+  shape: 1-1-2-1
+  style: attacking
+  description: "\u63A2\u6208\u961F\u82B1\u74E3\u7EFD\u653E\uFF1A\u540E\u536B\u62D6\u540E\uFF0C\u53CC\u4E2D\u573A\u5411\u4E24\u4FA7\u5C55\u5F00\uFF0C\u6838\u5FC3\u7A81\u524D\uFF0C\u5F3A\u8C03\u8FB9\u4E2D\u7ED3\u5408\u4E0E\u6280\u672F\u578B\u56E2\u961F\u914D\u5408\u3002"
+  slots:
+  - key: GK
+    label: "\u95E8\u5C06"
+    role: GK
+    x: 0.056
+    z: 0
+    duty: keeper
+    side: C
+  - key: DF
+    label: "\u540E\u536B"
+    role: DF
+    x: 0.2
+    z: 0
+    duty: defend
+    side: C
+  - key: DMF_L
+    label: "\u5DE6\u4E2D\u573A"
+    role: DMF
+    x: 0.4
+    z: -0.24
+    duty: anchor
+    side: L
+  - key: DMF_R
+    label: "\u53F3\u4E2D\u573A"
+    role: DMF
+    x: 0.5
+    z: 0.24
+    duty: support
+    side: R
+  - key: CF
+    label: "\u524D\u950B"
+    role: CF
+    x: 0.72
+    z: 0
+    duty: striker
+    side: C

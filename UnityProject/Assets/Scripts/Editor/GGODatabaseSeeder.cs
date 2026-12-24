@@ -174,6 +174,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 78, 76, 62, 30, 15, 15, 76, 74, 72, 30, 40, 86, 90, 94, 82, 84, 86 },
                 Sp("distribution", "门将出球", 84, "游戏设计建议值"));
             jintang.aiArchetype = "lions_keeper"; list.Add(jintang);
+
+            // ===== V0.5 阶段3 第二批：阿根廷探戈队（原作第四章 4.3）=====
+            var tangoCore = Card("tango_core", "核心", "Core", "tango", 10, "CF", "原作未注明代数", "技巧型", "待核实", "探戈队队长 · 核心前锋",
+                "阿根廷探戈队核心前锋；原作明确技能：玫瑰盘球、玫瑰毒藤拦截、花粉射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.3：核心 前锋 10号；技能 玫瑰盘球、玫瑰毒藤拦截、花粉射球。",
+                new float[] { 86, 88, 72, 90, 90, 92, 88, 86, 84, 82, 58, 52, 56, 78, 82, 8, 84, 82, 88 },
+                Sp("technique", "技术全面", 92, "游戏设计建议值"), Sp("captain", "探戈队长", 1));
+            tangoCore.aiArchetype = "tango_playmaker"; list.Add(tangoCore);
+            var tangoJiandao = Card("tango_jiandao", "尖刀", "Jiandao", "tango", 11, "DMF", "原作未注明代数", "组织型", "待核实", "探戈队进攻中场",
+                "阿根廷探戈队进攻中场；原作明确技能：毒藤拦截、毒藤传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.3：尖刀 进攻中场 11号；技能 毒藤拦截、毒藤传球。",
+                new float[] { 82, 84, 70, 84, 84, 82, 78, 76, 88, 86, 72, 70, 74, 72, 78, 8, 84, 82, 86 },
+                Sp("attackMidfield", "进攻中场", 88, "游戏设计建议值"));
+            tangoJiandao.aiArchetype = "tango_attacking_mid"; list.Add(tangoJiandao);
+            var tangoShujian = Card("tango_shujian", "恕剑", "Shujian", "tango", 4, "DMF", "原作未注明代数", "平衡型", "待核实", "探戈队后腰",
+                "阿根廷探戈队后腰；原作明确技能：毒藤拦截、毒藤传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.3：恕剑 后腰 4号；技能 毒藤拦截、毒藤传球。",
+                new float[] { 78, 80, 78, 80, 82, 78, 68, 66, 86, 84, 82, 80, 82, 76, 78, 8, 86, 82, 86 },
+                Sp("holdingMidfield", "后腰保护", 86, "游戏设计建议值"));
+            tangoShujian.aiArchetype = "tango_holding_mid"; list.Add(tangoShujian);
+            var tangoTengman = Card("tango_tengman", "藤蔓", "Tengman", "tango", 3, "DF", "原作未注明代数", "防守型", "待核实", "探戈队后卫",
+                "阿根廷探戈队后卫；原作明确技能：毒藤拦截、毒藤传球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.3：藤蔓 后卫 3号；技能 毒藤拦截、毒藤传球。",
+                new float[] { 78, 80, 82, 80, 76, 72, 62, 60, 80, 78, 88, 86, 86, 82, 78, 8, 86, 82, 84 },
+                Sp("defensiveCover", "防守覆盖", 88, "游戏设计建议值"));
+            tangoTengman.aiArchetype = "tango_defender"; list.Add(tangoTengman);
+            var tangoJingji = Card("tango_jingji", "荆棘", "Jingji", "tango", 1, "GK", "原作未注明代数", "防守型", "待核实", "探戈队门将",
+                "阿根廷探戈队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §4.3：荆棘 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            tangoJingji.aiArchetype = "tango_keeper"; tangoJingji.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tangoJingji);
             return list;
         }
 
@@ -371,6 +403,23 @@ namespace GGO.EditorTools
             s = Skill("crescent_save", "弯月扑救", GGOSkillType.Keeper, GGOSkillEffectKind.Keeper, new[] { "lions_jintang" }, 20, 8,
                 "三狮队金汤的弯月扑救：以弯月形身体展开扩大扑救范围。", "原作明确（金汤/弯月扑救）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.2：金汤 门将 1号；弯月扑救。");
             s.controllerId = "pending"; s.duration = 1.0f; s.windup = 0.1f; s.recovery = 0.3f; s.saveReachBonus = 0.1f; s.saveSuccessBonus = 0.25f; s.afterimage = false; s.blindRecovery = false; s.triggerCondition = "金汤守门且对方射门在途"; s.movementEffect = "弯月展开扑救"; list.Add(s);
+
+            // ===== V0.5 阶段3 第二批：阿根廷探戈队（原作第四章 4.3）=====
+            s = Skill("rose_dribble", "玫瑰盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "tango_core" }, 20, 7,
+                "探戈队核心的玫瑰盘球：以玫瑰花瓣般的连续变向与旋转动作摆脱防守。", "原作明确（核心/玫瑰盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：核心 前锋 10号；玫瑰盘球。");
+            s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.3f; s.tackleResistance = 0.25f; s.curveAccel = 1.8f; s.turnAbility = 85f; s.triggerCondition = "核心持球"; s.movementEffect = "玫瑰花瓣式旋转盘带"; list.Add(s);
+            s = Skill("rose_poison_vine_intercept", "玫瑰毒藤拦截", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "tango_core" }, 18, 6,
+                "探戈队核心的玫瑰毒藤拦截：以玫瑰藤蔓般缠绕伸腿扩大拦截范围。", "原作明确（核心/玫瑰毒藤拦截）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：核心 前锋 10号；玫瑰毒藤拦截。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.2f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "玫瑰毒藤缠绕拦截"; list.Add(s);
+            s = Skill("pollen_shot", "花粉射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "tango_core" }, 24, 7,
+                "探戈队核心的花粉射球：足球以飘散花粉般的弧线与抬升飞向球门。", "原作明确（核心/花粉射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：核心 前锋 10号；花粉射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.2f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "核心持球且进入前场射程"; s.ballPhysicsEffect = "花粉弧线抬升射门"; list.Add(s);
+            s = Skill("poison_vine_intercept", "毒藤拦截", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "tango_jiandao", "tango_shujian", "tango_tengman" }, 16, 6,
+                "探戈队的毒藤拦截：以藤蔓般的伸展与缠绕动作抢断或拦截。", "原作明确（探戈队/毒藤拦截）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：尖刀/恕剑/藤蔓均列有毒藤拦截。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.06f; s.tackleSuccessBonus = 0.18f; s.interceptRadiusBonus = 0.06f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "毒藤伸展拦截"; list.Add(s);
+            s = Skill("poison_vine_pass", "毒藤传球", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "tango_jiandao", "tango_shujian", "tango_tengman" }, 16, 6,
+                "探戈队的毒藤传球：以藤蔓般缠绕的弧线把球送到队友跑动路线。", "原作明确（探戈队/毒藤传球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：尖刀/恕剑/藤蔓均列有毒藤传球。");
+            s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.25f; s.passAccuracyBonus = 0.18f; s.curveAccel = 1.2f; s.triggerCondition = "持球且处于可传球位置"; s.ballPhysicsEffect = "毒藤弧线传球"; list.Add(s);
             return list;
         }
 
@@ -476,6 +525,23 @@ namespace GGO.EditorTools
                     Slot("DF_R", "右后卫", "DF", 0.30f, -0.28f, "defend", "L"),
                     Slot("DMF", "中场", "DMF", 0.46f, 0.20f, "support", "R"),
                     Slot("CF", "前锋", "CF", 0.70f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第二批：阿根廷探戈队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "tango_rose", teamId = "tango", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型；战术名来自设定文档）", displayName = "探戈·玫瑰阵", shape = "1-2-1-1", style = "balanced",
+                description = "探戈队攻守平衡：荆棘门将，藤蔓后卫，恕剑/尖刀双中场，核心突前；强调玫瑰与藤蔓技术配合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("DMF_L", "左中场", "DMF", 0.42f, -0.18f, "anchor", "L"),
+                    Slot("DMF_R", "右中场", "DMF", 0.48f, 0.18f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.68f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "tango_bloom", teamId = "tango", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型；战术名来自设定文档）", displayName = "探戈·花瓣绽放", shape = "1-1-2-1", style = "attacking",
+                description = "探戈队花瓣绽放：后卫拖后，双中场向两侧展开，核心突前，强调边中结合与技术型团队配合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("DMF_L", "左中场", "DMF", 0.40f, -0.24f, "anchor", "L"),
+                    Slot("DMF_R", "右中场", "DMF", 0.50f, 0.24f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
 
@@ -601,6 +667,16 @@ namespace GGO.EditorTools
                 attackAggression = 1f, defenseAggression = 1.02f, passingPreference = 1.18f, shootingPreference = 1f, dribblePreference = 0.9f, pressingPreference = 1f, formationDiscipline = 1.15f, counterAttackPreference = 0.9f,
                 battleArrayIds = new List<string>() });
 
+            // ===== V0.5 阶段3 第二批：阿根廷探戈队（原作第四章 4.3）=====
+            list.Add(new GGOTeamDef { teamId = "tango", displayName = "阿根廷探戈队", shortName = "探戈", englishName = "ARGENTINA TANGO", teamLogoText = "探", colorHex = "#6FA8FF", secondaryColorHex = "#E8E8E8",
+                description = "技术全面、强调攻守平衡，以玫瑰和藤蔓类技术为特色；特色战术 探戈玫瑰阵、花瓣绽放。", isOpponent = false, coachId = "pending", playStyle = "技巧型 · 攻守平衡", unlockCondition = "默认解锁（第二批扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/战术名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "tango_core", "tango_jiandao", "tango_shujian", "tango_tengman", "tango_jingji" },
+                defaultFormationId = "tango_rose", formationIds = new List<string> { "tango_rose", "tango_bloom" },
+                tacticIds = new List<string>(genericTactics) { "TangoRose", "TangoBloom" },
+                skillIds = new List<string> { "rose_dribble", "rose_poison_vine_intercept", "pollen_shot", "poison_vine_intercept", "poison_vine_pass" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.0f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.0f,
+                battleArrayIds = new List<string>() });
+
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
             void Locked(string id, string name, string en, string logo, string color, string secondary, string note)
             {
@@ -608,7 +684,6 @@ namespace GGO.EditorTools
                     description = "后续阶段扩展球队，资料核实中，暂不可选。", isOpponent = false, coachId = "pending", playStyle = "待核实", unlockCondition = "后续阶段开放（需核实原作阵容/技能/领队）", sourceStatus = note, isUnlocked = false,
                     playerIds = new List<string>(), defaultFormationId = "", formationIds = new List<string>(), tacticIds = new List<string>(), skillIds = new List<string>(), comboSkillIds = new List<string>(), battleArrayIds = new List<string>() });
             }
-            Locked("tango", "阿根廷探戈队", "ARGENTINA TANGO", "探", "#6FA8FF", "#E8E8E8", "待核实（后续阶段；原作第四章 4.3 有部分名单/技能，尚未进入第一批实现）");
             Locked("flying_bird", "日本飞鸟队", "JAPAN FLYING BIRD", "飞", "#F2F2F2", "#D94A4A", "待核实（后续阶段；原作第四章 4.4 有部分名单/技能，尚未进入第一批实现）");
             Locked("doha", "新加坡多哈哥队", "SINGAPORE DOHA", "多", "#E8A33D", "#4A2C2A", "待核实（后续阶段；原作第四章 4.5 有部分名单/技能，尚未进入第一批实现）");
             Locked("shura", "浅三亚修罗门队", "SHURA GATE", "修", "#7A3FB8", "#1B1B2F", "待核实（后续阶段；克隆球员/黑暗技能尚未实现）");

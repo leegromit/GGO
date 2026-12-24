@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_tango_jiandao
+  m_EditorClassIdentifier: 
+  playerId: tango_jiandao
+  displayName: "\u5C16\u5200"
+  englishName: Jiandao
+  teamId: tango
+  jerseyNumber: 11
+  position: DMF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u7EC4\u7EC7\u578B"
+  controllerId: pending
+  personalityTitle: "\u63A2\u6208\u961F\u8FDB\u653B\u4E2D\u573A"
+  personalityDescription: "\u963F\u6839\u5EF7\u63A2\u6208\u961F\u8FDB\u653B\u4E2D\u573A\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u6BD2\u85E4\u62E6\u622A\u3001\u6BD2\u85E4\u4F20\u7403\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: tango_jiandao
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_TANGO_JIANDAO
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: tango_attacking_mid
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.3\uFF1A\u5C16\u5200 \u8FDB\u653B\u4E2D\u573A
+    11\u53F7\uFF1B\u6280\u80FD \u6BD2\u85E4\u62E6\u622A\u3001\u6BD2\u85E4\u4F20\u7403\u3002"
+  speed: 82
+  acceleration: 84
+  strength: 70
+  agility: 84
+  ballControl: 84
+  dribbling: 82
+  shooting: 78
+  shotAccuracy: 76
+  passing: 88
+  passAccuracy: 86
+  defense: 72
+  tackling: 70
+  interception: 74
+  jumping: 72
+  reaction: 78
+  goalkeeping: 8
+  stamina: 84
+  recovery: 82
+  tacticalAwareness: 86
+  specialAttributes:
+  - key: attackMidfield
+    label: "\u8FDB\u653B\u4E2D\u573A"
+    value: 88
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - poison_vine_intercept
+  - poison_vine_pass
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

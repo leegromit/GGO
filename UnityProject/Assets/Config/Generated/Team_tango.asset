@@ -14,31 +14,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamId: tango
   displayName: "\u963F\u6839\u5EF7\u63A2\u6208\u961F"
-  shortName: "\u963F\u6839\u5EF7\u63A2\u6208"
+  shortName: "\u63A2\u6208"
   englishName: ARGENTINA TANGO
   colorHex: '#6FA8FF'
   secondaryColorHex: '#E8E8E8'
-  description: "\u540E\u7EED\u9636\u6BB5\u6269\u5C55\u7403\u961F\uFF0C\u8D44\u6599\u6838\u5B9E\u4E2D\uFF0C\u6682\u4E0D\u53EF\u9009\u3002"
+  description: "\u6280\u672F\u5168\u9762\u3001\u5F3A\u8C03\u653B\u5B88\u5E73\u8861\uFF0C\u4EE5\u73AB\u7470\u548C\u85E4\u8513\u7C7B\u6280\u672F\u4E3A\u7279\u8272\uFF1B\u7279\u8272\u6218\u672F
+    \u63A2\u6208\u73AB\u7470\u9635\u3001\u82B1\u74E3\u7EFD\u653E\u3002"
   teamLogoText: "\u63A2"
   coachId: pending
-  playStyle: "\u5F85\u6838\u5B9E"
-  unlockCondition: "\u540E\u7EED\u9636\u6BB5\u5F00\u653E\uFF08\u9700\u6838\u5B9E\u539F\u4F5C\u9635\u5BB9/\u6280\u80FD/\u9886\u961F\uFF09"
-  sourceStatus: "\u5F85\u6838\u5B9E\uFF08\u540E\u7EED\u9636\u6BB5\uFF1B\u539F\u4F5C\u7B2C\u56DB\u7AE0
-    4.3 \u6709\u90E8\u5206\u540D\u5355/\u6280\u80FD\uFF0C\u5C1A\u672A\u8FDB\u5165\u7B2C\u4E00\u6279\u5B9E\u73B0\uFF09"
-  isUnlocked: 0
-  formationIds: []
-  tacticIds: []
-  skillIds: []
+  playStyle: "\u6280\u5DE7\u578B \xB7 \u653B\u5B88\u5E73\u8861"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E8C\u6279\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD/\u6218\u672F\u540D\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - tango_rose
+  - tango_bloom
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - TangoRose
+  - TangoBloom
+  skillIds:
+  - rose_dribble
+  - rose_poison_vine_intercept
+  - pollen_shot
+  - poison_vine_intercept
+  - poison_vine_pass
   comboSkillIds: []
   attackAggression: 1
   defenseAggression: 1
-  passingPreference: 1
+  passingPreference: 1.1
   shootingPreference: 1
-  dribblePreference: 1
+  dribblePreference: 1.15
   pressingPreference: 1
-  formationDiscipline: 1
+  formationDiscipline: 1.05
   counterAttackPreference: 1
   isOpponent: 0
-  playerIds: []
-  defaultFormationId: 
+  playerIds:
+  - tango_core
+  - tango_jiandao
+  - tango_shujian
+  - tango_tengman
+  - tango_jingji
+  defaultFormationId: tango_rose
   battleArrayIds: []

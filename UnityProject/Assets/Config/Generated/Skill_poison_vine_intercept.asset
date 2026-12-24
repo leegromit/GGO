@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_poison_vine_intercept
+  m_EditorClassIdentifier: 
+  skillId: poison_vine_intercept
+  skillName: "\u6BD2\u85E4\u62E6\u622A"
+  skillType: 3
+  effectKind: 3
+  ownerPlayerIds:
+  - tango_jiandao
+  - tango_shujian
+  - tango_tengman
+  comboParticipants: []
+  requiredLeaderId: 
+  requiredLeaderIds: []
+  controllerId: pending
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u63A2\u6208\u961F/\u6BD2\u85E4\u62E6\u622A\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  implementationStatus: 0
+  verificationNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.3\uFF1A\u5C16\u5200/\u6055\u5251/\u85E4\u8513\u5747\u5217\u6709\u6BD2\u85E4\u62E6\u622A\u3002"
+  description: "\u63A2\u6208\u961F\u7684\u6BD2\u85E4\u62E6\u622A\uFF1A\u4EE5\u85E4\u8513\u822C\u7684\u4F38\u5C55\u4E0E\u7F20\u7ED5\u52A8\u4F5C\u62A2\u65AD\u6216\u62E6\u622A\u3002"
+  animation: Skill_poison_vine_intercept
+  effectPrefab: VFX_poison_vine_intercept
+  soundEffect: SFX_poison_vine_intercept
+  specialCamera: SkillCam
+  energyCost: 16
+  cooldown: 6
+  duration: 1.2
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 0
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: -1
+  maxRange: 99
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 0.8
+  windup: 0.08
+  recovery: 0.15
+  turnAbility: 0
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 0
+  failurePenalty: 0
+  range: 0
+  reversePass: 0
+  confidenceScaling: 0
+  triggerCondition: "\u65E0\u7403\u9632\u5B88\u65F6"
+  hitCondition: 
+  speedMultiplier: 1
+  powerMultiplier: 1
+  curveAccel: 0
+  lift: 0
+  accuracyBonus: 0
+  tackleRangeBonus: 0.06
+  interceptRadiusBonus: 0.06
+  tackleSuccessBonus: 0.18
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1
+  tackleResistance: 0
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0
+  keeperReactionPenalty: 0
+  passSpeedBonus: 0
+  passAccuracyBonus: 0
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 1
+  omnidirectional: 0
+  movementEffect: "\u6BD2\u85E4\u4F38\u5C55\u62E6\u622A"
+  ballPhysicsEffect: 

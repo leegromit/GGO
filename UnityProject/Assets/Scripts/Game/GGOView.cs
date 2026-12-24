@@ -59,7 +59,9 @@ namespace GGO
             { "samba_wuji", new Color(1f, 0.82f, 0.2f) }, { "samba_gangtie", new Color(0.35f, 0.85f, 0.55f) }, { "samba_feisha", new Color(0.95f, 0.7f, 0.35f) },
             { "samba_shengjilong", new Color(0.3f, 0.8f, 0.95f) }, { "samba_longjuan", new Color(0.9f, 0.9f, 0.55f) },
             { "lions_shihou", new Color(0.95f, 0.3f, 0.3f) }, { "lions_xinyue", new Color(0.85f, 0.9f, 1f) }, { "lions_chuanyunjian", new Color(0.55f, 0.75f, 1f) },
-            { "lions_chengbao", new Color(0.8f, 0.65f, 0.45f) }, { "lions_jintang", new Color(1f, 0.85f, 0.45f) }
+            { "lions_chengbao", new Color(0.8f, 0.65f, 0.45f) }, { "lions_jintang", new Color(1f, 0.85f, 0.45f) },
+            { "tango_core", new Color(0.55f, 0.75f, 1f) }, { "tango_jiandao", new Color(0.75f, 0.85f, 1f) }, { "tango_shujian", new Color(0.45f, 0.65f, 0.95f) },
+            { "tango_tengman", new Color(0.65f, 0.7f, 0.95f) }, { "tango_jingji", new Color(0.9f, 0.9f, 1f) }
         };
 
         class RobotView

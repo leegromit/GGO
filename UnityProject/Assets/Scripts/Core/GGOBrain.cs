@@ -52,6 +52,11 @@ namespace GGO
             { "lions_chuanyunjian", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.25f, pressDrive = 1.0f, riskTolerance = 0.35f, supportRun = 0.15f, holdBack = 0.95f, style = "三狮后卫：弯月拦截、弯月扫堂腿、全弯月扫堂" } },
             { "lions_chengbao", new Profile { shotAppetite = 0.55f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 0.9f, riskTolerance = 0.55f, supportRun = 0.25f, holdBack = 0.85f, style = "三狮后卫：外弯月射球、弯月射球、弯月扫堂腿" } },
             { "lions_jintang", new Profile { shotAppetite = 0f, passFocus = 0.8f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "三狮门将：弯月扑救、弯月长传" } },
+            { "tango_core", new Profile { shotAppetite = 1.2f, passFocus = 0.9f, dribbleFlair = 1.3f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.85f, holdBack = 0.1f, style = "探戈核心/前锋：玫瑰盘球、玫瑰毒藤拦截、花粉射球" } },
+            { "tango_jiandao", new Profile { shotAppetite = 0.8f, passFocus = 1.15f, dribbleFlair = 1.0f, pressDrive = 0.85f, riskTolerance = 0.9f, supportRun = 0.75f, holdBack = 0.35f, style = "探戈进攻中场：毒藤拦截、毒藤传球、技术全面" } },
+            { "tango_shujian", new Profile { shotAppetite = 0.45f, passFocus = 1.2f, dribbleFlair = 0.75f, pressDrive = 0.95f, riskTolerance = 0.75f, supportRun = 0.65f, holdBack = 0.55f, style = "探戈后腰：毒藤拦截、毒藤传球、攻守平衡" } },
+            { "tango_tengman", new Profile { shotAppetite = 0.2f, passFocus = 0.9f, dribbleFlair = 0.45f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "探戈后卫：毒藤拦截、毒藤传球、防守协作" } },
+            { "tango_jingji", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "探戈门将：详细技能待核实，基础守门" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)
