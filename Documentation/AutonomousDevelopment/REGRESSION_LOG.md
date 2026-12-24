@@ -135,3 +135,5 @@
 | 2026-12-25 | V0.7.13 | 364/364（新增 12 项 V086ChampionsCupTests） | 0 errors（71,180,188 bytes） | 15/15（5:1） | 14/14+complete | 9/9（首跑 8 ok+1 retry:out_of_range，复跑 9/9 无 retry） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；uiflow 写35/35读13/13（副标题 V0.7.13，赛事菜单含 PickChampions） |
 
 | 2026-12-25 | V0.7.14 | 364/364（沿用，未改核心逻辑） | 0 errors（71,187,868 bytes） | 15/15（5:0） | 14/14+complete | 9/9（首跑 8 ok+1 retry:持球时无法主动抢断，复跑 9/9 无 retry） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；uiflow 写35/35读13/13（副标题 V0.7.14）；新增 championsdemo 14/14（真实 UI 锁定→解锁→Start→PlayNext 真实比赛→终场回写→Claim；用户 slot1 未写入） |
+
+| 2026-12-25 | V0.7.15 | 365/365（新增 1 项冠军联赛杯任务断言；V06ChallengeCupTests 任务总数断言更新为 7） | 0 errors（71,189,404 bytes） | 15/15（4:0） | 14/14+complete | 9/9（首跑 8 ok+1 retry:主动抢断未成功，短暂动作僵直；复跑 9/9 无 retry） | 8/8 | 8/8 | e2e 6/6；e2erestart 2/2；curvedrop 9/9；combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；uiflow 写35/35读13/13（副标题 V0.7.15）；championsdemo 15/15（含 quest_champions_champion_via_ui：coins 3400→3900、completedQuests=5/7） |

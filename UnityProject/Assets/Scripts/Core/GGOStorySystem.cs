@@ -68,6 +68,8 @@ namespace GGO
                 new GGOQuestDef { questId = "unlock_tango", title = "探戈之约", description = "解锁阿根廷探戈队", condition = "unlockedTeamIds contains tango", rewardCoins = 100 }
                 , new GGOQuestDef { questId = "challenge_champion", title = "群星挑战杯冠军", description = "完成群星挑战杯赛事", condition = "completedEventIds contains challenge_cup", rewardCoins = 400 }
                 , new GGOQuestDef { questId = "star_road_done", title = "挑战之路", description = "完成原创支线「挑战之路」", condition = "completedStoryNodeIds contains star_04", rewardCoins = 200 }
+                // V0.7.15 阶段5：冠军联赛杯任务（原创单机赛事；奖励 500 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "champions_champion", title = "冠军联赛杯冠军", description = "完成冠军联赛杯赛事", condition = "completedEventIds contains champions_cup", rewardCoins = 500 }
             };
         }
 
@@ -183,6 +185,7 @@ namespace GGO
                     case "unlock_tango": done = data.profile.unlockedTeamIds.Contains("tango"); break;
                     case "challenge_champion": done = data.profile.completedEventIds.Contains("challenge_cup"); break;
                     case "star_road_done": done = data.profile.completedStoryNodeIds.Contains("star_04"); break;
+                    case "champions_champion": done = data.profile.completedEventIds.Contains("champions_cup"); break; // V0.7.15：完成冠军联赛杯
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }

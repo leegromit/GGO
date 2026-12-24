@@ -661,7 +661,7 @@ namespace GGO
             var newly = GGOStorySystem.RefreshQuests(data); if (newly.Count > 0) GGOSaveSystem.Save("slot1", data, out err);
             mainMenuRoot = GGOUiKit.Stretch("QuestMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 700, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 780, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.15：7 个任务需要更高面板（原 700 会与返回按钮重叠）
             GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             float y = -120f;

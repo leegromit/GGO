@@ -114,6 +114,17 @@ namespace GGO
             LogChamp("claim_rewards_via_ui", claimVisible && claimed, $"claimVisible={claimVisible} coins={coinsBefore}->{data.profile.coins} claimed={data.activeEvent.rewardsClaimed} completed={string.Join(",", data.profile.completedEventIds.ToArray())}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "05-claimed.png"); }
 
+            // 8b) V0.7.15：Back → 主菜单 → 真实点击 Quests → 任务列表应显示 7 个任务并结算“冠军联赛杯冠军”任务（+500 金币）
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int coinsAfterClaim = data.profile.coins;
+            bool openQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool questDone = data != null && data.profile.completedQuestIds.Contains("champions_champion") && data.profile.coins == coinsAfterClaim + 500;
+            bool questUi = UiActive("QuestMenuRoot") && UiActive("Q_champions_champion");
+            LogChamp("quest_champions_champion_via_ui", openQuests && questDone && questUi, $"open={openQuests} questUi={questUi} coins={coinsAfterClaim}->{data?.profile.coins} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} hasChampionsQuest={data?.profile.completedQuestIds.Contains("champions_champion")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "06-quests.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;

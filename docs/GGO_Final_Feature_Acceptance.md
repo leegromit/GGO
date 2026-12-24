@@ -116,6 +116,13 @@
 - 说明：第一场比分为 DebugSetScore(2,0) 演示设定（非 AI 实战结果）；其余 6 场用核心 API 完成（混合路径，非 7 场全部运行时逐场点击）；`%TEMP%` 路径在本机 Save 被拒绝，故临时根目录改用 persistentDataPath 子目录。bundleVersion **0.7.14**，Windows 构建 **71,187,868 bytes，0 errors**；核心沿用 **364/364**（未改核心逻辑）。
 - V0.7.14 构建全量运行时回归：championsdemo 14/14、autodemo 15/15（5:0）、featuredemo 14/14+complete、controldemo 首跑 8 ok+1 retry:持球时无法主动抢断（时机抖动）复跑 9/9（无 retry）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.14；赛事菜单检查含 PickChampions）；slot1 未被写入。详见 `docs/GGO_ChampionsCup_V0714_Runtime.md`。
 
+### V0.7.15 阶段5 内容扩展：冠军联赛杯任务“冠军联赛杯冠军”（2026-12-25）
+- `GGOStorySystem.BuildQuests` 新增 `champions_champion`（title 冠军联赛杯冠军、description 完成冠军联赛杯赛事、condition `completedEventIds contains champions_cup`、rewardCoins **500** 游戏设计建议）；`RefreshQuests` 新增 `case "champions_champion": done = data.profile.completedEventIds.Contains("champions_cup"); break;`；任务总数 6→7，既有 6 项不变。`GGOApp.ShowQuestMenu` 面板高度 700→780（7 项按 86px 行距排列，原 700 会与返回按钮重叠；标题/信息/行距/返回按钮位置不变）。
+- 核心：`V086ChampionsCupTests` 新增 1 项“V0.7.15 新任务：冠军联赛杯冠军（完成 champions_cup，奖励 500 金币，只发一次；任务总数 7）” PASS（`newly=champions_champion coins=3300->3800 again=0 total=7`）；`V06ChallengeCupTests` 任务总数断言 `Quests.Count == 6`→`== 7`；核心 **365/365 PASS**（`artifacts/unity-tests-v0715.log`）。
+- 运行时演示扩展：`-championsdemo` 新增第 8b 步（Claim 后 Back→主菜单→真实点击 Quests→任务列表显示 7 个任务并结算冠军联赛杯冠军任务 +500 金币）：`quest_champions_champion_via_ui => ok :: open=True questUi=True coins=3400->3900 completedQuests=5/7 hasChampionsQuest=True`；总 **15/15 ok**（`artifacts/unity-v0715-championsdemo.log`、`unity-player-championsdemo-v0715.log`；截图 6 张 `artifacts/unity-champions-shots/`；目视 `06-quests.png`：标题“任务列表 / 成就”、信息“已完成 5/7 · 金币 3900”、7 项任务全部显示、最后一项“冠军联赛杯冠军 ✓ 已完成 · 完成冠军联赛杯赛事 · 奖励 500 金币”、返回按钮无遮挡）。说明：`LogChamp` 固定写 `unity-v0714-championsdemo.log`，已复制为 `unity-v0715-championsdemo.log`。
+- bundleVersion **0.7.15**，Windows 构建 **71,189,404 bytes，0 errors**。V0.7.15 构建全量运行时回归：championsdemo 15/15、autodemo 15/15（4:0）、featuredemo 14/14+complete、controldemo 首跑 8 ok+1 retry:主动抢断未成功，短暂动作僵直（时机抖动）复跑 9/9（无 retry，47s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.15；赛事菜单检查含 PickChampions）；slot1 未被写入；无 champions_demo_* 残留目录。详见 `docs/GGO_ChampionsQuest_V0715.md`。
+- 局限：冠军联赛杯任务为原创单机赛事配套任务（非官方原作任务），奖励 500 金币为游戏设计建议；任务结算时机为打开任务列表/终场等既有 RefreshQuests 调用点（Claim 后不立即弹提示）；未新增冠军联赛杯专属剧情节点；其余局限同 V0.7.13/V0.7.14 报告。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -713,6 +713,7 @@ namespace GGO.EditorTools
                 Check("V0.7.13 解锁条件：仅完成新星杯仍不能开始冠军联赛杯（需完成群星挑战杯并领取奖励）", !blocked1 && data.activeEvent.eventId == "rookie_cup" && data.activeEvent.stage == "Completed", $"event={data.activeEvent?.eventId} stage={data.activeEvent?.stage}");
                 // 完成并领取群星挑战杯
                 GGOEventSystem.StartEvent(data, "challenge_cup"); GGOEventSystem.RecordResult(data, 0, 2, 0); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 1, 0); GGOEventSystem.RecordResult(data, 4, 2, 1); GGOEventSystem.RecordResult(data, 5, 1, 0); GGOEventSystem.RecordResult(data, 6, 3, 2); GGOEventSystem.ClaimRewards(data);
+                GGOStorySystem.RefreshQuests(data); // V0.7.15：先结算前两项赛事相关任务，便于单独验证冠军联赛杯任务
                 bool started = GGOEventSystem.StartEvent(data, "champions_cup");
                 Check("V0.7.13 开始冠军联赛杯：生成四分之一决赛 4 场（探戈vs恶魔之名、神盾vs大黄蜂、飞轮vs军狼、一清vs飞鸟）并写入档案", started && data.activeEvent.eventId == "champions_cup" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.round == 1 && data.activeEvent.fixtures.Count == 4 && data.activeEvent.fixtures[0].homeTeamId == "tango" && data.activeEvent.fixtures[0].awayTeamId == "demon" && data.activeEvent.fixtures[1].homeTeamId == "shen_dun" && data.activeEvent.fixtures[1].awayTeamId == "hornet" && data.activeEvent.fixtures[2].homeTeamId == "wheel" && data.activeEvent.fixtures[2].awayTeamId == "wolf" && data.activeEvent.fixtures[3].homeTeamId == "yiqing" && data.activeEvent.fixtures[3].awayTeamId == "flying_bird" && data.profile.activeEventId == "champions_cup", $"event={data.activeEvent?.eventId} stage={data.activeEvent?.stage} n={data.activeEvent?.fixtures.Count}");
                 // 四场 1/4 决赛：探戈 2:1 恶魔之名、神盾 1:0 大黄蜂、飞轮 3:1 军狼、一清 0:2 飞鸟
@@ -731,6 +732,9 @@ namespace GGO.EditorTools
                 Check("V0.7.13 冠军奖励：1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁，完成记录写入", claimed && data.profile.coins == coinsBefore + 1200 && data.profile.unlockedTeamIds.Contains("demon") && data.profile.unlockedPlayerIds.Contains("demon_heidi") && data.profile.unlockedSkillIds.Contains("demon_dragon_shot") && data.profile.completedEventIds.Contains("champions_cup"), $"coins={coinsBefore}->{data.profile.coins}");
                 bool claimedAgain = GGOEventSystem.ClaimRewards(data);
                 Check("V0.7.13 奖励不可重复领取（金币不二次增加）", !claimedAgain && data.profile.coins == coinsBefore + 1200, $"coins={data.profile.coins}");
+                // V0.7.15：冠军联赛杯任务（500 金币，奖励只发一次）
+                int coinsBeforeQ = data.profile.coins; var newlyQ = GGOStorySystem.RefreshQuests(data); bool gotQ = newlyQ.Contains("champions_champion"); int coinsAfterQ = data.profile.coins; var againQ = GGOStorySystem.RefreshQuests(data);
+                Check("V0.7.15 新任务：冠军联赛杯冠军（完成 champions_cup，奖励 500 金币，只发一次；任务总数 7）", gotQ && newlyQ.Count == 1 && coinsAfterQ == coinsBeforeQ + 500 && againQ.Count == 0 && data.profile.completedQuestIds.Contains("champions_champion") && GGOStorySystem.Quests.Count == 7, $"newly={string.Join(",", newlyQ.ToArray())} coins={coinsBeforeQ}->{coinsAfterQ} again={againQ.Count} total={GGOStorySystem.Quests.Count}");
                 string err; bool saved = GGOSaveSystem.Save("champions_slot", data, out err); bool loaded = GGOSaveSystem.Load("champions_slot", out var restored, out err);
                 Check("V0.7.13 赛事进度持久化：冠军联赛杯冠军/7 场记录/奖励/解锁随存档恢复", saved && loaded && restored != null && restored.activeEvent != null && restored.activeEvent.eventId == "champions_cup" && restored.activeEvent.stage == "Completed" && restored.activeEvent.championTeamId == "tango" && restored.activeEvent.fixtures.Count == 7 && restored.activeEvent.rewardsClaimed && restored.profile.completedEventIds.Contains("champions_cup") && restored.profile.unlockedPlayerIds.Contains("demon_heidi"), err ?? "");
                 // 自动回写接口：RecordMatchResult 按未赛场次匹配玩家球队/对手
@@ -1044,7 +1048,7 @@ namespace GGO.EditorTools
                 var newly2 = GGOStorySystem.RefreshQuests(qdata);
                 bool gotStar = newly2.Contains("star_road_done");
                 var third = GGOStorySystem.RefreshQuests(qdata);
-                Check("V0.6.4 新任务：群星挑战杯冠军(400 金币)/挑战之路(200 金币)，奖励只发一次", gotChallenge && gotStar && newly1.Count == 1 && newly2.Count == 1 && third.Count == 0 && qdata.profile.coins == qCoins0 + 600 && GGOStorySystem.Quests.Count == 6, $"newly1={string.Join(",", newly1)} newly2={string.Join(",", newly2)} coins={qdata.profile.coins} base={qCoins0}");
+                Check("V0.6.4 新任务：群星挑战杯冠军(400 金币)/挑战之路(200 金币)，奖励只发一次", gotChallenge && gotStar && newly1.Count == 1 && newly2.Count == 1 && third.Count == 0 && qdata.profile.coins == qCoins0 + 600 && GGOStorySystem.Quests.Count == 7, $"newly1={string.Join(",", newly1)} newly2={string.Join(",", newly2)} coins={qdata.profile.coins} base={qCoins0}");
                 // 旧存档兼容：无 storyChapters 时以 storyNodeIndex 判定完成
                 var legacy = GGOSaveSystem.CreateNew(db, "story2_legacy", "旧存档", "chizu");
                 legacy.profile.storyChapterId = GGOStorySystem.ChapterId; legacy.profile.storyNodeIndex = 4; legacy.profile.storyChapters = null;
