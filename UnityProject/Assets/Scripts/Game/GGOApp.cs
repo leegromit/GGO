@@ -69,6 +69,12 @@ namespace GGO
         int uiLastFeedCount = -1;
         int[] uiLastRosterMode, uiLastRosterHold; string[] uiLastRosterLabel;
         GGOTeamDef uiLastHomeDef, uiLastAwayDef; string uiLastLeaderName, uiLastLeaderStyle;
+        // V0.7.24：扩大脏检查范围——选中详情/技能卡、战术摘要、战阵状态、王牌/释放按钮标签；人机合一与对手分析节流到约 0.45s
+        string uiLastSelTargetId = "__INIT__", uiLastSelSkillId, uiLastSelWhy; int uiLastSelSkillIndex = -1; bool uiLastSelControlled;
+        string uiLastTacticId; int uiLastTacticRemain = -1;
+        string uiLastArrayId; int uiLastArrayTenths = -999;
+        float uiLastSlowTime = -999f;
+        string uiLastSkillMainName, uiLastAceId;
         RectTransform setupRoot, gameRoot, reportRoot; Image overlayRoot;
         RectTransform boxLibraryRoot; Image subRoot;
         Button btnSub, btnPracticeReset, btnPracticeEnd;
@@ -1336,6 +1342,8 @@ namespace GGO
                 uiLastRosterMode = new int[rn]; uiLastRosterHold = new int[rn]; uiLastRosterLabel = new string[rn];
                 for (int i = 0; i < rn; i++) { uiLastRosterMode[i] = -999; uiLastRosterHold[i] = -1; uiLastRosterLabel[i] = null; }
                 uiLastHomeDef = null; uiLastAwayDef = null; uiLastLeaderName = null; uiLastLeaderStyle = null;
+                uiLastSelTargetId = "__INIT__"; uiLastSelSkillId = null; uiLastSelWhy = null; uiLastSelSkillIndex = -1; uiLastSelControlled = false;
+                uiLastTacticId = null; uiLastTacticRemain = -1; uiLastArrayId = null; uiLastArrayTenths = -999; uiLastSlowTime = -999f; uiLastSkillMainName = null; uiLastAceId = null;
             }
             if (uiLastHomeDef != me.def) { uiLastHomeDef = me.def; if (uiHomeName != null) uiHomeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队"; if (uiLeftTitle != null) uiLeftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员"; }
             if (uiLastAwayDef != opp.def) { uiLastAwayDef = opp.def; if (uiAwayName != null) uiAwayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队"; }
@@ -1377,48 +1385,60 @@ namespace GGO
                 var skills = engine.Skills.SkillsForPlayer(target.Id); if (skills.Count == 0) skills = engine.Skills.SkillsForPlayer(target.Id, true);
                 var skill = skills.Count > 0 ? skills[selectedSkillIndex % skills.Count] : null;
                 bool controlledTarget = engine.ControlledPlayerId == target.Id;
-                selectedText.text = $"{(controlledTarget ? "● 实时接管" : "○ AI/教练")} #{target.card.NumberLabel} {target.Name} · {target.card.position}";
-                skillCardTitle.text = skill != null ? $"绝招 [{(selectedSkillIndex % skills.Count) + 1}/{skills.Count}]：{skill.skillName} · {SkillTypeName(skill.skillType)}" : "无可释放绝招";
                 string why = skill != null ? engine.GetSkillEligibility(target.Id, skill.skillId) : "该球员没有配置绝招";
-                var sb = new StringBuilder(); if (skill != null)
+                string skillId = skill != null ? skill.skillId : "";
+                if (uiLastSelTargetId != target.Id || uiLastSelSkillIndex != selectedSkillIndex || uiLastSelControlled != controlledTarget || uiLastSelSkillId != skillId || uiLastSelWhy != (why ?? ""))
                 {
-                    sb.Append(skill.description).Append("\n");
-                    if (skill.skillType == GGOSkillType.Combo) sb.Append($"<color=#FFBE6B>组合校验：</color>需要 {NamesOf(skill.comboParticipants)} 同时在场且靠近\n");
-                    if (skill.skillType == GGOSkillType.HumanMachine) sb.Append($"<color=#FFBE6B>人机合一：</color>{LeaderName(skill.requiredLeaderId)} · 同步率 ≥ {skill.syncCost:0}{(skill.comebackOnly ? " · 落后/关键阶段" : "")}\n");
-                    sb.Append($"<color=#FFBE6B>状态：</color>{(why == null ? "✓ 条件满足，可释放" : "✗ " + why)}\n");
-                    sb.Append($"能量消耗 {skill.energyCost:0} · 冷却 {skill.cooldown:0}s · {skill.sourceStatus}");
+                    uiLastSelTargetId = target.Id; uiLastSelSkillIndex = selectedSkillIndex; uiLastSelControlled = controlledTarget; uiLastSelSkillId = skillId; uiLastSelWhy = why ?? "";
+                    selectedText.text = $"{(controlledTarget ? "● 实时接管" : "○ AI/教练")} #{target.card.NumberLabel} {target.Name} · {target.card.position}";
+                    skillCardTitle.text = skill != null ? $"绝招 [{(selectedSkillIndex % skills.Count) + 1}/{skills.Count}]：{skill.skillName} · {SkillTypeName(skill.skillType)}" : "无可释放绝招";
+                    var sb = new StringBuilder(); if (skill != null)
+                    {
+                        sb.Append(skill.description).Append("\n");
+                        if (skill.skillType == GGOSkillType.Combo) sb.Append($"<color=#FFBE6B>组合校验：</color>需要 {NamesOf(skill.comboParticipants)} 同时在场且靠近\n");
+                        if (skill.skillType == GGOSkillType.HumanMachine) sb.Append($"<color=#FFBE6B>人机合一：</color>{LeaderName(skill.requiredLeaderId)} · 同步率 ≥ {skill.syncCost:0}{(skill.comebackOnly ? " · 落后/关键阶段" : "")}\n");
+                        sb.Append($"<color=#FFBE6B>状态：</color>{(why == null ? "✓ 条件满足，可释放" : "✗ " + why)}\n");
+                        sb.Append($"能量消耗 {skill.energyCost:0} · 冷却 {skill.cooldown:0}s · {skill.sourceStatus}");
+                    }
+                    skillCardBody.text = sb.ToString();
                 }
-                skillCardBody.text = sb.ToString();
                 GGOUiKit.SetBar(focusEnergyFill, target.energy / 100f);
             }
-            else { selectedText.text = "全队指挥模式"; skillCardTitle.text = "选中王牌释放专属绝招"; skillCardBody.text = "当前指挥对象：全队。\n点击左侧球员/场上机器人，或按 T 选潜龙；R 释放绝招。\n全队状态下指令会下发给每名球员，由各自 AI 按场上角色理解执行。"; GGOUiKit.SetBar(focusEnergyFill, 0f); }
+            else { if (uiLastSelTargetId != "__ALL__") { uiLastSelTargetId = "__ALL__"; selectedText.text = "全队指挥模式"; skillCardTitle.text = "选中王牌释放专属绝招"; skillCardBody.text = "当前指挥对象：全队。\n点击左侧球员/场上机器人，或按 T 选潜龙；R 释放绝招。\n全队状态下指令会下发给每名球员，由各自 AI 按场上角色理解执行。"; } GGOUiKit.SetBar(focusEnergyFill, 0f); }
             // 战术面板
             var tactic = GGOTactics.Get(me.tacticId);
             float tacRemain = float.IsFinite(me.tacticUntil) ? Mathf.Max(0f, (me.tacticUntil - engine.TotalClockMs) / 1000f) : 0f;
-            tacticSummary.text = $"当前：<color=#FFBE6B>{tactic.name}</color>{(tacRemain > 0f ? $"（剩 {tacRemain:0}s）" : "")}\n{tactic.summary}";
+            int tacKey = tacRemain > 0f ? Mathf.Max(1, Mathf.FloorToInt(tacRemain + 0.5f)) : 0;
+            if (uiLastTacticId != tactic.id || uiLastTacticRemain != tacKey) { uiLastTacticId = tactic.id; uiLastTacticRemain = tacKey; tacticSummary.text = $"当前：<color=#FFBE6B>{tactic.name}</color>{(tacRemain > 0f ? $"（剩 {tacRemain:0}s）" : "")}\n{tactic.summary}"; }
             for (int i = 0; i < 8; i++) { bool act = me.tacticId == GGOTactics.CommandOrder[i]; GGOUiKit.Bg(tacticButtons[i]).color = act ? new Color(0.36f, 0.25f, 0.12f, 0.98f) : CBtn; tacticNames[i].color = act ? CGold : GGOUiKit.Text; }
             GGOUiKit.Bg(tacticButtons[8]).color = me.tacticId == GGOTacticId.Standard ? new Color(0.2f, 0.3f, 0.34f, 0.96f) : new Color(0.11f, 0.16f, 0.2f, 0.95f);
             for (int i = 0; i < formationButtons.Length; i++) { if (formationButtons[i] == null) continue; var f = db.Formation(formationButtons[i].name.Replace("Formation_", "")); bool act = me.formation != null && f != null && me.formation.formationId == f.formationId; GGOUiKit.Bg(formationButtons[i]).color = act ? CBtnHot : CBtn; }
             // 战阵状态
-            var arr = me.activeArray; arrayStatusText.text = arr != null ? $"<color=#7FF0B4>● 已触发：{arr.displayName}</color>（剩 {Mathf.Max(0f, (me.activeArrayUntil - engine.TotalClockMs) / 1000f):0.0}s）\n{arr.actionPattern}：{arr.effectDescription}" : "○ 未触发：移动球员形成站位/配合（如潜龙+流星+核能压入对方半场成三角）。";
+            var arr = me.activeArray;
+            int arrTenths = arr != null ? Mathf.FloorToInt(Mathf.Max(0f, (me.activeArrayUntil - engine.TotalClockMs) / 1000f) * 10f + 0.5f) : -1;
+            if (uiLastArrayId != (arr != null ? arr.arrayId : "") || uiLastArrayTenths != arrTenths) { uiLastArrayId = arr != null ? arr.arrayId : ""; uiLastArrayTenths = arrTenths; arrayStatusText.text = arr != null ? $"<color=#7FF0B4>● 已触发：{arr.displayName}</color>（剩 {Mathf.Max(0f, (me.activeArrayUntil - engine.TotalClockMs) / 1000f):0.0}s）\n{arr.actionPattern}：{arr.effectDescription}" : "○ 未触发：移动球员形成站位/配合（如潜龙+流星+核能压入对方半场成三角）。"; }
             GGOUiKit.SetBar(arrayEnergyFill, me.arrayEnergy / 100f);
-            // 人机合一
-            var hs = new StringBuilder(); hs.Append($"压力 {engine.HumanMachine.Pressure:0} · 斗志 {engine.HumanMachine.Morale:0} · 第 {engine.Half} 半场\n");
-            float firstSync = 0f; bool first = true;
-            bool leaderCompatInTeam = engine.ActiveLeader.compatiblePlayerIds.Exists(pid => me.players.Exists(p => p.Id == pid));
-            if (!leaderCompatInTeam) hs.Append("该队领队/人机合一资料待核实（暂用现有领队，无已核实人机合一绝招）\n");
-            else foreach (var pid in engine.ActiveLeader.compatiblePlayerIds) { float sv = engine.HumanMachine.GetSync(pid); if (first) { firstSync = sv; first = false; } var c = db.Card(pid); hs.Append($"{c?.displayName} 同步 {sv:0}"); foreach (var sid in engine.ActiveLeader.humanMachineSkillIds) { var sk = db.Skill(sid); if (sk != null && (sk.ownerPlayerIds.Contains(pid) || sk.comboParticipants.Contains(pid))) hs.Append($"「{sk.skillName}」"); } hs.Append("\n"); }
-            if (leaderCompatInTeam && engine.ActiveLeader.humanMachineSkillIds.Count == 0) hs.Append(engine.HumanMachine.ConfidenceMechanic ? "领队信心机制（无独立人机合一绝招）\n" : $"{engine.ActiveLeader.displayName} 未配置人机合一绝招（资料未列出，不擅自新增）\n");
-            if (engine.HumanMachine.ConfidenceMechanic) hs.Append($"<color=#7FD8FF>杨聪信心 {engine.HumanMachine.Confidence:0}/100</color>（影响战盾判断/神盾成功率）\n");
-            hmText.text = hs.ToString(); GGOUiKit.SetBar(hmSyncFill, engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : firstSync / 100f);
-            // 对手分析
-            var os = new StringBuilder(); var oppTactic = GGOTactics.Get(opp.tacticId);
-            os.Append($"对方战术：{oppTactic.name}\n阵型：{opp.formation.displayName}（{opp.formation.shape}）\n");
-            var threat = new StringBuilder(); foreach (var p in opp.players) if (!p.IsKeeper) threat.Append($"{p.Name} "); os.Append($"威胁点：{threat}\n");
-            os.Append($"对方绝招：{opp.skillUses} · 扑救：{opp.saves} · 抢断：{opp.tacklesWon}/{opp.tackles}\n");
-            os.Append($"传球：{me.passesCompleted}/{me.passes} vs {opp.passesCompleted}/{opp.passes}\n抢断：{me.tacklesWon}/{me.tackles} vs {opp.tacklesWon}/{opp.tackles}\n拦截：{me.interceptions} vs {opp.interceptions}\n");
-            os.Append($"控球时间：{me.possessionMs / 1000f:0.0}s vs {opp.possessionMs / 1000f:0.0}s\n");
-            intelText.text = os.ToString();
+            // 人机合一 / 对手分析（V0.7.24：节流到约 0.45s 重建一次，降低每 90ms 的 StringBuilder 与字符串分配）
+            if (Time.unscaledTime - uiLastSlowTime > 0.45f)
+            {
+                uiLastSlowTime = Time.unscaledTime;
+                var hs = new StringBuilder(); hs.Append($"压力 {engine.HumanMachine.Pressure:0} · 斗志 {engine.HumanMachine.Morale:0} · 第 {engine.Half} 半场\n");
+                float firstSync = 0f; bool first = true;
+                bool leaderCompatInTeam = engine.ActiveLeader.compatiblePlayerIds.Exists(pid => me.players.Exists(p => p.Id == pid));
+                if (!leaderCompatInTeam) hs.Append("该队领队/人机合一资料待核实（暂用现有领队，无已核实人机合一绝招）\n");
+                else foreach (var pid in engine.ActiveLeader.compatiblePlayerIds) { float sv = engine.HumanMachine.GetSync(pid); if (first) { firstSync = sv; first = false; } var c = db.Card(pid); hs.Append($"{c?.displayName} 同步 {sv:0}"); foreach (var sid in engine.ActiveLeader.humanMachineSkillIds) { var sk = db.Skill(sid); if (sk != null && (sk.ownerPlayerIds.Contains(pid) || sk.comboParticipants.Contains(pid))) hs.Append($"「{sk.skillName}」"); } hs.Append("\n"); }
+                if (leaderCompatInTeam && engine.ActiveLeader.humanMachineSkillIds.Count == 0) hs.Append(engine.HumanMachine.ConfidenceMechanic ? "领队信心机制（无独立人机合一绝招）\n" : $"{engine.ActiveLeader.displayName} 未配置人机合一绝招（资料未列出，不擅自新增）\n");
+                if (engine.HumanMachine.ConfidenceMechanic) hs.Append($"<color=#7FD8FF>杨聪信心 {engine.HumanMachine.Confidence:0}/100</color>（影响战盾判断/神盾成功率）\n");
+                hmText.text = hs.ToString(); GGOUiKit.SetBar(hmSyncFill, engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : firstSync / 100f);
+                // 对手分析
+                var os = new StringBuilder(); var oppTactic = GGOTactics.Get(opp.tacticId);
+                os.Append($"对方战术：{oppTactic.name}\n阵型：{opp.formation.displayName}（{opp.formation.shape}）\n");
+                var threat = new StringBuilder(); foreach (var p in opp.players) if (!p.IsKeeper) threat.Append($"{p.Name} "); os.Append($"威胁点：{threat}\n");
+                os.Append($"对方绝招：{opp.skillUses} · 扑救：{opp.saves} · 抢断：{opp.tacklesWon}/{opp.tackles}\n");
+                os.Append($"传球：{me.passesCompleted}/{me.passes} vs {opp.passesCompleted}/{opp.passes}\n抢断：{me.tacklesWon}/{me.tackles} vs {opp.tacklesWon}/{opp.tackles}\n拦截：{me.interceptions} vs {opp.interceptions}\n");
+                os.Append($"控球时间：{me.possessionMs / 1000f:0.0}s vs {opp.possessionMs / 1000f:0.0}s\n");
+                intelText.text = os.ToString();
+            }
             if (btnSub != null) btnSub.gameObject.SetActive(!practice);
             if (btnPracticeReset != null) btnPracticeReset.gameObject.SetActive(practice);
             if (btnPracticeEnd != null) btnPracticeEnd.gameObject.SetActive(practice);
@@ -1441,8 +1461,8 @@ namespace GGO
             var targetIsAll = commandTargetId == null;
             if (uiTeamAllLabel != null) uiTeamAllLabel.color = targetIsAll ? CGold : GGOUiKit.Text; GGOUiKit.Bg(btnTeamAll).color = targetIsAll ? new Color(0.24f, 0.31f, 0.34f, 0.96f) : CBtn;
             var aceP = me.players.Find(p => p.Id == "chizu_myth") ?? me.players.Find(p => !p.IsKeeper) ?? (me.players.Count > 0 ? me.players[0] : null);
-            if (aceP != null && uiAceLabel != null) uiAceLabel.text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)";
-            var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; if (uiSkillMainLabel != null) uiSkillMainLabel.text = $"释放：{selSkillName} (R)";
+            if (aceP != null && uiAceLabel != null && uiLastAceId != aceP.Id) { uiLastAceId = aceP.Id; uiAceLabel.text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)"; }
+            var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; if (uiSkillMainLabel != null && uiLastSkillMainName != selSkillName) { uiLastSkillMainName = selSkillName; uiSkillMainLabel.text = $"释放：{selSkillName} (R)"; }
             if (btnReuseSkill != null)
             {
                 // V0.7.5：复刻按钮状态——已学会且未过期/未冷却/已持球/能量足 → 显示“复刻：技能名”；学会但暂不可用给出原因；未学会隐藏/禁用
