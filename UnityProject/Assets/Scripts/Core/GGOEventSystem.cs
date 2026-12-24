@@ -53,6 +53,12 @@ namespace GGO
                 eventId = "rookie_cup", name = "新星杯", description = "四支球队单场淘汰赛：半决赛→决赛→冠军。适合验证单机赛事流程。", format = "knockout",
                 teamIds = new List<string> { "chizu", "baiyasi", "samba", "lions" }, rewardCoins = 500, rewardTeamId = "tango", rewardPlayerId = "tango_core", rewardSkillId = "rose_dribble", unlockCondition = "新游戏默认开放"
             });
+            // V0.6.3 阶段5：第二项可选赛事——8 队挑战杯（四分之一决赛→半决赛→决赛，固定赛程数据驱动，奖励去重）
+            list.Add(new GGOEventDef
+            {
+                eventId = "challenge_cup", name = "群星挑战杯", description = "八支球队单场淘汰赛：四分之一决赛→半决赛→决赛。玩家需依次完成三场，夺冠后可领取奖励。", format = "knockout8",
+                teamIds = new List<string> { "chizu", "baiyasi", "samba", "lions", "tango", "flying_bird", "doha", "shura" }, rewardCoins = 800, rewardTeamId = "shura", rewardPlayerId = "shura_fuke", rewardSkillId = "copy_technique", unlockCondition = "完成新星杯后开放"
+            });
             return list;
         }
 
@@ -65,6 +71,17 @@ namespace GGO
         public static bool StartEvent(GGOSaveData data, string eventId)
         {
             var def = Find(eventId); if (data == null || def == null || def.teamIds.Count < 4) return false;
+            if (eventId == "challenge_cup" && !data.profile.completedEventIds.Contains("rookie_cup")) return false;
+            if (def.teamIds.Count >= 8)
+            {
+                var big = new GGOEventState { eventId = eventId, stage = "QuarterFinal", round = 1 };
+                big.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[0], awayTeamId = def.teamIds[1], round = "QuarterFinal", label = "四分之一决赛 1" });
+                big.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[2], awayTeamId = def.teamIds[3], round = "QuarterFinal", label = "四分之一决赛 2" });
+                big.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[4], awayTeamId = def.teamIds[5], round = "QuarterFinal", label = "四分之一决赛 3" });
+                big.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[6], awayTeamId = def.teamIds[7], round = "QuarterFinal", label = "四分之一决赛 4" });
+                data.activeEvent = big; data.profile.activeEventId = eventId; data.profile.activeEventRound = 1;
+                return true;
+            }
             var state = new GGOEventState { eventId = eventId, stage = "Semifinal", round = 1 };
             state.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[0], awayTeamId = def.teamIds[1], round = "Semifinal", label = "半决赛 1" });
             state.fixtures.Add(new GGOEventFixture { homeTeamId = def.teamIds[2], awayTeamId = def.teamIds[3], round = "Semifinal", label = "半决赛 2" });
@@ -93,19 +110,31 @@ namespace GGO
         public static bool Advance(GGOEventState state)
         {
             if (state == null || string.IsNullOrEmpty(state.eventId)) return false;
+            if (state.stage == "QuarterFinal" && state.fixtures.Count >= 4 && state.fixtures[0].played && state.fixtures[1].played && state.fixtures[2].played && state.fixtures[3].played)
+            {
+                string q1 = Winner(state.fixtures[0]), q2 = Winner(state.fixtures[1]), q3 = Winner(state.fixtures[2]), q4 = Winner(state.fixtures[3]);
+                if (string.IsNullOrEmpty(q1) || string.IsNullOrEmpty(q2) || string.IsNullOrEmpty(q3) || string.IsNullOrEmpty(q4)) return false;
+                state.fixtures.Add(new GGOEventFixture { homeTeamId = q1, awayTeamId = q2, round = "Semifinal", label = "半决赛 1" });
+                state.fixtures.Add(new GGOEventFixture { homeTeamId = q3, awayTeamId = q4, round = "Semifinal", label = "半决赛 2" });
+                state.stage = "Semifinal"; state.round = 2; return true;
+            }
             if (state.stage == "Semifinal" && state.fixtures.Count >= 2 && state.fixtures[0].played && state.fixtures[1].played)
             {
-                string w1 = Winner(state.fixtures[0]), w2 = Winner(state.fixtures[1]);
+                // 8 队赛制：半决赛场次位于索引 4/5；4 队赛制位于索引 0/1
+                int sBase = state.fixtures.Count >= 6 && string.IsNullOrEmpty(state.fixtures[0].round) == false && state.fixtures[0].round == "QuarterFinal" ? 4 : 0;
+                if (sBase == 4 && (!state.fixtures[4].played || !state.fixtures[5].played)) return false;
+                string w1 = Winner(state.fixtures[sBase]), w2 = Winner(state.fixtures[sBase + 1]);
                 if (string.IsNullOrEmpty(w1) || string.IsNullOrEmpty(w2)) return false;
                 state.fixtures.Add(new GGOEventFixture { homeTeamId = w1, awayTeamId = w2, round = "Final", label = "决赛" });
-                state.stage = "Final"; state.round = 2; return true;
+                state.stage = "Final"; state.round = sBase == 4 ? 3 : 2; return true;
             }
             if (state.stage == "Final")
             {
                 var final = state.fixtures[state.fixtures.Count - 1];
                 if (!final.played) return false;
                 string champion = Winner(final); if (string.IsNullOrEmpty(champion)) return false;
-                state.championTeamId = champion; state.stage = "Completed"; state.round = 3; return true;
+                bool big = state.fixtures.Count >= 7 && state.fixtures[0].round == "QuarterFinal";
+                state.championTeamId = champion; state.stage = "Completed"; state.round = big ? 4 : 3; return true;
             }
             return false;
         }
