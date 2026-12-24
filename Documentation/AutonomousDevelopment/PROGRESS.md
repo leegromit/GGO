@@ -217,3 +217,7 @@
 - 运行 15 队 vs 神盾 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-shen_dun.json。
 - 结果：15 场全部完赛；神盾 6 胜 8 平 1 负。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.48 阶段7 15 队 2×15s vs 神盾第二种子
+- 运行 seed 20260731（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-shen_dun-seed20260731.json；保留 seed 20260730 数据。
+- 神盾 seed 20260731：4 胜 7 平 4 负；两 seed 合计 10 胜 15 平 5 负（30 场）。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
