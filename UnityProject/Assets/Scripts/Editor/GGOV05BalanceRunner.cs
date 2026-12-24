@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -49,7 +49,7 @@ namespace GGO.EditorTools
             sb.Append("\n  ]\n}\n");
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../artifacts")); Directory.CreateDirectory(dir);
             string oppTag = formations ? "-form" : (roundRobin ? "-all" : (string.IsNullOrEmpty(fixedOpp) ? "" : "-vs-" + fixedOpp));
-            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s{oppTag}.json";
+            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s{oppTag}-seed{seed}.json";
             File.WriteAllText(Path.Combine(dir, outName), sb.ToString(), Encoding.UTF8);
             Debug.Log("GGO_V05_BALANCE_DONE matches=" + idx + " half=" + half + " seed=" + seed + " file=" + outName);
         }
