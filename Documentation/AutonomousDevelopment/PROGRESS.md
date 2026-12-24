@@ -141,3 +141,6 @@
 - 新增 -perfdemo：3 场 2×5s 连续比赛，记录累计帧时间/GC/内存峰值。
 - 实测：match_1 avgMs=16.79/gcDelta=36/peakMemMB=12.0；match_2 avgMs=16.68/gcDelta=60/peakMemMB=16.9；match_3 avgMs=16.70/gcDelta=91/peakMemMB=16.9；maxMs=3672.77（首帧启动）；内存峰值 match_2 后稳定。
 - Windows 构建 0 errors，71,068,328 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 258/258。
+## 2026-12-24 V0.5.28 阶段6 特效光源对象池
+- GGOView 新增 8 个 Flare 光源池（PoolFlare）；AddFlare 复用池对象，到期隐藏并回池，不再每次 Destroy/New；粒子池 140/圆环池 18 沿用。
+- Windows 构建 0 errors，71,068,840 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 258/258。

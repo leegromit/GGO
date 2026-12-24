@@ -43,6 +43,7 @@ namespace GGO
         readonly Stack<Particle> particlePool = new Stack<Particle>();
         readonly List<RingFx> rings = new List<RingFx>();
         readonly Stack<RingFx> ringPool = new Stack<RingFx>();
+        readonly Stack<FlareFx> flarePool = new Stack<FlareFx>();
         readonly List<FlareFx> flares = new List<FlareFx>();
         Transform fxRoot;
         Material particleMatWhite, ringMat;
@@ -476,6 +477,13 @@ namespace GGO
                 go.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off; go.SetActive(false);
                 ringPool.Push(new RingFx { go = go, tf = go.transform, mat = mat });
             }
+            for (int i = 0; i < 8; i++)
+            {
+                var go = new GameObject("PoolFlare"); go.transform.SetParent(fxRoot, false);
+                var l = go.AddComponent<Light>(); l.type = LightType.Point; l.enabled = false;
+                go.SetActive(false);
+                flarePool.Push(new FlareFx { go = go, light = l });
+            }
         }
 
         void SetupCamera()
@@ -775,9 +783,12 @@ namespace GGO
         }
         public void AddFlare(Vector3 pos, Color c, float intensity, float range, float life)
         {
-            var go = new GameObject("Flare"); go.transform.SetParent(fxRoot, false); go.transform.position = pos;
-            var l = go.AddComponent<Light>(); l.type = LightType.Point; l.color = c; l.intensity = intensity; l.range = range;
-            flares.Add(new FlareFx { go = go, light = l, life = life, maxLife = life, intensity = intensity });
+            if (flarePool.Count == 0) return;
+            var f = flarePool.Pop();
+            f.go.SetActive(true); f.go.transform.position = pos;
+            f.light.enabled = true; f.light.color = c; f.light.intensity = intensity; f.light.range = range;
+            f.life = f.maxLife = life; f.intensity = intensity;
+            flares.Add(f);
         }
 
         // ---------- 每帧同步 ----------
@@ -921,7 +932,7 @@ namespace GGO
             for (int i = flares.Count - 1; i >= 0; i--)
             {
                 var f = flares[i]; f.life -= dt;
-                if (f.life <= 0f) { Destroy(f.go); flares.RemoveAt(i); continue; }
+                if (f.life <= 0f) { f.go.SetActive(false); f.light.enabled = false; flares.RemoveAt(i); flarePool.Push(f); continue; }
                 f.light.intensity = f.intensity * (f.life / f.maxLife);
             }
             shake = M.Damp(shake, 0f, 6f, dt);
