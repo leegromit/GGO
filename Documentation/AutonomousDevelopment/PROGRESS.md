@@ -213,3 +213,7 @@
 - 运行 seed 20260801（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-tango-seed20260801.json；保留前两 seed 数据。
 - 探戈 seed 20260801：6 胜 7 平 2 负；三 seed 合计 24 胜 18 平 3 负（45 场）。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.47 阶段7 15 队 2×15s vs 神盾
+- 运行 15 队 vs 神盾 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-shen_dun.json。
+- 结果：15 场全部完赛；神盾 6 胜 8 平 1 负。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
