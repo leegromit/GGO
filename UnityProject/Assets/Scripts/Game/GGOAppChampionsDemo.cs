@@ -125,6 +125,31 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "06-quests.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
 
+            // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
+            GGOSaveSystem.Load("slot1", out data, out err);
+            if (data != null)
+            {
+                GGOStorySystem.StartStory(data, GGOStorySystem.ChapterId); GGOStorySystem.CompleteDialogueNode(data); GGOStorySystem.CompleteMatchNode(data, "baiyasi", true); GGOStorySystem.CompleteMatchNode(data, "samba", true); GGOStorySystem.CompleteDialogueNode(data);
+                GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId); GGOStorySystem.CompleteDialogueNode(data); GGOStorySystem.CompleteMatchNode(data, "flying_bird", true); GGOStorySystem.CompleteMatchNode(data, "shura", true); GGOStorySystem.CompleteDialogueNode(data);
+                GGOSaveSystem.Save("slot1", data, out err);
+            }
+            bool openStory = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button pcs = null; var pcsGo = GameObject.Find("PickChampionsStory"); if (pcsGo != null) pcs = pcsGo.GetComponent<Button>();
+            bool storyUnlocked = pcs != null && GGOUiKit.LabelOf(pcs).text.Contains("冠军之路（4 节点）");
+            LogChamp("story_champions_unlocked_button", openStory && storyUnlocked && UiActive("StoryMenuRoot"), $"open={openStory} label={(pcs != null ? GGOUiKit.LabelOf(pcs).text : "missing")}");
+            if (pcs != null) pcs.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool picked = data != null && data.profile.storyChapterId == GGOStorySystem.ChampionsRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_01";
+            LogChamp("story_pick_champions_road", picked, $"chapter={data?.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "07-story-champions-road.png"); }
+            bool nextOk = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            Button playBtn = null; var playGo = GameObject.Find("Play"); if (playGo != null) playBtn = playGo.GetComponent<Button>();
+            bool atTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playBtn != null && GGOUiKit.LabelOf(playBtn).text.Contains("探戈");
+            LogChamp("story_next_to_tango_match_node", nextOk && atTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playBtn != null ? GGOUiKit.LabelOf(playBtn).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "08-story-tango-node.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;

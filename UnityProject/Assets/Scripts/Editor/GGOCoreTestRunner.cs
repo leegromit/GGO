@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -61,6 +61,7 @@ namespace GGO.EditorTools
                 V075SkillEffectTests(db);
                 V078AiCopyRuleTests(db);
                 V086ChampionsCupTests(db);
+                V089ChampionsRoadTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -696,6 +697,52 @@ namespace GGO.EditorTools
         /// <summary>V0.7.5 阶段4：三连招（剑道连击波/火狮爪阵/蜂群迭影）真实后续波与高弧线参数；复制术/复刻术真实观察学习与一次复刻；AI/UI 可用性。</summary>
         /// <summary>V0.7.8 阶段4 平衡 A/B 后的 AI 规则：复制术/复刻术仅在“尚未学会任何招式且当前确有可观察的对手进攻招式”时才由 AI 主动释放；aiSkipsCopySkills 默认 false。</summary>
         /// <summary>V0.7.13 阶段5：第三项原创单机赛事“冠军联赛杯”（8 队淘汰赛，完成群星挑战杯并领取奖励后开放；奖励 1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁）。</summary>
+        /// <summary>V0.7.16 阶段5：第三条原创支线「冠军之路」（4 节点，完成挑战之路后开放；节点奖励 200/300/500 金币；收官解锁恶魔之名/黑帝/鬼龙卷射球；任务 champions_road_done 300 金币）。</summary>
+        static void V089ChampionsRoadTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_championsroad_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var nodes = GGOStorySystem.ChampionsRoadNodes;
+                Check("V0.7.16 剧情配置：第三条原创支线「冠军之路」4 节点均为原创支线，章节 id=champions_road，节点 champions_01..04", nodes != null && nodes.Count == 4 && nodes.TrueForAll(n => n.isOriginalSideStory && n.chapterId == GGOStorySystem.ChampionsRoadChapterId) && nodes[0].nodeId == "champions_01" && nodes[1].nodeId == "champions_02" && nodes[2].nodeId == "champions_03" && nodes[3].nodeId == "champions_04" && GGOStorySystem.NodesFor(GGOStorySystem.ChampionsRoadChapterId) == nodes && GGOStorySystem.FindNode("champions_04") == nodes[3], nodes != null ? $"n={nodes.Count}" : "null");
+                Check("V0.7.16 剧情节点：champions_02 对手探戈（奖励 200）、champions_03 对手神盾（奖励 300）、champions_04 收官奖励 500 金币并解锁恶魔之名/黑帝/鬼龙卷射球", nodes[1].matchOpponentTeamId == "tango" && nodes[1].rewardCoins == 200 && nodes[2].matchOpponentTeamId == "shen_dun" && nodes[2].rewardCoins == 300 && nodes[3].rewardCoins == 500 && nodes[3].rewardUnlockTeamId == "demon" && nodes[3].rewardUnlockPlayerId == "demon_heidi" && nodes[3].rewardUnlockSkillId == "demon_dragon_shot", "");
+                Check("V0.7.16 任务配置：冠军之路任务 champions_road_done（完成 champions_04，奖励 300 金币；任务总数 8）", GGOStorySystem.Quests.Count == 8 && GGOStorySystem.Quests.Exists(q => q.questId == "champions_road_done" && q.rewardCoins == 300 && q.condition.Contains("champions_04")), $"count={GGOStorySystem.Quests.Count}");
+                var data = GGOSaveSystem.CreateNew(db, "championsroad_slot", "冠军之路测试", "chizu");
+                bool blocked0 = GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId);
+                Check("V0.7.16 解锁条件：新存档不能直接开始冠军之路", !blocked0 && data.profile.storyChapterId != GGOStorySystem.ChampionsRoadChapterId, $"chapter={data.profile.storyChapterId}");
+                // 完成新星杯之路
+                GGOStorySystem.StartStory(data, GGOStorySystem.ChapterId); GGOStorySystem.CompleteDialogueNode(data); GGOStorySystem.CompleteMatchNode(data, "baiyasi", true); GGOStorySystem.CompleteMatchNode(data, "samba", true); GGOStorySystem.CompleteDialogueNode(data);
+                bool blocked1 = GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId);
+                Check("V0.7.16 解锁条件：仅完成新星杯之路仍不能开始冠军之路（需先完成挑战之路）", !blocked1 && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChapterId) && !GGOStorySystem.IsStoryComplete(data, GGOStorySystem.StarRoadChapterId), $"chapter={data.profile.storyChapterId}");
+                // 完成挑战之路
+                bool starStarted = GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId); GGOStorySystem.CompleteDialogueNode(data); GGOStorySystem.CompleteMatchNode(data, "flying_bird", true); GGOStorySystem.CompleteMatchNode(data, "shura", true); GGOStorySystem.CompleteDialogueNode(data);
+                GGOStorySystem.RefreshQuests(data); // 先结算此前可完成任务，便于单独验证冠军之路任务
+                bool started = GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId);
+                Check("V0.7.16 完成挑战之路后开始冠军之路：当前节点 champions_01、章节切换、三章节进度并存", starStarted && started && data.profile.storyChapterId == GGOStorySystem.ChampionsRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_01" && data.profile.storyChapters.Count == 3, $"chapter={data.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId} chapters={data.profile.storyChapters.Count}");
+                bool d1 = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.7.16 冠军之路 champions_01 对话完成→champions_02（对手探戈）", d1 && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango", $"node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+                bool lose = GGOStorySystem.CompleteMatchNode(data, "tango", false);
+                Check("V0.7.16 冠军之路比赛节点失败不推进（仍为 champions_02，可重试）", !lose && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_02", $"node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+                int coinsBefore = data.profile.coins;
+                bool m2 = GGOStorySystem.CompleteMatchNode(data, "tango", true);
+                Check("V0.7.16 冠军之路 champions_02 战胜探戈→champions_03（对手神盾），奖励 200 金币", m2 && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_03" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "shen_dun" && data.profile.coins == coinsBefore + 200 && data.profile.completedStoryNodeIds.Contains("champions_02"), $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={coinsBefore}->{data.profile.coins}");
+                bool m3 = GGOStorySystem.CompleteMatchNode(data, "shen_dun", true);
+                Check("V0.7.16 冠军之路 champions_03 战胜神盾→champions_04，奖励 300 金币", m3 && GGOStorySystem.CurrentNode(data)?.nodeId == "champions_04" && data.profile.coins == coinsBefore + 500 && data.profile.completedStoryNodeIds.Contains("champions_03"), $"node={GGOStorySystem.CurrentNode(data)?.nodeId} coins={data.profile.coins}");
+                int coinsBeforeQ = data.profile.coins;
+                bool d4 = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.7.16 冠军之路 champions_04 收官：完成标记/奖励 500 金币/解锁恶魔之名·黑帝·鬼龙卷射球", d4 && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChampionsRoadChapterId) && GGOStorySystem.IsStoryComplete(data) && data.profile.storyNodeIndex == 4 && data.profile.coins == coinsBeforeQ + 500 && data.profile.unlockedTeamIds.Contains("demon") && data.profile.unlockedPlayerIds.Contains("demon_heidi") && data.profile.unlockedSkillIds.Contains("demon_dragon_shot") && data.profile.completedStoryNodeIds.Contains("champions_04"), $"coins={coinsBeforeQ}->{data.profile.coins} complete={GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChampionsRoadChapterId)}");
+                var newly = GGOStorySystem.RefreshQuests(data); var again = GGOStorySystem.RefreshQuests(data);
+                Check("V0.7.16 新任务：冠军之路（完成 champions_04，奖励 300 金币，只发一次）", newly.Contains("champions_road_done") && newly.Count == 1 && data.profile.completedQuestIds.Contains("champions_road_done") && data.profile.coins == coinsBeforeQ + 800 && again.Count == 0, $"newly={string.Join(",", newly.ToArray())} coins={data.profile.coins}");
+                string err; bool saved = GGOSaveSystem.Save("championsroad_slot", data, out err); bool loaded = GGOSaveSystem.Load("championsroad_slot", out var restored, out err);
+                var cp = restored != null && restored.profile.storyChapters != null ? restored.profile.storyChapters.Find(x => x.chapterId == GGOStorySystem.ChampionsRoadChapterId) : null;
+                Check("V0.7.16 剧情进度持久化：三章节状态/冠军之路节点 4/金币/解锁随存档恢复", saved && loaded && restored != null && restored.profile.storyChapterId == GGOStorySystem.ChampionsRoadChapterId && cp != null && cp.nodeIndex == 4 && restored.profile.completedStoryNodeIds.Contains("champions_04") && restored.profile.unlockedPlayerIds.Contains("demon_heidi") && restored.profile.completedQuestIds.Contains("champions_road_done"), err ?? "");
+                // 旧存档兼容：无 storyChapters 列表时以当前章节下标判定完成；未完成挑战之路不能开始冠军之路
+                var legacy = GGOSaveSystem.CreateNew(db, "championsroad_legacy", "旧存档", "chizu"); legacy.profile.storyChapterId = GGOStorySystem.ChapterId; legacy.profile.storyNodeIndex = 4; legacy.profile.storyChapters = null;
+                Check("V0.7.16 旧存档兼容：无 storyChapters 列表时新星杯之路完成判定仍有效，且不能直接开始冠军之路", GGOStorySystem.IsStoryComplete(legacy, GGOStorySystem.ChapterId) && GGOStorySystem.IsStoryComplete(legacy) && !GGOStorySystem.StartStory(legacy, GGOStorySystem.ChampionsRoadChapterId), "");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
+        }
         static void V086ChampionsCupTests(GGOConfigDatabase db)
         {
             string root = Path.Combine(Path.GetTempPath(), "ggo_champions_test_" + Guid.NewGuid().ToString("N"));
@@ -734,7 +781,7 @@ namespace GGO.EditorTools
                 Check("V0.7.13 奖励不可重复领取（金币不二次增加）", !claimedAgain && data.profile.coins == coinsBefore + 1200, $"coins={data.profile.coins}");
                 // V0.7.15：冠军联赛杯任务（500 金币，奖励只发一次）
                 int coinsBeforeQ = data.profile.coins; var newlyQ = GGOStorySystem.RefreshQuests(data); bool gotQ = newlyQ.Contains("champions_champion"); int coinsAfterQ = data.profile.coins; var againQ = GGOStorySystem.RefreshQuests(data);
-                Check("V0.7.15 新任务：冠军联赛杯冠军（完成 champions_cup，奖励 500 金币，只发一次；任务总数 7）", gotQ && newlyQ.Count == 1 && coinsAfterQ == coinsBeforeQ + 500 && againQ.Count == 0 && data.profile.completedQuestIds.Contains("champions_champion") && GGOStorySystem.Quests.Count == 7, $"newly={string.Join(",", newlyQ.ToArray())} coins={coinsBeforeQ}->{coinsAfterQ} again={againQ.Count} total={GGOStorySystem.Quests.Count}");
+                Check("V0.7.15 新任务：冠军联赛杯冠军（完成 champions_cup，奖励 500 金币，只发一次；任务总数 7）", gotQ && newlyQ.Count == 1 && coinsAfterQ == coinsBeforeQ + 500 && againQ.Count == 0 && data.profile.completedQuestIds.Contains("champions_champion") && GGOStorySystem.Quests.Count == 8, $"newly={string.Join(",", newlyQ.ToArray())} coins={coinsBeforeQ}->{coinsAfterQ} again={againQ.Count} total={GGOStorySystem.Quests.Count}");
                 string err; bool saved = GGOSaveSystem.Save("champions_slot", data, out err); bool loaded = GGOSaveSystem.Load("champions_slot", out var restored, out err);
                 Check("V0.7.13 赛事进度持久化：冠军联赛杯冠军/7 场记录/奖励/解锁随存档恢复", saved && loaded && restored != null && restored.activeEvent != null && restored.activeEvent.eventId == "champions_cup" && restored.activeEvent.stage == "Completed" && restored.activeEvent.championTeamId == "tango" && restored.activeEvent.fixtures.Count == 7 && restored.activeEvent.rewardsClaimed && restored.profile.completedEventIds.Contains("champions_cup") && restored.profile.unlockedPlayerIds.Contains("demon_heidi"), err ?? "");
                 // 自动回写接口：RecordMatchResult 按未赛场次匹配玩家球队/对手
@@ -1048,7 +1095,7 @@ namespace GGO.EditorTools
                 var newly2 = GGOStorySystem.RefreshQuests(qdata);
                 bool gotStar = newly2.Contains("star_road_done");
                 var third = GGOStorySystem.RefreshQuests(qdata);
-                Check("V0.6.4 新任务：群星挑战杯冠军(400 金币)/挑战之路(200 金币)，奖励只发一次", gotChallenge && gotStar && newly1.Count == 1 && newly2.Count == 1 && third.Count == 0 && qdata.profile.coins == qCoins0 + 600 && GGOStorySystem.Quests.Count == 7, $"newly1={string.Join(",", newly1)} newly2={string.Join(",", newly2)} coins={qdata.profile.coins} base={qCoins0}");
+                Check("V0.6.4 新任务：群星挑战杯冠军(400 金币)/挑战之路(200 金币)，奖励只发一次", gotChallenge && gotStar && newly1.Count == 1 && newly2.Count == 1 && third.Count == 0 && qdata.profile.coins == qCoins0 + 600 && GGOStorySystem.Quests.Count == 8, $"newly1={string.Join(",", newly1)} newly2={string.Join(",", newly2)} coins={qdata.profile.coins} base={qCoins0}");
                 // 旧存档兼容：无 storyChapters 时以 storyNodeIndex 判定完成
                 var legacy = GGOSaveSystem.CreateNew(db, "story2_legacy", "旧存档", "chizu");
                 legacy.profile.storyChapterId = GGOStorySystem.ChapterId; legacy.profile.storyNodeIndex = 4; legacy.profile.storyChapters = null;

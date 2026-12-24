@@ -43,8 +43,11 @@ namespace GGO
         public const string ChapterId = "rookie_road";
         // V0.6.4 阶段5：第二条原创支线（明确原创，非官方剧情），完成「新星杯之路」后开放
         public const string StarRoadChapterId = "star_road";
+        // V0.7.16 阶段5：第三条原创支线（明确原创，非官方剧情），完成「挑战之路」后开放
+        public const string ChampionsRoadChapterId = "champions_road";
         public static readonly List<GGOStoryNode> Nodes = BuildNodes();
         public static readonly List<GGOStoryNode> StarRoadNodes = BuildStarRoadNodes();
+        public static readonly List<GGOStoryNode> ChampionsRoadNodes = BuildChampionsRoadNodes();
         public static readonly List<GGOQuestDef> Quests = BuildQuests();
 
         static List<GGOStoryNode> BuildNodes()
@@ -70,6 +73,8 @@ namespace GGO
                 , new GGOQuestDef { questId = "star_road_done", title = "挑战之路", description = "完成原创支线「挑战之路」", condition = "completedStoryNodeIds contains star_04", rewardCoins = 200 }
                 // V0.7.15 阶段5：冠军联赛杯任务（原创单机赛事；奖励 500 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "champions_champion", title = "冠军联赛杯冠军", description = "完成冠军联赛杯赛事", condition = "completedEventIds contains champions_cup", rewardCoins = 500 }
+                // V0.7.16 阶段5：第三条原创支线「冠军之路」任务（原创内容；奖励 300 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "champions_road_done", title = "冠军之路", description = "完成原创支线「冠军之路」", condition = "completedStoryNodeIds contains champions_04", rewardCoins = 300 }
             };
         }
 
@@ -84,14 +89,27 @@ namespace GGO
             };
         }
 
+        /// <summary>V0.7.16 阶段5：第三条原创支线「冠军之路」（4 节点，明确原创非官方剧情），完成「挑战之路」后开放。</summary>
+        static List<GGOStoryNode> BuildChampionsRoadNodes()
+        {
+            return new List<GGOStoryNode>
+            {
+                new GGOStoryNode { nodeId = "champions_01", chapterId = ChampionsRoadChapterId, title = "启程 · 冠军之路", speaker = "高迅", text = "【原创支线·非官方剧情】挑战之路告一段落，冠军联赛杯的邀请函送到球队手中。新的对手与更高的舞台等待着你。", nextNodeId = "champions_02", isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "champions_02", chapterId = ChampionsRoadChapterId, title = "强攻考验 · 探戈", speaker = "高迅", text = "探戈队攻守平衡、玫瑰与藤蔓技术配合娴熟，保持阵型纪律，抓住反击机会。", nextNodeId = "champions_03", matchOpponentTeamId = "tango", rewardCoins = 200, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "champions_03", chapterId = ChampionsRoadChapterId, title = "铁壁考验 · 神盾", speaker = "高迅", text = "神盾队防守稳固、反击犀利，耐心传导寻找空当。", nextNodeId = "champions_04", matchOpponentTeamId = "shen_dun", rewardCoins = 300, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "champions_04", chapterId = ChampionsRoadChapterId, title = "冠军之路 · 收官", speaker = "高迅", text = "【原创支线·非官方剧情】冠军之路告一段落。你把恶魔之名的技术资料分享给了球队，更多对手等待挑战。", nextNodeId = "", rewardCoins = 500, rewardUnlockTeamId = "demon", rewardUnlockPlayerId = "demon_heidi", rewardUnlockSkillId = "demon_dragon_shot", isOriginalSideStory = true }
+            };
+        }
+
         public static List<GGOStoryNode> NodesFor(string chapterId)
         {
             if (chapterId == ChapterId) return Nodes;
             if (chapterId == StarRoadChapterId) return StarRoadNodes;
+            if (chapterId == ChampionsRoadChapterId) return ChampionsRoadNodes;
             return null;
         }
 
-        public static GGOStoryNode FindNode(string nodeId) { foreach (var n in Nodes) if (n.nodeId == nodeId) return n; return null; }
+        public static GGOStoryNode FindNode(string nodeId) { foreach (var n in Nodes) if (n.nodeId == nodeId) return n; foreach (var n in StarRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in ChampionsRoadNodes) if (n.nodeId == nodeId) return n; return null; }
         public static GGOStoryNode CurrentNode(GGOSaveData data)
         {
             if (data == null || data.profile == null) return null;
@@ -108,6 +126,7 @@ namespace GGO
             if (string.IsNullOrEmpty(chapterId)) chapterId = ChapterId;
             var list = NodesFor(chapterId); if (list == null) return false;
             if (chapterId == StarRoadChapterId && !IsStoryComplete(data, ChapterId)) return false;
+            if (chapterId == ChampionsRoadChapterId && !IsStoryComplete(data, StarRoadChapterId)) return false; // V0.7.16：冠军之路需先完成挑战之路
             if (data.profile.storyChapters == null) data.profile.storyChapters = new List<GGOStoryChapterProgress>();
             var saved = data.profile.storyChapters.Find(x => x.chapterId == chapterId);
             int idx = saved != null ? Math.Min(saved.nodeIndex, list.Count) : 0;
@@ -186,6 +205,7 @@ namespace GGO
                     case "challenge_champion": done = data.profile.completedEventIds.Contains("challenge_cup"); break;
                     case "star_road_done": done = data.profile.completedStoryNodeIds.Contains("star_04"); break;
                     case "champions_champion": done = data.profile.completedEventIds.Contains("champions_cup"); break; // V0.7.15：完成冠军联赛杯
+                    case "champions_road_done": done = data.profile.completedStoryNodeIds.Contains("champions_04"); break; // V0.7.16：完成原创支线「冠军之路」
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
