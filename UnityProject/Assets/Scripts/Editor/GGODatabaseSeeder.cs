@@ -506,6 +506,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             fengchao.aiArchetype = "hornet_keeper"; fengchao.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(fengchao);
+
+            // ===== V0.5 阶段3 第一部扩展：恶魔之名队（原作第三章 3.8）=====
+            var heidi = Card("demon_heidi", "黑帝", "Heidi", "demon", 0, "CF", "原作未注明代数", "强攻型", "待核实", "恶魔之名中锋 · 多技能顶级前锋",
+                "恶魔之名队重要前锋，技术和身体能力全面；原作明确技能：鬼龙卷射球、鬼龙卷盘球、魔眼射球、鬼龙火焰射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.8：黑帝 中锋 0号；鬼龙卷射球、鬼龙卷盘球、魔眼射球、鬼龙火焰射球。",
+                new float[] { 90, 90, 86, 88, 88, 90, 92, 90, 84, 82, 58, 52, 56, 86, 84, 8, 86, 84, 88 },
+                Sp("multiSkill", "多技能顶级前锋", 95, "游戏设计建议值"));
+            heidi.aiArchetype = "demon_ace"; list.Add(heidi);
+            var jianmie = Card("demon_jianmie", "歼灭", "Jianmie", "demon", 66, "DMF", "原作未注明代数", "平衡型", "待核实", "恶魔之名后腰 · 鬼弧射球/鬼潜拦截",
+                "恶魔之名队后腰，负责中场组织和拦截；原作明确技能：鬼弧射球、鬼潜拦截。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.8：歼灭 后腰 66号；鬼弧射球、鬼潜拦截。",
+                new float[] { 82, 84, 82, 82, 84, 80, 78, 76, 86, 84, 84, 82, 84, 80, 80, 8, 88, 84, 88 },
+                Sp("twoWay", "攻守兼备", 92, "游戏设计建议值"));
+            jianmie.aiArchetype = "demon_midfielder"; list.Add(jianmie);
+            var baopo = Card("demon_baopo", "爆破", "Baopo", "demon", 13, "WF", "原作未注明代数", "速度型", "待核实", "恶魔之名翼锋 · 鬼影盘球",
+                "恶魔之名队翼锋，以速度、盘带和分析能力见长；原作明确技能：鬼影盘球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.8：爆破 翼锋 13号；鬼影盘球。",
+                new float[] { 90, 90, 68, 90, 86, 88, 84, 82, 78, 76, 56, 50, 52, 80, 84, 8, 82, 82, 84 },
+                Sp("shadowDribble", "鬼影盘球", 94, "游戏设计建议值"));
+            baopo.aiArchetype = "demon_winger"; list.Add(baopo);
+            var pohuai = Card("demon_pohuai", "破坏", "Pohuai", "demon", 29, "DF", "原作未注明代数", "防守型", "待核实", "恶魔之名后卫 · 鬼影镰刀脚",
+                "恶魔之名队后卫，拥有快速、强硬的拦截动作；原作明确技能：鬼影镰刀脚、二段鬼影镰刀脚。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.8：破坏 后卫 29号；鬼影镰刀脚、二段鬼影镰刀脚。",
+                new float[] { 82, 84, 88, 80, 74, 70, 64, 62, 78, 76, 90, 90, 88, 86, 80, 8, 88, 84, 86 },
+                Sp("scythe", "鬼影镰刀脚", 94, "游戏设计建议值"));
+            pohuai.aiArchetype = "demon_defender"; list.Add(pohuai);
+            var gaishi = Card("demon_gaishitaibao", "盖世太保", "Gaishitaibao", "demon", 1, "GK", "原作未注明代数", "防守型", "待核实", "恶魔之名门将 · 破灭冲击",
+                "恶魔之名队强力门将，能够处理高难度射门；原作明确技能：破灭冲击。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.8：盖世太保 门将 1号；破灭冲击。",
+                new float[] { 70, 72, 80, 78, 64, 30, 15, 15, 74, 72, 74, 30, 42, 88, 90, 94, 84, 84, 86 },
+                Sp("destructionImpact", "破灭冲击", 94, "游戏设计建议值"));
+            gaishi.aiArchetype = "demon_keeper"; list.Add(gaishi);
             return list;
         }
 
@@ -823,6 +855,38 @@ namespace GGO.EditorTools
             s = Skill("hornet_sting", "黄蜂尾上针", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "hornet_cizhen" }, 18, 6,
                 "大黄蜂队刺针的黄蜂尾上针：以黄蜂尾针般的快速伸腿抢断或拦截。", "原作明确（刺针/黄蜂尾上针）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.3：刺针 后卫 5号；黄蜂尾上针。");
             s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.22f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "黄蜂尾针快速伸腿拦截"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：恶魔之名队（原作第三章 3.8）=====
+            s = Skill("demon_dragon_shot", "鬼龙卷射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "demon_heidi" }, 28, 9,
+                "恶魔之名黑帝的鬼龙卷射球：以鬼龙卷般的强力旋转弧线射门攻向球门。", "原作明确（黑帝/鬼龙卷射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：黑帝 中锋 0号；鬼龙卷射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.4f; s.powerMultiplier = 1.3f; s.curveAccel = 2.2f; s.lift = 0.12f; s.accuracyBonus = 12f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.2f; s.maxRange = 2.6f; s.triggerCondition = "黑帝持球且进入前场射程"; s.ballPhysicsEffect = "鬼龙卷强力弧线射门"; list.Add(s);
+            s = Skill("demon_dragon_dribble", "鬼龙卷盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "demon_heidi" }, 22, 8,
+                "恶魔之名黑帝的鬼龙卷盘球：以鬼龙卷般的旋转盘带摆脱防守。", "原作明确（黑帝/鬼龙卷盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：黑帝 中锋 0号；鬼龙卷盘球。");
+            s.controllerId = "pending"; s.duration = 2.2f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.35f; s.tackleResistance = 0.3f; s.curveAccel = 2.2f; s.turnAbility = 85f; s.triggerCondition = "黑帝持球"; s.movementEffect = "鬼龙卷旋转盘带"; list.Add(s);
+            s = Skill("demon_eye_shot", "魔眼射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "demon_heidi" }, 26, 8,
+                "恶魔之名黑帝的魔眼射球：以魔眼般难以预判的弧线射门攻向球门。", "原作明确（黑帝/魔眼射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：黑帝 中锋 0号；魔眼射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.35f; s.powerMultiplier = 1.2f; s.curveAccel = 2.0f; s.lift = 0.1f; s.accuracyBonus = 12f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.2f; s.maxRange = 2.6f; s.triggerCondition = "黑帝持球且进入前场射程"; s.ballPhysicsEffect = "魔眼难预判弧线射门"; list.Add(s);
+            s = Skill("demon_flame_shot", "鬼龙火焰射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "demon_heidi" }, 30, 10,
+                "恶魔之名黑帝的鬼龙火焰射球：以鬼龙火焰般的高速强力射门攻向球门。", "原作明确（黑帝/鬼龙火焰射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：黑帝 中锋 0号；鬼龙火焰射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.45f; s.powerMultiplier = 1.35f; s.curveAccel = 1.8f; s.lift = 0.12f; s.accuracyBonus = 12f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.2f; s.maxRange = 2.6f; s.triggerCondition = "黑帝持球且进入前场射程"; s.ballPhysicsEffect = "鬼龙火焰高速强力射门"; list.Add(s);
+            s = Skill("demon_arc_shot", "鬼弧射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "demon_jianmie" }, 24, 7,
+                "恶魔之名歼灭的鬼弧射球：以鬼魅般的强烈弧线射门攻向球门。", "原作明确（歼灭/鬼弧射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：歼灭 后腰 66号；鬼弧射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.4f; s.lift = 0.1f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "歼灭持球且进入前场射程"; s.ballPhysicsEffect = "鬼弧强弧线射门"; list.Add(s);
+            s = Skill("demon_stealth_intercept", "鬼潜拦截", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "demon_jianmie" }, 18, 6,
+                "恶魔之名歼灭的鬼潜拦截：以鬼魅潜行般的突然伸腿扩大拦截范围。", "原作明确（歼灭/鬼潜拦截）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：歼灭 后腰 66号；鬼潜拦截。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.22f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "鬼潜突然伸腿拦截"; list.Add(s);
+            s = Skill("demon_shadow_dribble", "鬼影盘球", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "demon_baopo" }, 20, 7,
+                "恶魔之名爆破的鬼影盘球：以鬼影般飘忽的连续变向摆脱防守。", "原作明确（爆破/鬼影盘球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：爆破 翼锋 13号；鬼影盘球。");
+            s.controllerId = "pending"; s.duration = 2.2f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.35f; s.tackleResistance = 0.3f; s.curveAccel = 2.2f; s.turnAbility = 85f; s.triggerCondition = "爆破持球"; s.movementEffect = "鬼影飘忽盘带"; list.Add(s);
+            s = Skill("demon_scythe_kick", "鬼影镰刀脚", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "demon_pohuai" }, 20, 7,
+                "恶魔之名破坏的鬼影镰刀脚：以镰刀般的快速强硬伸腿抢断或拦截。", "原作明确（破坏/鬼影镰刀脚）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：破坏 后卫 29号；鬼影镰刀脚。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.1f; s.recovery = 0.2f; s.tackleRangeBonus = 0.1f; s.tackleSuccessBonus = 0.28f; s.interceptRadiusBonus = 0.06f; s.autoIntercept = true; s.knockback = 0.2f; s.triggerCondition = "无球防守时"; s.movementEffect = "鬼影镰刀脚快速强硬拦截"; list.Add(s);
+            s = Skill("demon_double_scythe_kick", "二段鬼影镰刀脚", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "demon_pohuai" }, 26, 9,
+                "恶魔之名破坏的二段鬼影镰刀脚：以两段镰刀般的连续伸腿进行更强力拦截。", "原作明确（破坏/二段鬼影镰刀脚）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：破坏 后卫 29号；二段鬼影镰刀脚。");
+            s.controllerId = "pending"; s.duration = 1.4f; s.windup = 0.12f; s.recovery = 0.22f; s.tackleRangeBonus = 0.14f; s.tackleSuccessBonus = 0.34f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.knockback = 0.25f; s.triggerCondition = "无球防守时"; s.movementEffect = "二段鬼影镰刀连续拦截"; list.Add(s);
+            s = Skill("demon_destruction_impact", "破灭冲击", GGOSkillType.Keeper, GGOSkillEffectKind.Keeper, new[] { "demon_gaishitaibao" }, 24, 10,
+                "恶魔之名盖世太保的破灭冲击：以强力门将扑救冲击来球，扩大扑救范围与成功率。", "原作明确（盖世太保/破灭冲击）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.8：盖世太保 门将 1号；破灭冲击。");
+            s.controllerId = "pending"; s.duration = 1.0f; s.windup = 0.1f; s.recovery = 0.3f; s.saveReachBonus = 0.12f; s.saveSuccessBonus = 0.28f; s.afterimage = false; s.blindRecovery = false; s.triggerCondition = "盖世太保守门且对方射门在途"; s.movementEffect = "破灭冲击强力扑救"; list.Add(s);
             return list;
         }
 
@@ -1098,6 +1162,23 @@ namespace GGO.EditorTools
                     Slot("WF_L", "左翼锋", "WF", 0.52f, -0.34f, "striker", "L"),
                     Slot("WF_R", "右翼锋", "WF", 0.64f, 0.26f, "striker", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, -0.06f, "striker", "C") } });
+            // V0.5 阶段3 第一部扩展：恶魔之名队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "demon_dragon", teamId = "demon", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "恶魔·鬼龙", shape = "1-1-2-1", style = "balanced",
+                description = "恶魔之名鬼龙阵：盖世太保门将，破坏后卫，歼灭后腰，爆破翼锋，黑帝中锋；攻守兼备、世界级强队。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("DMF", "后腰", "DMF", 0.42f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.60f, -0.32f, "support", "L"),
+                    Slot("CF", "中锋", "CF", 0.70f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "demon_shadow", teamId = "demon", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "恶魔·鬼影", shape = "1-1-2-1", style = "attacking",
+                description = "恶魔之名鬼影阵：破坏拖后，歼灭居中，爆破右路内切，黑帝中路终结；强调身体能力、强硬攻防与多技能进攻。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("DMF", "后腰", "DMF", 0.40f, 0f, "anchor", "C"),
+                    Slot("WF", "翼锋", "WF", 0.58f, 0.32f, "support", "R"),
+                    Slot("CF", "中锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
 
@@ -1321,6 +1402,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "HornetZ", "HornetTriangleAttack", "HornetTriangleFormation" },
                 skillIds = new List<string> { "swarm_shadow_shot", "swarm_triple_shadow_shot", "hornet_sting" }, comboSkillIds = new List<string> { "swarm_triple_shadow_shot" },
                 attackAggression = 1.15f, defenseAggression = 0.95f, passingPreference = 1.05f, shootingPreference = 1.1f, dribblePreference = 1.05f, pressingPreference = 1.1f, formationDiscipline = 0.95f, counterAttackPreference = 1.1f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：恶魔之名队（原作第三章 3.8）=====
+            list.Add(new GGOTeamDef { teamId = "demon", displayName = "恶魔之名队", shortName = "恶魔之名", englishName = "DEMON NAME", teamLogoText = "魔", colorHex = "#8B1E3F", secondaryColorHex = "#1B1B1B",
+                description = "世界级强队，训练强度极高，攻守兼备，球员具有很强的身体素质和比赛能力；黑帝为多技能顶级前锋。", isOpponent = false, coachId = "pending", playStyle = "全能型 · 世界级强队", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "demon_heidi", "demon_jianmie", "demon_baopo", "demon_pohuai", "demon_gaishitaibao" },
+                defaultFormationId = "demon_dragon", formationIds = new List<string> { "demon_dragon", "demon_shadow" },
+                tacticIds = new List<string>(genericTactics),
+                skillIds = new List<string> { "demon_dragon_shot", "demon_dragon_dribble", "demon_eye_shot", "demon_flame_shot", "demon_arc_shot", "demon_stealth_intercept", "demon_shadow_dribble", "demon_scythe_kick", "demon_double_scythe_kick", "demon_destruction_impact" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.2f, defenseAggression = 1.15f, passingPreference = 1.05f, shootingPreference = 1.2f, dribblePreference = 1.15f, pressingPreference = 1.1f, formationDiscipline = 1.05f, counterAttackPreference = 1.05f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====

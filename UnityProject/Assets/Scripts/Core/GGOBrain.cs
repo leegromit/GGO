@@ -104,6 +104,11 @@ namespace GGO
             { "hornet_pofeng", new Profile { shotAppetite = 1.1f, passFocus = 0.9f, dribbleFlair = 1.1f, pressDrive = 0.7f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.08f, style = "大黄蜂翼锋：蜂群迭影射球、快速进攻" } },
             { "hornet_cizhen", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 1.0f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "大黄蜂后卫：黄蜂尾上针、防守协作" } },
             { "hornet_fengchao", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "大黄蜂门将：蜂巢、基础守门；详细技能待核实" } },
+            { "demon_heidi", new Profile { shotAppetite = 1.35f, passFocus = 0.85f, dribbleFlair = 1.2f, pressDrive = 0.65f, riskTolerance = 1.1f, supportRun = 0.9f, holdBack = 0.05f, style = "恶魔之名中锋黑帝：鬼龙卷射球、鬼龙卷盘球、魔眼射球、鬼龙火焰射球；多技能顶级前锋" } },
+            { "demon_jianmie", new Profile { shotAppetite = 0.9f, passFocus = 1.15f, dribbleFlair = 0.8f, pressDrive = 0.95f, riskTolerance = 0.9f, supportRun = 0.8f, holdBack = 0.45f, style = "恶魔之名后腰歼灭：鬼弧射球、鬼潜拦截；中场组织与拦截" } },
+            { "demon_baopo", new Profile { shotAppetite = 0.95f, passFocus = 0.85f, dribbleFlair = 1.3f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.08f, style = "恶魔之名翼锋爆破：鬼影盘球、速度与盘带" } },
+            { "demon_pohuai", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 1.05f, riskTolerance = 0.35f, supportRun = 0.2f, holdBack = 0.95f, style = "恶魔之名后卫破坏：鬼影镰刀脚、二段鬼影镰刀脚；快速强硬拦截" } },
+            { "demon_gaishitaibao", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "恶魔之名门将盖世太保：破灭冲击、强力门将" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

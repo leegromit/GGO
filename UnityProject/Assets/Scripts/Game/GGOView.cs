@@ -80,7 +80,9 @@ namespace GGO
             { "wolf_zhongpao", new Color(0.55f, 0.65f, 0.75f) }, { "wolf_siling", new Color(0.7f, 0.75f, 0.55f) }, { "wolf_daodan", new Color(0.65f, 0.7f, 0.8f) },
             { "wolf_yulei", new Color(0.45f, 0.65f, 0.75f) }, { "wolf_leida", new Color(0.75f, 0.8f, 0.85f) },
             { "hornet_chongfeng", new Color(1f, 0.85f, 0.2f) }, { "hornet_lengfeng", new Color(1f, 0.75f, 0.25f) }, { "hornet_pofeng", new Color(1f, 0.9f, 0.35f) },
-            { "hornet_cizhen", new Color(0.85f, 0.7f, 0.25f) }, { "hornet_fengchao", new Color(0.95f, 0.85f, 0.45f) }
+            { "hornet_cizhen", new Color(0.85f, 0.7f, 0.25f) }, { "hornet_fengchao", new Color(0.95f, 0.85f, 0.45f) },
+            { "demon_heidi", new Color(0.85f, 0.2f, 0.35f) }, { "demon_jianmie", new Color(0.65f, 0.25f, 0.45f) }, { "demon_baopo", new Color(0.9f, 0.35f, 0.5f) },
+            { "demon_pohuai", new Color(0.55f, 0.2f, 0.35f) }, { "demon_gaishitaibao", new Color(0.75f, 0.3f, 0.45f) }
         };
 
         class RobotView

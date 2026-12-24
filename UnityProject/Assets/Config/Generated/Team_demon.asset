@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_demon
+  m_EditorClassIdentifier: 
+  teamId: demon
+  displayName: "\u6076\u9B54\u4E4B\u540D\u961F"
+  shortName: "\u6076\u9B54\u4E4B\u540D"
+  englishName: DEMON NAME
+  colorHex: '#8B1E3F'
+  secondaryColorHex: '#1B1B1B'
+  description: "\u4E16\u754C\u7EA7\u5F3A\u961F\uFF0C\u8BAD\u7EC3\u5F3A\u5EA6\u6781\u9AD8\uFF0C\u653B\u5B88\u517C\u5907\uFF0C\u7403\u5458\u5177\u6709\u5F88\u5F3A\u7684\u8EAB\u4F53\u7D20\u8D28\u548C\u6BD4\u8D5B\u80FD\u529B\uFF1B\u9ED1\u5E1D\u4E3A\u591A\u6280\u80FD\u9876\u7EA7\u524D\u950B\u3002"
+  teamLogoText: "\u9B54"
+  coachId: pending
+  playStyle: "\u5168\u80FD\u578B \xB7 \u4E16\u754C\u7EA7\u5F3A\u961F"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E00\u90E8\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - demon_dragon
+  - demon_shadow
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  skillIds:
+  - demon_dragon_shot
+  - demon_dragon_dribble
+  - demon_eye_shot
+  - demon_flame_shot
+  - demon_arc_shot
+  - demon_stealth_intercept
+  - demon_shadow_dribble
+  - demon_scythe_kick
+  - demon_double_scythe_kick
+  - demon_destruction_impact
+  comboSkillIds: []
+  attackAggression: 1.2
+  defenseAggression: 1.15
+  passingPreference: 1.05
+  shootingPreference: 1.2
+  dribblePreference: 1.15
+  pressingPreference: 1.1
+  formationDiscipline: 1.05
+  counterAttackPreference: 1.05
+  isOpponent: 0
+  playerIds:
+  - demon_heidi
+  - demon_jianmie
+  - demon_baopo
+  - demon_pohuai
+  - demon_gaishitaibao
+  defaultFormationId: demon_dragon
+  battleArrayIds: []
