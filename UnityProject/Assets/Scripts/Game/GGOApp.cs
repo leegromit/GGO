@@ -62,6 +62,13 @@ namespace GGO
         Text uiTakeoverLabel, uiFollowLabel, uiTeamAllLabel, uiSkillMainLabel, uiReuseLabel;
         GameObject uiBannerRoot;
         Text[] uiRosterDot, uiRosterMeta;
+        // V0.7.23：文本脏检查缓存——仅当显示值变化时才重建字符串/赋值 Text.text，减少周期刷新的托管分配
+        int uiLastScoreHome = -1, uiLastScoreAway = -1, uiLastClockKey = -1, uiLastPossHome = -1, uiLastPossAway = -1;
+        int uiLastShotsHome = -1, uiLastShotsAway = -1, uiLastSotHome = -1, uiLastSotAway = -1;
+        int uiLastSkillHome = -1, uiLastSkillAway = -1, uiLastComboHome = -1, uiLastHmHome = -1, uiLastSavesHome = -1, uiLastSavesAway = -1;
+        int uiLastFeedCount = -1;
+        int[] uiLastRosterMode, uiLastRosterHold; string[] uiLastRosterLabel;
+        GGOTeamDef uiLastHomeDef, uiLastAwayDef; string uiLastLeaderName, uiLastLeaderStyle;
         RectTransform setupRoot, gameRoot, reportRoot; Image overlayRoot;
         RectTransform boxLibraryRoot; Image subRoot;
         Button btnSub, btnPracticeReset, btnPracticeEnd;
@@ -1321,28 +1328,42 @@ namespace GGO
                 uiReuseLabel = btnReuseSkill != null ? GGOUiKit.LabelOf(btnReuseSkill) : null;
                 int rn = rosterRows.Count; uiRosterDot = new Text[rn]; uiRosterMeta = new Text[rn];
                 for (int i = 0; i < rn; i++) { uiRosterDot[i] = rosterRows[i].transform.Find("RowDot")?.GetComponent<Text>(); uiRosterMeta[i] = rosterRows[i].transform.Find("RowMeta")?.GetComponent<Text>(); }
+                // V0.7.23：新比赛 UI 重建时重置脏检查缓存，确保首帧全部文本刷新
+                uiLastScoreHome = -1; uiLastScoreAway = -1; uiLastClockKey = -1; uiLastPossHome = -1; uiLastPossAway = -1;
+                uiLastShotsHome = -1; uiLastShotsAway = -1; uiLastSotHome = -1; uiLastSotAway = -1;
+                uiLastSkillHome = -1; uiLastSkillAway = -1; uiLastComboHome = -1; uiLastHmHome = -1; uiLastSavesHome = -1; uiLastSavesAway = -1;
+                uiLastFeedCount = -1;
+                uiLastRosterMode = new int[rn]; uiLastRosterHold = new int[rn]; uiLastRosterLabel = new string[rn];
+                for (int i = 0; i < rn; i++) { uiLastRosterMode[i] = -999; uiLastRosterHold[i] = -1; uiLastRosterLabel[i] = null; }
+                uiLastHomeDef = null; uiLastAwayDef = null; uiLastLeaderName = null; uiLastLeaderStyle = null;
             }
-            var homeName = uiHomeName; if (homeName != null) homeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队";
-            var awayName = uiAwayName; if (awayName != null) awayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队";
-            var leftTitle = uiLeftTitle; if (leftTitle != null) leftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员";
-            scoreText.text = $"{me.score} : {opp.score}";
+            if (uiLastHomeDef != me.def) { uiLastHomeDef = me.def; if (uiHomeName != null) uiHomeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队"; if (uiLeftTitle != null) uiLeftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员"; }
+            if (uiLastAwayDef != opp.def) { uiLastAwayDef = opp.def; if (uiAwayName != null) uiAwayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队"; }
+            if (me.score != uiLastScoreHome || opp.score != uiLastScoreAway) { scoreText.text = $"{me.score} : {opp.score}"; uiLastScoreHome = me.score; uiLastScoreAway = opp.score; }
             bool practice = engine.Config.mode == GGOMatchMode.Practice;
             halfText.text = practice ? "自由练习" : (engine.Stage == GGOStage.HalfTime ? "中场休息" : engine.Stage == GGOStage.FullTime ? "全场结束" : engine.Half == 1 ? "上半场" : "下半场");
             float rem = engine.Stage == GGOStage.Playing ? engine.HalfRemainingMs / 1000f : 0f;
-            clockText.text = practice ? $"{engine.TotalClockMs / 1000f:0}s" : (engine.Stage == GGOStage.Playing ? $"{Mathf.FloorToInt(rem / 60f):00}:{Mathf.FloorToInt(rem % 60f):00}" : (engine.Stage == GGOStage.HalfTime ? "HT" : "FT"));
+            int clockKey = (int)engine.Stage * 100000 + engine.Half * 10000 + (practice ? Mathf.RoundToInt(engine.TotalClockMs / 1000f) : (engine.Stage == GGOStage.Playing ? Mathf.FloorToInt(rem) : 0));
+            if (clockKey != uiLastClockKey) { clockText.text = practice ? $"{engine.TotalClockMs / 1000f:0}s" : (engine.Stage == GGOStage.Playing ? $"{Mathf.FloorToInt(rem / 60f):00}:{Mathf.FloorToInt(rem % 60f):00}" : (engine.Stage == GGOStage.HalfTime ? "HT" : "FT")); uiLastClockKey = clockKey; }
             GGOUiKit.SetBar(timeBar, practice ? 1f : (engine.Stage == GGOStage.Playing ? rem / engine.Config.halfSeconds : 0f));
             float totalPoss = Mathf.Max(0.001f, me.possessionMs + opp.possessionMs);
-            possText.text = $"控球 {me.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f:0}% · {opp.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f:0}%";
-            shotsText.text = $"射门 {me.shots} / {opp.shots}  射正 {me.shotsOnTarget} / {opp.shotsOnTarget}";
-            if (uiLeaderBadgeText != null) { uiLeaderBadgeText.text = $"◉ 耳机：{engine.ActiveLeader.displayName} · {engine.ActiveLeader.style}"; }
-            leaderText.text = $"绝招 {me.skillUses}/{opp.skillUses} · 组合 {me.comboUses} · 人机合一 {me.humanMachineUses} · 扑救 {me.saves}/{opp.saves}";
+            int possHome = Mathf.FloorToInt(me.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f + 0.5f), possAway = Mathf.FloorToInt(opp.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f + 0.5f);
+            if (possHome != uiLastPossHome || possAway != uiLastPossAway) { possText.text = $"控球 {possHome}% · {possAway}%"; uiLastPossHome = possHome; uiLastPossAway = possAway; }
+            if (me.shots != uiLastShotsHome || opp.shots != uiLastShotsAway || me.shotsOnTarget != uiLastSotHome || opp.shotsOnTarget != uiLastSotAway) { shotsText.text = $"射门 {me.shots} / {opp.shots}  射正 {me.shotsOnTarget} / {opp.shotsOnTarget}"; uiLastShotsHome = me.shots; uiLastShotsAway = opp.shots; uiLastSotHome = me.shotsOnTarget; uiLastSotAway = opp.shotsOnTarget; }
+            if (uiLeaderBadgeText != null && (uiLastLeaderName != engine.ActiveLeader.displayName || uiLastLeaderStyle != engine.ActiveLeader.style)) { uiLastLeaderName = engine.ActiveLeader.displayName; uiLastLeaderStyle = engine.ActiveLeader.style; uiLeaderBadgeText.text = $"◉ 耳机：{engine.ActiveLeader.displayName} · {engine.ActiveLeader.style}"; }
+            if (me.skillUses != uiLastSkillHome || opp.skillUses != uiLastSkillAway || me.comboUses != uiLastComboHome || me.humanMachineUses != uiLastHmHome || me.saves != uiLastSavesHome || opp.saves != uiLastSavesAway) { leaderText.text = $"绝招 {me.skillUses}/{opp.skillUses} · 组合 {me.comboUses} · 人机合一 {me.humanMachineUses} · 扑救 {me.saves}/{opp.saves}"; uiLastSkillHome = me.skillUses; uiLastSkillAway = opp.skillUses; uiLastComboHome = me.comboUses; uiLastHmHome = me.humanMachineUses; uiLastSavesHome = me.saves; uiLastSavesAway = opp.saves; }
             // 名单
             for (int i = 0; i < 5 && i < me.players.Count; i++)
             {
                 var p = me.players[i]; bool selected = commandTargetId == p.Id; bool holding = engine.CarrierId == p.Id;
                 rosterRows[i].color = selected ? new Color(0.22f, 0.27f, 0.24f, 0.98f) : new Color(0.065f, 0.1f, 0.13f, 0.94f);
                 var dot = uiRosterDot != null && i < uiRosterDot.Length ? uiRosterDot[i] : null; if (dot != null) { dot.text = $"#{p.card.NumberLabel}"; dot.color = view.GetAccent(p.Id); }
-                rosterStatus[i].text = $"{p.slot.label}  <color=#{ColorUtility.ToHtmlStringRGB(holding ? GGOUiKit.Good : GGOUiKit.Dim)}>{(holding ? "● 持球" : ModeName(p.mode))}</color>";
+                int holdKey = holding ? 1 : 0; int modeKey = (int)p.mode;
+                if (uiLastRosterMode == null || i >= uiLastRosterMode.Length || uiLastRosterMode[i] != modeKey || uiLastRosterHold[i] != holdKey || uiLastRosterLabel[i] != p.slot.label)
+                {
+                    rosterStatus[i].text = $"{p.slot.label}  <color=#{ColorUtility.ToHtmlStringRGB(holding ? GGOUiKit.Good : GGOUiKit.Dim)}>{(holding ? "● 持球" : ModeName(p.mode))}</color>";
+                    uiLastRosterMode[i] = modeKey; uiLastRosterHold[i] = holdKey; uiLastRosterLabel[i] = p.slot.label;
+                }
                 rosterHoldDots[i].color = holding ? GGOUiKit.Good : new Color(0.1f, 0.16f, 0.18f, 0.8f);
                 var meta = uiRosterMeta != null && i < uiRosterMeta.Length ? uiRosterMeta[i] : null; if (meta != null) meta.text = p.reason;
                 GGOUiKit.SetBar(rosterBars[i * 2], p.energy / 100f); GGOUiKit.SetBar(rosterBars[i * 2 + 1], p.stamina / 100f);
@@ -1405,12 +1426,16 @@ namespace GGO
             if (selSubText != null) selSubText.text = controlledNow ? "实时接管 · WASD按镜头方向移动 Shift加速 F传 G射 V抢 B拦 空格盘带 R绝招 E释放" : "按 E 自动接管持球者/最近球员；点选后 E 接管；Tab 智能切换 / Q 手动切换";
             if (btnTakeover != null) { if (uiTakeoverLabel != null) uiTakeoverLabel.text = controlledNow ? "释放 (E)" : "接管 (E)"; GGOUiKit.Bg(btnTakeover).color = controlledNow ? new Color(0.42f, 0.25f, 0.1f, 0.96f) : new Color(0.12f, 0.22f, 0.28f, 0.96f); }
             if (btnFollow != null && uiFollowLabel != null) uiFollowLabel.text = view != null && view.FollowControlled ? "镜头跟随：开" : "镜头跟随：关";
-            // 战报流
-            for (int i = 0; i < 3; i++)
+            // 战报流（V0.7.23：仅当 Feed 条数变化时重建 3 行文本）
+            if (engine.Feed.Count != uiLastFeedCount)
             {
-                int fi = engine.Feed.Count - 1 - i; if (fi < 0) { feedItems[i].text = ""; continue; }
-                var item = engine.Feed[fi]; Color fc = item.tone == "good" ? GGOUiKit.Good : item.tone == "warn" ? GGOUiKit.Warn : new Color(0.82f, 0.88f, 0.9f);
-                feedItems[i].text = $"<color=#{ColorUtility.ToHtmlStringRGB(fc)}>▸</color> {item.text}"; feedItems[i].color = i == 0 ? Color.white : GGOUiKit.A( GGOUiKit.Dim, i == 1 ? 0.9f : 0.6f);
+                for (int i = 0; i < 3; i++)
+                {
+                    int fi = engine.Feed.Count - 1 - i; if (fi < 0) { feedItems[i].text = ""; continue; }
+                    var item = engine.Feed[fi]; Color fc = item.tone == "good" ? GGOUiKit.Good : item.tone == "warn" ? GGOUiKit.Warn : new Color(0.82f, 0.88f, 0.9f);
+                    feedItems[i].text = $"<color=#{ColorUtility.ToHtmlStringRGB(fc)}>▸</color> {item.text}"; feedItems[i].color = i == 0 ? Color.white : GGOUiKit.A( GGOUiKit.Dim, i == 1 ? 0.9f : 0.6f);
+                }
+                uiLastFeedCount = engine.Feed.Count;
             }
             // 底部高亮
             var targetIsAll = commandTargetId == null;

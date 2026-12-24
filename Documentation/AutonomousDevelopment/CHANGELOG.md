@@ -289,3 +289,6 @@
 
 ## V0.7.22 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
 - 新增 `docs/GGO_Final_Acceptance_Report_V0722.md`（V0.7.22 汇总）；生成 `artifacts/GGOArena_V0.7.22_Windows_x64_RC.zip`（27,023,058 bytes，SHA256 `C0F98596A8DF76B078BE397E58AE75305CAC6FBDD3D61F7B7359EC98AA3F767F`，138 条目：126 构建文件 + README_RC.txt + Docs 10 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 122、firstFrameDeltaMs 2635）；解压后 `-championsdemo -capture` **35/35 ok**（27s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0722_Package.md`。
+
+## V0.7.23（2026-12-25，阶段6 UI 文本脏检查降低长时 GC）
+- `GGOApp` 比赛 UI 高频文本脏检查（比分/时钟/控球率/射门射正/领队徽章/统计行/主客队名与左侧标题/名单状态/战报流），仅显示值变化时重建字符串并赋值 `Text.text`；缓存随 gameRoot 重建重置。V0.7.23 构建 71,206,812 bytes，0 errors；核心沿用 394/394。性能对比 V0.7.20：longperfdemo 2×45s gcDelta 190→173（−8.9%）、longperfdemo90 2×90s 348→331（−4.9%）；相对 V0.7.17 基线 203/385 累计下降约 14.8%/14.0%；camerademo gcDelta 17→15；短场 perfdemo gcDelta 187→194（噪声，无明确下降）；稳态平均帧时间 16.69–16.98ms 未变；尖峰次数未变（3/3/3、2、3、3）且全部仍与 GC 计数变化同帧。全量运行时回归通过（uiflow 写35/35读13/13 副标题 V0.7.23、championsdemo 35/35、autodemo 15/15（5:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry，29s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0723_UiDirtyChecks.md`。

@@ -1,6 +1,6 @@
-﻿# GGO Arena 单机版 · 玩家操作说明（V0.7.22 候选版）
+﻿# GGO Arena 单机版 · 玩家操作说明（V0.7.23 候选版）
 
-> 适用：[GGOArena.exe](../UnityProject/Build/GGOArena.exe)（Windows x64，Unity 2022.3.62f3c1 构建）。本说明对应版本号 **0.7.22**（菜单副标题显示 `V0.7.22`；候选版，非最终正式发布）。
+> 适用：[GGOArena.exe](../UnityProject/Build/GGOArena.exe)（Windows x64，Unity 2022.3.62f3c1 构建）。本说明对应版本号 **0.7.23**（菜单副标题显示 `V0.7.23`；候选版，非最终正式发布）。
 
 ## 1. 启动与主菜单
 - 运行 `GGOArena.exe`；默认窗口 1600×900，可加 `-screen-fullscreen 0 -screen-width 1600 -screen-height 900`。
