@@ -39,3 +39,6 @@
 ## V0.7.1 下一步（阶段3/4内容收尾项仍可推进）
 - V0.7.0 构建全量回归已通过；最终人工点击验收需交互桌面（API 会话不可替代，保留待人工完成）。
 - 可继续内容工作：补剩余 6 队战阵（需原始设定文档证据，否则保持缺省并记录 BLOCKERS）；继续核实 12 项 EffectPendingVerification 技能；为 Demon/Shura 等战阵在真实 AI 对局中的实战触发频次做跨 seed 平衡抽样；阶段7 文档维护。
+
+### 2026-12-25 V0.7.7 推送状态（待重试）
+- 本地提交 `6b5591d`（V0.7.7：-combodropdemo + autodemo 稳定性修复 + 文档）已完成；`git push origin feature/ggo-full-singleplayer` 多次重试失败：本机配置的代理 `http://127.0.0.1:22307` 无法连接（`Failed to connect to 127.0.0.1 port 22307`），直连 github 被重置（`Connection was reset`）。远端 `origin/feature/ggo-full-singleplayer` 仍停在 `b6d0626`（V0.7.6）。代理恢复后需重新执行 `git push origin feature/ggo-full-singleplayer`。
