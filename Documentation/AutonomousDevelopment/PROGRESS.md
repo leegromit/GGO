@@ -352,3 +352,18 @@
 ## 2026-12-24 V0.7.0 阶段7 验收文档同步 + 构建产物核对
 - GGO_Final_Feature_Acceptance.md 更新为 V0.7.0 候选状态；GGO_Release_Notes.md 重写为 V0.7.0 候选版；GGO_Final_Release_Checklist.md 勾选平衡基准/候选构建/说明文档，保留“最终人工点击全流程验收/最终回归与正式发布签字”未完成。
 - 核对构建目录：126 文件、71,106,656 bytes；app.info 为 GGO Prototype / GGO 超智能足球（bundleVersion 0.7.0 已在 ProjectSettings 中）。
+
+## V0.7.1（2026-12-24）V0.7.0 构建上完整演示回归（全部在当前候选版构建上实跑）
+- `-autodemo -capture -half=30`：15/15 ok（3:0；射门14/6、传球25/22、扑救3/4、绝招20/8、战阵4、进球3）——50s 完成。
+- `-featuredemo -capture`：14 项 ok / `feature_demo_complete => ok`（日志含一行非 ok 正文属正常输出，非失败项）——22s 完成。
+- `-controldemo -capture`：9/9 ok（接管→前进→冲刺→传球→蓄力射门→跟随镜头→**主动抢断成功夺回球权**→释放 AI→完成）——36s 完成。
+- `-namedemo -capture`：8/8 ok（比赛可见/暂停隐藏/恢复可见/中场覆盖层/下半场可见/报告覆盖层/重开可见/完成）。
+- `-teamdemo -capture`：8/8 ok（球队选择覆盖层/森巴/三狮作对手/森巴vs三狮/三狮vs森巴/锁定球队展示/完成）。
+- `-e2edemo`：6/6 ok（新游戏/存读档/赛事流程/剧情任务流程/进度持久化/完成）。
+- `-e2erestart=write/read`（真实两次进程退出重启）：2/2 ok（write_saved + read_restored；两次日志均 `GGO_GROWTH loaded entries=79`、退出 `GGO_GROWTH saved player count=12`）。
+- `-perfdemo`（V0.7.0 构建）：3 场 2×5s 连续赛全部完成——match_1 avgMs=16.78 gcDelta=42 peakMemMB=11.9；match_2 avgMs=16.72 gcDelta=76 peakMemMB=16.4；match_3 avgMs=16.73 gcDelta=111 peakMemMB=16.4；maxMs=3496.56（首帧）；`perf_demo_complete => ok`。
+- `-camerademo`（V0.7.0 构建）：12 次镜头切换完成——avgMs=25.21 maxMs=3503.98 samples=424 gcDelta=17 peakMemMB=11.3；camera_demo_complete ok。
+- `-longperfdemo`（2×45s，V0.7.0 构建）：avgMs=16.75 maxMs=3504.89 samples=600 gcDelta=198 peakMemMB=11.8；long_perf_complete ok（约 110s）。
+- `-longperfdemo90`（2×90s，V0.7.0 构建）：avgMs=16.80 maxMs=3493.60 samples=600 gcDelta=378 peakMemMB=11.4；long_perf90_complete ok（约 200s）。
+- 正常主菜单启动 8 秒：无异常；`GGO_GROWTH loaded entries=79`；构建 0 errors，71,106,656 bytes；核心测试沿用 302/302（本轮未改运行时逻辑，仅文档/回归记录）。
+- 结论：V0.7.0 候选构建上所有演示与性能脚本均已**在当前构建实跑通过**（不再引用旧版本数据）；阶段7 仍未完成的是“真人在桌面 UI 上逐步点击”的人工验收与发布签字（API 会话无交互桌面人工验收条件，已记录为待办）。
