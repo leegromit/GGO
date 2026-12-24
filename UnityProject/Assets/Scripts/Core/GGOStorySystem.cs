@@ -84,6 +84,8 @@ namespace GGO
                 , new GGOQuestDef { questId = "world_road_done", title = "世界之路", description = "完成原创支线「世界之路」", condition = "completedStoryNodeIds contains world_04", rewardCoins = 400 }
                 // V0.7.30 阶段5：第五项原创单机赛事「精英联赛」任务（原创内容；奖励 1000 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "elite_champion", title = "精英联赛冠军", description = "完成精英联赛赛事", condition = "completedEventIds contains elite_league", rewardCoins = 1000 }
+                // V0.7.32 阶段5：完成全部四条原创支线的收官任务（原创内容；奖励 1000 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "legend_leader", title = "传奇领队", description = "完成全部四条原创支线", condition = "completedStoryNodeIds contains rookie_04, star_04, champions_04, world_04", rewardCoins = 1000 }
             };
         }
 
@@ -232,6 +234,7 @@ namespace GGO
                     case "world_champion": done = data.profile.completedEventIds.Contains("world_cup"); break; // V0.7.21：完成世界冠军杯
                     case "world_road_done": done = data.profile.completedStoryNodeIds.Contains("world_04"); break; // V0.7.27：完成原创支线「世界之路」
                     case "elite_champion": done = data.profile.completedEventIds.Contains("elite_league"); break; // V0.7.30：完成精英联赛
+                    case "legend_leader": done = data.profile.completedStoryNodeIds.Contains("rookie_04") && data.profile.completedStoryNodeIds.Contains("star_04") && data.profile.completedStoryNodeIds.Contains("champions_04") && data.profile.completedStoryNodeIds.Contains("world_04"); break; // V0.7.32：完成全部四条原创支线
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
