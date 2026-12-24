@@ -33,6 +33,7 @@ namespace GGO
         string playerTeamIdChoice = "chizu";
         string opponentTeamIdChoice = "baiyasi";
         RectTransform teamSelectRoot;
+        RectTransform mainMenuRoot;
         float halfSecondsChoice = 45f;
         GGOMatchMode setupMode = GGOMatchMode.Exhibition;
         bool setupNight = false;
@@ -128,6 +129,7 @@ namespace GGO
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
             BuildSetup();
+            if (!(demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo)) ShowMainMenu();
             if (demoMode || headlessSmoke) StartCoroutine(RunAutoDemo());
             if (featureDemo) StartCoroutine(RunFeatureDemo());
             if (controlDemo) StartCoroutine(RunControlDemo());
@@ -368,6 +370,55 @@ namespace GGO
 
         void CloseTeamSelect() { if (teamSelectRoot != null) { Destroy(teamSelectRoot.gameObject); teamSelectRoot = null; } }
 
+        void CloseMainMenu() { if (mainMenuRoot != null) { Destroy(mainMenuRoot.gameObject); mainMenuRoot = null; } }
+
+        /// <summary>V0.5 阶段5：主菜单入口（新游戏/继续/单场/训练；赛事/资料库/设置后续接入）。</summary>
+        void ShowMainMenu()
+        {
+            CloseMainMenu();
+            mainMenuRoot = GGOUiKit.Stretch("MainMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 760, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Img(panel.transform, "TopLine", 0.5f, 1, 0, -2, 720, 3, CGold, false);
+            GGOUiKit.Txt(panel.transform, "Title", "GGO 超智能足球", 0.5f, 1, 0, -26, 700, 52, 38, CGold, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Sub", "单机版 · 选择入口", 0.5f, 1, 0, -82, 700, 26, 16, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            float y = -140f;
+            GGOUiKit.Btn(panel.transform, "NewGame", "开始新游戏", 0.5f, 1, 0, y, 420, 56, () => {
+                var data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+                string err; if (GGOSaveSystem.Save("slot1", data, out err)) { playerTeamIdChoice = "chizu"; CloseMainMenu(); RebuildSetup(); Toast("新游戏已创建 · 存档 slot1", GGOUiKit.Good); }
+                else Toast("创建存档失败：" + err, GGOUiKit.Warn);
+            }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 20, Color.white); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Continue", "继续游戏", 0.5f, 1, 0, y, 420, 56, () => {
+                string err; if (GGOSaveSystem.Load("slot1", out var data, out err) && data != null) { playerTeamIdChoice = data.profile.currentTeamId; CloseMainMenu(); RebuildSetup(); Toast($"继续游戏 · {data.profile.playerName} · {data.profile.matches} 场", CAccent); }
+                else Toast("没有可继续的存档：" + err, GGOUiKit.Warn);
+            }, CBtn, 20, CAccent); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Single", "单场比赛", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Practice", "训练模式", 0.5f, 1, 0, y, 420, 56, () => { setupMode = GGOMatchMode.Practice; CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Events", "赛事模式（新星杯）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowEventMenu(); }, CBtn, 20, CGold); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Library", "球队/球员资料库", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); Toast("资料库：可在部署界面查看球队/球员/技能/成长", CAccent); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Settings", "设置", 0.5f, 1, 0, y, 420, 56, () => { Toast("设置：音量/镜头/姓名牌配置将在后续接入", GGOUiKit.Dim); }, CBtn, 20, GGOUiKit.Text);
+        }
+
+        void ShowEventMenu()
+        {
+            string err; GGOSaveData data;
+            if (!GGOSaveSystem.Load("slot1", out data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+            var def = GGOEventSystem.Find("rookie_cup");
+            mainMenuRoot = GGOUiKit.Stretch("EventMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 620, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Txt(panel.transform, "Title", "赛事模式 · " + (def != null ? def.name : "新星杯"), 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Desc", def != null ? def.description : "", 0.5f, 1, 0, -76, 680, 44, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Teams", def != null ? "参赛：" + string.Join(" / ", def.teamIds) : "", 0.5f, 1, 0, -126, 680, 26, 14, GGOUiKit.Text, TextAnchor.MiddleCenter);
+            bool active = data.activeEvent != null && !string.IsNullOrEmpty(data.activeEvent.eventId);
+            GGOUiKit.Txt(panel.transform, "State", active ? $"当前进度：{data.activeEvent.stage} · 第 {data.activeEvent.round} 轮 · 冠军 {(string.IsNullOrEmpty(data.activeEvent.championTeamId) ? "未决出" : data.activeEvent.championTeamId)}" : "尚未开始赛事", 0.5f, 1, 0, -170, 680, 26, 15, active ? CAccent : GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Btn(panel.transform, "Start", active ? "继续赛事（查看进度）" : "开始新星杯", 0.5f, 1, 0, -220, 420, 54, () => {
+                if (!active) { GGOEventSystem.StartEvent(data, "rookie_cup"); string e; GGOSaveSystem.Save("slot1", data, out e); }
+                CloseMainMenu(); ShowEventMenu();
+            }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
+            GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+        }
+
         void ShowTeamSelectOverlay(bool opponent)
         {
             if (setupRoot == null) return;
@@ -460,6 +511,7 @@ namespace GGO
             view.ActivateMatch(engine);
             commandTargetId = null; selectedSkillIndex = 0; lastEventSeqSeen = 0;
             ClearOverlay();
+            CloseMainMenu();
             BuildGameUi();
             BuildNameplates();
             RefreshGameUi();
@@ -1326,6 +1378,7 @@ namespace GGO
         {
             engine = null; paused = false; reportShown = false; ClearOverlay(); CloseSubOverlay();
             ClosePersonalOverlay();
+            CloseMainMenu();
             if (boxLibraryRoot != null) { Destroy(boxLibraryRoot.gameObject); boxLibraryRoot = null; }
             if (gameRoot != null) { Destroy(gameRoot.gameObject); gameRoot = null; }
             if (view != null) view.ClearMatchVisuals();
