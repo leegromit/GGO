@@ -46,6 +46,7 @@ namespace GGO.EditorTools
                 V05Stage5SaveTests(db);
                 V05Stage5EventTests(db);
                 V05Stage5StoryQuestTests(db);
+                V05Stage6AudioTests();
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -609,6 +610,17 @@ namespace GGO.EditorTools
                 Check("V0.5 阶段5 剧情/任务进度随存档恢复", saved && loaded && restored != null && restored.profile.storyNodeIndex == 4 && restored.profile.completedStoryNodeIds.Count == 4 && restored.profile.coins == 600 && restored.profile.unlockedTeamIds.Contains("tango"), err ?? "");
             }
             finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
+        }
+
+        static void V05Stage6AudioTests()
+        {
+            var s = new GGOSaveSettings { masterVolume = 0.8f, musicVolume = 0.5f, sfxVolume = 0.4f, muted = false };
+            Check("V0.5 阶段6 音频混音：主/音乐/音效/单次衰减计算正确", Mathf.Approximately(GGOAudioMix.Master(s), 0.8f) && Mathf.Approximately(GGOAudioMix.Music(s), 0.4f) && Mathf.Approximately(GGOAudioMix.Sfx(s, 0.5f), 0.16f), $"master={GGOAudioMix.Master(s)} music={GGOAudioMix.Music(s)} sfx={GGOAudioMix.Sfx(s, 0.5f)}");
+            s.muted = true;
+            Check("V0.5 阶段6 音频静音：主/音乐/音效全部为 0", GGOAudioMix.Master(s) == 0f && GGOAudioMix.Music(s) == 0f && GGOAudioMix.Sfx(s, 1f) == 0f, "");
+            s.muted = false; s.masterVolume = 2f; s.musicVolume = 2f; s.sfxVolume = 2f;
+            Check("V0.5 阶段6 音频音量钳制：超范围输入钳制到 0..1", Mathf.Approximately(GGOAudioMix.Master(s), 1f) && Mathf.Approximately(GGOAudioMix.Music(s), 1f) && Mathf.Approximately(GGOAudioMix.Sfx(s, 2f), 1f), "");
+            Check("V0.5 阶段6 音频空配置安全：null 返回 0 不崩溃", GGOAudioMix.Master(null) == 0f && GGOAudioMix.Music(null) == 0f && GGOAudioMix.Sfx(null) == 0f, "");
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)

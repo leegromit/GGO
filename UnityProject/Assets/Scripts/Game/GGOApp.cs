@@ -75,6 +75,7 @@ namespace GGO
         bool audioMuted;
         AudioSource musicSource, sfxSource;
         AudioClip bgmClip;
+        GGOSaveSettings audioSettings = new GGOSaveSettings();
         float lastSkillShownAt = -10f, lastGoalShownAt = -10f;
         string bannerText = ""; float bannerUntil;
         bool builtSetup;
@@ -127,6 +128,7 @@ namespace GGO
             LoadGrowth();
             BuildCanvas();
             buildView();
+            try { if (GGOSaveSystem.Load("slot1", out var savedAudio, out _) && savedAudio != null) { audioSettings = savedAudio.settings; ApplyAudioSettings(audioSettings); } } catch { }
             for (int i = 0; i < 5; i++) boxInserted[i] = true;
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
@@ -484,8 +486,17 @@ namespace GGO
         void ApplySettings(GGOSaveData data)
         {
             if (data == null || data.settings == null) return;
-            AudioListener.volume = data.settings.muted ? 0f : Mathf.Clamp01(data.settings.masterVolume);
+            ApplyAudioSettings(data.settings);
             if (view != null) view.SetCameraMode(Mathf.Clamp(data.settings.cameraMode, 0, 2));
+        }
+
+        void ApplyAudioSettings(GGOSaveSettings s)
+        {
+            if (s == null) return;
+            audioSettings = s;
+            AudioListener.volume = GGOAudioMix.Master(s);
+            if (sfxSource != null) sfxSource.volume = Mathf.Clamp01(s.sfxVolume);
+            if (musicSource != null) musicSource.volume = Mathf.Clamp01(s.musicVolume);
         }
 
         void ShowSettingsMenu()
@@ -902,7 +913,7 @@ namespace GGO
         }
         void ToggleAudio()
         {
-            audioMuted = !audioMuted; AudioListener.volume = audioMuted ? 0f : 1f;
+            audioMuted = !audioMuted; AudioListener.volume = audioMuted ? 0f : GGOAudioMix.Master(audioSettings);
             if (btnAudio != null) GGOUiKit.LabelOf(btnAudio).text = audioMuted ? "♪ 关" : "♪ 开";
         }
         bool voiceOn = true;
@@ -944,9 +955,11 @@ namespace GGO
         void PlaySfx(string type, float vol)
         {
             if (audioMuted) return;
+            float effective = GGOAudioMix.Sfx(audioSettings, vol);
+            if (effective <= 0.0001f) return;
             if (!sfxClips.TryGetValue(type, out var clip)) { clip = MakeSfx(type); sfxClips[type] = clip; }
             if (sfxSource == null) { var go = new GameObject("Sfx"); go.transform.SetParent(transform, false); sfxSource = go.AddComponent<AudioSource>(); sfxSource.playOnAwake = false; }
-            sfxSource.PlayOneShot(clip, vol);
+            sfxSource.PlayOneShot(clip, effective);
         }
 
         static AudioClip MakeSfx(string type)

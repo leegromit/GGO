@@ -116,3 +116,8 @@
 ## 2026-12-24 V0.5.21 阶段5 任务列表/成就 UI
 - 主菜单新增“任务列表 / 成就”；显示 4 个任务完成状态/描述/奖励/金币；打开时自动 RefreshQuests 并保存。
 - Windows 构建 0 errors，71,060,648 bytes；正常启动 7 秒无异常；核心测试沿用 248/248。
+## 2026-12-24 V0.5.22 阶段6 音频混音基础
+- 新增 GGOAudioMix：主/音乐/音效/单次衰减/静音/钳制/null 安全；4 项阶段6核心测试。
+- GGOApp 设置接入：ApplyAudioSettings 应用到 AudioListener/sfxSource/musicSource；PlaySfx 使用混音；启动读取 slot1 设置；HUD 静音使用主音量。
+- 核心测试 252/252；Windows 构建 0 errors，71,061,160 bytes；正常启动 7 秒无异常。
+- 阶段6未完成：背景音乐资源/场景切换、统一音频对象池/泄漏检查、赛事/剧情音频、性能报告。
