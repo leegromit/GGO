@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_fire_lion_claw_formation
+  m_EditorClassIdentifier: 
+  skillId: fire_lion_claw_formation
+  skillName: "\u706B\u72EE\u722A\u9635"
+  skillType: 6
+  effectKind: 6
+  ownerPlayerIds:
+  - doha_dianji
+  - doha_qingshi
+  - doha_hanlei
+  comboParticipants:
+  - doha_dianji
+  - doha_qingshi
+  - doha_hanlei
+  requiredLeaderId: 
+  requiredLeaderIds: []
+  controllerId: pending
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u591A\u54C8\u54E5/\u706B\u72EE\u722A\u9635\uFF0C\u7535\u6781/\u9752\u77F3/\u6C49\u96F7\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  implementationStatus: 2
+  verificationNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.5\uFF1A\u7EC4\u5408\u6280\u80FD
+    \u706B\u72EE\u722A\u9635\uFF08\u7535\u6781\u3001\u9752\u77F3\u3001\u6C49\u96F7\uFF09\uFF1B\u5177\u4F53\u52A8\u4F5C/\u8F68\u8FF9\u5F85\u6838\u5B9E\uFF0C\u5F53\u524D\u4EE5\u9AD8\u62AC\u5347+\u5F27\u7EBF\u7EC4\u5408\u5C04\u95E8\u8FD1\u4F3C\u3002"
+  description: "\u591A\u54C8\u54E5\u4E09\u4EBA\u7EC4\u5408\u7EDD\u62DB\uFF1A\u7535\u6781\u3001\u9752\u77F3\u3001\u6C49\u96F7\u540C\u65F6\u5728\u573A\u5E76\u9760\u8FD1\uFF0C\u4EE5\u706B\u72EE\u722A\u9635\u53D1\u52A8\u9AD8\u7A7A\u56E2\u961F\u5C04\u95E8\u3002"
+  animation: Skill_fire_lion_claw_formation
+  effectPrefab: VFX_fire_lion_claw_formation
+  soundEffect: SFX_fire_lion_claw_formation
+  specialCamera: SkillCam
+  energyCost: 32
+  cooldown: 12
+  duration: 2.5
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 0
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: 0.15
+  maxRange: 2.6
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 1
+  windup: 0.15
+  recovery: 0.25
+  turnAbility: 0
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 0
+  failurePenalty: 0
+  range: 0
+  reversePass: 0
+  confidenceScaling: 0
+  triggerCondition: "\u7535\u6781/\u9752\u77F3/\u6C49\u96F7\u540C\u65F6\u5728\u573A\u3001\u5F7C\u6B64\u9760\u8FD1\u4E14\u81F3\u5C11\u4E00\u4EBA\u6301\u7403"
+  hitCondition: 
+  speedMultiplier: 1.45
+  powerMultiplier: 1.35
+  curveAccel: 1.5
+  lift: 0.2
+  accuracyBonus: 14
+  tackleRangeBonus: 0
+  interceptRadiusBonus: 0
+  tackleSuccessBonus: 0
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1
+  tackleResistance: 0
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0
+  keeperReactionPenalty: 0.12
+  passSpeedBonus: 0
+  passAccuracyBonus: 0
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 0
+  omnidirectional: 0
+  movementEffect: 
+  ballPhysicsEffect: "\u706B\u72EE\u722A\u9635\u9AD8\u7A7A\u56E2\u961F\u5C04\u95E8\uFF08\u5DE5\u7A0B\u8FD1\u4F3C\uFF09"

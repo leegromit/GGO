@@ -1540,7 +1540,7 @@ namespace GGO
             if (captureEnabled) yield return Capture(shotDir, "01-setup-chizu.png");
             ShowTeamSelectOverlay(false); yield return new WaitForSecondsRealtime(0.45f);
             if (captureEnabled) yield return Capture(shotDir, "02-team-select.png");
-            LogTeamStep("team_select_overlay", db.teams.Count == 9 && db.teams.FindAll(t => t.isUnlocked).Count == 6 && db.teams.FindAll(t => !t.isUnlocked).Count == 3 ? "ok" : "fail");
+            LogTeamStep("team_select_overlay", db.teams.Count == 9 && db.teams.FindAll(t => t.isUnlocked).Count == 7 && db.teams.FindAll(t => !t.isUnlocked).Count == 2 ? "ok" : "fail");
             SelectPlayerTeam("samba"); yield return new WaitForSecondsRealtime(0.55f);
             LogTeamStep("select_samba", playerTeamIdChoice == "samba" && starters.Count == 5 && starters.TrueForAll(id => db.Card(id)?.teamId == "samba") && previewFormationId == "samba_siege" ? "ok" : "fail");
             if (captureEnabled) yield return Capture(shotDir, "03-setup-samba.png");
@@ -1569,7 +1569,7 @@ namespace GGO
             BackToSetup(); yield return new WaitForSecondsRealtime(0.55f);
             ShowTeamSelectOverlay(false); yield return new WaitForSecondsRealtime(0.45f);
             if (captureEnabled) yield return Capture(shotDir, "11-team-select-locked.png");
-            LogTeamStep("locked_teams_displayed", db.teams.FindAll(t => !t.isUnlocked).Count == 3 ? "ok" : "fail");
+            LogTeamStep("locked_teams_displayed", db.teams.FindAll(t => !t.isUnlocked).Count == 2 ? "ok" : "fail");
             CloseTeamSelect();
             LogTeamStep("team_demo_complete", "ok");
             if (captureEnabled) { yield return new WaitForSecondsRealtime(0.4f); Application.Quit(0); }

@@ -62,6 +62,11 @@ namespace GGO
             { "flying_bird_fenghuang", new Profile { shotAppetite = 1.0f, passFocus = 0.8f, dribbleFlair = 1.1f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.1f, style = "飞鸟翼锋：天鸟斩、边路快速移动" } },
             { "flying_bird_tianhuo", new Profile { shotAppetite = 1.05f, passFocus = 0.75f, dribbleFlair = 1.05f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.1f, style = "飞鸟翼锋：天鸟斩、快速移动与边路冲击" } },
             { "flying_bird_tieyu", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "飞鸟门将：详细技能待核实，基础守门" } },
+            { "doha_dianji", new Profile { shotAppetite = 0.85f, passFocus = 1.15f, dribbleFlair = 0.85f, pressDrive = 0.95f, riskTolerance = 0.9f, supportRun = 0.85f, holdBack = 0.35f, style = "多哈哥中场：狮爪拦截、团队配合、全力进攻" } },
+            { "doha_qingshi", new Profile { shotAppetite = 1.25f, passFocus = 0.7f, dribbleFlair = 0.8f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "多哈哥前锋：火狮头槌、高空争顶、抢点" } },
+            { "doha_hanlei", new Profile { shotAppetite = 1.25f, passFocus = 0.7f, dribbleFlair = 0.8f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "多哈哥前锋：火狮头槌、高空争顶、抢点" } },
+            { "doha_huoyan", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.9f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "多哈哥后卫：详细技能待核实，防守协作" } },
+            { "doha_dongjie", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "多哈哥门将：详细技能待核实，基础守门" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

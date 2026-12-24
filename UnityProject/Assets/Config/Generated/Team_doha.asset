@@ -14,31 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamId: doha
   displayName: "\u65B0\u52A0\u5761\u591A\u54C8\u54E5\u961F"
-  shortName: "\u65B0\u52A0\u5761\u591A\u54C8\u54E5"
+  shortName: "\u591A\u54C8\u54E5"
   englishName: SINGAPORE DOHA
   colorHex: '#E8A33D'
   secondaryColorHex: '#4A2C2A'
-  description: "\u540E\u7EED\u9636\u6BB5\u6269\u5C55\u7403\u961F\uFF0C\u8D44\u6599\u6838\u5B9E\u4E2D\uFF0C\u6682\u4E0D\u53EF\u9009\u3002"
+  description: "\u504F\u5411\u5168\u529B\u8FDB\u653B\uFF0C\u5177\u6709\u72EE\u5B50\u4E3B\u9898\u7684\u6280\u80FD\u7EC4\u5408\uFF0C\u5F3A\u8C03\u9AD8\u7A7A\u4E89\u9876\u548C\u56E2\u961F\u914D\u5408\uFF1B\u7EC4\u5408\u6280\u80FD
+    \u706B\u72EE\u722A\u9635\uFF08\u7535\u6781/\u9752\u77F3/\u6C49\u96F7\uFF09\u3002"
   teamLogoText: "\u591A"
   coachId: pending
-  playStyle: "\u5F85\u6838\u5B9E"
-  unlockCondition: "\u540E\u7EED\u9636\u6BB5\u5F00\u653E\uFF08\u9700\u6838\u5B9E\u539F\u4F5C\u9635\u5BB9/\u6280\u80FD/\u9886\u961F\uFF09"
-  sourceStatus: "\u5F85\u6838\u5B9E\uFF08\u540E\u7EED\u9636\u6BB5\uFF1B\u539F\u4F5C\u7B2C\u56DB\u7AE0
-    4.5 \u6709\u90E8\u5206\u540D\u5355/\u6280\u80FD\uFF0C\u5C1A\u672A\u8FDB\u5165\u7B2C\u4E00\u6279\u5B9E\u73B0\uFF09"
-  isUnlocked: 0
-  formationIds: []
-  tacticIds: []
-  skillIds: []
-  comboSkillIds: []
-  attackAggression: 1
-  defenseAggression: 1
+  playStyle: "\u8FDB\u653B\u578B \xB7 \u56E2\u961F\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E8C\u6279\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD/\u7EC4\u5408\u540D\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - doha_lion_claw
+  - doha_twin_lion
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  skillIds:
+  - lion_claw_intercept
+  - fire_lion_header
+  - fire_lion_claw_formation
+  comboSkillIds:
+  - fire_lion_claw_formation
+  attackAggression: 1.15
+  defenseAggression: 0.9
   passingPreference: 1
-  shootingPreference: 1
-  dribblePreference: 1
-  pressingPreference: 1
-  formationDiscipline: 1
+  shootingPreference: 1.15
+  dribblePreference: 0.95
+  pressingPreference: 1.05
+  formationDiscipline: 0.95
   counterAttackPreference: 1
   isOpponent: 0
-  playerIds: []
-  defaultFormationId: 
+  playerIds:
+  - doha_dianji
+  - doha_qingshi
+  - doha_hanlei
+  - doha_huoyan
+  - doha_dongjie
+  defaultFormationId: doha_lion_claw
   battleArrayIds: []

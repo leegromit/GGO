@@ -63,7 +63,9 @@ namespace GGO
             { "tango_core", new Color(0.55f, 0.75f, 1f) }, { "tango_jiandao", new Color(0.75f, 0.85f, 1f) }, { "tango_shujian", new Color(0.45f, 0.65f, 0.95f) },
             { "tango_tengman", new Color(0.65f, 0.7f, 0.95f) }, { "tango_jingji", new Color(0.9f, 0.9f, 1f) },
             { "flying_bird_hayabusa", new Color(0.95f, 0.95f, 1f) }, { "flying_bird_yingzhua", new Color(1f, 0.55f, 0.45f) }, { "flying_bird_fenghuang", new Color(1f, 0.75f, 0.35f) },
-            { "flying_bird_tianhuo", new Color(1f, 0.45f, 0.35f) }, { "flying_bird_tieyu", new Color(0.8f, 0.85f, 0.95f) }
+            { "flying_bird_tianhuo", new Color(1f, 0.45f, 0.35f) }, { "flying_bird_tieyu", new Color(0.8f, 0.85f, 0.95f) },
+            { "doha_dianji", new Color(1f, 0.85f, 0.35f) }, { "doha_qingshi", new Color(0.55f, 0.85f, 0.75f) }, { "doha_hanlei", new Color(1f, 0.65f, 0.3f) },
+            { "doha_huoyan", new Color(1f, 0.45f, 0.25f) }, { "doha_dongjie", new Color(0.65f, 0.85f, 1f) }
         };
 
         class RobotView

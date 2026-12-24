@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_doha_hanlei
+  m_EditorClassIdentifier: 
+  playerId: doha_hanlei
+  displayName: "\u6C49\u96F7"
+  englishName: Hanlei
+  teamId: doha
+  jerseyNumber: 4
+  position: CF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u5F3A\u653B\u578B"
+  controllerId: pending
+  personalityTitle: "\u591A\u54C8\u54E5\u524D\u950B \xB7 \u706B\u72EE\u5934\u69CC"
+  personalityDescription: "\u65B0\u52A0\u5761\u591A\u54C8\u54E5\u961F\u524D\u950B\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u706B\u72EE\u5934\u69CC\uFF1B\u7EC4\u5408\u6280\u80FD
+    \u706B\u72EE\u722A\u9635\uFF08\u7535\u6781/\u9752\u77F3/\u6C49\u96F7\uFF09\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: doha_hanlei
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_DOHA_HANLEI
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: doha_header_striker
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.5\uFF1A\u6C49\u96F7 \u524D\u950B 4\u53F7\uFF1B\u706B\u72EE\u5934\u69CC\uFF1B\u7EC4\u5408
+    \u706B\u72EE\u722A\u9635\u3002"
+  speed: 84
+  acceleration: 84
+  strength: 86
+  agility: 80
+  ballControl: 78
+  dribbling: 76
+  shooting: 88
+  shotAccuracy: 84
+  passing: 72
+  passAccuracy: 70
+  defense: 52
+  tackling: 46
+  interception: 48
+  jumping: 88
+  reaction: 80
+  goalkeeping: 8
+  stamina: 84
+  recovery: 80
+  tacticalAwareness: 82
+  specialAttributes:
+  - key: aerial
+    label: "\u9AD8\u7A7A\u4E89\u9876"
+    value: 92
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - fire_lion_header
+  comboSkillIds:
+  - fire_lion_claw_formation
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

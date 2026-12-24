@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_doha_dongjie
+  m_EditorClassIdentifier: 
+  playerId: doha_dongjie
+  displayName: "\u51BB\u7ED3"
+  englishName: Dongjie
+  teamId: doha
+  jerseyNumber: 1
+  position: GK
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: pending
+  personalityTitle: "\u591A\u54C8\u54E5\u95E8\u5C06"
+  personalityDescription: "\u65B0\u52A0\u5761\u591A\u54C8\u54E5\u961F\u95E8\u5C06\uFF1B\u73B0\u6709\u8BBE\u5B9A\u6587\u6863\u4EC5\u5217\u51FA\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801\uFF0C\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\uFF0C\u4E0D\u914D\u7F6E\u672A\u7ECF\u8BC1\u5B9E\u7684\u4E13\u5C5E\u7EDD\u62DB\u3002"
+  modelKey: doha_dongjie
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_DOHA_DONGJIE
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: doha_keeper
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801\uFF09\uFF1B\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.5\uFF1A\u51BB\u7ED3 \u95E8\u5C06 1\u53F7\uFF1B\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\u3002"
+  speed: 68
+  acceleration: 70
+  strength: 76
+  agility: 76
+  ballControl: 62
+  dribbling: 30
+  shooting: 15
+  shotAccuracy: 15
+  passing: 72
+  passAccuracy: 70
+  defense: 72
+  tackling: 30
+  interception: 40
+  jumping: 84
+  reaction: 88
+  goalkeeping: 92
+  stamina: 82
+  recovery: 82
+  tacticalAwareness: 84
+  specialAttributes:
+  - key: noConfirmedSkill
+    label: "\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E"
+    value: 1
+    note: 
+  skillIds: []
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes:
+  - "\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\uFF0C\u4E0D\u914D\u7F6E\u672A\u7ECF\u8BC1\u5B9E\u7684\u4E13\u5C5E\u7EDD\u62DB"
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

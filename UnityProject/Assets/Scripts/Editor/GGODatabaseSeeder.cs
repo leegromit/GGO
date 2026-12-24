@@ -238,6 +238,38 @@ namespace GGO.EditorTools
                 new float[] { 70, 72, 74, 78, 62, 30, 15, 15, 70, 68, 70, 30, 40, 86, 90, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             tieyu.aiArchetype = "flying_bird_keeper"; tieyu.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tieyu);
+
+            // ===== V0.5 阶段3 第二批：新加坡多哈哥队（原作第四章 4.5）=====
+            var dianji = Card("doha_dianji", "电极", "Dianji", "doha", 10, "DMF", "原作未注明代数", "组织型", "待核实", "多哈哥中场 · 狮爪拦截",
+                "新加坡多哈哥队中场；原作明确技能：狮爪拦截；组合技能 火狮爪阵（电极/青石/汉雷）。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.5：电极 中场 10号；狮爪拦截；组合 火狮爪阵（电极、青石、汉雷）。",
+                new float[] { 80, 82, 74, 82, 84, 80, 72, 70, 86, 84, 78, 76, 80, 74, 78, 8, 86, 82, 86 },
+                Sp("interception", "狮爪拦截", 88, "游戏设计建议值"));
+            dianji.aiArchetype = "doha_midfielder"; list.Add(dianji);
+            var qingshi = Card("doha_qingshi", "青石", "Qingshi", "doha", 5, "CF", "原作未注明代数", "强攻型", "待核实", "多哈哥前锋 · 火狮头槌",
+                "新加坡多哈哥队前锋；原作明确技能：火狮头槌；组合技能 火狮爪阵（电极/青石/汉雷）。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.5：青石 前锋 5号；火狮头槌；组合 火狮爪阵。",
+                new float[] { 84, 84, 86, 80, 78, 76, 88, 84, 72, 70, 52, 46, 48, 88, 80, 8, 84, 80, 82 },
+                Sp("aerial", "高空争顶", 92, "游戏设计建议值"));
+            qingshi.aiArchetype = "doha_header_striker"; list.Add(qingshi);
+            var hanlei = Card("doha_hanlei", "汉雷", "Hanlei", "doha", 4, "CF", "原作未注明代数", "强攻型", "待核实", "多哈哥前锋 · 火狮头槌",
+                "新加坡多哈哥队前锋；原作明确技能：火狮头槌；组合技能 火狮爪阵（电极/青石/汉雷）。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.5：汉雷 前锋 4号；火狮头槌；组合 火狮爪阵。",
+                new float[] { 84, 84, 86, 80, 78, 76, 88, 84, 72, 70, 52, 46, 48, 88, 80, 8, 84, 80, 82 },
+                Sp("aerial", "高空争顶", 92, "游戏设计建议值"));
+            hanlei.aiArchetype = "doha_header_striker"; list.Add(hanlei);
+            var huoyan = Card("doha_huoyan", "火焰", "Huoyan", "doha", 3, "DF", "原作未注明代数", "防守型", "待核实", "多哈哥后卫",
+                "新加坡多哈哥队后卫；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §4.5：火焰 后卫 3号；详细技能待核实。",
+                new float[] { 78, 80, 84, 78, 72, 68, 62, 60, 76, 74, 88, 86, 86, 84, 78, 8, 86, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            huoyan.aiArchetype = "doha_defender"; huoyan.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(huoyan);
+            var dongjie = Card("doha_dongjie", "冻结", "Dongjie", "doha", 1, "GK", "原作未注明代数", "防守型", "待核实", "多哈哥门将",
+                "新加坡多哈哥队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §4.5：冻结 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            dongjie.aiArchetype = "doha_keeper"; dongjie.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(dongjie);
             return list;
         }
 
@@ -466,6 +498,17 @@ namespace GGO.EditorTools
             s = Skill("sky_bird_slash", "天鸟斩", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "flying_bird_hayabusa", "flying_bird_yingzhua", "flying_bird_fenghuang", "flying_bird_tianhuo" }, 24, 7,
                 "飞鸟队的天鸟斩：以剑道斩击般的弧线射门攻向球门。", "原作明确（飞鸟队/天鸟斩）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.4：隼/鹰爪/凤凰/天火均列有天鸟斩。");
             s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "持球且进入前场射程"; s.ballPhysicsEffect = "天鸟斩弧线射门"; list.Add(s);
+
+            // ===== V0.5 阶段3 第二批：新加坡多哈哥队（原作第四章 4.5）=====
+            s = Skill("lion_claw_intercept", "狮爪拦截", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "doha_dianji" }, 18, 6,
+                "多哈哥电极的狮爪拦截：以狮爪般的伸展动作扩大拦截范围。", "原作明确（电极/狮爪拦截）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.5：电极 中场 10号；狮爪拦截。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.22f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "狮爪伸展拦截"; list.Add(s);
+            s = Skill("fire_lion_header", "火狮头槌", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "doha_qingshi", "doha_hanlei" }, 24, 7,
+                "多哈哥青石/汉雷的火狮头槌：以高空头槌动作把球强力顶向球门。", "原作明确（青石/汉雷/火狮头槌）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.5：青石 前锋 5号、汉雷 前锋 4号；火狮头槌。");
+            s.controllerId = "pending"; s.windup = 0.15f; s.recovery = 0.25f; s.speedMultiplier = 1.25f; s.powerMultiplier = 1.2f; s.lift = 0.35f; s.accuracyBonus = 8f; s.keeperReactionPenalty = 0.08f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "青石/汉雷持球且进入前场射程"; s.ballPhysicsEffect = "高空头槌射门"; list.Add(s);
+            s = Skill("fire_lion_claw_formation", "火狮爪阵", GGOSkillType.Combo, GGOSkillEffectKind.ComboShot, new[] { "doha_dianji", "doha_qingshi", "doha_hanlei" }, 32, 12,
+                "多哈哥三人组合绝招：电极、青石、汉雷同时在场并靠近，以火狮爪阵发动高空团队射门。", "原作明确（多哈哥/火狮爪阵，电极/青石/汉雷）；效果参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §4.5：组合技能 火狮爪阵（电极、青石、汉雷）；具体动作/轨迹待核实，当前以高抬升+弧线组合射门近似。");
+            s.controllerId = "pending"; s.comboParticipants = new List<string> { "doha_dianji", "doha_qingshi", "doha_hanlei" }; s.comboRange = 1.0f; s.windup = 0.15f; s.recovery = 0.25f; s.speedMultiplier = 1.45f; s.powerMultiplier = 1.35f; s.accuracyBonus = 14f; s.curveAccel = 1.5f; s.lift = 0.2f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.15f; s.maxRange = 2.6f; s.triggerCondition = "电极/青石/汉雷同时在场、彼此靠近且至少一人持球"; s.ballPhysicsEffect = "火狮爪阵高空团队射门（工程近似）"; list.Add(s);
             return list;
         }
 
@@ -605,6 +648,23 @@ namespace GGO.EditorTools
                     Slot("WF_L", "左翼锋", "WF", 0.58f, -0.38f, "striker", "L"),
                     Slot("WF_R", "右翼锋", "WF", 0.58f, 0.38f, "striker", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第二批：新加坡多哈哥队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "doha_lion_claw", teamId = "doha", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "多哈哥·火狮爪", shape = "1-1-1-2", style = "attacking",
+                description = "多哈哥火狮爪阵：冻结门将，火焰后卫，电极中场，青石/汉雷双前锋；强调全力进攻、高空争顶与团队配合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.42f, 0f, "anchor", "C"),
+                    Slot("CF_L", "左前锋", "CF", 0.62f, -0.22f, "striker", "L"),
+                    Slot("CF_R", "右前锋", "CF", 0.68f, 0.22f, "striker", "R") } });
+            list.Add(new GGOFormationDef { formationId = "doha_twin_lion", teamId = "doha", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "多哈哥·双狮", shape = "1-1-1-2", style = "attacking",
+                description = "多哈哥双狮阵：双前锋拉开，电极居中组织，火焰拖后保护，强调高空争顶与边中结合。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
+                    Slot("CF_L", "左前锋", "CF", 0.66f, -0.28f, "striker", "L"),
+                    Slot("CF_R", "右前锋", "CF", 0.72f, 0.28f, "striker", "R") } });
             return list;
         }
 
@@ -750,6 +810,16 @@ namespace GGO.EditorTools
                 attackAggression = 1.05f, defenseAggression = 0.95f, passingPreference = 1.0f, shootingPreference = 1.05f, dribblePreference = 1.2f, pressingPreference = 1.05f, formationDiscipline = 0.95f, counterAttackPreference = 1.1f,
                 battleArrayIds = new List<string>() });
 
+            // ===== V0.5 阶段3 第二批：新加坡多哈哥队（原作第四章 4.5）=====
+            list.Add(new GGOTeamDef { teamId = "doha", displayName = "新加坡多哈哥队", shortName = "多哈哥", englishName = "SINGAPORE DOHA", teamLogoText = "多", colorHex = "#E8A33D", secondaryColorHex = "#4A2C2A",
+                description = "偏向全力进攻，具有狮子主题的技能组合，强调高空争顶和团队配合；组合技能 火狮爪阵（电极/青石/汉雷）。", isOpponent = false, coachId = "pending", playStyle = "进攻型 · 团队型", unlockCondition = "默认解锁（第二批扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/组合名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "doha_dianji", "doha_qingshi", "doha_hanlei", "doha_huoyan", "doha_dongjie" },
+                defaultFormationId = "doha_lion_claw", formationIds = new List<string> { "doha_lion_claw", "doha_twin_lion" },
+                tacticIds = new List<string>(genericTactics),
+                skillIds = new List<string> { "lion_claw_intercept", "fire_lion_header", "fire_lion_claw_formation" }, comboSkillIds = new List<string> { "fire_lion_claw_formation" },
+                attackAggression = 1.15f, defenseAggression = 0.9f, passingPreference = 1.0f, shootingPreference = 1.15f, dribblePreference = 0.95f, pressingPreference = 1.05f, formationDiscipline = 0.95f, counterAttackPreference = 1.0f,
+                battleArrayIds = new List<string>() });
+
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
             void Locked(string id, string name, string en, string logo, string color, string secondary, string note)
             {
@@ -757,7 +827,6 @@ namespace GGO.EditorTools
                     description = "后续阶段扩展球队，资料核实中，暂不可选。", isOpponent = false, coachId = "pending", playStyle = "待核实", unlockCondition = "后续阶段开放（需核实原作阵容/技能/领队）", sourceStatus = note, isUnlocked = false,
                     playerIds = new List<string>(), defaultFormationId = "", formationIds = new List<string>(), tacticIds = new List<string>(), skillIds = new List<string>(), comboSkillIds = new List<string>(), battleArrayIds = new List<string>() });
             }
-            Locked("doha", "新加坡多哈哥队", "SINGAPORE DOHA", "多", "#E8A33D", "#4A2C2A", "待核实（后续阶段；原作第四章 4.5 有部分名单/技能，尚未进入第一批实现）");
             Locked("shura", "浅三亚修罗门队", "SHURA GATE", "修", "#7A3FB8", "#1B1B2F", "待核实（后续阶段；克隆球员/黑暗技能尚未实现）");
             Locked("shen_dun", "神盾队", "SHEN DUN", "盾", "#2FD4E0", "#E8E8E8", "待核实（后续阶段；战盾已作为赤足队战卡实现，不复制共享成长数据的战卡）");
             return list;
