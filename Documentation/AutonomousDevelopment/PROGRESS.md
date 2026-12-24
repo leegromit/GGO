@@ -237,3 +237,7 @@
 - 运行 seed 20260801（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-lions-seed20260801.json；保留前两 seed 数据。
 - 三狮 seed 20260801：4 胜 9 平 2 负；三 seed 合计 16 胜 22 平 7 负（45 场）。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.53 阶段7 15 队 2×15s vs 飞鸟
+- 运行 15 队 vs 飞鸟 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-flying_bird.json。
+- 结果：15 场全部完赛；飞鸟 5 胜 7 平 3 负。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
