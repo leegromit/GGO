@@ -84,3 +84,8 @@
 - 新增 GGOSaveSystem/GGOSaveData/GGOPlayerProfile/GGOSaveSettings：版本、SHA256 校验、.bak 备份恢复、多存档、比赛结果写入档案、旧版 ggo_growth.json 迁移。
 - 新增 7 项阶段5核心测试；核心测试 235/235；Windows 构建 0 errors，71,038,632 bytes。
 - 未完成：主菜单/继续游戏/赛事/剧情/任务/解锁/设置 UI 与端到端实机验收。
+
+## 2026-12-24 V0.5.15 阶段5 赛事框架
+- 新增 GGOEventSystem/GGOEventDef/GGOEventState/GGOEventFixture：新星杯 4 队淘汰赛（半决赛→决赛→冠军→奖励/解锁）；赛事进度写入统一存档。
+- 新增 6 项阶段5赛事测试；核心测试 241/241；Windows 构建 0 errors，71,041,704 bytes。
+- 未完成：主菜单/继续游戏/赛事/剧情/任务/解锁/设置 UI；实际比赛结果自动回写赛事；剧情节点触发比赛。

@@ -44,6 +44,7 @@ namespace GGO.EditorTools
                 V05Stage1Stage2Tests(db);
                 V05Stage4SkillTests(db);
                 V05Stage5SaveTests(db);
+                V05Stage5EventTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -545,6 +546,29 @@ namespace GGO.EditorTools
                 File.WriteAllText(Path.Combine(root, "ggo_growth.json"), JsonUtility.ToJson(legacy), Encoding.UTF8);
                 var migrated = GGOSaveSystem.CreateNew(db, "slot3", "迁移档案", "chizu"); GGOSaveSystem.MigrateLegacyGrowth(migrated);
                 Check("V0.5 阶段5 旧版成长迁移：ggo_growth.json 条目进入新存档且旧文件保留", migrated.growth.entries.Count == 1 && migrated.growth.entries[0].playerId == "chizu_titan" && File.Exists(Path.Combine(root, "ggo_growth.json")), $"entries={migrated.growth.entries.Count}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
+        }
+
+        static void V05Stage5EventTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_event_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var def = GGOEventSystem.Find("rookie_cup");
+                Check("V0.5 阶段5 赛事配置：新星杯 4 队淘汰赛/奖励/解锁条件", GGOEventSystem.Events.Count >= 1 && def != null && def.teamIds.Count == 4 && def.format == "knockout" && def.rewardCoins > 0 && !string.IsNullOrEmpty(def.rewardTeamId) && !string.IsNullOrEmpty(def.unlockCondition), "");
+                var data = GGOSaveSystem.CreateNew(db, "event_slot", "赛事测试", "chizu");
+                bool started = GGOEventSystem.StartEvent(data, "rookie_cup");
+                Check("V0.5 阶段5 开始赛事：生成半决赛 2 场并写入档案", started && data.activeEvent.stage == "Semifinal" && data.activeEvent.fixtures.Count == 2 && data.profile.activeEventId == "rookie_cup", data.activeEvent.stage);
+                GGOEventSystem.RecordResult(data, 0, 2, 1); GGOEventSystem.RecordResult(data, 1, 1, 0);
+                Check("V0.5 阶段5 半决赛结果→决赛：赤足 vs 森巴", data.activeEvent.stage == "Final" && data.activeEvent.fixtures.Count == 3 && data.activeEvent.fixtures[2].homeTeamId == "chizu" && data.activeEvent.fixtures[2].awayTeamId == "samba", data.activeEvent.fixtures[2].homeTeamId + " vs " + data.activeEvent.fixtures[2].awayTeamId);
+                GGOEventSystem.RecordResult(data, 2, 1, 0);
+                Check("V0.5 阶段5 决赛结果→冠军/完成", data.activeEvent.stage == "Completed" && GGOEventSystem.GetChampion(data) == "chizu" && GGOEventSystem.IsCompleted(data), data.activeEvent.championTeamId);
+                bool claimed = GGOEventSystem.ClaimRewards(data);
+                Check("V0.5 阶段5 赛事奖励/解锁：金币/球队/球员/技能/完成记录且不可重复领取", claimed && data.profile.coins == 500 && data.profile.unlockedTeamIds.Contains("tango") && data.profile.unlockedPlayerIds.Contains("tango_core") && data.profile.unlockedSkillIds.Contains("rose_dribble") && data.profile.completedEventIds.Contains("rookie_cup") && !GGOEventSystem.ClaimRewards(data), $"coins={data.profile.coins}");
+                string err; bool saved = GGOSaveSystem.Save("event_slot", data, out err); bool loaded = GGOSaveSystem.Load("event_slot", out var restored, out err);
+                Check("V0.5 阶段5 赛事进度持久化：冠军/奖励/完成记录随存档恢复", saved && loaded && restored != null && restored.activeEvent != null && restored.activeEvent.stage == "Completed" && restored.activeEvent.championTeamId == "chizu" && restored.activeEvent.rewardsClaimed && restored.profile.coins == 500 && restored.profile.completedEventIds.Contains("rookie_cup"), err ?? "");
             }
             finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }

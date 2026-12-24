@@ -14,6 +14,7 @@ namespace GGO
         public string playerName = "领队";
         public string currentTeamId = "chizu";
         public int matches, wins, draws, losses, goalsFor, goalsAgainst;
+        public int coins;
         public float playSeconds;
         public string createdAt = "";
         public string updatedAt = "";
@@ -49,6 +50,7 @@ namespace GGO
         public GGOPlayerProfile profile = new GGOPlayerProfile();
         public GGOSaveSettings settings = new GGOSaveSettings();
         public GGOGrowthSave growth = new GGOGrowthSave();
+        public GGOEventState activeEvent = new GGOEventState();
         public string checksum = "";
     }
 
@@ -126,6 +128,7 @@ namespace GGO
                 if (!File.Exists(path)) { error = "存档不存在"; return false; }
                 data = JsonUtility.FromJson<GGOSaveData>(File.ReadAllText(path, Encoding.UTF8));
                 if (data == null || data.profile == null) { error = "存档内容为空或损坏"; data = null; return false; }
+                if (data.activeEvent == null) data.activeEvent = new GGOEventState();
                 if (data.version > CurrentVersion) { error = $"存档版本 {data.version} 高于当前支持版本 {CurrentVersion}"; data = null; return false; }
                 string expected = ComputeChecksum(data);
                 if (!string.Equals(expected, data.checksum, StringComparison.Ordinal)) { error = "存档校验和不匹配"; data = null; return false; }
