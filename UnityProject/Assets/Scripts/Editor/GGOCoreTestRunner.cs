@@ -53,6 +53,7 @@ namespace GGO.EditorTools
                 V06GrowthPersistenceTests(db);
                 V06ProficiencyCoreTests(db);
                 V06ChallengeCupTests(db);
+                V06SecondStoryTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -592,7 +593,7 @@ namespace GGO.EditorTools
             string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
             try
             {
-                Check("V0.5 阶段5 原创支线剧情/任务配置：4 节点均为原创支线，4 个任务", GGOStorySystem.Nodes.Count == 4 && GGOStorySystem.Nodes.TrueForAll(n => n.isOriginalSideStory) && GGOStorySystem.Quests.Count == 4, "");
+                Check("V0.5 阶段5 原创支线剧情/任务配置：4 节点均为原创支线，任务至少 4 个（V0.6.4 追加 2 个）", GGOStorySystem.Nodes.Count == 4 && GGOStorySystem.Nodes.TrueForAll(n => n.isOriginalSideStory) && GGOStorySystem.Quests.Count >= 4 && GGOStorySystem.StarRoadNodes.Count == 4 && GGOStorySystem.StarRoadNodes.TrueForAll(n => n.isOriginalSideStory && n.chapterId == GGOStorySystem.StarRoadChapterId), $"quests={GGOStorySystem.Quests.Count}");
                 var data = GGOSaveSystem.CreateNew(db, "story_slot", "剧情测试", "chizu");
                 bool started = GGOStorySystem.StartStory(data);
                 Check("V0.5 阶段5 开始剧情：当前节点 rookie_01", started && GGOStorySystem.CurrentNode(data)?.nodeId == "rookie_01", GGOStorySystem.CurrentNode(data)?.nodeId ?? "null");
@@ -649,6 +650,70 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
             Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
+        }
+
+        /// <summary>V0.6.4 阶段5：第二条原创支线「挑战之路」+ 两章节状态隔离 + 新任务（群星挑战杯冠军/挑战之路）。</summary>
+        static void V06SecondStoryTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_story2_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var data = GGOSaveSystem.CreateNew(db, "story2_slot", "剧情2测试", "chizu");
+                bool blocked = GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId);
+                Check("V0.6.4 解锁条件：未完成新星杯之路不能开始挑战之路", !blocked && string.IsNullOrEmpty(data.profile.storyChapterId), data.profile.storyChapterId ?? "");
+                // 完成第一章
+                GGOStorySystem.StartStory(data); GGOStorySystem.CompleteDialogueNode(data); GGOStorySystem.CompleteMatchNode(data, "baiyasi", true); GGOStorySystem.CompleteMatchNode(data, "samba", true); GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.6.4 第一章完成：IsStoryComplete(rookie_road) 且收集/进度记录保留", GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChapterId) && GGOStorySystem.IsStoryComplete(data) && data.profile.storyNodeIndex == 4 && data.profile.coins == 600, $"coins={data.profile.coins}");
+                bool started2 = GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId);
+                Check("V0.6.4 开始挑战之路：当前节点 star_01、章节切换、两章节进度并存", started2 && data.profile.storyChapterId == GGOStorySystem.StarRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "star_01" && data.profile.storyNodeIndex == 0 && data.profile.storyChapters.Exists(c => c.chapterId == GGOStorySystem.ChapterId && c.nodeIndex == 4), $"idx={data.profile.storyNodeIndex}");
+                // 剧情比赛：错误对手不推进、失败不推进
+                bool wrongOpp = GGOStorySystem.CompleteMatchNode(data, "samba", true);
+                bool lose2 = GGOStorySystem.CompleteMatchNode(data, "flying_bird", false);
+                Check("V0.6.4 挑战之路比赛节点：错误对手/失败不推进不奖励", !wrongOpp && !lose2 && data.profile.storyNodeIndex == 0 && data.profile.coins == 600, $"idx={data.profile.storyNodeIndex}");
+                bool d1 = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.6.4 挑战之路对话节点推进 star_01→star_02（奖励 0）", d1 && data.profile.storyNodeIndex == 1 && data.profile.coins == 600 && data.profile.completedStoryNodeIds.Contains("star_01"), $"idx={data.profile.storyNodeIndex}");
+                bool w1 = GGOStorySystem.CompleteMatchNode(data, "flying_bird", true);
+                Check("V0.6.4 挑战之路第二节点：击败飞鸟推进并奖励 150 金币", w1 && data.profile.storyNodeIndex == 2 && data.profile.coins == 750 && data.profile.completedStoryNodeIds.Contains("star_02"), $"idx={data.profile.storyNodeIndex} coins={data.profile.coins}");
+                bool w2 = GGOStorySystem.CompleteMatchNode(data, "shura", true);
+                Check("V0.6.4 挑战之路第三节点：击败修罗门推进并奖励 250 金币", w2 && data.profile.storyNodeIndex == 3 && data.profile.coins == 1000, $"idx={data.profile.storyNodeIndex} coins={data.profile.coins}");
+                bool d4 = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.6.4 挑战之路完成：完成标记/奖励 400 金币/解锁飞轮/复刻/复刻术", d4 && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.StarRoadChapterId) && GGOStorySystem.IsStoryComplete(data) && data.profile.storyNodeIndex == 4 && data.profile.coins == 1400 && data.profile.unlockedTeamIds.Contains("wheel") && data.profile.unlockedPlayerIds.Contains("wheel_fuke") && data.profile.unlockedSkillIds.Contains("wheel_copy_technique") && data.profile.completedStoryNodeIds.Contains("star_04"), $"coins={data.profile.coins} teams={string.Join(",", data.profile.unlockedTeamIds)}");
+                bool d4again = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.6.4 完成节点重复调用不重复奖励", !d4again && data.profile.coins == 1400, "");
+                // 章节切换不破坏进度
+                GGOStorySystem.StartStory(data, GGOStorySystem.ChapterId);
+                bool chapSwitch = data.profile.storyNodeIndex == 4 && GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChapterId);
+                GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId);
+                Check("V0.6.4 章节切换保留已完成进度（新星杯之路仍为完成；挑战之路仍完成）", chapSwitch && GGOStorySystem.IsStoryComplete(data) && data.profile.storyNodeIndex == 4 && GGOStorySystem.CurrentNode(data) == null, $"idx={data.profile.storyNodeIndex}");
+                // 任务刷新：群星挑战杯冠军 / 挑战之路完成
+                var qdata = GGOSaveSystem.CreateNew(db, "story2_q", "任务2测试", "chizu");
+                foreach (var q0 in GGOStorySystem.RefreshQuests(qdata)) { }
+                int qCoins0 = qdata.profile.coins;
+                qdata.profile.completedEventIds.Add("challenge_cup");
+                var newly1 = GGOStorySystem.RefreshQuests(qdata);
+                bool gotChallenge = newly1.Contains("challenge_champion");
+                qdata.profile.completedStoryNodeIds.Add("star_04");
+                var newly2 = GGOStorySystem.RefreshQuests(qdata);
+                bool gotStar = newly2.Contains("star_road_done");
+                var third = GGOStorySystem.RefreshQuests(qdata);
+                Check("V0.6.4 新任务：群星挑战杯冠军(400 金币)/挑战之路(200 金币)，奖励只发一次", gotChallenge && gotStar && newly1.Count == 1 && newly2.Count == 1 && third.Count == 0 && qdata.profile.coins == qCoins0 + 600 && GGOStorySystem.Quests.Count == 6, $"newly1={string.Join(",", newly1)} newly2={string.Join(",", newly2)} coins={qdata.profile.coins} base={qCoins0}");
+                // 旧存档兼容：无 storyChapters 时以 storyNodeIndex 判定完成
+                var legacy = GGOSaveSystem.CreateNew(db, "story2_legacy", "旧存档", "chizu");
+                legacy.profile.storyChapterId = GGOStorySystem.ChapterId; legacy.profile.storyNodeIndex = 4; legacy.profile.storyChapters = null;
+                Check("V0.6.4 旧存档兼容：无 storyChapters 列表时以当前章节下标判定完成", GGOStorySystem.IsStoryComplete(legacy, GGOStorySystem.ChapterId) && GGOStorySystem.IsStoryComplete(legacy) && !GGOStorySystem.IsStoryComplete(legacy, GGOStorySystem.StarRoadChapterId), "");
+                // 存档持久化
+                string err; bool saved = GGOSaveSystem.Save("story2_slot", data, out err); bool loaded = GGOSaveSystem.Load("story2_slot", out var restored, out err);
+                Check("V0.6.4 剧情进度持久化：两章节状态/节点/金币/解锁随存档恢复", saved && loaded && restored != null && restored.profile.storyChapters != null && restored.profile.storyChapters.Count == 2 && restored.profile.completedStoryNodeIds.Contains("star_04") && restored.profile.coins == 1400 && restored.profile.unlockedTeamIds.Contains("wheel") && restored.profile.unlockedPlayerIds.Contains("wheel_fuke") && restored.profile.unlockedSkillIds.Contains("wheel_copy_technique") && restored.profile.storyChapterId == GGOStorySystem.StarRoadChapterId && restored.profile.storyNodeIndex == 4, err ?? "");
+                // 现实比赛回写：Challenge path match against flying_bird / shura
+                var live = GGOSaveSystem.CreateNew(db, "story2_live", "实战回写", "chizu");
+                GGOStorySystem.StartStory(live); GGOStorySystem.CompleteDialogueNode(live); GGOStorySystem.CompleteMatchNode(live, "baiyasi", true); GGOStorySystem.CompleteMatchNode(live, "samba", true); GGOStorySystem.CompleteDialogueNode(live);
+                GGOStorySystem.StartStory(live, GGOStorySystem.StarRoadChapterId); GGOStorySystem.CompleteDialogueNode(live);
+                var node = GGOStorySystem.CurrentNode(live);
+                bool liveWin = node != null && node.matchOpponentTeamId == "flying_bird" && GGOStorySystem.CompleteMatchNode(live, "flying_bird", true) && GGOStorySystem.CurrentNode(live)?.nodeId == "star_03";
+                Check("V0.6.4 挑战之路实战节点：star_02 对手=飞鸟，胜后推进 star_03", liveWin && live.profile.storyNodeIndex == 2, $"opp={node?.matchOpponentTeamId} next={GGOStorySystem.CurrentNode(live)?.nodeId}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }
 
         /// <summary>V0.6.3 阶段5：群星挑战杯 8 队淘汰赛（四分之一→半决赛→决赛→冠军→奖励→解锁条件→存档）。</summary>

@@ -15,7 +15,16 @@ namespace GGO
         public string matchOpponentTeamId = "";
         public int rewardCoins;
         public string rewardUnlockTeamId = "";
+        public string rewardUnlockPlayerId = "";
+        public string rewardUnlockSkillId = "";
         public bool isOriginalSideStory = true;
+    }
+
+    [Serializable]
+    public class GGOStoryChapterProgress
+    {
+        public string chapterId = "";
+        public int nodeIndex;
     }
 
     [Serializable]
@@ -32,7 +41,10 @@ namespace GGO
     public static class GGOStorySystem
     {
         public const string ChapterId = "rookie_road";
+        // V0.6.4 阶段5：第二条原创支线（明确原创，非官方剧情），完成「新星杯之路」后开放
+        public const string StarRoadChapterId = "star_road";
         public static readonly List<GGOStoryNode> Nodes = BuildNodes();
+        public static readonly List<GGOStoryNode> StarRoadNodes = BuildStarRoadNodes();
         public static readonly List<GGOQuestDef> Quests = BuildQuests();
 
         static List<GGOStoryNode> BuildNodes()
@@ -54,7 +66,27 @@ namespace GGO
                 new GGOQuestDef { questId = "score_three", title = "进攻火力", description = "累计进球达到 3 球", condition = "goalsFor>=3", rewardCoins = 150 },
                 new GGOQuestDef { questId = "rookie_champion", title = "新星杯冠军", description = "完成新星杯赛事", condition = "completedEventIds contains rookie_cup", rewardCoins = 300 },
                 new GGOQuestDef { questId = "unlock_tango", title = "探戈之约", description = "解锁阿根廷探戈队", condition = "unlockedTeamIds contains tango", rewardCoins = 100 }
+                , new GGOQuestDef { questId = "challenge_champion", title = "群星挑战杯冠军", description = "完成群星挑战杯赛事", condition = "completedEventIds contains challenge_cup", rewardCoins = 400 }
+                , new GGOQuestDef { questId = "star_road_done", title = "挑战之路", description = "完成原创支线「挑战之路」", condition = "completedStoryNodeIds contains star_04", rewardCoins = 200 }
             };
+        }
+
+        static List<GGOStoryNode> BuildStarRoadNodes()
+        {
+            return new List<GGOStoryNode>
+            {
+                new GGOStoryNode { nodeId = "star_01", chapterId = StarRoadChapterId, title = "启程 · 挑战之路", speaker = "高迅", text = "【原创支线·非官方剧情】新星杯告一段落，飞鸟队与修罗门队发来挑战书。调整状态，迎接新的对手。", nextNodeId = "star_02", isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "star_02", chapterId = StarRoadChapterId, title = "快攻考验 · 飞鸟", speaker = "高迅", text = "飞鸟队擅长高速展开与翼锋冲刺，注意封堵边路并利用反击。", nextNodeId = "star_03", matchOpponentTeamId = "flying_bird", rewardCoins = 150, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "star_03", chapterId = StarRoadChapterId, title = "镜像考验 · 修罗门", speaker = "高迅", text = "修罗门队技术细腻，保持阵型纪律，耐心寻找空当。", nextNodeId = "star_04", matchOpponentTeamId = "shura", rewardCoins = 250, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "star_04", chapterId = StarRoadChapterId, title = "挑战之路 · 收官", speaker = "高迅", text = "【原创支线·非官方剧情】挑战之路告一段落。你把飞轮队的技术资料分享给了球队，更多对手等待挑战。", nextNodeId = "", rewardCoins = 400, rewardUnlockTeamId = "wheel", rewardUnlockPlayerId = "wheel_fuke", rewardUnlockSkillId = "wheel_copy_technique", isOriginalSideStory = true }
+            };
+        }
+
+        public static List<GGOStoryNode> NodesFor(string chapterId)
+        {
+            if (chapterId == ChapterId) return Nodes;
+            if (chapterId == StarRoadChapterId) return StarRoadNodes;
+            return null;
         }
 
         public static GGOStoryNode FindNode(string nodeId) { foreach (var n in Nodes) if (n.nodeId == nodeId) return n; return null; }
@@ -62,15 +94,33 @@ namespace GGO
         {
             if (data == null || data.profile == null) return null;
             if (string.IsNullOrEmpty(data.profile.storyChapterId)) return null;
-            if (data.profile.storyNodeIndex < 0 || data.profile.storyNodeIndex >= Nodes.Count) return null;
-            return Nodes[data.profile.storyNodeIndex];
+            var list = NodesFor(data.profile.storyChapterId); if (list == null) return null;
+            if (data.profile.storyNodeIndex < 0 || data.profile.storyNodeIndex >= list.Count) return null;
+            return list[data.profile.storyNodeIndex];
         }
 
-        public static bool StartStory(GGOSaveData data)
+        public static bool StartStory(GGOSaveData data) { return StartStory(data, ChapterId); }
+        public static bool StartStory(GGOSaveData data, string chapterId)
         {
             if (data == null || data.profile == null) return false;
-            data.profile.storyChapterId = ChapterId; data.profile.storyNodeIndex = 0;
+            if (string.IsNullOrEmpty(chapterId)) chapterId = ChapterId;
+            var list = NodesFor(chapterId); if (list == null) return false;
+            if (chapterId == StarRoadChapterId && !IsStoryComplete(data, ChapterId)) return false;
+            if (data.profile.storyChapters == null) data.profile.storyChapters = new List<GGOStoryChapterProgress>();
+            var saved = data.profile.storyChapters.Find(x => x.chapterId == chapterId);
+            int idx = saved != null ? Math.Min(saved.nodeIndex, list.Count) : 0;
+            if (data.profile.storyChapterId == chapterId && data.profile.storyNodeIndex > idx) idx = Math.Min(data.profile.storyNodeIndex, list.Count);
+            data.profile.storyChapterId = chapterId; data.profile.storyNodeIndex = idx;
+            SetChapterIndex(data, chapterId, idx);
             return true;
+        }
+
+        static void SetChapterIndex(GGOSaveData data, string chapterId, int index)
+        {
+            if (data.profile.storyChapters == null) data.profile.storyChapters = new List<GGOStoryChapterProgress>();
+            var p = data.profile.storyChapters.Find(x => x.chapterId == chapterId);
+            if (p == null) { p = new GGOStoryChapterProgress { chapterId = chapterId }; data.profile.storyChapters.Add(p); }
+            p.nodeIndex = index;
         }
 
         static void GrantNodeReward(GGOSaveData data, GGOStoryNode node)
@@ -80,6 +130,8 @@ namespace GGO
             data.profile.completedStoryNodeIds.Add(node.nodeId);
             data.profile.coins += Math.Max(0, node.rewardCoins);
             if (!string.IsNullOrEmpty(node.rewardUnlockTeamId) && !data.profile.unlockedTeamIds.Contains(node.rewardUnlockTeamId)) data.profile.unlockedTeamIds.Add(node.rewardUnlockTeamId);
+            if (!string.IsNullOrEmpty(node.rewardUnlockPlayerId)) { GGOCollectionSystem.UnlockPlayer(data, "chizu", node.rewardUnlockPlayerId); if (!data.profile.unlockedPlayerIds.Contains(node.rewardUnlockPlayerId)) data.profile.unlockedPlayerIds.Add(node.rewardUnlockPlayerId); }
+            if (!string.IsNullOrEmpty(node.rewardUnlockSkillId)) { GGOCollectionSystem.UnlockSkill(data, "chizu", node.rewardUnlockSkillId); if (!data.profile.unlockedSkillIds.Contains(node.rewardUnlockSkillId)) data.profile.unlockedSkillIds.Add(node.rewardUnlockSkillId); }
         }
 
         /// <summary>完成当前对话节点（无比赛要求的节点）。</summary>
@@ -87,7 +139,9 @@ namespace GGO
         {
             var node = CurrentNode(data); if (node == null || !string.IsNullOrEmpty(node.matchOpponentTeamId)) return false;
             GrantNodeReward(data, node);
-            if (data.profile.storyNodeIndex < Nodes.Count - 1) data.profile.storyNodeIndex++; else data.profile.storyNodeIndex = Nodes.Count;
+            var list = NodesFor(data.profile.storyChapterId); int count = list != null ? list.Count : Nodes.Count;
+            if (data.profile.storyNodeIndex < count - 1) data.profile.storyNodeIndex++; else data.profile.storyNodeIndex = count;
+            SetChapterIndex(data, data.profile.storyChapterId, data.profile.storyNodeIndex);
             return true;
         }
 
@@ -96,11 +150,23 @@ namespace GGO
         {
             var node = CurrentNode(data); if (node == null || string.IsNullOrEmpty(node.matchOpponentTeamId) || node.matchOpponentTeamId != opponentTeamId || !won) return false;
             GrantNodeReward(data, node);
-            if (data.profile.storyNodeIndex < Nodes.Count - 1) data.profile.storyNodeIndex++; else data.profile.storyNodeIndex = Nodes.Count;
+            var list = NodesFor(data.profile.storyChapterId); int count = list != null ? list.Count : Nodes.Count;
+            if (data.profile.storyNodeIndex < count - 1) data.profile.storyNodeIndex++; else data.profile.storyNodeIndex = count;
+            SetChapterIndex(data, data.profile.storyChapterId, data.profile.storyNodeIndex);
             return true;
         }
 
-        public static bool IsStoryComplete(GGOSaveData data) { return data != null && data.profile != null && data.profile.storyChapterId == ChapterId && data.profile.storyNodeIndex >= Nodes.Count; }
+        public static bool IsStoryComplete(GGOSaveData data) { return data != null && data.profile != null && IsStoryComplete(data, data.profile.storyChapterId); }
+        public static bool IsStoryComplete(GGOSaveData data, string chapterId)
+        {
+            if (data == null || data.profile == null || string.IsNullOrEmpty(chapterId)) return false;
+            var list = NodesFor(chapterId); if (list == null) return false;
+            // 旧存档兼容：未记录章节进度列表时，用当前章节下标判断
+            if (data.profile.storyChapterId == chapterId && data.profile.storyNodeIndex >= list.Count) return true;
+            if (data.profile.storyChapters == null) return false;
+            var p = data.profile.storyChapters.Find(x => x.chapterId == chapterId);
+            return p != null && p.nodeIndex >= list.Count;
+        }
 
         public static List<string> RefreshQuests(GGOSaveData data)
         {
@@ -115,6 +181,8 @@ namespace GGO
                     case "score_three": done = data.profile.goalsFor >= 3; break;
                     case "rookie_champion": done = data.profile.completedEventIds.Contains("rookie_cup"); break;
                     case "unlock_tango": done = data.profile.unlockedTeamIds.Contains("tango"); break;
+                    case "challenge_champion": done = data.profile.completedEventIds.Contains("challenge_cup"); break;
+                    case "star_road_done": done = data.profile.completedStoryNodeIds.Contains("star_04"); break;
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }

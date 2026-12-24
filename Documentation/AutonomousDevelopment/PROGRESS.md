@@ -289,3 +289,9 @@
 - GGOEventSystem 新增 challenge_cup（8 队：四分之一→半决赛→决赛，7 场，奖励 800 金币+修罗门/复刻/复制术；需先完成并领取新星杯）；Advance 支持 QuarterFinal→Semifinal→Final→Completed（8 队 round 2/3/4），4 队赛制回归不受影响。
 - GGOApp ShowEventMenu 新增赛事选择/切换；PlayNext 按下一未赛场次自动配置；奖励文案区分赛事。
 - 新增 14 项 V0.6.3 赛事核心测试；总核心测试 285/285；Windows 构建 0 errors，71,082,152 bytes；正常启动 8 秒无异常；多球队演示 8/8；端到端演示 6/6。
+## 2026-12-24 V0.6.4 阶段5 第二条原创支线「挑战之路」+ 新任务
+- GGOStorySystem 新增 StarRoadChapterId=star_road 与 StarRoadNodes 4 节点（star_01 对话→star_02 比赛vs飞鸟 150→star_03 比赛vs修罗门 250→star_04 镜像/收官 400 金币+解锁飞轮/复刻/复刻术）；需先完成 rookie_road。
+- 新增 GGOStoryChapterProgress 与 profile.storyChapters 按章节隔离进度（旧存档兼容），GrantNodeReward 支持球员/技能解锁。
+- 新增任务 challenge_champion(400)、star_road_done(200)；共 6 任务，奖励只发一次。
+- GGOApp ShowStoryMenu 增加两章切换按钮、当前章节显示、第一章完成后的“体验第二条原创支线”按钮、节点/奖励位置调整。
+- 新增 15 项 V0.6.4 剧情测试；核心测试 299/299；Windows 构建 0 errors，71,086,760 bytes；正常启动 8 秒无异常；多球队演示 8/8；端到端演示 6/6。

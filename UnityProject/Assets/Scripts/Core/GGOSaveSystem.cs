@@ -29,6 +29,7 @@ namespace GGO
         public int activeEventRound;
         public string storyChapterId = "";
         public int storyNodeIndex;
+        public List<GGOStoryChapterProgress> storyChapters = new List<GGOStoryChapterProgress>();
     }
 
     [Serializable]
@@ -131,6 +132,7 @@ namespace GGO
                 if (data == null || data.profile == null) { error = "存档内容为空或损坏"; data = null; return false; }
                 if (data.activeEvent == null) data.activeEvent = new GGOEventState();
                 if (data.teamArchives == null) data.teamArchives = new List<GGOTeamArchive>();
+                if (data.profile.storyChapters == null) data.profile.storyChapters = new List<GGOStoryChapterProgress>();
                 if (data.version > CurrentVersion) { error = $"存档版本 {data.version} 高于当前支持版本 {CurrentVersion}"; data = null; return false; }
                 string expected = ComputeChecksum(data);
                 if (!string.Equals(expected, data.checksum, StringComparison.Ordinal)) { error = "存档校验和不匹配"; data = null; return false; }
