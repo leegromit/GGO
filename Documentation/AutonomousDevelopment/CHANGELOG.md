@@ -232,3 +232,6 @@
 
 ## V0.7.8 文档收尾（2026-12-25）
 - 新增 `docs/GGO_Final_Acceptance_Report_V078.md`（阶段0–7 状态总表、自动化/性能/平衡证据汇总、残余项与阻塞、人工验收清单、证据索引、最终结论）；更新 `GGO_Release_Notes.md`、`GGO_Final_KnownIssues.md`、`GGO_Final_Regression_TestReport.md`、`GGO_Final_Release_Checklist.md` 到 V0.7.8 当前状态。未改代码/数值/构建。
+
+## V0.7.9（2026-12-25，性能采样增强）
+- `GGOPerformanceMonitor` 新增稳态帧时间指标（`steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`，仅统计 ≤100ms 的帧，>100ms 计为 hitch；原始 avgMs/maxMs/samples 保留）；`GGOApp` 5 处性能日志追加稳态字段；核心新增 3 项断言 → 352/352。V0.7.9 构建 71,176,092 bytes，0 errors。复测：perfdemo steadyAvg 16.82/16.78/16.77、camerademo steadyAvg **17.02**（原始 avgMs 25.36 系启动长帧摊薄所致）、longperfdemo 2×45s steadyAvg 16.70、longperfdemo90 2×90s steadyAvg 16.69，全部 complete ok；启动/首帧约 3.5s 长帧仍为残余观察项。运行时回归 combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15、uiflow 写35/35读13/13（副标题 V0.7.9）。报告 `docs/GGO_Performance_V079_SteadyState.md`。

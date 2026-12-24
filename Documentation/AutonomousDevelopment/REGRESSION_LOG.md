@@ -123,3 +123,5 @@
 | 2026-12-25 | V0.7.8 30s 平衡两 seed | — | 30s 全战阵 420/420 ×2 = 840 场完赛 | tango 266 / shen_dun 204 / demon 199 / lions 199 / shura 181 / samba 175 / chizu 164 / hornet 163 / wheel 156 / doha 149 / wolf 132 / yiqing 125 / flying_bird 122 / baiyasi 57 / phantom 38 | 旧 30s 单 seed 基线 PPG：wheel 1.571→1.393、shura 1.732→1.616、tango 2.25→2.375、lions 1.25→1.777 | 只测量未调参；15s 与 30s 排序差异大，短半场噪声大 | `docs/GGO_Balance_V078_30s_TwoSeed.md` |
 
 | 2026-12-25 | V0.7.8 文档收尾 | 349/349（沿用 `unity-tests-v078c.log`） | 未重建（V0.7.8 构建 71,175,068 bytes） | 新增最终验收汇总报告；Release Notes/Known Issues/Regression Report/Release Checklist 更新到 V0.7.8 当前状态 | 未完成项保持未勾选：人工桌面验收、正式发布签字、阶段3 资料 BLOCKERS、push 待重试 | 未改代码/数值 |
+
+| 2026-12-25 | V0.7.9 | 352/352（新增 3 项稳态指标断言） | 0 errors（71,176,092 bytes） | 15/15（4:0） | — | — | — | — | combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13（副标题 V0.7.9）；性能：perfdemo steadyAvg 16.82/16.78/16.77、camerademo steadyAvg 17.02（原始 avgMs 25.36）、longperfdemo 2×45s steadyAvg 16.70、longperfdemo90 2×90s steadyAvg 16.69，全部 complete ok |

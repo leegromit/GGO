@@ -1,5 +1,11 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.9 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：bundleVersion=**0.7.9**；主菜单副标题 `单机版 · 选择入口 · V0.7.9`；Windows 构建 **71,176,092 bytes，0 errors**（`artifacts/unity-buildwin-v079.log`）。
+- 阶段6 性能采样增强：`GGOPerformanceMonitor` 新增稳态帧时间指标 `steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`（自上次 Reset 起仅统计 `frameMs<=100ms` 的帧，>100ms 计为 hitch；原始 avgMs/maxMs/samples 保留）；`GGOApp` 5 处性能日志追加稳态字段；核心新增 3 项断言 → **352/352 PASS**（`artifacts/unity-tests-v079b.log`）。
+- V0.7.9 构建性能复测：`-perfdemo` 3 场 avgMs 16.73/16.72/16.70、steadyAvgMs 16.82/16.78/16.77、steadyMaxMs 80.19、hitches 2/2/2；`-camerademo`（每 0.5s 切镜头×12）avgMs 25.36、maxMs 3545.59、samples 423、**steadyAvgMs 17.02**、steadyMaxMs 94.81、hitches 1；`-longperfdemo` 2×45s avgMs 16.78、steadyAvgMs 16.70、steadyMaxMs 90.41、hitches 1、gcDelta 198；`-longperfdemo90` 2×90s avgMs 16.79、steadyAvgMs 16.69、steadyMaxMs 88.21、hitches 1、gcDelta 372；全部 complete ok。**更正**：此前 V0.7.7 的 camerademo avgMs 25.25（≈40fps）主要是启动/首帧长帧（≈3.5s）被较短采样窗口（423 帧）摊薄所致；镜头切换稳态平均帧时间 17.02ms（≈59fps），并非持续重负载。启动/首帧约 3.5s 长帧仍存在（未优化，列为残余观察项）；对局中稳态最大帧 80–95ms 偶发尖峰；长时对局 gcDelta 198/372 未优化。详见 `GGO_Performance_V079_SteadyState.md`。
+- V0.7.9 构建运行时回归：`-combodropdemo` 9/9、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-autodemo -half=30` 15/15（4:0）、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.9）；slot1 未被写入。
+- 说明：此前 V0.7.9 曾用于“已学会后把复制/复刻当盘带技释放的概率缩放”阴性 A/B，该实验代码已回退（`GGO_Balance_V079_CopyDribbleScale.md`）；当前 V0.7.9 构建只含本轮性能采样增强。其余已知残余项同 V0.7.8（人工桌面验收/签字未完成、阶段3 资料 BLOCKERS、非官方参数、平衡观察项、push 待重试）。**本版本不是最终正式发布版**。
 ## V0.7.8 候选版（2026-12-25，当前最新；非最终正式发布）
 - 版本：PlayerSettings bundleVersion=**0.7.8**；主菜单副标题 `单机版 · 选择入口 · V0.7.8`；Windows 构建 `GGOArena.exe` **71,175,068 bytes，0 errors**（`artifacts/unity-buildwin-v078.log`）。
 - 技能库：96 项全部 `Implemented`（`EffectPendingVerification=0`、`DocumentedPending=0`）。V0.7.3 曲坠弹地射球；V0.7.4 极地急转（120° 真实转向）、全弯月扫堂/弯月扫堂腿（触及半径/自动抢断/拦截接球概率/击退）、狙击轨迹（队友 3s 射门精度辅助）、熔岩封阻/铁甲流星锤核验；V0.7.5 剑道连击波（二刀流高弧线 + 门将脱手/封阻改变方向后的第二波）、火狮爪阵（三人高空弧线 + 补射波）、三人蜂群迭影射球（高速低弧 + 最多两波后续）、复制术/复刻术（观察对手最近真实进攻招式，约 4.5m 半径、12s 有效、一次复刻、威力 80%、复刻冷却 5s；玩家底栏“复刻 (K)”按钮与 AI 可用）；V0.7.8 AI 复制/复刻规则：仅在尚未学会且确有可观察对手进攻招式时才主动释放（避免无目标空放），已学会后仍可自动复刻；`aiSkipsCopySkills` 默认 false 仅作 A/B 开关。

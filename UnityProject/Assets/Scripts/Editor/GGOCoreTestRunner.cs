@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -652,6 +652,12 @@ namespace GGO.EditorTools
             var m = new GGOPerformanceMonitor(2);
             m.Sample(16f, 1, 100); m.Sample(20f, 2, 300); m.Sample(12f, 2, 250);
             Check("V0.5 阶段6 性能采样：环形缓冲保留最近样本/平均/最大/GC增量/内存峰值", m.sampleCount == 2 && Mathf.Approximately(m.averageMs, 16f) && Mathf.Approximately(m.maxMs, 20f) && m.gcDelta == 1 && m.peakMemoryBytes == 300, $"avg={m.averageMs} max={m.maxMs} gc={m.gcDelta}");
+            // V0.7.9：稳态指标（<=100ms 的帧）与长帧（hitch）单独统计，避免启动/首帧加载峰值污染平均帧时间
+            Check("V0.7.9 性能采样稳态指标：16/20/12ms 三帧 → steadyAvg=16、steadyMax=20、steadySamples=3、hitches=0", Mathf.Approximately(m.steadyAverageMs, 16f) && Mathf.Approximately(m.steadyMaxMs, 20f) && m.steadySamples == 3 && m.hitchCount == 0, $"steadyAvg={m.steadyAverageMs} steadyMax={m.steadyMaxMs} n={m.steadySamples} hitches={m.hitchCount}");
+            m.Sample(3500f, 2, 300);
+            Check("V0.7.9 性能采样稳态指标：加入 3500ms 启动/长帧后 avgMs 被拉高但 steadyAvg 仍为 16、hitches=1", m.averageMs > 100f && Mathf.Approximately(m.steadyAverageMs, 16f) && Mathf.Approximately(m.steadyMaxMs, 20f) && m.steadySamples == 3 && m.hitchCount == 1, $"avg={m.averageMs:0.0} steadyAvg={m.steadyAverageMs} hitches={m.hitchCount}");
+            m.Reset();
+            Check("V0.7.9 性能采样 Reset 同时清空稳态指标与长帧计数", m.steadySamples == 0 && m.steadyAverageMs == 0f && m.steadyMaxMs == 0f && m.hitchCount == 0, "");
             m.Reset();
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);

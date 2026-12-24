@@ -1,4 +1,7 @@
-﻿# GGO Arena 最终验收汇总报告（V0.7.8 候选版，2026-12-25）
+﻿# GGO Arena 最终验收汇总报告（V0.7.8 候选版，2026-12-25；V0.7.9 更新见顶部）
+
+> **更新（V0.7.9，2026-12-25）**：当前候选构建已升级为 **V0.7.9**（bundleVersion 0.7.9，**71,176,092 bytes**，0 errors，`artifacts/unity-buildwin-v079.log`）。V0.7.9 仅新增阶段6 稳态帧时间指标（`GGOPerformanceMonitor.steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`，仅统计 ≤100ms 的帧；原始 avgMs/maxMs/samples 保留）与日志字段，未改玩法/数值。核心 **352/352 PASS**（`artifacts/unity-tests-v079b.log`，新增 3 项稳态指标断言）。V0.7.9 构建复测：perfdemo steadyAvg 16.82/16.78/16.77、**camerademo steadyAvg 17.02ms（≈59fps；原始 avgMs 25.36 系启动/首帧长帧≈3.5s 被 423 帧窗口摊薄所致，并非镜头切换持续重负载）**、longperfdemo 2×45s steadyAvg 16.70、longperfdemo90 2×90s steadyAvg 16.69，全部 complete ok；启动/首帧约 3.5s 长帧仍存在（未优化，列为残余观察项）。V0.7.9 构建运行时回归：combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15（4:0）、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.9）；slot1 未被写入。详见 `docs/GGO_Performance_V079_SteadyState.md`。以下 V0.7.8 内容保留为历史记录；最终人工验收/签字与阶段3 资料 BLOCKERS 仍未完成，目标保持 active。
+
 
 > **结论先行**：V0.7.8 是**可独立游玩的 Windows 单机候选版**；阶段0–6 的自动化/运行时验证与阶段7 的候选构建、回归、性能复测、平衡复测均已完成并有证据。**最终正式发布尚未完成**：仍缺①真人在桌面上的逐步鼠标点击全流程验收（本会话为 API 驱动，桌面 Computer Use 此前超时未获准，不自行重试）与②正式发布签字/发布说明终稿。另：阶段3 的 6 队无独立战阵、各队领队/控制者/替补资料待核实（缺原始资料，记录为 BLOCKERS）。因此本报告**不宣称最终正式发布版**，目标保持 active。
 

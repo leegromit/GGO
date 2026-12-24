@@ -81,6 +81,12 @@
 - 对比旧 30s 单 seed 基线 PPG：wheel 1.571→1.393（−0.179，仍略低但远没有 15s on 臂 PPG 1.143 严重）、shura 1.732→1.616（−0.116；15s 的 198 分/1.768 明显偏高，V0.7.8 shura −20 更可能是短样本/RNG 波动）、tango 2.25→2.375、lions 1.25→1.777、shen_dun 1.714→1.821、baiyasi 0.395→0.663、phantom 0.357→0.339。
 - 15s 与 30s 排序差异明显（shen_dun 第7→第2、lions 第5→并列第3、demon 第2→并列第3、baiyasi PPG 0.965→0.663），短半场两 seed 噪声大，不宜据此精细调参；未调任何数值，结合 V0.7.9 阴性结果暂不再对复制术调参，建议后续以 30s/更多 seed 为平衡判断基准。详见 `docs/GGO_Balance_V078_30s_TwoSeed.md`。
 
+### V0.7.9 阶段6 稳态帧时间指标与复测（2026-12-25）
+- `GGOPerformanceMonitor` 新增 `steadyAverageMs/steadyMaxMs/steadySamples/hitchCount`（自上次 Reset 起仅统计 `frameMs<=100ms` 的帧；>100ms 计为 hitch；原始 avgMs/maxMs/samples 保留）；`GGOApp` 5 处性能日志追加稳态字段；核心新增 3 项断言 → **352/352 PASS**（`artifacts/unity-tests-v079b.log`）。V0.7.9 构建 71,176,092 bytes，0 errors。
+- V0.7.9 构建复测：`-perfdemo` 3 场 avgMs 16.73/16.72/16.70、steadyAvgMs **16.82/16.78/16.77**、steadyMaxMs 80.19、steadySamples 770/1396/2019、hitches 2/2/2、peakMem 11.9/16.4/16.4MB；`-camerademo`（每 0.5s 切镜头×12）avgMs 25.36、maxMs 3545.59、samples 423、**steadyAvgMs 17.02**、steadyMaxMs 94.81、steadySamples 422、hitches 1、peakMem 11.4MB；`-longperfdemo` 2×45s avgMs 16.78、steadyAvgMs **16.70**、steadyMaxMs 90.41、steadySamples 6313、hitches 1、gcDelta 198、peakMem 11.5MB；`-longperfdemo90` 2×90s avgMs 16.79、steadyAvgMs **16.69**、steadyMaxMs 88.21、steadySamples 12333、hitches 1、gcDelta 372、peakMem 11.5MB；全部 complete ok。
+- 关键更正：此前 V0.7.7 的 `-camerademo` avgMs 25.25（≈40fps）主要是启动/首帧长帧（≈3.5s）被较短采样窗口（423 帧）摊薄所致；**镜头切换稳态平均帧时间 17.02ms（≈59fps）**，相对常规对局仅 +0.2–0.3ms，并非持续重负载。启动/首帧约 3.5s 长帧仍存在（未优化，列为残余观察项）；对局中稳态最大帧 80–95ms 偶发尖峰；长时对局 gcDelta 198/372 未优化。详见 `docs/GGO_Performance_V079_SteadyState.md`。
+- V0.7.9 构建运行时回归：combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、autodemo 15/15（4:0）、uiflowdemo 写 35/35 读 13/13（副标题 V0.7.9）；slot1 未被写入。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。
