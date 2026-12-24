@@ -378,7 +378,7 @@ namespace GGO
             CloseMainMenu();
             mainMenuRoot = GGOUiKit.Stretch("MainMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 760, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 820, new Color(0.04f, 0.07f, 0.098f, 0.99f));
             GGOUiKit.Img(panel.transform, "TopLine", 0.5f, 1, 0, -2, 720, 3, CGold, false);
             GGOUiKit.Txt(panel.transform, "Title", "GGO 超智能足球", 0.5f, 1, 0, -26, 700, 52, 38, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Sub", "单机版 · 选择入口", 0.5f, 1, 0, -82, 700, 26, 16, GGOUiKit.Dim, TextAnchor.MiddleCenter);
@@ -395,8 +395,9 @@ namespace GGO
             GGOUiKit.Btn(panel.transform, "Single", "单场比赛", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Practice", "训练模式", 0.5f, 1, 0, y, 420, 56, () => { setupMode = GGOMatchMode.Practice; CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Events", "赛事模式（新星杯）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowEventMenu(); }, CBtn, 20, CGold); y -= 72f;
+            GGOUiKit.Btn(panel.transform, "Story", "剧情模式（原创支线）", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowStoryMenu(); }, CBtn, 20, CGold); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Library", "球队/球员资料库", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); Toast("资料库：可在部署界面查看球队/球员/技能/成长", CAccent); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
-            GGOUiKit.Btn(panel.transform, "Settings", "设置", 0.5f, 1, 0, y, 420, 56, () => { Toast("设置：音量/镜头/姓名牌配置将在后续接入", GGOUiKit.Dim); }, CBtn, 20, GGOUiKit.Text);
+            GGOUiKit.Btn(panel.transform, "Settings", "设置", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 20, GGOUiKit.Text);
         }
 
         void ShowEventMenu()
@@ -434,6 +435,71 @@ namespace GGO
                     CloseMainMenu(); ShowEventMenu();
                 }, new Color(0.2f, 0.45f, 0.3f, 0.98f), 19, Color.white);
             }
+            GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+        }
+
+        void ShowStoryMenu()
+        {
+            string err; GGOSaveData data;
+            if (!GGOSaveSystem.Load("slot1", out data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+            if (string.IsNullOrEmpty(data.profile.storyChapterId)) GGOStorySystem.StartStory(data);
+            var node = GGOStorySystem.CurrentNode(data);
+            mainMenuRoot = GGOUiKit.Stretch("StoryMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 620, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Txt(panel.transform, "Title", "剧情模式 · 原创支线", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
+            if (node == null || GGOStorySystem.IsStoryComplete(data))
+            {
+                GGOUiKit.Txt(panel.transform, "Text", "原创支线已完成。感谢游玩，更多球队与赛事等待探索。", 0.5f, 1, 0, -120, 660, 80, 18, GGOUiKit.Text, TextAnchor.MiddleCenter);
+                GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+                return;
+            }
+            GGOUiKit.Txt(panel.transform, "NodeTitle", node.title, 0.5f, 1, 0, -84, 680, 34, 22, CAccent, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Speaker", "讲述：" + node.speaker, 0.5f, 1, 0, -126, 680, 24, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Text", node.text, 0.5f, 1, 0, -170, 640, 90, 17, GGOUiKit.Text, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Reward", node.rewardCoins > 0 ? $"节点奖励：{node.rewardCoins} 金币" + (string.IsNullOrEmpty(node.rewardUnlockTeamId) ? "" : " · 解锁 " + node.rewardUnlockTeamId) : "对话节点", 0.5f, 1, 0, -270, 680, 24, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            if (string.IsNullOrEmpty(node.matchOpponentTeamId))
+            {
+                GGOUiKit.Btn(panel.transform, "Next", "继续对话", 0.5f, 1, 0, -320, 420, 54, () => {
+                    if (GGOStorySystem.CompleteDialogueNode(data)) { GGOStorySystem.RefreshQuests(data); string e; GGOSaveSystem.Save("slot1", data, out e); }
+                    CloseMainMenu(); ShowStoryMenu();
+                }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
+            }
+            else
+            {
+                string opp = node.matchOpponentTeamId;
+                GGOUiKit.Btn(panel.transform, "Play", $"进行剧情比赛：赤足 vs {db.Team(opp)?.shortName}", 0.5f, 1, 0, -320, 520, 54, () => {
+                    playerTeamIdChoice = "chizu"; opponentTeamIdChoice = opp; var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
+                    previewFormationId = "chizu_diamond"; setupMode = GGOMatchMode.Exhibition; halfSecondsChoice = 30f; CloseMainMenu(); StartMatchFromSetup();
+                }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
+            }
+            GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
+        }
+
+        void ApplySettings(GGOSaveData data)
+        {
+            if (data == null || data.settings == null) return;
+            AudioListener.volume = data.settings.muted ? 0f : Mathf.Clamp01(data.settings.masterVolume);
+            if (view != null) view.SetCameraMode(Mathf.Clamp(data.settings.cameraMode, 0, 2));
+        }
+
+        void ShowSettingsMenu()
+        {
+            string err; GGOSaveData data;
+            if (!GGOSaveSystem.Load("slot1", out data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+            ApplySettings(data);
+            mainMenuRoot = GGOUiKit.Stretch("SettingsMenuRoot", rootUi, 0, 0, 0, 0);
+            GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 700, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            GGOUiKit.Txt(panel.transform, "Title", "设置", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Info", $"主音量 {data.settings.masterVolume * 100f:0}% · 音乐 {data.settings.musicVolume * 100f:0}% · 音效 {data.settings.sfxVolume * 100f:0}% · 静音 {(data.settings.muted ? "开" : "关")} · 镜头 {data.settings.cameraMode} · 姓名牌 {(data.settings.showNameplates ? "开" : "关")}", 0.5f, 1, 0, -80, 700, 26, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            float y = -130f;
+            GGOUiKit.Btn(panel.transform, "Master", "主音量：100% / 70% / 40%", 0.5f, 1, 0, y, 520, 46, () => { data.settings.masterVolume = data.settings.masterVolume > 0.85f ? 0.7f : data.settings.masterVolume > 0.55f ? 0.4f : 1f; ApplySettings(data); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
+            GGOUiKit.Btn(panel.transform, "Music", "音乐音量：100% / 50% / 0%", 0.5f, 1, 0, y, 520, 46, () => { data.settings.musicVolume = data.settings.musicVolume > 0.75f ? 0.5f : data.settings.musicVolume > 0.25f ? 0f : 1f; string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
+            GGOUiKit.Btn(panel.transform, "Sfx", "音效音量：100% / 50% / 0%", 0.5f, 1, 0, y, 520, 46, () => { data.settings.sfxVolume = data.settings.sfxVolume > 0.75f ? 0.5f : data.settings.sfxVolume > 0.25f ? 0f : 1f; string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
+            GGOUiKit.Btn(panel.transform, "Mute", "静音：开 / 关", 0.5f, 1, 0, y, 520, 46, () => { data.settings.muted = !data.settings.muted; ApplySettings(data); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
+            GGOUiKit.Btn(panel.transform, "Camera", "镜头：战术俯瞰 / 追球转播 / 场边直拍", 0.5f, 1, 0, y, 520, 46, () => { data.settings.cameraMode = (data.settings.cameraMode + 1) % 3; ApplySettings(data); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text); y -= 58f;
+            GGOUiKit.Btn(panel.transform, "Nameplates", "姓名牌：开 / 关", 0.5f, 1, 0, y, 520, 46, () => { data.settings.showNameplates = !data.settings.showNameplates; string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowSettingsMenu(); }, CBtn, 16, GGOUiKit.Text);
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
 
@@ -1082,7 +1148,7 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); ShowReportOverlay(); }
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); ShowReportOverlay(); }
         }
 
         void RecordActiveEventResult()
@@ -1098,6 +1164,25 @@ namespace GGO
                 }
             }
             catch (Exception e) { Debug.LogWarning("GGO_EVENT_RECORD_FAILED " + e.Message); }
+        }
+
+        void RecordActiveStoryResult()
+        {
+            if (engine == null || engine.Summary == null) return;
+            try
+            {
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) return;
+                var node = GGOStorySystem.CurrentNode(data); if (node == null || string.IsNullOrEmpty(node.matchOpponentTeamId)) return;
+                if (engine.Teams[0].def.teamId != "chizu" || engine.Teams[1].def.teamId != node.matchOpponentTeamId) return;
+                bool won = engine.Summary.score[0] > engine.Summary.score[1];
+                if (GGOStorySystem.CompleteMatchNode(data, node.matchOpponentTeamId, won))
+                {
+                    GGOStorySystem.RefreshQuests(data); GGOSaveSystem.Save("slot1", data, out err);
+                    Toast("剧情推进：" + (GGOStorySystem.CurrentNode(data)?.title ?? "原创支线完成"), GGOUiKit.Good);
+                }
+                else if (!won) Toast("剧情比赛未获胜，可重试本节点", GGOUiKit.Warn);
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_STORY_RECORD_FAILED " + e.Message); }
         }
 
         string NamesOf(List<string> ids) { var l = new List<string>(); foreach (var id in ids) { var c = db.Card(id); l.Add(c != null ? c.displayName : id); } return string.Join("、", l); }
