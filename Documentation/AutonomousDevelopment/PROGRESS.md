@@ -148,3 +148,7 @@
 - 新增 -camerademo：比赛中每 0.5s 切换战术/追球/场边镜头共 12 次，记录帧时间/GC/内存。
 - 实测：avgMs=25.20、maxMs=3499.95（首帧启动）、samples=424、gcDelta=19、peakMemMB=11.2；camera_demo_complete => ok。
 - Windows 构建 0 errors，71,070,376 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 258/258。
+## 2026-12-24 V0.5.30 阶段6/7 正式性能汇总与发布候选文档
+- 更新 GGO_Performance_TestReport.md 为正式汇总（多场/镜头/音频/特效池实测）。
+- 新增阶段7文档：GGO_Final_Feature_Acceptance.md、GGO_Final_Team_Completion_Matrix.md、GGO_Final_Regression_TestReport.md、GGO_Final_Balance_Report.md、GGO_Final_SaveCompatibility_Report.md、GGO_Final_KnownIssues.md、GGO_Release_Notes.md、GGO_Final_Release_Checklist.md。
+- 当前为 V0.5.29 候选版本（构建 71,070,376 bytes，核心 258/258）；阶段7未最终验收，不宣称正式发布。
