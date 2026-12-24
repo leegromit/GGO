@@ -1,0 +1,10 @@
+﻿# GGO Arena 自主开发 CHANGELOG
+
+## V0.5.0（2026-12-24，阶段0-2）
+- 新增 `GGOMatchRules`：半场数/死球恢复/换人上限/加时/点球规则位校验与明确警告。
+- `GGOMatchConfig` 新增 halfCount/goalRestartMs/freeKickMs/maxSubstitutions/allowExtraTime/allowPenaltyShootout。
+- `GGOMatchEngine.Substitute` 支持 teamIndex 0/1、换人次数上限、位置继承、控制权释放、球队统计。
+- `GGOMatchEngine` 统计新增 fouls/freeKicks/assists/substitutions、球员 assists/minutesMs。
+- 新增 `GGOTeamDataValidator`、`GGOTeamDataTools`（菜单 GGO/Data）。
+- 新增 7 项 V0.5 核心测试；核心 200/200。
+- 新增阶段0/1/2审计与规范报告；建立自主开发管理目录。

@@ -41,6 +41,7 @@ namespace GGO.EditorTools
                 ControlTests(db);
                 MultiTeamTests(db);
                 V041AITests(db);
+                V05Stage1Stage2Tests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -420,6 +421,27 @@ namespace GGO.EditorTools
             var cfgNo = BasicConfig("gao_xun"); cfgNo.halfSeconds = 1f; cfgNo.applyGrowth = false; cfgNo.seed = 20260718;
             var e5 = new GGOMatchEngine(db, cfgNo); RunFull(e5);
             Check("V0.4.1 矩阵测试支持 applyGrowth=false：不写战卡历史/成长", e5.Stage == GGOStage.FullTime && db.Card("chizu_myth").matchHistory.Count == beforeHist, $"hist={db.Card("chizu_myth").matchHistory.Count}");
+        }
+
+        static void V05Stage1Stage2Tests(GGOConfigDatabase db)
+        {
+            var defaultRules = new GGOMatchConfig();
+            Check("V0.5 阶段1 规则配置：默认 2 半场/3 换人/死球恢复时间有效", GGOMatchRules.Validate(defaultRules) == null && defaultRules.halfCount == 2 && defaultRules.maxSubstitutions == 3 && defaultRules.goalRestartMs > 0f && defaultRules.freeKickMs > 0f, GGOMatchRules.Validate(defaultRules) ?? "ok");
+            var badRules = new GGOMatchConfig { halfCount = 3, allowExtraTime = true, allowPenaltyShootout = true, maxSubstitutions = -1 };
+            string rw = GGOMatchRules.Validate(badRules);
+            Check("V0.5 阶段1 规则配置：不支持的半场数/加时/点球大战明确警告", rw != null && rw.Contains("halfCount") && rw.Contains("加时") && rw.Contains("点球") && rw.Contains("maxSubstitutions"), rw ?? "");
+            var eBad = new GGOMatchEngine(db, badRules);
+            Check("V0.5 阶段1 引擎记录规则警告但不崩溃", eBad.RulesWarning != null && eBad.RulesWarning.Contains("加时"), eBad.RulesWarning ?? "");
+            var errors = GGOTeamDataValidator.Validate(db);
+            Check("V0.5 阶段2 球队/球员资料库校验：无重复 ID/无效引用/归属错误", errors.Count == 0, string.Join(" | ", errors));
+            var cfg = BasicConfig("gao_xun"); cfg.playerTeamId = "chizu"; cfg.opponentTeamId = "chizu"; cfg.starters = new List<string> { "chizu_shadow", "chizu_titan", "chizu_dynamo", "chizu_satellite", "chizu_myth" }; cfg.formationId = "chizu_diamond"; cfg.maxSubstitutions = 1;
+            var e = new GGOMatchEngine(db, cfg);
+            var sub1 = e.Substitute(1, "chizu_titan", "chizu_swift");
+            Check("V0.5 阶段1 统一换人接口：对手球队也可换人并继承位置/控制权", sub1.ok && e.Teams[1].players.Exists(p => p.Id == "chizu_swift") && !e.Teams[1].players.Exists(p => p.Id == "chizu_titan") && e.Teams[1].substitutionsUsed == 1, sub1.reason ?? sub1.understood);
+            var sub2 = e.Substitute(1, "chizu_dynamo", "chizu_shield");
+            Check("V0.5 阶段1 换人次数上限：超过 maxSubstitutions 被拒绝", !sub2.ok && sub2.reason.Contains("次数已用完"), sub2.reason ?? "");
+            e.Advance(0.1f); var s = e.BuildSummary();
+            Check("V0.5 阶段1 比赛统计：换人/出场时间/犯规/任意球/助攻字段进入 summary", s.substitutions[1] == 1 && s.players.TrueForAll(p => p.minutesMs > 0f) && s.fouls != null && s.freeKicks != null && s.assists != null, $"subs={s.substitutions[1]} minutes={s.players[0].minutesMs:0}");
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)
