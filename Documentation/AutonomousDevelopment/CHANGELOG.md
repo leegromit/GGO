@@ -349,3 +349,6 @@
 
 ## V0.7.33（2026-12-25，阶段5 全赛事制霸收官任务）
 - 新增任务 `all_events_master`“全赛事制霸”（完成全部五项原创单机赛事 rookie_cup/challenge_cup/champions_cup/world_cup/elite_league，奖励 1500 金币，游戏设计建议；原创任务非官方原作任务）；任务总数 12→13；`RefreshQuests` 新增 case；完成精英联赛并领取奖励后与 elite_champion 一并结算（+1000 +1500 共 +2500 金币），只发一次。任务列表 13 项布局：起始 -96、行距 52、面板 860（截图目视无重叠）。核心新增 6 项 `V095AllEventsMasterTests` → **436/436 PASS**；V0.7.33 构建 71,223,196 bytes，0 errors；`-championsdemo` 扩展至 57 步（新增 `quest_all_events_master_via_ui`）总 57/57 ok，截图 24 张；全量运行时回归通过（autodemo 15/15（5:0）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry:out_of_range complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.33）。报告 `docs/GGO_AllEventsMaster_V0733.md`。
+
+## V0.7.33 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0733.md`（V0.7.33 汇总）；生成 `artifacts/GGOArena_V0.7.33_Windows_x64_RC.zip`（27,076,461 bytes，SHA256 `E5F50DC8D7F1686A27343CE168A96A9844B23E9B29503BAC550439EEC10682AE`，148 条目：126 构建文件 + README_RC.txt + Docs 20 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 114、firstFrameDeltaMs 2631）；解压后 `-championsdemo -capture` **57/57 ok**（42s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0733_Package.md`。
