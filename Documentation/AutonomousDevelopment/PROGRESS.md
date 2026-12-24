@@ -229,3 +229,7 @@
 - 运行 15 队 vs 三狮 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-lions.json。
 - 结果：15 场全部完赛；三狮 4 胜 7 平 4 负。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.51 阶段7 15 队 2×15s vs 三狮第二种子
+- 运行 seed 20260731（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-lions-seed20260731.json；保留 seed 20260730 数据。
+- 三狮 seed 20260731：8 胜 6 平 1 负；两 seed 合计 12 胜 13 平 5 负（30 场）。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
