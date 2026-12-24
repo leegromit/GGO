@@ -45,6 +45,7 @@ namespace GGO.EditorTools
                 V05Stage4SkillTests(db);
                 V05Stage5SaveTests(db);
                 V05Stage5EventTests(db);
+                V05Stage5StoryQuestTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -574,6 +575,38 @@ namespace GGO.EditorTools
                 bool r2 = GGOEventSystem.RecordMatchResult(autoData, new GGOMatchSummary { score = new[] { 1, 0 } }, "samba", "lions");
                 bool r3 = GGOEventSystem.RecordMatchResult(autoData, new GGOMatchSummary { score = new[] { 0, 1 } }, "chizu", "samba");
                 Check("V0.5 阶段5 实际比赛结果自动回写赛事：半决赛/决赛/冠军", r1 && r2 && r3 && autoData.activeEvent.stage == "Completed" && autoData.activeEvent.championTeamId == "samba", $"stage={autoData.activeEvent.stage} champion={autoData.activeEvent.championTeamId}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
+        }
+
+        static void V05Stage5StoryQuestTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_story_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                Check("V0.5 阶段5 原创支线剧情/任务配置：4 节点均为原创支线，4 个任务", GGOStorySystem.Nodes.Count == 4 && GGOStorySystem.Nodes.TrueForAll(n => n.isOriginalSideStory) && GGOStorySystem.Quests.Count == 4, "");
+                var data = GGOSaveSystem.CreateNew(db, "story_slot", "剧情测试", "chizu");
+                bool started = GGOStorySystem.StartStory(data);
+                Check("V0.5 阶段5 开始剧情：当前节点 rookie_01", started && GGOStorySystem.CurrentNode(data)?.nodeId == "rookie_01", GGOStorySystem.CurrentNode(data)?.nodeId ?? "null");
+                bool d1 = GGOStorySystem.CompleteDialogueNode(data);
+                bool lose = GGOStorySystem.CompleteMatchNode(data, "baiyasi", false);
+                bool win1 = GGOStorySystem.CompleteMatchNode(data, "baiyasi", true);
+                Check("V0.5 阶段5 剧情对话/比赛节点：失败不推进，获胜推进并发放奖励", d1 && !lose && win1 && data.profile.storyNodeIndex == 2 && data.profile.coins == 100 && data.profile.completedStoryNodeIds.Contains("rookie_01") && data.profile.completedStoryNodeIds.Contains("rookie_02"), $"index={data.profile.storyNodeIndex} coins={data.profile.coins}");
+                bool win2 = GGOStorySystem.CompleteMatchNode(data, "samba", true); bool d4 = GGOStorySystem.CompleteDialogueNode(data);
+                Check("V0.5 阶段5 剧情完成：冠军节点/奖励/解锁探戈/完成标记", win2 && d4 && GGOStorySystem.IsStoryComplete(data) && data.profile.coins == 600 && data.profile.unlockedTeamIds.Contains("tango") && data.profile.completedStoryNodeIds.Count == 4, $"index={data.profile.storyNodeIndex} coins={data.profile.coins}");
+                var q = GGOSaveSystem.CreateNew(db, "quest_slot", "任务测试", "chizu"); q.profile.unlockedTeamIds.Remove("tango");
+                var none = GGOStorySystem.RefreshQuests(q);
+                GGOSaveSystem.RecordMatch(q, new GGOMatchSummary { score = new[] { 2, 1 } });
+                var first = GGOStorySystem.RefreshQuests(q);
+                GGOSaveSystem.RecordMatch(q, new GGOMatchSummary { score = new[] { 2, 0 } });
+                var second = GGOStorySystem.RefreshQuests(q);
+                q.profile.completedEventIds.Add("rookie_cup"); var third = GGOStorySystem.RefreshQuests(q);
+                if (!q.profile.unlockedTeamIds.Contains("tango")) q.profile.unlockedTeamIds.Add("tango");
+                var fourth = GGOStorySystem.RefreshQuests(q); var again = GGOStorySystem.RefreshQuests(q);
+                Check("V0.5 阶段5 任务/解锁：首胜/累计3球/新星杯冠军/解锁探戈，奖励只发一次", none.Count == 0 && first.Count == 1 && first.Contains("first_win") && second.Count == 1 && second.Contains("score_three") && third.Count == 1 && third.Contains("rookie_champion") && fourth.Count == 1 && fourth.Contains("unlock_tango") && again.Count == 0 && q.profile.coins == 650 && q.profile.completedQuestIds.Count == 4, $"coins={q.profile.coins} quests={q.profile.completedQuestIds.Count}");
+                string err; bool saved = GGOSaveSystem.Save("story_slot", data, out err); bool loaded = GGOSaveSystem.Load("story_slot", out var restored, out err);
+                Check("V0.5 阶段5 剧情/任务进度随存档恢复", saved && loaded && restored != null && restored.profile.storyNodeIndex == 4 && restored.profile.completedStoryNodeIds.Count == 4 && restored.profile.coins == 600 && restored.profile.unlockedTeamIds.Contains("tango"), err ?? "");
             }
             finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }

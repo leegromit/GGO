@@ -101,3 +101,7 @@
 - GGOEventSystem 新增 NextFixture/RecordMatchResult：按玩家球队/对手匹配未赛场次，把实际比赛结果回写半决赛/决赛并自动推进。
 - 赛事菜单新增“进行下一场：主队 vs 客队”按钮（自动配置双方球队/首发/阵型并开始 2×30s 比赛）；终场时 RecordActiveEventResult 自动回写 slot1 赛事进度；完成后可领取奖励。
 - 核心测试 242/242；Windows 构建 0 errors，71,047,848 bytes；正常启动 7 秒无异常；多球队演示 8/8。
+## 2026-12-24 V0.5.18 阶段5 原创支线剧情/任务/解锁核心
+- 新增 GGOStorySystem/GGOStoryNode/GGOQuestDef：原创支线 rookie_road 4 节点（对话/比赛节点，失败不推进，获胜奖励/解锁）；4 个任务（首胜/累计3球/新星杯冠军/解锁探戈），奖励只发一次。
+- 新增 6 项阶段5剧情/任务测试；核心测试 248/248；Windows 构建 0 errors，71,051,432 bytes。
+- 未完成：剧情/任务/解锁/设置 UI；实际比赛自动触发剧情节点；退出重启端到端实机验收。
