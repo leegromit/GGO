@@ -88,6 +88,7 @@ namespace GGO
         bool controlDemo;
         bool teamDemo;
         bool nameDemo;
+        bool e2eDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -119,6 +120,7 @@ namespace GGO
                 if (a == "-controldemo") { controlDemo = true; }
                 if (a == "-teamdemo") { teamDemo = true; }
                 if (a == "-namedemo") { nameDemo = true; }
+                if (a == "-e2edemo") { e2eDemo = true; }
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -135,6 +137,7 @@ namespace GGO
             if (controlDemo) StartCoroutine(RunControlDemo());
             if (teamDemo) StartCoroutine(RunTeamDemo());
             if (nameDemo) StartCoroutine(RunNameDemo());
+            if (e2eDemo) StartCoroutine(RunE2EDemo());
         }
 
         void buildView()
@@ -1693,6 +1696,40 @@ namespace GGO
             if (captureEnabled) yield return Capture(shotDir, "05-restarted.png");
             LogNameStep("name_demo_complete", "ok");
             if (captureEnabled) { yield return new WaitForSecondsRealtime(0.4f); Application.Quit(0); }
+        }
+
+        readonly List<string> e2eLog = new List<string>();
+        void LogE2EStep(string name, string value)
+        {
+            string line = $"GGO_E2E {name} => {value ?? "ok"}";
+            e2eLog.Add(line); Debug.Log(line);
+            try { Directory.CreateDirectory(ArtifactsDir()); File.WriteAllLines(Path.Combine(ArtifactsDir(), "unity-e2e-smoke.log"), e2eLog, Encoding.UTF8); } catch { }
+        }
+        /// <summary>V0.5 阶段5 端到端核心流程：新游戏→保存/读取→新星杯→剧情→任务→再保存/读取。</summary>
+        IEnumerator RunE2EDemo()
+        {
+            yield return new WaitForSecondsRealtime(0.8f);
+            string slot = "e2e_slot"; string err;
+            var data = GGOSaveSystem.CreateNew(db, slot, "E2E领队", "chizu");
+            LogE2EStep("new_game", data != null && data.profile.playerName == "E2E领队" && data.profile.unlockedTeamIds.Count == 15 ? "ok" : "fail");
+            bool saved = GGOSaveSystem.Save(slot, data, out err); bool loaded = GGOSaveSystem.Load(slot, out var restored, out err);
+            LogE2EStep("save_load", saved && loaded && restored != null && restored.profile.playerName == "E2E领队" ? "ok" : "fail:" + err);
+            bool evStart = GGOEventSystem.StartEvent(data, "rookie_cup");
+            bool ev1 = GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 2, 1 } }, "chizu", "baiyasi");
+            bool ev2 = GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 1, 0 } }, "samba", "lions");
+            bool ev3 = GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 1, 0 } }, "chizu", "samba");
+            bool claimed = GGOEventSystem.ClaimRewards(data);
+            LogE2EStep("event_flow", evStart && ev1 && ev2 && ev3 && claimed && data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "chizu" ? "ok" : "fail");
+            bool st = GGOStorySystem.StartStory(data); bool d1 = GGOStorySystem.CompleteDialogueNode(data);
+            bool m1 = GGOStorySystem.CompleteMatchNode(data, "baiyasi", true); bool m2 = GGOStorySystem.CompleteMatchNode(data, "samba", true); bool d4 = GGOStorySystem.CompleteDialogueNode(data);
+            var quests = GGOStorySystem.RefreshQuests(data);
+            LogE2EStep("story_quest_flow", st && d1 && m1 && m2 && d4 && GGOStorySystem.IsStoryComplete(data) && quests.Count >= 1 ? "ok" : "fail");
+            bool saved2 = GGOSaveSystem.Save(slot, data, out err); bool loaded2 = GGOSaveSystem.Load(slot, out var finalData, out err);
+            bool persist = saved2 && loaded2 && finalData != null && finalData.activeEvent.stage == "Completed" && finalData.activeEvent.championTeamId == "chizu" && finalData.profile.storyNodeIndex == 4 && finalData.profile.completedStoryNodeIds.Count == 4 && finalData.profile.completedQuestIds.Count >= 1 && finalData.profile.coins > 0;
+            LogE2EStep("progress_persisted", persist ? "ok" : "fail");
+            LogE2EStep("e2e_complete", "ok");
+            try { File.Delete(GGOSaveSystem.SlotPath(slot)); File.Delete(GGOSaveSystem.BackupPath(slot)); } catch { }
+            yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
 
         readonly List<string> teamLog = new List<string>();

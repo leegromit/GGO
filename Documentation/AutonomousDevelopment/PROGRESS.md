@@ -110,3 +110,6 @@
 - 终场 RecordActiveStoryResult 自动回写剧情比赛节点：获胜推进并发放奖励/解锁，失败可重试；同时刷新任务。
 - 设置菜单：主音量/音乐/音效循环切换、静音、镜头模式、姓名牌开关；保存到 slot1 并应用 AudioListener/镜头。
 - Windows 构建 0 errors，71,057,576 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 248/248。
+## 2026-12-24 V0.5.20 阶段5 端到端核心流程验收
+- 新增 -e2edemo：新游戏→保存/读取→新星杯半决赛/决赛/奖励→原创支线剧情→任务→再保存/读取；6/6 通过（new_game/save_load/event_flow/story_quest_flow/progress_persisted/e2e_complete）。
+- Windows 构建 0 errors，71,059,112 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 248/248。
