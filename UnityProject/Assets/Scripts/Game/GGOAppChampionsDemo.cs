@@ -1,0 +1,125 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GGO
+{
+    /// <summary>V0.7.14 阶段5：冠军联赛杯运行时 UI 全流程演示（-championsdemo）。
+    /// 使用临时存档根目录（GGOSaveSystem.RootOverride）避免污染用户 slot1；真实点击主菜单 Events / PickChampions / Start / PlayNext / Claim 按钮。
+    /// 第一场 1/4 决赛（探戈 vs 恶魔之名）由真实 PlayNext 启动真实比赛；为演示确定性用 DebugSetScore(2,0) 设定比分后手动推进到终场（真实终场回写/报告 UI）；
+    /// 其余 6 场用 GGOEventSystem.RecordResult 核心 API 在临时存档上完成（混合路径，如实记录）。</summary>
+    public partial class GGOApp
+    {
+        readonly List<string> championsLog = new List<string>();
+
+        void LogChamp(string name, bool ok, string detail)
+        {
+            string line = $"GGO_CHAMPIONS {name} => {(ok ? "ok" : "fail")}" + (string.IsNullOrEmpty(detail) ? "" : " :: " + detail);
+            championsLog.Add(line); Debug.Log(line);
+            try { Directory.CreateDirectory(ArtifactsDir()); File.WriteAllLines(Path.Combine(ArtifactsDir(), "unity-v0714-championsdemo.log"), championsLog, Encoding.UTF8); } catch { }
+        }
+
+        IEnumerator FinishChamp()
+        {
+            LogChamp("champions_demo_complete", true, "done");
+            yield return new WaitForSecondsRealtime(0.25f); Application.Quit(0);
+        }
+
+        IEnumerator RunChampionsDemo()
+        {
+            string shotDir = Path.Combine(ArtifactsDir(), "unity-champions-shots"); Directory.CreateDirectory(shotDir);
+            string tempRoot = Path.Combine(Application.persistentDataPath, "champions_demo_" + System.Guid.NewGuid().ToString("N")); // 使用 persistentDataPath 下的临时子目录（可写；RootOverride 隔离用户 slot1）
+            string oldRoot = GGOSaveSystem.RootOverride;
+            GGOSaveSystem.RootOverride = tempRoot;
+            try { Directory.CreateDirectory(tempRoot); } catch { }
+            yield return new WaitForSecondsRealtime(1.2f);
+            string err, d;
+            var data = GGOSaveSystem.CreateNew(db, "slot1", "冠军联赛杯演示", "chizu");
+            bool savedNew = GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("temp_save_created", savedNew && data != null, $"root={tempRoot} save={savedNew} {err}");
+
+            // 1) 真实点击主菜单 Events → 赛事菜单；PickChampions 应存在但未解锁（interactable=false）
+            bool open = ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            Button pc = null; var pcGo = GameObject.Find("PickChampions"); if (pcGo != null) pc = pcGo.GetComponent<Button>();
+            bool menu = UiActive("EventMenuRoot") && pc != null;
+            bool locked = pc != null && GGOUiKit.LabelOf(pc).text.Contains("完成群星挑战杯后开放"); // 锁定态：按钮可点但回调只提示，标签为“完成群星挑战杯后开放”
+            LogChamp("events_menu_locked_button", open && menu && locked, $"open={open} menu={menu} interactable={(pc != null ? pc.interactable.ToString() : "missing")} label={(pc != null ? GGOUiKit.LabelOf(pc).text : "")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "01-events-locked.png"); }
+            if (pc != null) pc.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.25f);
+            LogChamp("locked_click_blocked", selectedEventId == "rookie_cup" && UiActive("EventMenuRoot"), $"selected={selectedEventId}");
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
+            // 2) 在临时存档上准备前置进度：完成并领取新星杯 + 群星挑战杯（核心 API，模拟玩家已完成前两项赛事）
+            GGOSaveSystem.Load("slot1", out data, out err);
+            if (data == null) { LogChamp("prereq_load_failed", false, err); GGOSaveSystem.RootOverride = oldRoot; yield return FinishChamp(); yield break; }
+            GGOEventSystem.StartEvent(data, "rookie_cup"); GGOEventSystem.RecordResult(data, 0, 2, 1); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 1, 0); GGOEventSystem.ClaimRewards(data);
+            GGOEventSystem.StartEvent(data, "challenge_cup"); GGOEventSystem.RecordResult(data, 0, 2, 0); GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 1, 0); GGOEventSystem.RecordResult(data, 4, 2, 1); GGOEventSystem.RecordResult(data, 5, 1, 0); GGOEventSystem.RecordResult(data, 6, 3, 2); GGOEventSystem.ClaimRewards(data);
+            GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("prereq_prepared", data.profile.completedEventIds.Contains("rookie_cup") && data.profile.completedEventIds.Contains("challenge_cup"), $"completed={string.Join(",", data.profile.completedEventIds.ToArray())} coins={data.profile.coins}");
+
+            // 3) 再次真实点击 Events → PickChampions 应已解锁（interactable=true）→ 点击切换 → selectedEventId=champions_cup
+            ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            pcGo = GameObject.Find("PickChampions"); pc = pcGo != null ? pcGo.GetComponent<Button>() : null;
+            bool unlocked = pc != null && GGOUiKit.LabelOf(pc).text.Contains("切换：冠军联赛杯");
+            LogChamp("events_menu_unlocked_button", unlocked, $"interactable={(pc != null ? pc.interactable.ToString() : "missing")} label={(pc != null ? GGOUiKit.LabelOf(pc).text : "")}");
+            if (pc != null) pc.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.3f);
+            LogChamp("pick_champions_selected", selectedEventId == "champions_cup" && UiActive("EventMenuRoot"), $"selected={selectedEventId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "02-events-unlocked.png"); }
+
+            // 4) 真实点击 Start → 开始冠军联赛杯（临时存档写入 activeEvent）
+            ClickUi("Start", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool started = data.activeEvent != null && data.activeEvent.eventId == "champions_cup" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures.Count == 4;
+            LogChamp("start_event_via_ui", started, $"event={data.activeEvent?.eventId} stage={data.activeEvent?.stage} n={data.activeEvent?.fixtures.Count}");
+
+            // 5) 真实点击 PlayNext → 启动真实比赛 探戈 vs 恶魔之名
+            ClickUi("PlayNext", out d); yield return new WaitForSecondsRealtime(1.4f);
+            bool live = engine != null && engine.Stage == GGOStage.Playing && engine.Teams[0].def.teamId == "tango" && engine.Teams[1].def.teamId == "demon";
+            LogChamp("play_next_real_match", live, engine != null ? $"{engine.Teams[0].def.teamId} vs {engine.Teams[1].def.teamId} stage={engine.Stage} half={engine.Config.halfSeconds}" : "engine null");
+            if (!live) { GGOSaveSystem.RootOverride = oldRoot; yield return FinishChamp(); yield break; }
+
+            // 6) 演示确定性：DebugSetScore(2,0) 设定比分 + DebugHoldAll(true)，Time.timeScale=0 手动推进到终场（真实 HalfTime→StartSecondHalf→FullTime→终场回写/报告 UI）
+            Time.timeScale = 0f;
+            engine.DebugHoldAll(true); engine.DebugSetScore(2, 0);
+            int guard = 0; while (engine.Stage == GGOStage.Playing && guard++ < 200000) engine.Advance(GGOMatchEngine.Dt);
+            if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); guard = 0; while (engine.Stage == GGOStage.Playing && guard++ < 200000) engine.Advance(GGOMatchEngine.Dt); }
+            Time.timeScale = 1f;
+            yield return new WaitForSecondsRealtime(0.6f);
+            bool full = engine.Stage == GGOStage.FullTime && reportShown;
+            LogChamp("match_fulltime_report", full, $"stage={engine.Stage} reportShown={reportShown} score={engine.Teams[0].score}:{engine.Teams[1].score}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "03-fulltime-report.png"); }
+            GGOSaveSystem.Load("slot1", out data, out err);
+            // 仅第 1 场 1/4 决赛已赛：阶段仍为 QuarterFinal（需四场全赛完才生成半决赛），fixture[0] 已写入 2:0
+            bool recorded = data.activeEvent != null && data.activeEvent.eventId == "champions_cup" && data.activeEvent.fixtures[0].played && data.activeEvent.fixtures[0].homeGoals == 2 && data.activeEvent.fixtures[0].awayGoals == 0 && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures.Count == 4;
+            LogChamp("event_result_recorded_on_fulltime", recorded, $"stage={data.activeEvent?.stage} f0={data.activeEvent?.fixtures[0].homeGoals}:{data.activeEvent?.fixtures[0].awayGoals} played={data.activeEvent?.fixtures[0].played} n={data.activeEvent?.fixtures.Count}");
+
+            // 7) 其余 6 场用核心 API 在临时存档上完成（混合路径）：神盾>大黄蜂、飞轮>军狼、飞鸟>一清、探戈>神盾、飞轮>飞鸟、探戈>飞轮
+            GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 0, 2);
+            GGOEventSystem.RecordResult(data, 4, 1, 0); GGOEventSystem.RecordResult(data, 5, 2, 1); GGOEventSystem.RecordResult(data, 6, 2, 1);
+            GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("bracket_completed_core_api", data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "tango", $"stage={data.activeEvent.stage} champion={data.activeEvent.championTeamId} fixtures={data.activeEvent.fixtures.Count}");
+
+            // 8) 回到主菜单 → 真实点击 Events → Claim 按钮应出现 → 点击领取奖励
+            ClearOverlay(); ShowMainMenu(); yield return new WaitForSecondsRealtime(0.3f);
+            ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            bool claimVisible = UiActive("Claim");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "04-claim-ready.png"); }
+            int coinsBefore = data.profile.coins;
+            ClickUi("Claim", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool claimed = data.activeEvent.rewardsClaimed && data.profile.coins == coinsBefore + 1200 && data.profile.unlockedTeamIds.Contains("demon") && data.profile.unlockedPlayerIds.Contains("demon_heidi") && data.profile.unlockedSkillIds.Contains("demon_dragon_shot") && data.profile.completedEventIds.Contains("champions_cup");
+            LogChamp("claim_rewards_via_ui", claimVisible && claimed, $"claimVisible={claimVisible} coins={coinsBefore}->{data.profile.coins} claimed={data.activeEvent.rewardsClaimed} completed={string.Join(",", data.profile.completedEventIds.ToArray())}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "05-claimed.png"); }
+
+            // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
+            GGOSaveSystem.RootOverride = oldRoot;
+            bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;
+            LogChamp("user_slot1_untouched", userIntact, userData != null ? $"player={userData.profile.playerName} matches={userData.profile.matches} coins={userData.profile.coins}" : err);
+            try { if (Directory.Exists(tempRoot)) Directory.Delete(tempRoot, true); } catch { }
+            yield return FinishChamp();
+        }
+    }
+}

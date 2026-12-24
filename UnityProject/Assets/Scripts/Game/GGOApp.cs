@@ -106,6 +106,7 @@ namespace GGO
         bool comboDemo;
         bool learnedsDemo;
         bool comboDropDemo;
+        bool championsDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -154,6 +155,7 @@ namespace GGO
                 if (a == "-combodemo") comboDemo = true;
                 if (a == "-learnedsdemo") learnedsDemo = true;
                 if (a == "-combodropdemo") comboDropDemo = true;
+                if (a == "-championsdemo") championsDemo = true;
                 if (a == "-uiflowdemo=read") { uiFlowDemo = true; uiFlowReadOnly = true; }
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
@@ -172,7 +174,7 @@ namespace GGO
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
             // V0.7.11：仅演示/自动化模式在 Awake 里预构建部署 UI（含 EnsureView）；正常启动与 -uiflowdemo 先显示主菜单，点击入口后再 RebuildSetup→EnsureView（uiflowdemo 因此可验证延迟构建路径）
-            bool demoLike = demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || !string.IsNullOrEmpty(e2eRestartPhase);
+            bool demoLike = demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || championsDemo || !string.IsNullOrEmpty(e2eRestartPhase);
             if (demoLike) BuildSetup();
             Debug.Log($"GGO_STARTUP_PHASE buildSetup ms={swPhase.ElapsedMilliseconds} deferred={!demoLike}"); swPhase.Restart();
             if (!(demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo)) ShowMainMenu();
@@ -193,6 +195,7 @@ namespace GGO
             if (comboDemo) StartCoroutine(RunComboDemo());
             if (learnedsDemo) StartCoroutine(RunLearnedsDemo());
             if (comboDropDemo) StartCoroutine(RunComboDropDemo());
+            if (championsDemo) StartCoroutine(RunChampionsDemo());
             Debug.Log($"GGO_STARTUP awakeStartRealtimeMs={awakeStartRealtime * 1000f:0} awakeEndRealtimeMs={Time.realtimeSinceStartup * 1000f:0} awakeDurationMs={(Time.realtimeSinceStartup - awakeStartRealtime) * 1000f:0}");
         }
 
@@ -1400,11 +1403,11 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) { if (!ScriptedDemoActive || uiFlowDemo) { RecordActiveProfileResult(); RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); } SaveGrowth(); ShowReportOverlay(); }
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { if (!ScriptedDemoActive || uiFlowDemo || championsDemo) { RecordActiveProfileResult(); RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); } SaveGrowth(); ShowReportOverlay(); }
         }
 
         /// <summary>脚本化演示模式（非正常游玩）：不把演示比赛写入玩家档案/赛事/剧情/球队档案，避免污染用户存档。</summary>
-        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || !string.IsNullOrEmpty(e2eRestartPhase);
+        bool ScriptedDemoActive => demoMode || headlessSmoke || featureDemo || controlDemo || teamDemo || nameDemo || e2eDemo || perfDemo || cameraDemo || longPerfDemo || longPerfDemo90 || curveDropDemo || comboDemo || learnedsDemo || comboDropDemo || championsDemo || !string.IsNullOrEmpty(e2eRestartPhase);
         /// <summary>V0.7.2：真实比赛终场把结果写入玩家档案（场次/胜平负/进球/失球/时长），并刷新比赛类任务与保存 slot1。</summary>
         void RecordActiveProfileResult()
         {
