@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_reverse_pass
+  m_EditorClassIdentifier: 
+  skillId: reverse_pass
+  skillName: "\u9006\u8F6C\u4F20\u7403"
+  skillType: 1
+  effectKind: 1
+  ownerPlayerIds:
+  - chizu_shield
+  comboParticipants: []
+  requiredLeaderId: 
+  requiredLeaderIds: []
+  controllerId: yang_cong
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u6218\u76FE\u4EE3\u8868\u6280\u80FD\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  implementationStatus: 0
+  verificationNote: "\u7528\u6237\u8865\u5145\u8D44\u6599\uFF1A\u9006\u8F6C\u4F20\u7403\u7EB3\u5165\u6280\u80FD\u6570\u636E\u5E93\uFF1B\u53C2\u6570\u4E3A\u5DE5\u7A0B\u5B9E\u73B0\uFF08\u80FD\u91CF18\u3001\u51B7\u53748s\u3001\u7403\u901F+30%\u3001\u7CBE\u5EA6+25%\uFF09\u3002"
+  description: "\u6218\u76FE\u7684\u5B88\u95E8\u5458\u7279\u6B8A\u4F20\u7403\uFF1A\u63A5\u7403\u540E\u5FEB\u901F\u6539\u53D8\u8FDB\u653B\u65B9\u5411\uFF0C\u4EE5\u66F4\u9AD8\u7403\u901F\u4E0E\u7CBE\u5EA6\u628A\u7403\u9001\u5230\u524D\u573A\u961F\u53CB\u811A\u4E0B\uFF0C\u53D1\u52A8\u53CD\u51FB\u3002"
+  animation: Skill_reverse_pass
+  effectPrefab: VFX_reverse_pass
+  soundEffect: SFX_reverse_pass
+  specialCamera: SkillCam
+  energyCost: 18
+  cooldown: 8
+  duration: 0.5
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 0
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: -1
+  maxRange: 99
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 0.8
+  windup: 0.1
+  recovery: 0.15
+  turnAbility: 0
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 0
+  failurePenalty: 0
+  range: 0
+  reversePass: 1
+  confidenceScaling: 0
+  triggerCondition: "\u6218\u76FE\u6301\u7403\uFF08\u95E8\u5C06\u51FA\u7403\uFF09"
+  hitCondition: 
+  speedMultiplier: 1
+  powerMultiplier: 1
+  curveAccel: 0.5
+  lift: 0
+  accuracyBonus: 0
+  tackleRangeBonus: 0
+  interceptRadiusBonus: 0
+  tackleSuccessBonus: 0
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1
+  tackleResistance: 0
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0
+  keeperReactionPenalty: 0
+  passSpeedBonus: 0.3
+  passAccuracyBonus: 0.25
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 0
+  omnidirectional: 0
+  movementEffect: 
+  ballPhysicsEffect: "\u9AD8\u901F\u7CBE\u51C6\u957F\u4F20\u53CD\u51FB"

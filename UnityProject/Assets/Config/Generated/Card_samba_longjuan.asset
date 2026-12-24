@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_samba_longjuan
+  m_EditorClassIdentifier: 
+  playerId: samba_longjuan
+  displayName: "\u9F99\u5377"
+  englishName: Longjuan
+  teamId: samba
+  jerseyNumber: 0
+  position: GK
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: pending
+  personalityTitle: "\u68EE\u5DF4\u961F\u95E8\u5C06 \xB7 \u4E16\u754C\u7EA7\u5B88\u95E8\u5458"
+  personalityDescription: "\u5DF4\u897F\u68EE\u5DF4\u961F\u95E8\u5C06\uFF0C\u867D\u7136\u53EA\u6709\u4E00\u53EA\u624B\uFF0C\u4F46\u5C5E\u4E8E\u4E16\u754C\u7EA7\u5B88\u95E8\u5458\uFF1B\u539F\u4F5C\u660E\u786E\u7EDD\u62DB\uFF1A\u5341\u5B57\u67B6\u6251\u6551\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: samba_longjuan
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_SAMBA_LONGJUAN
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 00
+  numberStatus: 
+  aiArchetype: samba_keeper
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.1\uFF1A\u9F99\u5377 \u95E8\u5C06 00\u53F7\uFF1B\u6280\u80FD
+    \u5341\u5B57\u67B6\u6251\u6551\uFF1B\u53EA\u6709\u4E00\u53EA\u624B\u3002"
+  speed: 70
+  acceleration: 72
+  strength: 76
+  agility: 78
+  ballControl: 60
+  dribbling: 30
+  shooting: 15
+  shotAccuracy: 15
+  passing: 68
+  passAccuracy: 66
+  defense: 70
+  tackling: 30
+  interception: 40
+  jumping: 88
+  reaction: 92
+  goalkeeping: 94
+  stamina: 80
+  recovery: 82
+  tacticalAwareness: 86
+  specialAttributes:
+  - key: oneHand
+    label: "\u5355\u624B\u5B88\u95E8"
+    value: 1
+    note: "\u539F\u4F5C\u8BBE\u5B9A\uFF1A\u53EA\u6709\u4E00\u53EA\u624B"
+  - key: potential
+    label: "\u6F5C\u529B"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - cross_save
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 90
+    log: []
+  skillGrowth: []
+  matchHistory: []

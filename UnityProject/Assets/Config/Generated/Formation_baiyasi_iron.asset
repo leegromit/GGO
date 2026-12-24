@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf29855f9810ed4a8b19a1066711442, type: 3}
+  m_Name: Formation_baiyasi_iron
+  m_EditorClassIdentifier: 
+  formationId: baiyasi_iron
+  teamId: baiyasi
+  category: defensive
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u67CF\u4E9A\u65AF\u961F\u9635\u578B\uFF09\uFF1B\u69FD\u4F4D\u4E3A\u5DE5\u7A0B\u5B9E\u73B0"
+  displayName: "\u67CF\u4E9A\u65AF\xB7\u94C1\u6876"
+  shape: 2-1-1
+  style: defensive
+  description: "\u67CF\u4E9A\u65AF\u961F\u653B\u5B88\u5747\u8861\uFF1A\u91CE\u9A6C\u3001\u6ED1\u7FD4\u53CC\u540E\u536B\uFF0C\u6838\u80FD\u4E2D\u573A\uFF0C\u773C\u955C\u86C7\u7FFC\u950B\uFF0C\u5F71\u773C\u95E8\u5C06\u3002"
+  slots:
+  - key: GK
+    label: "\u95E8\u5C06"
+    role: GK
+    x: 0.056
+    z: 0
+    duty: keeper
+    side: C
+  - key: DF_L
+    label: "\u5DE6\u540E\u536B"
+    role: DF
+    x: 0.23
+    z: -0.26
+    duty: defend
+    side: L
+  - key: DF_R
+    label: "\u53F3\u540E\u536B"
+    role: DF
+    x: 0.23
+    z: 0.26
+    duty: defend
+    side: R
+  - key: DMF
+    label: "\u540E\u8170"
+    role: DMF
+    x: 0.42
+    z: 0
+    duty: anchor
+    side: C
+  - key: WF
+    label: "\u7FFC\u950B"
+    role: WF
+    x: 0.64
+    z: -0.28
+    duty: striker
+    side: L

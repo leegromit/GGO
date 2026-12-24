@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa5b6ec64c26c7f4fa1a19a937a341dd, type: 3}
+  m_Name: Leader_fei_bao
+  m_EditorClassIdentifier: 
+  leaderId: fei_bao
+  displayName: "\u80A5\u5B9D"
+  title: "\u540E\u9632\u90E8\u7F72\u9886\u961F"
+  style: "\u7A33\u5065 \xB7 \u8D1F\u8D23 \xB7 \u540E\u9632\u90E8\u7F72"
+  description: "\u7A33\u5065\u3001\u8D1F\u8D23\u3001\u540E\u9632\u90E8\u7F72\uFF1B\u94C1\u7532\u7684\u63A7\u5236\u5668\uFF0C\u4E0E\u82B1\u738B/\u6D41\u661F\u5171\u540C\u53C2\u4E0E\u94C1\u7532\u6D41\u661F\u9524\u7684\u4EBA\u673A\u5408\u4E00\u914D\u5408\u5173\u7CFB\u3002"
+  colorHex: '#7FF0B4'
+  shotBias: 0
+  passBias: 0
+  dribbleBias: 0
+  pressBias: 0.1
+  defenseBias: 0.2
+  speedBias: 0
+  riskBias: -0.1
+  comebackBias: 0
+  discipline: 0.15
+  syncGain: 0.15
+  confidenceMechanic: 0
+  confidenceBase: 50
+  confidenceGain: 1
+  confidenceMax: 100
+  confidenceNote: 
+  compatiblePlayerIds:
+  - chizu_titan
+  humanMachineSkillIds:
+  - titan_meteor_hammer

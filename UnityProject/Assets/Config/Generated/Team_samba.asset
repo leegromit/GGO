@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_samba
+  m_EditorClassIdentifier: 
+  teamId: samba
+  displayName: "\u5DF4\u897F\u68EE\u5DF4\u961F"
+  shortName: "\u68EE\u5DF4"
+  englishName: BRAZIL SAMBA
+  colorHex: '#F2C230'
+  secondaryColorHex: '#2E9B5B'
+  description: "\u4E16\u754C\u9876\u5C16\u7403\u961F\uFF0C\u66FE\u8FDE\u7EED\u4E09\u5C4A\u83B7\u5F97\u4E16\u754C\u5927\u8D5B\u51A0\u519B\uFF1B\u76D8\u5E26\u6280\u672F\u7A81\u51FA\u3001\u4E2A\u4EBA\u6280\u672F\u80FD\u529B\u6781\u5F3A\u3001\u8FDB\u653B\u65B9\u5F0F\u7075\u6D3B\u3001\u7403\u5458\u914D\u5408\u719F\u7EC3\u3002"
+  teamLogoText: "\u68EE"
+  coachId: pending
+  playStyle: "\u6280\u5DE7\u578B \xB7 \u8FDB\u653B\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E00\u6279\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - samba_siege
+  - samba_flow
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - SambaSiege
+  - SambaFootball
+  skillIds:
+  - super_lobster_lob
+  - samba_banana_shot
+  - curve_drop_bounce_shot
+  - samba_magic_feet
+  - polar_rapid_turn
+  - cross_save
+  comboSkillIds: []
+  attackAggression: 1.01
+  defenseAggression: 1
+  passingPreference: 0.98
+  shootingPreference: 0.95
+  dribblePreference: 1.22
+  pressingPreference: 0.95
+  formationDiscipline: 0.9
+  counterAttackPreference: 0.98
+  isOpponent: 0
+  playerIds:
+  - samba_wuji
+  - samba_gangtie
+  - samba_feisha
+  - samba_shengjilong
+  - samba_longjuan
+  defaultFormationId: samba_siege
+  battleArrayIds: []

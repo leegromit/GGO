@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_chizu_shadow
+  m_EditorClassIdentifier: 
+  playerId: chizu_shadow
+  displayName: "\u5F71\u773C"
+  englishName: Shadow
+  teamId: chizu
+  jerseyNumber: 1
+  position: GK
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: jian_aoni
+  personalityTitle: "\u89C2\u5BDF\u578B \xB7 \u53CD\u5E94\u578B\u95E8\u5C06"
+  personalityDescription: "\u89C2\u5BDF\u3001\u53CD\u5E94\u3001\u5F39\u8DF3\u3001\u6251\u6551\u51FA\u8272\uFF0C\u901A\u8FC7\u89C2\u5BDF\u5BF9\u624B\u5C04\u95E8\u52A8\u4F5C\u5224\u65AD\u8DB3\u7403\u65B9\u5411\uFF1B\u66FE\u5931\u53BB\u5DE6\u773C\u89C6\u529B\uFF0C\u4F9D\u9760\u5224\u65AD\u80FD\u529B\u4E0E\u6251\u6551\u6280\u5DE7\u6210\u4E3A\u91CD\u8981\u95E8\u5C06\u3002"
+  modelKey: chizu_shadow
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_CHIZU_SHADOW
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: 
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF1B\u6570\u503C\u4E3A\u7B49\u7EA7\u5EFA\u8BAE\u6362\u7B97\u5F85\u6838\u5B9E"
+  sourceNote: "\u6587\u6863 \xA72.6\uFF1A\u53CD\u5E94 S\u3001\u6251\u6551 S\u3001\u89C2\u5BDF
+    S\u3001\u5F39\u8DF3 S\u3001\u901F\u5EA6 A\u3001\u529B\u91CF B\u3001\u4F53\u80FD
+    A\uFF1B\u66FE\u7528 12 \u53F7\u3002"
+  speed: 82
+  acceleration: 80
+  strength: 68
+  agility: 86
+  ballControl: 60
+  dribbling: 40
+  shooting: 20
+  shotAccuracy: 20
+  passing: 62
+  passAccuracy: 60
+  defense: 70
+  tackling: 30
+  interception: 50
+  jumping: 94
+  reaction: 96
+  goalkeeping: 96
+  stamina: 84
+  recovery: 82
+  tacticalAwareness: 88
+  specialAttributes:
+  - key: observation
+    label: "\u89C2\u5BDF\u80FD\u529B"
+    value: 96
+    note: 
+  - key: anticipation
+    label: "\u9884\u5224\u80FD\u529B"
+    value: 95
+    note: 
+  - key: specialSaveAffinity
+    label: "\u7279\u6B8A\u6251\u6551\u9002\u5E94\u5EA6"
+    value: 94
+    note: 
+  - key: leftEyeVision
+    label: "\u5DE6\u773C\u89C6\u529B"
+    value: 0
+    note: "\u5DE6\u773C\u5931\u660E\uFF0C\u4F9D\u9760\u89C2\u5BDF\u4E0E\u5224\u65AD"
+  skillIds:
+  - afterimage_save
+  comboSkillIds: []
+  humanMachineSkillIds:
+  - phantom_save
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

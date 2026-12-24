@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_baiyasi
+  m_EditorClassIdentifier: 
+  teamId: baiyasi
+  displayName: "\u67CF\u4E9A\u65AF\u961F"
+  shortName: "\u67CF\u4E9A\u65AF"
+  englishName: BAIYASI UNITED
+  colorHex: '#6C4AB6'
+  secondaryColorHex: '#C7B8FF'
+  description: "\u5730\u533A\u6311\u6218\u8D5B\u5F3A\u961F\uFF0C\u66FE\u53D6\u5F97
+    38 \u573A\u8FDE\u80DC\uFF0C\u653B\u5B88\u5747\u8861\u3001\u914D\u5408\u7A33\u5B9A\uFF1B\u9886\u961F\u7B80\xB7\u5965\u5C3C\u4E0E\u827E\u59C6\u3002"
+  teamLogoText: "\u67CF"
+  coachId: jian_aoni
+  playStyle: "\u9632\u5B88\u53CD\u51FB\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E"
+  isUnlocked: 1
+  formationIds:
+  - baiyasi_iron
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  skillIds:
+  - omni_intercept
+  - omni_dribble
+  - afterimage_save
+  - cobra_dribble
+  - cobra_shot
+  comboSkillIds: []
+  attackAggression: 1.18
+  defenseAggression: 1.15
+  passingPreference: 1.18
+  shootingPreference: 1.18
+  dribblePreference: 1.1
+  pressingPreference: 1.05
+  formationDiscipline: 1.08
+  counterAttackPreference: 1.3
+  isOpponent: 1
+  playerIds:
+  - baiyasi_shadow
+  - baiyasi_wildhorse
+  - baiyasi_glider
+  - baiyasi_dynamo
+  - baiyasi_cobra
+  defaultFormationId: baiyasi_iron
+  battleArrayIds: []

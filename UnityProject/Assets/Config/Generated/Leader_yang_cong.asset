@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa5b6ec64c26c7f4fa1a19a937a341dd, type: 3}
+  m_Name: Leader_yang_cong
+  m_EditorClassIdentifier: 
+  leaderId: yang_cong
+  displayName: "\u6768\u806A"
+  title: "\u6218\u76FE\u63A7\u5236\u8005 \xB7 \u4FE1\u5FC3\u578B\u9886\u961F"
+  style: "\u4FE1\u5FC3 \xB7 \u7A33\u5B9A \xB7 \u95E8\u5C06\u57F9\u517B"
+  description: "\u6218\u76FE\u7684\u63A7\u5236\u8005\u3002\u65E9\u671F\u6218\u76FE\u5BB9\u6613\u56E0\u4E3A\u6768\u806A\u7F3A\u4E4F\u81EA\u4FE1\u800C\u72B9\u8C6B\uFF0C\u7ECF\u8FC7\u5965\u5C3C\u4E0E\u5F71\u773C\u8BAD\u7EC3\u540E\u9010\u6E10\u6210\u957F\u4E3A\u5177\u5907\u56FD\u5BB6\u7EA7\u5B9E\u529B\u7684\u95E8\u5C06\u3002\u6768\u806A\u4FE1\u5FC3\u8D8A\u9AD8\uFF0C\u6218\u76FE\u7684\u5224\u65AD\u7A33\u5B9A\u6027\u4E0E\u795E\u76FE\u6210\u529F\u7387\u8D8A\u9AD8\u3002"
+  colorHex: '#7FD8FF'
+  shotBias: 0
+  passBias: 0.05
+  dribbleBias: 0
+  pressBias: 0
+  defenseBias: 0.1
+  speedBias: 0
+  riskBias: 0
+  comebackBias: 0
+  discipline: 0.1
+  syncGain: 0.15
+  confidenceMechanic: 1
+  confidenceBase: 50
+  confidenceGain: 1
+  confidenceMax: 100
+  confidenceNote: "\u9886\u961F\u4FE1\u5FC3\uFF1A\u6218\u76FE\u6251\u6551/\u795E\u76FE\u6210\u529F\u65F6\u63D0\u5347\uFF0C\u5931\u7403\u6216\u795E\u76FE\u5931\u8D25\u65F6\u4E0B\u964D\uFF1B\u5F71\u54CD\u6218\u76FE\u5224\u65AD\u7A33\u5B9A\u6027\u3001\u666E\u901A\u6251\u6551\u4E0E\u795E\u76FE\u6210\u529F\u7387\u3002"
+  compatiblePlayerIds:
+  - chizu_shield
+  humanMachineSkillIds: []

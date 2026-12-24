@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_chizu_myth
+  m_EditorClassIdentifier: 
+  playerId: chizu_myth
+  displayName: "\u6F5C\u9F99"
+  englishName: Myth
+  teamId: chizu
+  jerseyNumber: 11
+  position: CF
+  generation: "\u7B2C\u4E03\u4EE3"
+  playerType: "\u5F3A\u653B\u578B"
+  controllerId: gao_xun
+  personalityTitle: "\u60C5\u7EEA\u4E0E\u6597\u5FD7\u7684\u7B2C\u4E03\u4EE3\u738B\u724C"
+  personalityDescription: "\u9AD8\u6587\u535A\u58EB\u8BBE\u8BA1\u7684\u7B2C\u4E03\u4EE3
+    GGO\uFF0C\u539F\u4F5C\u6700\u7279\u6B8A\u7403\u5458\u4E4B\u4E00\uFF1B\u5177\u6709\u660E\u663E\u60C5\u7EEA\u4E0E\u6597\u5FD7\u8868\u73B0\uFF0C\u4E0E\u9AD8\u8FC5\u5B58\u5728\u7279\u6B8A\u914D\u5408\u5173\u7CFB\u3002\u843D\u540E\u3001\u5173\u952E\u8FDB\u653B\u6216\u9AD8\u5F3A\u5EA6\u5BF9\u6297\u65F6\u53EF\u89E6\u53D1\u6F5C\u80FD\u3002"
+  modelKey: chizu_myth
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_CHIZU_MYTH
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: 
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF1B\u6570\u503C\u4E3A\u7B49\u7EA7\u5EFA\u8BAE\u6362\u7B97\u5F85\u6838\u5B9E"
+  sourceNote: "\u6587\u6863 \xA72.1\uFF1A\u5C04\u95E8 S\u3001\u7206\u53D1 S\u3001\u901F\u5EA6
+    A\u3001\u63A7\u7403 A\u3001\u4F20\u7403 B\u3001\u9632\u5B88 B\u3001\u4F53\u80FD
+    A\u3001\u6F5C\u80FD \u7279\u6B8A\u3002"
+  speed: 84
+  acceleration: 94
+  strength: 88
+  agility: 88
+  ballControl: 84
+  dribbling: 86
+  shooting: 94
+  shotAccuracy: 90
+  passing: 68
+  passAccuracy: 70
+  defense: 64
+  tackling: 58
+  interception: 60
+  jumping: 82
+  reaction: 86
+  goalkeeping: 10
+  stamina: 84
+  recovery: 82
+  tacticalAwareness: 78
+  specialAttributes:
+  - key: potential
+    label: "\u6F5C\u80FD"
+    value: 95
+    note: "\u7279\u6B8A\u6F5C\u80FD\u7CFB\u7EDF\uFF0C\u975E\u666E\u901A\u80FD\u529B\u503C"
+  - key: morale
+    label: "\u6597\u5FD7"
+    value: 80
+    note: "\u53D7\u9AD8\u8FC5\u4E0E\u6BD4\u8D5B\u9006\u5883\u5F71\u54CD"
+  - key: humanMachineAffinity
+    label: "\u4EBA\u673A\u5408\u4E00\u9002\u5E94\u5EA6"
+    value: 96
+    note: "\u4E0E\u9AD8\u8FC5\u914D\u5408"
+  skillIds:
+  - fire_shot
+  - variable_dribble
+  - flame_barrage
+  - bicycle_fire_shot
+  - subsonic_dribble
+  - surf_move
+  - bicycle_flame_shot
+  comboSkillIds: []
+  humanMachineSkillIds:
+  - lava_block
+  - vacuum_zero_shot
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 95
+    log: []
+  skillGrowth: []
+  matchHistory: []

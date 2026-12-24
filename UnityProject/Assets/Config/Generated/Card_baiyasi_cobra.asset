@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_baiyasi_cobra
+  m_EditorClassIdentifier: 
+  playerId: baiyasi_cobra
+  displayName: "\u773C\u955C\u86C7"
+  englishName: Cobra
+  teamId: baiyasi
+  jerseyNumber: 6
+  position: WF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u8FDB\u653B\u578B"
+  controllerId: aimu
+  personalityTitle: "\u67CF\u4E9A\u65AF\u961F\u961F\u957F \xB7 \u5C04\u95E8\u4E0E\u8D70\u4F4D\u578B\u7FFC\u950B"
+  personalityDescription: "\u67CF\u4E9A\u65AF\u961F\u961F\u957F\u3001\u7FFC\u950B\uFF0C\u64C5\u957F\u5C04\u95E8\u548C\u8DD1\u4F4D\uFF1B\u4EE3\u8868\u6280\u80FD
+    \u773C\u955C\u86C7\u76D8\u7403\uFF08\u7279\u6B8A\u8DEF\u7EBF/\u52A8\u4F5C\u76D8\u5E26\uFF09\u3001\u9B54\u86C7\u5C04\u7403\uFF08\u86C7\u5F62\u8FD0\u52A8\u7279\u6B8A\u5C04\u95E8\uFF09\u3002\u53F7\u7801\u6309\u7528\u6237\u786E\u8BA4\u56FA\u5B9A\u4E3A
+    6 \u53F7\u3002"
+  modelKey: baiyasi_cobra
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_BAIYASI_COBRA
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 6
+  worldCupJerseyNumber: 
+  jerseyNumberText: 6
+  numberStatus: "\u56FA\u5B9A6\u53F7\uFF08\u67CF\u4E9A\u65AF\u961F\uFF09"
+  aiArchetype: cobra_winger
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 0
+  isReserve: 0
+  verificationStatus: "\u8EAB\u4EFD/\u4F4D\u7F6E/\u63A7\u5236\u8005/\u6280\u80FD\u660E\u786E\uFF1B\u53F7\u7801\u56FA\u5B9A6\u53F7\uFF08\u7528\u6237\u786E\u8BA4\uFF09\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u7528\u6237\u8865\u5145\u8D44\u6599\uFF1A\u773C\u955C\u86C7 \u7FFC\u950B
+    \u67CF\u4E9A\u65AF\u961F\u961F\u957F \u63A7\u5236\u8005\u827E\u59C6 \u8FDB\u653B\u578B\uFF1B\u6280\u80FD
+    \u773C\u955C\u86C7\u76D8\u7403\u3001\u9B54\u86C7\u5C04\u7403\uFF1B\u53F7\u7801\u56FA\u5B9A6\u53F7\uFF1B\u5C5E\u6027\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u3002"
+  speed: 84
+  acceleration: 84
+  strength: 62
+  agility: 87
+  ballControl: 84
+  dribbling: 88
+  shooting: 87
+  shotAccuracy: 86
+  passing: 76
+  passAccuracy: 74
+  defense: 55
+  tackling: 45
+  interception: 48
+  jumping: 72
+  reaction: 80
+  goalkeeping: 8
+  stamina: 78
+  recovery: 76
+  tacticalAwareness: 90
+  specialAttributes:
+  - key: offBallMovement
+    label: "\u8DD1\u4F4D"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  - key: captain
+    label: "\u67CF\u4E9A\u65AF\u961F\u957F"
+    value: 1
+    note: 
+  skillIds:
+  - cobra_dribble
+  - cobra_shot
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 0.9
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

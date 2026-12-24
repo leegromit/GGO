@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_lions_chuanyunjian
+  m_EditorClassIdentifier: 
+  playerId: lions_chuanyunjian
+  displayName: "\u7A7F\u4E91\u7BAD"
+  englishName: Chuanyunjian
+  teamId: lions
+  jerseyNumber: 5
+  position: DF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: pending
+  personalityTitle: "\u4E09\u72EE\u961F\u540E\u536B \xB7 \u62E6\u622A\u4E0E\u626B\u5802"
+  personalityDescription: "\u82F1\u683C\u5170\u4E09\u72EE\u961F\u540E\u536B\uFF1B\u539F\u4F5C\u660E\u786E\u6280\u80FD\uFF1A\u5F2F\u6708\u62E6\u622A\u3001\u5F2F\u6708\u626B\u5802\u817F\u3001\u5168\u5F2F\u6708\u626B\u5802\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u5F85\u6838\u5B9E\u3002"
+  modelKey: lions_chuanyunjian
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_LIONS_CHUANYUNJIAN
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: lions_interceptor
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.2\uFF1A\u7A7F\u4E91\u7BAD \u540E\u536B
+    5\u53F7\uFF1B\u6280\u80FD \u5F2F\u6708\u62E6\u622A\u3001\u5F2F\u6708\u626B\u5802\u817F\u3001\u5168\u5F2F\u6708\u626B\u5802\u3002"
+  speed: 78
+  acceleration: 80
+  strength: 84
+  agility: 78
+  ballControl: 72
+  dribbling: 68
+  shooting: 64
+  shotAccuracy: 62
+  passing: 76
+  passAccuracy: 74
+  defense: 90
+  tackling: 88
+  interception: 88
+  jumping: 84
+  reaction: 80
+  goalkeeping: 8
+  stamina: 86
+  recovery: 82
+  tacticalAwareness: 86
+  specialAttributes:
+  - key: interception
+    label: "\u5F2F\u6708\u62E6\u622A"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - crescent_intercept
+  - full_crescent_sweep
+  - crescent_sweep_kick
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

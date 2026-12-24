@@ -1,0 +1,13 @@
+﻿node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Logs/
+UnityProject/obj/
+UnityProject/Build/
+UnityProject/UserSettings/
+artifacts/

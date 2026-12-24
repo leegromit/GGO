@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_chizu_satellite
+  m_EditorClassIdentifier: 
+  playerId: chizu_satellite
+  displayName: "\u6D41\u661F"
+  englishName: Satellite
+  teamId: chizu
+  jerseyNumber: 7
+  position: WF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u5F3A\u653B\u578B"
+  controllerId: hua_wang
+  personalityTitle: "\u9AD8\u901F\u8FB9\u8DEF\u7A81\u7834\u624B"
+  personalityDescription: "\u8D64\u8DB3\u961F\u91CD\u8981\u8FDB\u653B\u7403\u5458\uFF0C\u76D8\u5E26\u901F\u5EA6\u4E0E\u7075\u6D3B\u6027\u6781\u9AD8\uFF0C\u5584\u4E8E\u590D\u6742\u52A8\u4F5C\u6446\u8131\u9632\u5B88\uFF1B\u4E3B\u8981\u8D1F\u8D23\u8FB9\u8DEF\u63A8\u8FDB\u4E0E\u7A81\u7834\uFF0C\u811A\u90E8\u66FE\u53D7\u4F24\u540E\u6539\u88C5\u6062\u590D\u5E76\u63D0\u5347\u6027\u80FD\u3002"
+  modelKey: chizu_satellite
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_CHIZU_SATELLITE
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: 
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF1B\u6570\u503C\u4E3A\u7B49\u7EA7\u5EFA\u8BAE\u6362\u7B97\u5F85\u6838\u5B9E"
+  sourceNote: "\u6587\u6863 \xA72.3\uFF1A\u5C04\u95E8 A\u3001\u901F\u5EA6 S\u3001\u76D8\u5E26
+    S\u3001\u4F20\u7403 A\u3001\u9632\u5B88 C\u3001\u7075\u6D3B S\u3001\u4F53\u80FD
+    B\u3002"
+  speed: 94
+  acceleration: 92
+  strength: 62
+  agility: 94
+  ballControl: 88
+  dribbling: 94
+  shooting: 82
+  shotAccuracy: 80
+  passing: 80
+  passAccuracy: 78
+  defense: 52
+  tackling: 46
+  interception: 48
+  jumping: 74
+  reaction: 86
+  goalkeeping: 8
+  stamina: 70
+  recovery: 74
+  tacticalAwareness: 76
+  specialAttributes:
+  - key: footUpgrade
+    label: "\u811A\u90E8\u6539\u88C5"
+    value: 1
+    note: "\u53D7\u4F24\u540E\u6539\u88C5\u6062\u590D\u5E76\u63D0\u5347\u6027\u80FD"
+  - key: burstSpeed
+    label: "\u7206\u53D1\u901F\u5EA6"
+    value: 92
+    note: 
+  skillIds:
+  - gravity_dribble
+  - satellite_dribble
+  - meteor_trajectory
+  comboSkillIds:
+  - twin_star_shot
+  - gravity_chariot_tackle
+  - gravity_warship_tackle
+  - gravity_omni_warship_tackle
+  - dual_polar_dash
+  - titan_meteor_hammer
+  humanMachineSkillIds:
+  - titan_meteor_hammer
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

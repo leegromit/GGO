@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_titan_meteor_hammer
+  m_EditorClassIdentifier: 
+  skillId: titan_meteor_hammer
+  skillName: "\u94C1\u7532\u6D41\u661F\u9524"
+  skillType: 6
+  effectKind: 6
+  ownerPlayerIds:
+  - chizu_titan
+  - chizu_satellite
+  comboParticipants:
+  - chizu_titan
+  - chizu_satellite
+  requiredLeaderId: 
+  requiredLeaderIds:
+  - hua_wang
+  - fei_bao
+  controllerId: hua_wang/fei_bao
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u6D41\u661F+\u94C1\u7532\u4EBA\u673A\u5408\u4E00\u7206\u53D1\u7EDD\u6280\uFF09\uFF1B\u6700\u7EC8\u6548\u679C\u4EE5\u52A8\u753B\u6838\u5BF9\u4E3A\u51C6\uFF1B\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  implementationStatus: 2
+  verificationNote: "\u7528\u6237\u63D0\u4F9B\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF1A\u4E24\u4EBA\u540C\u65F6\u5728\u573A\u3001\u4EBA\u673A\u540C\u6B65\u8981\u6C4285/100\u3001\u524D\u64470.6s\u3001\u52A8\u4F5C\u6301\u7EED2s\u3001\u6280\u80FD\u8303\u56F42.5m\u3001\u529B\u91CF\u500D\u73871.8\u3001\u51B2\u51FB\u5224\u5B9A\u5F3A\u3001\u53CC\u65B9\u540435\u80FD\u91CF\u3001\u51B7\u537435s\u3001\u5931\u8D25\u53CC\u65B9\u77ED\u6682\u5931\u8861\u3002"
+  description: "\u4EBA\u673A\u5408\u4E00/\u53CC\u4EBA\u7EC4\u5408\u7EDD\u6280\uFF1A\u6D41\u661F\u4E0E\u94C1\u7532\u8FDB\u5165\u540C\u6B65\u72B6\u6001\uFF0C\u5EFA\u7ACB\u7EC4\u5408\u52A8\u4F5C\uFF1B\u6D41\u661F\u8D1F\u8D23\u901F\u5EA6\u4E0E\u8F68\u8FF9\u914D\u5408\uFF0C\u94C1\u7532\u8D1F\u8D23\u529B\u91CF\u4E0E\u8EAB\u4F53\u5BF9\u6297\uFF0C\u6839\u636E\u7403\u7684\u4F4D\u7F6E\u4E0E\u5BF9\u624B\u7AD9\u4F4D\u9009\u62E9\u653B\u51FB\u8DEF\u7EBF\u5B8C\u6210\u5408\u51FB\u3002"
+  animation: Skill_titan_meteor_hammer
+  effectPrefab: VFX_titan_meteor_hammer
+  soundEffect: SFX_titan_meteor_hammer
+  specialCamera: SkillCam
+  energyCost: 35
+  cooldown: 35
+  duration: 2
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 85
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: 0.15
+  maxRange: 2.5
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 2.5
+  windup: 0.6
+  recovery: 0
+  turnAbility: 0
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 1
+  failurePenalty: 0.8
+  range: 2.5
+  reversePass: 0
+  confidenceScaling: 0
+  triggerCondition: "\u6D41\u661F\u4E0E\u94C1\u7532\u540C\u65F6\u5728\u573A\u4E14\u9760\u8FD1\u7403\uFF1B\u9886\u961F\u4E3A\u82B1\u738B\u6216\u80A5\u5B9D\uFF1B\u5BF9\u5E94\u4EBA\u673A\u540C\u6B65\u7387\u226585"
+  hitCondition: 
+  speedMultiplier: 1.6
+  powerMultiplier: 1.8
+  curveAccel: 0
+  lift: 0
+  accuracyBonus: 15
+  tackleRangeBonus: 0
+  interceptRadiusBonus: 0
+  tackleSuccessBonus: 0
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1
+  tackleResistance: 0
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0.4
+  keeperReactionPenalty: 0.15
+  passSpeedBonus: 0
+  passAccuracyBonus: 0
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 0
+  omnidirectional: 0
+  movementEffect: 
+  ballPhysicsEffect: "\u94C1\u7532\u6D41\u661F\u9524\u5408\u51FB\u5C04\u95E8"

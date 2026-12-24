@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa5b6ec64c26c7f4fa1a19a937a341dd, type: 3}
+  m_Name: Leader_hua_wang
+  m_EditorClassIdentifier: 
+  leaderId: hua_wang
+  displayName: "\u82B1\u738B"
+  title: "\u9AD8\u901F\u8FDB\u653B\u9886\u961F"
+  style: "\u9AD8\u901F\u8FDB\u653B \xB7 \u5192\u9669 \xB7 \u673A\u4F1A\u4E3B\u4E49"
+  description: "\u9AD8\u901F\u8FDB\u653B\u3001\u5192\u9669\u3001\u673A\u4F1A\u4E3B\u4E49\uFF1B\u6D41\u661F\u7684\u63A7\u5236\u5668\uFF0C\u4E0E\u80A5\u5B9D/\u94C1\u7532\u5171\u540C\u53C2\u4E0E\u94C1\u7532\u6D41\u661F\u9524\u7684\u4EBA\u673A\u5408\u4E00\u914D\u5408\u5173\u7CFB\u3002"
+  colorHex: '#FF4FA3'
+  shotBias: 0.05
+  passBias: 0
+  dribbleBias: 0.2
+  pressBias: 0
+  defenseBias: 0
+  speedBias: 0.15
+  riskBias: 0.2
+  comebackBias: 0
+  discipline: 0
+  syncGain: 0.15
+  confidenceMechanic: 0
+  confidenceBase: 50
+  confidenceGain: 1
+  confidenceMax: 100
+  confidenceNote: 
+  compatiblePlayerIds:
+  - chizu_satellite
+  humanMachineSkillIds:
+  - titan_meteor_hammer

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dd656e4088d62b40a8901168fe92ac0, type: 3}
+  m_Name: Array_diamond_assault
+  m_EditorClassIdentifier: 
+  arrayId: diamond_assault
+  displayName: "\u83F1\u5F62\u7A81\u51FB"
+  teamId: chizu
+  arrayNumber: 2
+  requiredPlayerIds:
+  - chizu_titan
+  - chizu_dynamo
+  - chizu_satellite
+  - chizu_myth
+  conditions:
+  - type: 0
+    playerId: chizu_titan
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.3
+    maxX: 0.7
+    minZ: -0.35
+    maxZ: 0.35
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: chizu_dynamo
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.32
+    maxX: 0.75
+    minZ: -0.35
+    maxZ: 0.35
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: chizu_satellite
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.42
+    maxX: 0.95
+    minZ: -0.9
+    maxZ: -0.15
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: chizu_myth
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.55
+    maxX: 0.95
+    minZ: -0.35
+    maxZ: 0.35
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 1
+    playerId: chizu_titan
+    otherPlayerId: chizu_myth
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0.35
+    maxDistance: 1.25
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 1
+    playerId: chizu_dynamo
+    otherPlayerId: chizu_satellite
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0.25
+    maxDistance: 1
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 3
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.35
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 4
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  duration: 8
+  energyCost: 25
+  cooldown: 8
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u8D64\u8DB3\u961F\u6218\u9635\uFF09\uFF1B\u5177\u4F53\u89E6\u53D1\u53C2\u6570\u4E3A\u5DE5\u7A0B\u5B9E\u73B0\u5F85\u6838\u5B9E"
+  description: "\u94C1\u7532\u3001\u6838\u80FD\u3001\u6D41\u661F\u3001\u6F5C\u9F99\u5728\u5BF9\u65B9\u534A\u573A\u5F62\u6210\u83F1\u5F62\uFF1A\u6838\u80FD\u62D6\u540E\u3001\u6F5C\u9F99\u7A81\u524D\u3001\u6D41\u661F\u4E0E\u94C1\u7532\u5206\u5C45\u4E24\u4FA7\u3002"
+  effectDescription: "\u83F1\u5F62\u7EB5\u6DF1\u6E17\u900F\uFF1A\u5411\u524D\u4F20\u7403\u4E0E\u5C04\u95E8\u7CBE\u5EA6\u63D0\u5347\uFF0C\u56DB\u89D2\u63A5\u5E94\u8DD1\u4F4D\u589E\u5F3A\u3002"
+  visualColorHex: '#FF8A3D'
+  actionPattern: "\u83F1\u5F62\u56DB\u89D2 \xB7 \u7EB5\u6DF1\u7A7F\u63D2"
+  passAccuracyBonus: 0.1
+  passSpeedBonus: 0.08
+  shotPowerBonus: 0
+  shotAccuracyBonus: 0.12
+  supportRunBonus: 0.15
+  interceptionRadiusBonus: 0
+  pressSpeedBonus: 0
+  tackleSuccessBonus: 0
+  tackleRangeBonus: 0
+  keeperReactionBonus: 0
+  opponentShotAccuracyPenalty: 0
+  defenseCompactness: 0
+  wingRunBonus: 0
+  crossAccuracyBonus: 0
+  energyRegenBonus: 0

@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GGO
+{
+    public enum GGOSkillType { Shot, Pass, Dribble, Defense, Keeper, HumanMachine, Combo }
+    public enum GGOSkillEffectKind { Shot, Pass, Dribble, Defense, Keeper, Block, ComboShot, ComboTackle, ComboDribble }
+    public enum GGOSkillStatus { Implemented, DocumentedPending, EffectPendingVerification }
+
+    /// <summary>
+    /// 原作绝招配置（ScriptableObject）。所有技能通过配置管理，不在球员脚本中硬编码。
+    /// 字段对应设定文档 §9.4；effect 参数驱动真实比赛判定（球速/弧线/抬升/拦截/抢断/扑救/盘带/封阻）。
+    /// </summary>
+    [CreateAssetMenu(menuName = "GGO/Skill", fileName = "Skill")]
+    public class GGOSkillDef : ScriptableObject
+    {
+        [Header("身份与归属")]
+        public string skillId;
+        public string skillName;
+        public GGOSkillType skillType;
+        public GGOSkillEffectKind effectKind;
+        public List<string> ownerPlayerIds = new List<string>();
+        public List<string> comboParticipants = new List<string>();
+        public string requiredLeaderId;
+        public List<string> requiredLeaderIds = new List<string>();
+        public string controllerId;
+        public string sourceAccuracy; // 原作明确 / 动画确认 / 效果描述有限待核实 / 游戏设计建议
+        public bool isOriginalSkill = true;
+        public bool parametersAreOfficial = false; // 关键：游戏设计参数不是官方动画数据
+        public string sourceStatus; // 原作明确 / 效果描述有限待核实 / 资料不足待核实
+        public GGOSkillStatus implementationStatus = GGOSkillStatus.Implemented;
+        public string verificationNote;
+        [TextArea] public string description;
+
+        [Header("表现资源（配置字段；程序化表现由运行时按 id 生成）")]
+        public string animation;
+        public string effectPrefab;
+        public string soundEffect;
+        public string specialCamera;
+
+        [Header("消耗与条件")]
+        public float energyCost = 20f;
+        public float cooldown = 6f;
+        public float duration = 2.5f;
+        public float successProbability = 1f;
+        public float recoverySeconds = 0f;
+        public float syncCost = 0f;          // 人机合一：所需同步率阈值并消耗
+        public float moraleCost = 0f;
+        public bool comebackOnly = false;    // 落后/关键进攻/高强度对抗条件
+        public float pressureThreshold = 0f;
+        public float minAttackX = -1f;       // 归一化进攻坐标
+        public float maxRange = 99f;         // 距对方球门最大距离（米）
+        public float minAngle = 0f;          // 与球门夹角限制（度）
+        public float maxAngle = 90f;
+        public float comboRange = 0.8f;      // 组合技参与者与主球员/球的最大距离
+        public float windup = 0f;            // 前摇（秒）
+        public float recovery = 0f;          // 后摇（秒）
+        public float turnAbility = 0f;       // 转向能力（0–100）
+        public float frontalEvasion = 0f;    // 正面拦截规避概率（0–1）
+        public float rotationDegrees = 0f;   // 旋转角度
+        public float rotationSpeed = 0f;     // 旋转速度（度/秒）
+        public float controlRetention = 1f;  // 控球保持率（0–1）
+        public float closeEvasion = 0f;      // 近身防守规避概率（0–1）
+        public float jumpHeight = 0f;        // 起跳高度（米）
+        public float bodySpreadAngle = 0f;   // 身体展开角度（度）
+        public float coverageRadius = 0f;    // 扑救覆盖半径（米）
+        public float trajectoryChangeProbability = 0f; // 轨迹改变概率（0–1）
+        public float successRate = 1f;       // 动作基础成功率（0–1）
+        public float speedPenalty = 0f;      // 高速移动时成功率惩罚
+        public float fatiguePenalty = 0f;    // 体能不足时成功率惩罚
+        public float crowdPenalty = 0f;      // 多人包夹时成功率惩罚
+        public float syncBonusMax = 0f;      // 领队同步/信心加成上限
+        public float impactStrength = 0f;    // 冲击强度（0–1）
+        public float failurePenalty = 0f;    // 失败惩罚（秒硬直）
+        public float range = 0f;             // 技能范围（米）
+        public bool reversePass = false;     // 逆转传球：改变进攻方向的长传
+        public bool confidenceScaling = false; // 受领队信心影响
+        public string triggerCondition;
+        public string hitCondition;
+
+        [Header("真实效果参数")]
+        public float speedMultiplier = 1f;
+        public float powerMultiplier = 1f;
+        public float curveAccel = 0f;
+        public float lift = 0f;
+        public float accuracyBonus = 0f;
+        public float tackleRangeBonus = 0f;
+        public float interceptRadiusBonus = 0f;
+        public float tackleSuccessBonus = 0f;
+        public float saveReachBonus = 0f;
+        public float saveSuccessBonus = 0f;
+        public float dribbleSpeedMultiplier = 1f;
+        public float tackleResistance = 0f;
+        public float controlRadiusBonus = 0f;
+        public float orbitRadius = 0f;
+        public float feintInvulnerable = 0f;
+        public float blockRadius = 0f;
+        public float knockback = 0f;
+        public float keeperReactionPenalty = 0f;
+        public float passSpeedBonus = 0f;
+        public float passAccuracyBonus = 0f;
+        public bool afterimage = false;
+        public bool blindRecovery = false;
+        public bool autoIntercept = false;
+        public bool omnidirectional = false;
+        public string movementEffect;
+        public string ballPhysicsEffect;
+    }
+}

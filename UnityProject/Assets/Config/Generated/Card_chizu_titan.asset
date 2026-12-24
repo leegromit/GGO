@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_chizu_titan
+  m_EditorClassIdentifier: 
+  playerId: chizu_titan
+  displayName: "\u94C1\u7532"
+  englishName: Titan
+  teamId: chizu
+  jerseyNumber: 4
+  position: CB
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: fei_bao
+  personalityTitle: "\u8D64\u8DB3\u961F\u540E\u9632\u4E2D\u575A"
+  personalityDescription: "\u8EAB\u6750\u5F3A\u58EE\u3001\u529B\u91CF\u51FA\u8272\uFF0C\u64C5\u957F\u8EAB\u4F53\u5BF9\u6297\u3001\u5361\u4F4D\u3001\u62A2\u65AD\u4E0E\u62E6\u622A\uFF1B\u4FDD\u62A4\u7981\u533A\u3001\u4F18\u5148\u62E6\u622A\u5BF9\u65B9\u524D\u950B\u3001\u4E0E\u6838\u80FD\u534F\u540C\u9632\u5B88\uFF0C\u907F\u514D\u65E0\u610F\u4E49\u79BB\u5F00\u540E\u9632\u4F4D\u7F6E\u3002"
+  modelKey: chizu_titan
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_CHIZU_TITAN
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: 
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF1B\u6570\u503C\u4E3A\u7B49\u7EA7\u5EFA\u8BAE\u6362\u7B97\u5F85\u6838\u5B9E"
+  sourceNote: "\u6587\u6863 \xA72.4\uFF1A\u529B\u91CF S\u3001\u9632\u5B88 S\u3001\u62E6\u622A
+    S\u3001\u901F\u5EA6 C\u3001\u5C04\u95E8 B\u3001\u4F53\u80FD A\u3001\u4F20\u7403
+    B\u3002"
+  speed: 54
+  acceleration: 56
+  strength: 94
+  agility: 52
+  ballControl: 62
+  dribbling: 54
+  shooting: 64
+  shotAccuracy: 60
+  passing: 66
+  passAccuracy: 64
+  defense: 94
+  tackling: 92
+  interception: 92
+  jumping: 84
+  reaction: 70
+  goalkeeping: 10
+  stamina: 84
+  recovery: 80
+  tacticalAwareness: 82
+  specialAttributes:
+  - key: strength
+    label: "\u529B\u91CF"
+    value: 94
+    note: 
+  - key: penaltyAreaProtection
+    label: "\u7981\u533A\u4FDD\u62A4"
+    value: 95
+    note: 
+  - key: interceptionJudgment
+    label: "\u62E6\u622A\u5224\u65AD"
+    value: 92
+    note: 
+  skillIds:
+  - chariot_tackle
+  - warship_tackle
+  comboSkillIds:
+  - gravity_chariot_tackle
+  - gravity_warship_tackle
+  - gravity_omni_warship_tackle
+  - titan_meteor_hammer
+  humanMachineSkillIds:
+  - titan_meteor_hammer
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

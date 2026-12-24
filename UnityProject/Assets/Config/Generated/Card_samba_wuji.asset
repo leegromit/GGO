@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_samba_wuji
+  m_EditorClassIdentifier: 
+  playerId: samba_wuji
+  displayName: "\u65E0\u6781"
+  englishName: Wuji
+  teamId: samba
+  jerseyNumber: 9
+  position: CF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u6280\u5DE7\u578B"
+  controllerId: pending
+  personalityTitle: "\u68EE\u5DF4\u961F\u961F\u957F \xB7 \u6838\u5FC3\u524D\u950B"
+  personalityDescription: "\u5DF4\u897F\u68EE\u5DF4\u961F\u961F\u957F\u53CA\u6838\u5FC3\u524D\u950B\uFF0C\u6280\u672F\u5168\u9762\uFF0C\u64C5\u957F\u76D8\u5E26\u3001\u5C04\u95E8\u548C\u8EAB\u4F53\u5E73\u8861\uFF1B\u539F\u4F5C\u660E\u786E\u7EDD\u62DB\uFF1A\u8D85\u7EA7\u9F99\u867E\u540A\u5C04\u3001\u68EE\u5DF4\u9999\u8549\u5C04\u7403\u3001\u66F2\u5760\u5F39\u5730\u5C04\u7403\u3002\u9886\u961F/\u63A7\u5236\u8005\u8D44\u6599\u672A\u5728\u73B0\u6709\u8BBE\u5B9A\u6587\u6863\u4E2D\u5217\u51FA\uFF0C\u6807\u8BB0\u5F85\u6838\u5B9E\u3002"
+  modelKey: samba_wuji
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_SAMBA_WUJI
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: samba_technician
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u6280\u80FD\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.1\uFF1A\u65E0\u6781 \u524D\u950B 9\u53F7
+    \u68EE\u5DF4\u961F\u961F\u957F\uFF1B\u6280\u80FD \u8D85\u7EA7\u9F99\u867E\u540A\u5C04\u3001\u68EE\u5DF4\u9999\u8549\u5C04\u7403\u3001\u66F2\u5760\u5F39\u5730\u5C04\u7403\u3002"
+  speed: 88
+  acceleration: 90
+  strength: 72
+  agility: 92
+  ballControl: 92
+  dribbling: 94
+  shooting: 92
+  shotAccuracy: 90
+  passing: 82
+  passAccuracy: 80
+  defense: 45
+  tackling: 40
+  interception: 42
+  jumping: 78
+  reaction: 82
+  goalkeeping: 8
+  stamina: 84
+  recovery: 82
+  tacticalAwareness: 88
+  specialAttributes:
+  - key: technique
+    label: "\u4E2A\u4EBA\u6280\u672F"
+    value: 95
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  - key: captain
+    label: "\u68EE\u5DF4\u961F\u957F"
+    value: 1
+    note: 
+  - key: potential
+    label: "\u6F5C\u529B"
+    value: 92
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds:
+  - super_lobster_lob
+  - samba_banana_shot
+  - curve_drop_bounce_shot
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes: []
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 92
+    log: []
+  skillGrowth: []
+  matchHistory: []

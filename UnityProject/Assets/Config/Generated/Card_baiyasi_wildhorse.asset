@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_baiyasi_wildhorse
+  m_EditorClassIdentifier: 
+  playerId: baiyasi_wildhorse
+  displayName: "\u91CE\u9A6C"
+  englishName: Mustang
+  teamId: baiyasi
+  jerseyNumber: 5
+  position: DF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: aimu
+  personalityTitle: "\u529B\u91CF\u578B\u540E\u536B \xB7 \u9632\u5B88\u4E0E\u6267\u884C\u529B"
+  personalityDescription: "\u67CF\u4E9A\u65AF\u961F 5 \u53F7\u540E\u536B\uFF0C\u63A7\u5236\u8005\u827E\u59C6\uFF1B\u6838\u5FC3\u7279\u70B9\u9632\u5B88\u3001\u6267\u884C\u529B\u3002AI
+    \u5B9A\u4F4D\uFF1A\u4F18\u5148\u4FDD\u62A4\u540E\u9632\u533A\u57DF\uFF0C\u5C01\u5835\u5BF9\u65B9\u524D\u950B\u7A81\u7834\u7EBF\u8DEF\uFF0C\u670D\u4ECE\u827E\u59C6\u6574\u4F53\u9632\u5B88\u90E8\u7F72\uFF0C\u4E0E\u6ED1\u7FD4\u5F62\u6210\u53CC\u540E\u536B\u534F\u540C\u3002\u76EE\u524D\u6CA1\u6709\u53EF\u9760\u8D44\u6599\u786E\u8BA4\u4E13\u5C5E\u7EDD\u62DB\uFF0C\u4E0D\u8BBE\u8BA1\u672A\u7ECF\u8BC1\u5B9E\u7684\u6280\u80FD\u3002"
+  modelKey: baiyasi_wildhorse
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_BAIYASI_WILDHORSE
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 5
+  numberStatus: 
+  aiArchetype: power_defender
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 0
+  isReserve: 0
+  verificationStatus: "\u8EAB\u4EFD/\u4F4D\u7F6E/\u63A7\u5236\u8005\u660E\u786E\uFF1B\u65E0\u53EF\u9760\u4E13\u5C5E\u7EDD\u62DB\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u7528\u6237\u8865\u5145\u8D44\u6599\uFF1A\u91CE\u9A6C 5\u53F7 \u540E\u536B
+    \u67CF\u4E9A\u65AF\u961F \u63A7\u5236\u8005\u827E\u59C6 \u9632\u5B88/\u6267\u884C\u529B\uFF1B\u5C5E\u6027\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF1B\u65E0\u53EF\u9760\u4E13\u5C5E\u7EDD\u62DB\u3002"
+  speed: 72
+  acceleration: 72
+  strength: 83
+  agility: 62
+  ballControl: 60
+  dribbling: 50
+  shooting: 48
+  shotAccuracy: 46
+  passing: 65
+  passAccuracy: 63
+  defense: 86
+  tackling: 82
+  interception: 84
+  jumping: 80
+  reaction: 72
+  goalkeeping: 10
+  stamina: 84
+  recovery: 80
+  tacticalAwareness: 88
+  specialAttributes:
+  - key: positioning
+    label: "\u4F4D\u7F6E\u611F"
+    value: 88
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  - key: defensiveDiscipline
+    label: "\u9632\u5B88\u6267\u884C\u529B"
+    value: 90
+    note: "\u670D\u4ECE\u827E\u59C6\u6574\u4F53\u9632\u5B88\u90E8\u7F72"
+  - key: noConfirmedSkill
+    label: "\u65E0\u53EF\u9760\u4E13\u5C5E\u7EDD\u62DB"
+    value: 1
+    note: 
+  skillIds: []
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes:
+  - "\u76EE\u524D\u6CA1\u6709\u53EF\u9760\u8D44\u6599\u786E\u8BA4\u4E13\u5C5E\u7EDD\u62DB\uFF0C\u4E0D\u914D\u7F6E\u672A\u7ECF\u8BC1\u5B9E\u7684\u6280\u80FD"
+  - "\u76EE\u524D\u6CA1\u6709\u53EF\u9760\u8D44\u6599\u786E\u8BA4\u4E13\u5C5E\u7EDD\u62DB\uFF0C\u4E0D\u914D\u7F6E\u672A\u7ECF\u8BC1\u5B9E\u7684\u6280\u80FD"
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 0.9
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

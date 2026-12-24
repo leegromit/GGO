@@ -1,0 +1,321 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GGO
+{
+    /// <summary>
+    /// 绝招/组合绝招/人机合一执行系统。所有技能来自 ScriptableObject 配置；
+    /// 每个技能都产生真实比赛效果（球速/弧线/抬升/精度/门将压制/盘带/拦截/抢断/扑救/封阻），不是纯动画。
+    /// 组合技必须校验全部参与者同时在场并靠近；人机合一必须校验领队、同步率与逆境条件。
+    /// </summary>
+    public class GGOSkillSystem
+    {
+        readonly GGOConfigDatabase db;
+        public GGOSkillSystem(GGOConfigDatabase db) { this.db = db; }
+
+        public List<GGOSkillDef> SkillsForPlayer(string playerId, bool includePending = false)
+        {
+            var list = new List<GGOSkillDef>();
+            var card = db.Card(playerId);
+            if (card == null) return list;
+            var ids = new List<string>();
+            ids.AddRange(card.skillIds); ids.AddRange(card.comboSkillIds); ids.AddRange(card.humanMachineSkillIds);
+            foreach (var id in ids)
+            {
+                var s = db.Skill(id);
+                if (s == null || list.Contains(s)) continue;
+                if (!includePending && s.implementationStatus != GGOSkillStatus.Implemented) continue;
+                list.Add(s);
+            }
+            return list;
+        }
+
+        public string CheckEligibility(GGOMatchEngine engine, GGOPlayerRuntime player, GGOSkillDef skill)
+        {
+            if (player == null || skill == null) return "技能或球员不存在";
+            if (!player.isOnField) return "球员不在场上";
+            if (skill.implementationStatus == GGOSkillStatus.DocumentedPending) return "资料已登记，待后续阶段实现/核实";
+            bool owner = skill.ownerPlayerIds.Contains(player.Id) || (skill.comboParticipants != null && skill.comboParticipants.Contains(player.Id));
+            if (!owner) return $"{player.Name} 未配置绝招「{skill.skillName}」";
+            if (engine.Stage != GGOStage.Playing || engine.PauseReason != null) return "死球或停表期间不能释放";
+            if (player.actionLock > 0.02f) return "动作硬直中";
+            if (player.skillCooldown > 0.01f) return $"冷却中（剩余 {player.skillCooldown:0.0} 秒）";
+            if (player.energy + 0.01f < skill.energyCost) return $"能量不足（{player.energy:0}/{skill.energyCost:0}）";
+            if (skill.effectKind == GGOSkillEffectKind.Keeper && player.blindUntil > engine.ClockMs) return $"失明恢复中（剩余 {(player.blindUntil - engine.ClockMs) / 1000f:0.0} 秒）";
+            if (skill.skillType == GGOSkillType.HumanMachine)
+            {
+                var hm = engine.HumanMachine.CheckHumanMachine(engine, player, skill);
+                if (hm != null) return hm;
+            }
+            // 组合技：全部参与者必须同时在场、同队、靠近主球员或球，且各自能量/冷却满足
+            if (skill.skillType == GGOSkillType.Combo)
+            {
+                var missing = new List<string>();
+                var far = new List<string>();
+                var tired = new List<string>();
+                foreach (var pid in skill.comboParticipants)
+                {
+                    var p = engine.FindPlayer(pid);
+                    if (p == null || !p.isOnField || p.team != player.team) { var c = db.Card(pid); missing.Add(c?.displayName ?? pid); continue; }
+                    float d = V2.Dist(p.pos, player.pos);
+                    float dBall = V2.Dist(p.pos, new V2(engine.Ball.pos.x, engine.Ball.pos.z));
+                    float comboRange = skill.comboRange * engine.Arena.SkillComboRangeScale;
+                    if (d > comboRange && dBall > comboRange) far.Add(p.Name);
+                    if (p.energy + 0.01f < skill.energyCost || p.skillCooldown > 0.01f) tired.Add(p.Name);
+                }
+                if (missing.Count > 0) return $"组合绝招需要 {string.Join("、", missing)} 同时在场";
+                if (far.Count > 0) return $"组合绝招需要参与者靠近（{string.Join("、", far)} 距离过远）";
+                if (tired.Count > 0) return $"组合绝招参与者能量不足或冷却中（{string.Join("、", tired)}）";
+            }
+            var rel = engine.ToAttackFrame(player.team, player.pos);
+            float goalX = engine.AttackDir(player.team) * engine.Arena.GoalLineX;
+            float distGoal = Mathf.Sqrt((goalX - player.pos.x) * (goalX - player.pos.x) + player.pos.z * player.pos.z);
+            switch (skill.effectKind)
+            {
+                case GGOSkillEffectKind.Shot:
+                case GGOSkillEffectKind.ComboShot:
+                {
+                    bool hasBall = player.HasBall;
+                    if (!hasBall && skill.skillType == GGOSkillType.Combo)
+                    {
+                        foreach (var pid in skill.comboParticipants) { var p = engine.FindPlayer(pid); if (p != null && p.HasBall) { hasBall = true; break; } }
+                    }
+                    if (!hasBall) return "必须先取得并控制住球权";
+                    if (rel.x < skill.minAttackX) return "尚未进入前场有效射程";
+                    float maxRange = skill.maxRange * engine.Arena.SkillMaxRangeScale;
+                    if (distGoal > maxRange) return $"距离球门过远（{distGoal:0.00}m，射程 {maxRange:0.00}m）";
+                    if (skill.maxAngle < 89f && rel.x < 0.82f)
+                    {
+                        float angle = Mathf.Atan2(Mathf.Abs(player.pos.z), Mathf.Max(0.01f, goalX - player.pos.x)) * Mathf.Rad2Deg;
+                        if (angle > skill.maxAngle) return $"射门角度不足（{angle:0}°，需要 ≤{skill.maxAngle:0}° 或接近底线）";
+                    }
+                    break;
+                }
+                case GGOSkillEffectKind.Pass:
+                    if (!player.HasBall) return "必须先取得并控制住球权";
+                    break;
+                case GGOSkillEffectKind.Dribble:
+                case GGOSkillEffectKind.ComboDribble:
+                {
+                    bool hasBall = player.HasBall;
+                    if (!hasBall && skill.skillType == GGOSkillType.Combo)
+                    {
+                        foreach (var pid in skill.comboParticipants) { var p = engine.FindPlayer(pid); if (p != null && p.HasBall) { hasBall = true; break; } }
+                    }
+                    if (!hasBall) return "必须先取得并控制住球权";
+                    break;
+                }
+                case GGOSkillEffectKind.Defense:
+                case GGOSkillEffectKind.ComboTackle:
+                    break;
+                case GGOSkillEffectKind.Keeper:
+                    if (!player.IsKeeper) return "只有守门员可以释放守门绝招";
+                    if (skill.skillId == "divine_shield")
+                    {
+                        bool incomingShot = engine.ActiveShot != null && engine.ActiveShot.team != player.team;
+                        float bspeed = Mathf.Sqrt(engine.Ball.vel.x * engine.Ball.vel.x + engine.Ball.vel.z * engine.Ball.vel.z);
+                        bool highSpeedIncoming = bspeed > 1.0f && engine.Ball.vel.x * engine.AttackDir(player.team) < -0.8f;
+                        if (!incomingShot && !highSpeedIncoming) return "需在对方射门或高速来球时释放";
+                    }
+                    break;
+                case GGOSkillEffectKind.Block:
+                    break;
+            }
+            return null;
+        }
+
+        public GGOCommandResult Activate(GGOMatchEngine engine, GGOPlayerRuntime player, GGOSkillDef skill)
+        {
+            var res = new GGOCommandResult();
+            string why = CheckEligibility(engine, player, skill);
+            if (why != null) { res.ok = false; res.reason = why; engine.PushFeed($"无法释放「{skill.skillName}」：{why}", "warn"); engine.Emit("skillRejected", player.team, player.Id, why, skill.skillId); return res; }
+            float now = engine.ClockMs;
+            var participants = new List<GGOPlayerRuntime> { player };
+            if (skill.skillType == GGOSkillType.Combo)
+            {
+                foreach (var pid in skill.comboParticipants)
+                {
+                    var p = engine.FindPlayer(pid);
+                    if (p != null && p != player && p.isOnField) participants.Add(p);
+                }
+            }
+            // 消耗：主球员与组合参与者各自扣能量/冷却/计使用次数
+            foreach (var p in participants)
+            {
+                p.energy = Mathf.Max(0f, p.energy - skill.energyCost);
+                p.skillCooldown = skill.cooldown;
+                p.stats.skillUses++;
+                if (skill.skillType == GGOSkillType.Combo) p.stats.comboUses++;
+                if (skill.skillType == GGOSkillType.HumanMachine) p.stats.humanMachineUses++;
+                p.activeSkillName = skill.skillName;
+                p.activeSkillUntil = now + Mathf.Max(skill.duration, 0.8f) * 1000f;
+            }
+            var team = engine.Teams[player.team];
+            team.skillUses++;
+            if (skill.skillType == GGOSkillType.Combo) team.comboUses++;
+            if (skill.skillType == GGOSkillType.HumanMachine) team.humanMachineUses++;
+            float syncAtCast = engine.HumanMachine.GetSync(player.Id);
+            if (skill.skillType == GGOSkillType.Combo)
+            {
+                foreach (var p in participants) if (engine.HumanMachine.IsCompatible(p.Id)) syncAtCast = Mathf.Max(syncAtCast, engine.HumanMachine.GetSync(p.Id));
+            }
+            if (skill.skillType == GGOSkillType.HumanMachine)
+            {
+                engine.HumanMachine.SpendSync(player.Id, skill.syncCost);
+                engine.HumanMachine.AddSync(player.Id, 6f);
+            }
+            else if (skill.skillType == GGOSkillType.Combo && skill.syncCost > 0f)
+            {
+                foreach (var p in participants)
+                {
+                    if (engine.HumanMachine.IsCompatible(p.Id) && engine.HumanMachine.GetSync(p.Id) + 1e-3f >= skill.syncCost)
+                    {
+                        engine.HumanMachine.SpendSync(p.Id, skill.syncCost);
+                        engine.HumanMachine.AddSync(p.Id, 6f);
+                        break;
+                    }
+                }
+            }
+            engine.Emit("skillCast", player.team, player.Id, $"「{skill.skillName}」发动！", skill.skillId, true);
+            engine.PushFeed($"{player.Name} 释放「{skill.skillName}」：{skill.description}", "good");
+            // 真实效果
+            switch (skill.effectKind)
+            {
+                case GGOSkillEffectKind.Shot:
+                case GGOSkillEffectKind.ComboShot:
+                    if (skill.windup > 0f)
+                    {
+                        player.pendingSkillId = skill.skillId; player.pendingSkillAt = now + skill.windup * 1000f;
+                        foreach (var p in participants) p.actionLock = Mathf.Max(p.actionLock, skill.windup);
+                        engine.PushFeed($"{player.Name} 开始蓄力「{skill.skillName}」（前摇 {skill.windup:0.00}s）", "info");
+                    }
+                    else engine.ExecuteSkillShot(player, skill, participants);
+                    break;
+                case GGOSkillEffectKind.Pass:
+                    player.passBoostUntil = now + skill.duration * 1000f;
+                    player.passSpeedBonus = skill.passSpeedBonus;
+                    player.passAccuracyBonus = skill.passAccuracyBonus;
+                    if (player.HasBall) engine.ExecutePass(player, true, skill);
+                    break;
+                case GGOSkillEffectKind.Dribble:
+                case GGOSkillEffectKind.ComboDribble:
+                    if (skill.successRate < 0.999f)
+                    {
+                        float chance = skill.successRate;
+                        if (player.vel.Length > player.maxSpeed * 0.8f) chance -= skill.speedPenalty;
+                        if (player.stamina < 35f) chance -= skill.fatiguePenalty;
+                        int nearby = 0; foreach (var o in engine.Teams[1 - player.team].players) if (o.isOnField && V2.Dist(o.pos, player.pos) < 0.22f) nearby++;
+                        if (nearby >= 2) chance -= skill.crowdPenalty * (nearby - 1);
+                        if (engine.Rng.Next() > M.Clamp(chance, 0.05f, 0.98f))
+                        {
+                            player.actionLock = Mathf.Max(player.actionLock, 0.25f);
+                            engine.Emit("skillFail", player.team, player.Id, $"「{skill.skillName}」动作失误", skill.skillId, true);
+                            engine.PushFeed($"{player.Name} 的「{skill.skillName}」动作失误（高速/体能/包夹影响）", "warn");
+                            res.ok = false; res.reason = "动作失误（高速移动/体能不足/多人包夹影响成功率）"; return res;
+                        }
+                    }
+                    foreach (var p in participants)
+                    {
+                        p.activeDribble = skill; p.dribbleUntil = now + (skill.windup + skill.duration) * 1000f;
+                        engine.Teams[player.team].dribbleActions++;
+                        p.actionLock = Mathf.Max(p.actionLock, skill.windup);
+                        p.speedBoostUntil = p.dribbleUntil; p.speedBoostMult = Mathf.Max(p.speedBoostMult, skill.dribbleSpeedMultiplier);
+                        p.tackleResistance = Mathf.Max(p.tackleResistance, skill.tackleResistance);
+                        p.controlRadiusBonus = Mathf.Max(p.controlRadiusBonus, skill.controlRadiusBonus * engine.Arena.SkillControlRadiusScale);
+                        p.orbitRadius = Mathf.Max(p.orbitRadius, skill.orbitRadius * engine.Arena.SkillOrbitScale);
+                        p.omnidirectional = p.omnidirectional || skill.omnidirectional;
+                        if (skill.feintInvulnerable > 0f) p.feintUntil = now + (skill.windup + skill.feintInvulnerable) * 1000f;
+                        p.rotationAngle = 0f;
+                    }
+                    break;
+                case GGOSkillEffectKind.Defense:
+                case GGOSkillEffectKind.ComboTackle:
+                    foreach (var p in participants)
+                    {
+                        p.activeDefense = skill; p.defenseUntil = now + skill.duration * 1000f;
+                        p.tackleRangeBonus = Mathf.Max(p.tackleRangeBonus, skill.tackleRangeBonus * engine.Arena.SkillTackleRangeScale);
+                        p.tackleSuccessBonus = Mathf.Max(p.tackleSuccessBonus, skill.tackleSuccessBonus);
+                        p.interceptRadiusBonus = Mathf.Max(p.interceptRadiusBonus, skill.interceptRadiusBonus * engine.Arena.SkillInterceptRadiusScale);
+                        p.autoIntercept = p.autoIntercept || skill.autoIntercept;
+                        p.defenseKnockback = Mathf.Max(p.defenseKnockback, skill.knockback * engine.Arena.SkillKnockbackScale);
+                    }
+                    engine.ExecuteSkillTackle(player, skill, participants);
+                    break;
+                case GGOSkillEffectKind.Keeper:
+                    player.activeKeeper = skill; player.keeperUntil = now + (skill.windup + skill.duration) * 1000f;
+                    player.keeperActiveAt = now + skill.windup * 1000f;
+                    player.activeSaveReachBonus = Mathf.Max(player.activeSaveReachBonus, skill.saveReachBonus * engine.Arena.KeeperReachScale);
+                    player.activeSaveSuccessBonus = Mathf.Max(player.activeSaveSuccessBonus, skill.saveSuccessBonus);
+                    if (skill.skillId == "divine_shield")
+                    {
+                        float conf = engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : 0.5f;
+                        player.shieldSuccessChance = skill.trajectoryChangeProbability * (0.7f + 0.3f * conf);
+                        engine.PushFeed($"{player.Name} 起跳展开「神盾」（覆盖半径 {skill.coverageRadius * engine.Arena.SkillCoverageRadiusScale:0.0}m，轨迹改变概率 {player.shieldSuccessChance * 100f:0}%）", "info");
+                    }
+                    if (skill.blindRecovery)
+                    {
+                        float recovery = skill.recoverySeconds * engine.Config.recoveryScale * 1000f;
+                        player.blindUntil = now + recovery;
+                        engine.PushFeed($"{player.Name} 使用「{skill.skillName}」后进入失明恢复：{skill.recoverySeconds:0} 秒（演示缩放 ×{engine.Config.recoveryScale:0.00}）", "warn");
+                    }
+                    if (skill.windup <= 0f) engine.TryImmediateKeeperSave(player, skill);
+                    break;
+                case GGOSkillEffectKind.Block:
+                    player.activeBlock = skill; player.blockUntil = now + (skill.windup + skill.duration) * 1000f;
+                    player.blockActiveAt = now + skill.windup * 1000f;
+                    player.blockSuccessChance = M.Clamp(skill.successProbability + skill.syncBonusMax * (syncAtCast / 100f), 0.05f, 0.98f);
+                    player.blockRadius = Mathf.Max(player.blockRadius, skill.blockRadius * engine.Arena.SkillBlockRadiusScale);
+                    player.tackleRangeBonus = Mathf.Max(player.tackleRangeBonus, skill.tackleRangeBonus * engine.Arena.SkillTackleRangeScale);
+                    player.tackleSuccessBonus = Mathf.Max(player.tackleSuccessBonus, skill.tackleSuccessBonus);
+                    player.tackleResistance = Mathf.Max(player.tackleResistance, skill.tackleResistance);
+                    player.speedBoostUntil = player.blockUntil; player.speedBoostMult = Mathf.Max(player.speedBoostMult, skill.speedMultiplier);
+                    if (skill.windup > 0f) engine.PushFeed($"{player.Name} 开始蓄力「{skill.skillName}」（前摇 {skill.windup:0.00}s，有效半径 {player.blockRadius:0.0}m）", "info");
+                    break;
+            }
+            res.ok = true; res.understood = $"{player.Name} 释放「{skill.skillName}」";
+            return res;
+        }
+
+        public void Update(GGOMatchEngine engine, float dt)
+        {
+            float now = engine.ClockMs;
+            foreach (var team in engine.Teams)
+            {
+                foreach (var p in team.players)
+                {
+                    if (p.dribbleUntil > 0f && now >= p.dribbleUntil)
+                    {
+                        if (p.activeDribble != null && p.activeDribble.recovery > 0f) p.actionLock = Mathf.Max(p.actionLock, p.activeDribble.recovery);
+                        p.dribbleUntil = 0f; p.activeDribble = null; p.speedBoostUntil = 0f; p.speedBoostMult = 1f; p.tackleResistance = 0f; p.controlRadiusBonus = 0f; p.orbitRadius = 0f; p.omnidirectional = false; p.rotationAngle = 0f;
+                    }
+                    if (p.defenseUntil > 0f && now >= p.defenseUntil) { p.defenseUntil = 0f; p.activeDefense = null; p.tackleRangeBonus = 0f; p.tackleSuccessBonus = 0f; p.interceptRadiusBonus = 0f; p.autoIntercept = false; p.defenseKnockback = 0f; }
+                    if (p.keeperUntil > 0f && now >= p.keeperUntil) { p.keeperUntil = 0f; p.activeKeeper = null; p.activeSaveReachBonus = 0f; p.activeSaveSuccessBonus = 0f; p.keeperActiveAt = 0f; p.shieldSuccessChance = 0f; }
+                    if (p.blockUntil > 0f && now >= p.blockUntil) { p.blockUntil = 0f; p.activeBlock = null; p.blockRadius = 0f; p.tackleRangeBonus = 0f; p.tackleSuccessBonus = 0f; p.tackleResistance = 0f; p.speedBoostUntil = 0f; p.speedBoostMult = 1f; p.blockActiveAt = 0f; p.blockSuccessChance = 0f; }
+                    if (p.passBoostUntil > 0f && now >= p.passBoostUntil) { p.passBoostUntil = 0f; p.passSpeedBonus = 0f; p.passAccuracyBonus = 0f; }
+                    if (p.feintUntil > 0f && now >= p.feintUntil) p.feintUntil = 0f;
+                }
+            }
+        }
+
+        /// <summary>前摇结束后的实际出脚/生效：由引擎 Tick 调用。若蓄力期间丢球，绝招失败并施加失败惩罚。</summary>
+        public void ExecutePending(GGOMatchEngine engine, GGOPlayerRuntime player, GGOSkillDef skill)
+        {
+            if (skill == null) return;
+            var participants = new List<GGOPlayerRuntime> { player };
+            if (skill.skillType == GGOSkillType.Combo)
+                foreach (var pid in skill.comboParticipants) { var p = engine.FindPlayer(pid); if (p != null && p != player && p.isOnField) participants.Add(p); }
+            if (skill.effectKind == GGOSkillEffectKind.Shot || skill.effectKind == GGOSkillEffectKind.ComboShot)
+            {
+                bool hasBall = false; foreach (var p in participants) if (p.HasBall) { hasBall = true; break; }
+                if (!hasBall)
+                {
+                    foreach (var p in participants) p.actionLock = Mathf.Max(p.actionLock, Mathf.Max(0.25f, skill.failurePenalty));
+                    engine.Emit("skillFail", player.team, player.Id, $"「{skill.skillName}」蓄力被打断/丢球，绝招失败", skill.skillId, true);
+                    engine.PushFeed($"{player.Name} 的「{skill.skillName}」蓄力期间丢球，绝招失败（能量/冷却已消耗）", "warn");
+                    return;
+                }
+                engine.ExecuteSkillShot(player, skill, participants);
+            }
+        }
+    }
+}

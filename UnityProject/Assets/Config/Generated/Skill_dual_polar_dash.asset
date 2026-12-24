@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_dual_polar_dash
+  m_EditorClassIdentifier: 
+  skillId: dual_polar_dash
+  skillName: "\u4E8C\u6781\u75BE\u8D70"
+  skillType: 6
+  effectKind: 8
+  ownerPlayerIds:
+  - chizu_satellite
+  - chizu_swift
+  comboParticipants:
+  - chizu_satellite
+  - chizu_swift
+  requiredLeaderId: 
+  requiredLeaderIds: []
+  controllerId: 
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u7EC4\u5408\u6280\u80FD\uFF09"
+  implementationStatus: 0
+  verificationNote: 
+  description: "\u6D41\u661F\u4E0E\u75BE\u7535\u53CC\u4EBA\u9AD8\u901F\u7A81\u8FDB\uFF1A\u4E24\u4EBA\u540C\u65F6\u83B7\u5F97\u6781\u9AD8\u79FB\u52A8\u901F\u5EA6\u4E0E\u6297\u62A2\u65AD\u3002"
+  animation: Skill_dual_polar_dash
+  effectPrefab: VFX_dual_polar_dash
+  soundEffect: SFX_dual_polar_dash
+  specialCamera: SkillCam
+  energyCost: 22
+  cooldown: 8
+  duration: 2.5
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 0
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: -1
+  maxRange: 99
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 0.8
+  windup: 0
+  recovery: 0
+  turnAbility: 0
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 0
+  failurePenalty: 0
+  range: 0
+  reversePass: 0
+  confidenceScaling: 0
+  triggerCondition: "\u6D41\u661F\u4E0E\u75BE\u7535\u540C\u65F6\u5728\u573A\u4E14\u5F7C\u6B64\u9760\u8FD1"
+  hitCondition: 
+  speedMultiplier: 1
+  powerMultiplier: 1
+  curveAccel: 0
+  lift: 0
+  accuracyBonus: 0
+  tackleRangeBonus: 0
+  interceptRadiusBonus: 0
+  tackleSuccessBonus: 0
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1.45
+  tackleResistance: 0.3
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0
+  keeperReactionPenalty: 0
+  passSpeedBonus: 0
+  passAccuracyBonus: 0
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 0
+  omnidirectional: 0
+  movementEffect: "\u4E8C\u6781\u75BE\u8D70\u53CC\u4EBA\u9AD8\u901F\u7A81\u8FDB"
+  ballPhysicsEffect: 
