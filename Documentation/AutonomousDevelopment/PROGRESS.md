@@ -269,3 +269,8 @@
 - 统计异常待核实：飞轮 28 场 skillUses=0；神盾仅 8 次；arrayTriggers 仅赤足（232 次）。
 - 与 2×15s 对比：神盾 15s 第 7 → 30s 第 1；赤足 15s 第 9 → 30s 第 14；柏亚斯两个时长均垫底。
 - 阶段7平衡验收仍未完成；需阵型/战术矩阵与平衡调参。
+## 2026-12-24 V0.5.60 阶段7 平衡统计异常核实
+- 飞轮 28 场 skillUses=0：飞轮唯一技能「复刻术」(wheel_copy_technique) 状态为 EffectPendingVerification；`GGOSkillSystem.SkillsForPlayer` 默认排除非 Implemented 技能（第 27 行），自动绝招不会选用。属阶段3/4待核实技能缺口，非引擎漏计。
+- 神盾 28 场仅 8 次技能使用：神盾 5 张战卡技能多为「待核实/未配置已证实专属绝招」，无 Implemented 常态技能；仅少量通用可释放技能。属待核实数据缺口。
+- `arrayTriggers` 仅赤足有（232 次）、其他队 0：战阵/组合仅赤足 9 套独立战阵已实现，其他队无独立战阵。属阶段3/4缺口（新队独立战阵待补）。
+- 结论：三项统计异常均已定位为已知阶段3/4内容缺口，已写入 GGO_Final_Balance_Report.md 与 GGO_Final_KnownIssues.md；未改动引擎逻辑。
