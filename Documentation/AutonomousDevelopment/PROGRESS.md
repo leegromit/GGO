@@ -144,3 +144,7 @@
 ## 2026-12-24 V0.5.28 阶段6 特效光源对象池
 - GGOView 新增 8 个 Flare 光源池（PoolFlare）；AddFlare 复用池对象，到期隐藏并回池，不再每次 Destroy/New；粒子池 140/圆环池 18 沿用。
 - Windows 构建 0 errors，71,068,840 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 258/258。
+## 2026-12-24 V0.5.29 阶段6 镜头频繁切换专项性能
+- 新增 -camerademo：比赛中每 0.5s 切换战术/追球/场边镜头共 12 次，记录帧时间/GC/内存。
+- 实测：avgMs=25.20、maxMs=3499.95（首帧启动）、samples=424、gcDelta=19、peakMemMB=11.2；camera_demo_complete => ok。
+- Windows 构建 0 errors，71,070,376 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 258/258。

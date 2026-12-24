@@ -96,6 +96,7 @@ namespace GGO
         bool e2eDemo;
         string e2eRestartPhase = "";
         bool perfDemo;
+        bool cameraDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -130,6 +131,7 @@ namespace GGO
                 if (a == "-e2edemo") { e2eDemo = true; }
                 if (a.StartsWith("-e2erestart=")) e2eRestartPhase = a.Substring("-e2erestart=".Length);
                 if (a == "-perfdemo") perfDemo = true;
+                if (a == "-camerademo") cameraDemo = true;
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -151,6 +153,7 @@ namespace GGO
             if (e2eDemo) StartCoroutine(RunE2EDemo());
             if (!string.IsNullOrEmpty(e2eRestartPhase)) StartCoroutine(RunE2ERestartDemo());
             if (perfDemo) StartCoroutine(RunPerfDemo());
+            if (cameraDemo) StartCoroutine(RunCameraDemo());
         }
 
         void buildView()
@@ -1894,6 +1897,26 @@ namespace GGO
                 if (m < 2) { RestartMatch(); yield return new WaitForSecondsRealtime(0.5f); }
             }
             LogPerfStep("perf_demo_complete", "ok");
+            yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
+        }
+
+        readonly List<string> cameraLog = new List<string>();
+        void LogCameraStep(string name, string value)
+        {
+            string line = $"GGO_CAMERA_DEMO {name} => {value ?? "ok"}";
+            cameraLog.Add(line); Debug.Log(line);
+            try { Directory.CreateDirectory(ArtifactsDir()); File.WriteAllLines(Path.Combine(ArtifactsDir(), "unity-camera-smoke.log"), cameraLog, Encoding.UTF8); } catch { }
+        }
+        /// <summary>V0.5 阶段6 镜头频繁切换专项：比赛中每 0.5s 切换战术/追球/场边镜头，记录帧时间/GC/内存。</summary>
+        IEnumerator RunCameraDemo()
+        {
+            yield return new WaitForSecondsRealtime(1.0f);
+            halfSecondsChoice = 30f; setupMode = GGOMatchMode.Exhibition; playerTeamIdChoice = "chizu"; opponentTeamIdChoice = "baiyasi";
+            var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
+            previewFormationId = "chizu_diamond"; StartMatchFromSetup(); yield return new WaitForSecondsRealtime(0.5f);
+            for (int i = 0; i < 12; i++) { if (view != null) view.SetCameraMode(i % 3); yield return new WaitForSecondsRealtime(0.5f); }
+            LogCameraStep("camera_switches", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            LogCameraStep("camera_demo_complete", "ok");
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
 
