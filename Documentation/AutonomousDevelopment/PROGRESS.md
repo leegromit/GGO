@@ -201,3 +201,7 @@
 - 运行 seed 20260801（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-samba-seed20260801.json；保留前两 seed 数据。
 - 森巴 seed 20260801：9 胜 4 平 2 负；三 seed 合计 24 胜 16 平 5 负（45 场）。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.44 阶段7 15 队 2×15s vs 探戈
+- 运行 15 队 vs 探戈 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-tango.json。
+- 结果：15 场全部完赛；探戈 9 胜 6 平 0 负。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
