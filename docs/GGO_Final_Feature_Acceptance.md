@@ -152,6 +152,7 @@
 ### V0.7.18 发布候选（RC）Windows x64 分发包（2026-12-25）
 - 生成 `artifacts/GGOArena_V0.7.18_Windows_x64_RC.zip`：**27,003,852 bytes**，SHA256 `9DDA2D6B80452E457A37CE058DDD0488F80D9B2F63FCAC94AE09A8B0CA1B6296`，135 条目（126 个构建文件 + `README_RC.txt` + `Docs/` 7 份文档：Player Manual/Configuration Guide/Save Location/Release Notes/Known Issues/Final Acceptance Report V0718/Release Checklist）。来源 `UnityProject/Build/`（V0.7.18，71,197,596 bytes，0 errors）。
 - 验证：ZipFile 读取条目 135、Docs 7 份均在包内；解压到临时目录 `artifacts/_rc_verify_v0718` → `GGOArena.exe` 存在 → 正常启动（无演示参数，1600×900）9 秒后进程存活、主菜单正常、无异常；`GGO_STARTUP awakeStartRealtimeMs=2017 awakeEndRealtimeMs=2127 awakeDurationMs=110 firstUpdateRealtimeMs=2639 firstFrameDeltaMs=2631`（`artifacts/unity-player-rcverify-v0718.log`）；验证后临时目录已删除。分发包为候选版（非最终正式发布），未签名/未做安装器/未做多硬件兼容性测试。详见 `docs/GGO_ReleaseCandidate_V0718_Package.md`。
+- 端到端复验（2026-12-25）：重新解压 RC zip（SHA256 复核一致 `9DDA2D6B…6296`）到临时目录 `artifacts/_rc_verify_v0718b`，直接运行解压出的 `GGOArena.exe -championsdemo -capture` → **26/26 ok**（`artifacts/unity-v0718-rc-championsdemo.log`、`unity-player-rcverify-champions-v0718.log`；24s 正常退出；无异常日志）：冠军联赛杯 UI 全流程 + 冠军之路完整 UI 流程（两场剧情比赛→收官→Quests 8/8）+ 用户真实 slot1 未被写入（领队/matches=0/coins=100）；验证后临时目录已删除。
 
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。

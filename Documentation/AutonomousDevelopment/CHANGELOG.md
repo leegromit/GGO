@@ -271,3 +271,6 @@
 
 ## V0.7.18 补充（2026-12-25）：发布候选（RC）Windows x64 分发包
 - 生成 `artifacts/GGOArena_V0.7.18_Windows_x64_RC.zip`（27,003,852 bytes，SHA256 `9DDA2D6B80452E457A37CE058DDD0488F80D9B2F63FCAC94AE09A8B0CA1B6296`，135 条目：126 构建文件 + README_RC.txt + Docs 7 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 110、firstFrameDeltaMs 2631）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0718_Package.md`。
+
+## V0.7.18 RC 分发包端到端复验（2026-12-25）
+- 解压 RC zip 后直接运行 `GGOArena.exe -championsdemo -capture` → 26/26 ok（24s 正常退出，无异常；用户 slot1 未被写入）；SHA256 复核一致。报告 `docs/GGO_ReleaseCandidate_V0718_Package.md` 已更新。

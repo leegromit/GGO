@@ -149,3 +149,5 @@
 | 2026-12-25 | V0.7.18 文档收尾 + 正常启动复测 | 379/379（沿用 `unity-tests-v0718b.log`） | 未重建（V0.7.18 构建 71,197,596 bytes） | 正常启动 9s 后进程存活、主菜单正常、无异常；awakeDurationMs 114、firstUpdateRealtimeMs 2638、firstFrameDeltaMs 2630 | 新增 V0.7.18 最终验收汇总报告；Known Issues/Regression Report/Release Checklist 更新到 V0.7.18 当前状态 | 未完成项保持未勾选：人工桌面验收、正式发布签字、阶段3 资料 BLOCKERS、push 待重试 | 未改代码/数值 |
 
 | 2026-12-25 | V0.7.18 RC 分发包 | — | 0 errors（源构建 71,197,596 bytes；zip 27,003,852 bytes，SHA256 9DDA2D6B…6296） | 135 条目（126 构建文件 + README_RC.txt + Docs 7 份） | 解压到临时目录后正常启动 9s 存活、主菜单正常、无异常；awakeDurationMs 110、firstUpdateRealtimeMs 2639、firstFrameDeltaMs 2631 | 候选版分发包，非最终正式发布；未签名/未做安装器/未做多硬件兼容性测试 | `docs/GGO_ReleaseCandidate_V0718_Package.md` |
+
+| 2026-12-25 | V0.7.18 RC 分发包端到端复验 | — | 源构建 71,197,596 bytes；zip 27,003,852 bytes，SHA256 9DDA2D6B…6296 复核一致 | 解压后 `GGOArena.exe -championsdemo -capture` **26/26 ok**（24s 正常退出，无异常） | 冠军联赛杯 UI 全流程 + 冠军之路完整 UI 流程（两场剧情比赛→收官→Quests 8/8） | 用户真实 slot1 未被写入（领队/matches=0/coins=100）；临时目录已删除 | `artifacts/unity-v0718-rc-championsdemo.log`、`unity-player-rcverify-champions-v0718.log` |
