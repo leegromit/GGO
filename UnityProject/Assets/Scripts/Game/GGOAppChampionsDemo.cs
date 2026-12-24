@@ -342,6 +342,24 @@ namespace GGO
             LogChamp("quest_legend_leader_via_ui", openQ3 && legendQuest, $"questUi={UiActive("Q_legend_leader")} hasLegendQuest={data?.profile.completedQuestIds.Contains("legend_leader")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
+            // 8g) V0.7.34：第五条原创支线「传奇之路」运行时 UI 验证——完成世界之路后，真实点击 Story → PickLegendRoad → Next
+            bool openStory3 = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button plr = null; var plrGo = GameObject.Find("PickLegendRoad"); if (plrGo != null) plr = plrGo.GetComponent<Button>();
+            bool legendRoadUnlocked = plr != null && GGOUiKit.LabelOf(plr).text.Contains("传奇之路（4 节点）");
+            LogChamp("story_legend_unlocked_button", openStory3 && legendRoadUnlocked && UiActive("StoryMenuRoot"), $"open={openStory3} label={(plr != null ? GGOUiKit.LabelOf(plr).text : "missing")}");
+            if (plr != null) plr.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pickedLegend = data != null && data.profile.storyChapterId == GGOStorySystem.LegendRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "legend_01";
+            LogChamp("story_pick_legend_road", pickedLegend, $"chapter={data?.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "20-story-legend-road.png"); }
+            bool nextLegend = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            Button playLegend = null; var playLegendGo = GameObject.Find("Play"); if (playLegendGo != null) playLegend = playLegendGo.GetComponent<Button>();
+            bool atLegendTango = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "legend_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "tango" && playLegend != null && GGOUiKit.LabelOf(playLegend).text.Contains("探戈");
+            LogChamp("story_next_to_legend_tango_node", nextLegend && atLegendTango, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playLegend != null ? GGOUiKit.LabelOf(playLegend).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "21-story-tango-node.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;

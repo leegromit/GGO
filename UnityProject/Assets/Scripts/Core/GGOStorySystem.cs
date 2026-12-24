@@ -47,10 +47,13 @@ namespace GGO
         public const string ChampionsRoadChapterId = "champions_road";
         // V0.7.27 阶段5：第四条原创支线（明确原创，非官方剧情），完成「冠军之路」后开放
         public const string WorldRoadChapterId = "world_road";
+        // V0.7.34 阶段5：第五条原创支线（明确原创，非官方剧情），完成「世界之路」后开放
+        public const string LegendRoadChapterId = "legend_road";
         public static readonly List<GGOStoryNode> Nodes = BuildNodes();
         public static readonly List<GGOStoryNode> StarRoadNodes = BuildStarRoadNodes();
         public static readonly List<GGOStoryNode> ChampionsRoadNodes = BuildChampionsRoadNodes();
         public static readonly List<GGOStoryNode> WorldRoadNodes = BuildWorldRoadNodes();
+        public static readonly List<GGOStoryNode> LegendRoadNodes = BuildLegendRoadNodes();
         public static readonly List<GGOQuestDef> Quests = BuildQuests();
 
         static List<GGOStoryNode> BuildNodes()
@@ -85,9 +88,11 @@ namespace GGO
                 // V0.7.30 阶段5：第五项原创单机赛事「精英联赛」任务（原创内容；奖励 1000 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "elite_champion", title = "精英联赛冠军", description = "完成精英联赛赛事", condition = "completedEventIds contains elite_league", rewardCoins = 1000 }
                 // V0.7.32 阶段5：完成全部四条原创支线的收官任务（原创内容；奖励 1000 金币为游戏设计建议）
-                , new GGOQuestDef { questId = "legend_leader", title = "传奇领队", description = "完成全部四条原创支线", condition = "completedStoryNodeIds contains rookie_04, star_04, champions_04, world_04", rewardCoins = 1000 }
+                , new GGOQuestDef { questId = "legend_leader", title = "传奇领队", description = "完成前四条原创支线（新星杯之路/挑战之路/冠军之路/世界之路）", condition = "completedStoryNodeIds contains rookie_04, star_04, champions_04, world_04", rewardCoins = 1000 }
                 // V0.7.33 阶段5：完成全部五项原创单机赛事的收官任务（原创内容；奖励 1500 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "all_events_master", title = "全赛事制霸", description = "完成全部五项单机赛事", condition = "completedEventIds contains rookie_cup, challenge_cup, champions_cup, world_cup, elite_league", rewardCoins = 1500 }
+                // V0.7.34 阶段5：第五条原创支线「传奇之路」任务（原创内容；奖励 500 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "legend_road_done", title = "传奇之路", description = "完成原创支线「传奇之路」", condition = "completedStoryNodeIds contains legend_04", rewardCoins = 500 }
             };
         }
 
@@ -126,16 +131,29 @@ namespace GGO
             };
         }
 
+        /// <summary>V0.7.34 阶段5：第五条原创支线「传奇之路」（4 节点，明确原创非官方剧情），完成「世界之路」后开放。</summary>
+        static List<GGOStoryNode> BuildLegendRoadNodes()
+        {
+            return new List<GGOStoryNode>
+            {
+                new GGOStoryNode { nodeId = "legend_01", chapterId = LegendRoadChapterId, title = "启程 · 传奇之路", speaker = "高迅", text = "【原创支线·非官方剧情】世界之路告一段落，传奇之路的挑战书送到球队手中。更强的对手与更高的荣誉等待着你。", nextNodeId = "legend_02", isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "legend_02", chapterId = LegendRoadChapterId, title = "王者考验 · 探戈", speaker = "高迅", text = "探戈队攻守平衡、玫瑰与藤蔓技术配合娴熟，保持阵型纪律，抓住反击机会。", nextNodeId = "legend_03", matchOpponentTeamId = "tango", rewardCoins = 400, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "legend_03", chapterId = LegendRoadChapterId, title = "铁壁考验 · 神盾", speaker = "高迅", text = "神盾队防守稳固、反击犀利，耐心传导寻找空当。", nextNodeId = "legend_04", matchOpponentTeamId = "shen_dun", rewardCoins = 500, isOriginalSideStory = true },
+                new GGOStoryNode { nodeId = "legend_04", chapterId = LegendRoadChapterId, title = "传奇之路 · 收官", speaker = "高迅", text = "【原创支线·非官方剧情】传奇之路告一段落。你把魔法幻影闪闪队的技术资料分享给了球队，更多对手等待挑战。", nextNodeId = "", rewardCoins = 800, rewardUnlockTeamId = "phantom", rewardUnlockPlayerId = "phantom_wushi", rewardUnlockSkillId = "phantom_save", isOriginalSideStory = true }
+            };
+        }
+
         public static List<GGOStoryNode> NodesFor(string chapterId)
         {
             if (chapterId == ChapterId) return Nodes;
             if (chapterId == StarRoadChapterId) return StarRoadNodes;
             if (chapterId == ChampionsRoadChapterId) return ChampionsRoadNodes;
             if (chapterId == WorldRoadChapterId) return WorldRoadNodes;
+            if (chapterId == LegendRoadChapterId) return LegendRoadNodes;
             return null;
         }
 
-        public static GGOStoryNode FindNode(string nodeId) { foreach (var n in Nodes) if (n.nodeId == nodeId) return n; foreach (var n in StarRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in ChampionsRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in WorldRoadNodes) if (n.nodeId == nodeId) return n; return null; }
+        public static GGOStoryNode FindNode(string nodeId) { foreach (var n in Nodes) if (n.nodeId == nodeId) return n; foreach (var n in StarRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in ChampionsRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in WorldRoadNodes) if (n.nodeId == nodeId) return n; foreach (var n in LegendRoadNodes) if (n.nodeId == nodeId) return n; return null; }
         public static GGOStoryNode CurrentNode(GGOSaveData data)
         {
             if (data == null || data.profile == null) return null;
@@ -154,6 +172,7 @@ namespace GGO
             if (chapterId == StarRoadChapterId && !IsStoryComplete(data, ChapterId)) return false;
             if (chapterId == ChampionsRoadChapterId && !IsStoryComplete(data, StarRoadChapterId)) return false; // V0.7.16：冠军之路需先完成挑战之路
             if (chapterId == WorldRoadChapterId && !IsStoryComplete(data, ChampionsRoadChapterId)) return false; // V0.7.27：世界之路需先完成冠军之路
+            if (chapterId == LegendRoadChapterId && !IsStoryComplete(data, WorldRoadChapterId)) return false; // V0.7.34：传奇之路需先完成世界之路
             if (data.profile.storyChapters == null) data.profile.storyChapters = new List<GGOStoryChapterProgress>();
             var saved = data.profile.storyChapters.Find(x => x.chapterId == chapterId);
             int idx = saved != null ? Math.Min(saved.nodeIndex, list.Count) : 0;
@@ -238,6 +257,7 @@ namespace GGO
                     case "elite_champion": done = data.profile.completedEventIds.Contains("elite_league"); break; // V0.7.30：完成精英联赛
                     case "legend_leader": done = data.profile.completedStoryNodeIds.Contains("rookie_04") && data.profile.completedStoryNodeIds.Contains("star_04") && data.profile.completedStoryNodeIds.Contains("champions_04") && data.profile.completedStoryNodeIds.Contains("world_04"); break; // V0.7.32：完成全部四条原创支线
                     case "all_events_master": done = data.profile.completedEventIds.Contains("rookie_cup") && data.profile.completedEventIds.Contains("challenge_cup") && data.profile.completedEventIds.Contains("champions_cup") && data.profile.completedEventIds.Contains("world_cup") && data.profile.completedEventIds.Contains("elite_league"); break; // V0.7.33：完成全部五项原创单机赛事
+                    case "legend_road_done": done = data.profile.completedStoryNodeIds.Contains("legend_04"); break; // V0.7.34：完成原创支线「传奇之路」
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
