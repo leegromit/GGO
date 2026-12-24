@@ -315,3 +315,15 @@
 - 关键发现：赤足默认 chizu_diamond 12 分 < chizu_wings 20 分（+8）；修罗门默认 shura_ghost 19 < shura_mirror 24；柏亚斯唯一阵型 5 分垫底（进 6 失 28）。
 - 球队指标（420 场）：总射门 2192（场均5.22）、射正率 63.8%；传球成功率 38.3%；抢断成功率 40.6%；扑救 755；技能 2211；战阵 419。
 - 异常：神盾射正率 98.3%（需复核）、神盾/飞轮技能使用近 0（待核实技能缺口）、飞轮/飞鸟抢断成功偏低；均记录待专项复测。
+
+## 2026-12-24 V0.6.8 阶段7 神盾射正率专项复测
+- 新增 GGOV067ProbeRunner.RunShotProbe（artifacts/unity-v067-shotprobe.log）：神盾两阵型 ×6 对手 12 场 2×15s（seed 20260730）逐射探测；shots=49 onTarget=49（1.000），空中霸王 48/48（DMF shooting82 shotAccuracy80）、截击 1/1；autoSkills=false 的单独一场 8/8（2:0），与技能无关。
+- 原始 420 行阵型矩阵复核：onTarget≤shots 恒成立（异常 0），神盾合计 114/116。机制：神盾进攻集中于站定中路的空中霸王，正面无压迫射门的落点误差（σ·0.55·Gaussian）小于球门半宽可容许偏差，故几乎全部射正；但门将扑救多，28 场进 10 失 10、胜率 35.7%。
+- 结论：非统计 bug，为真实引擎输出与可解释的平衡观察项；未改动引擎数值。飞轮/飞鸟抢断成功率偏低尚未专项复测。
+
+## 2026-12-24 V0.6.8 阶段7 神盾射正率专项复测 + 2×30s 阵型矩阵（420 场）
+- 新增 GGOV067ProbeRunner 逐射探测（artifacts/unity-v067-shotprobe.log）：神盾 2 阵型×6 对手 12 场 shots=49/onTarget=49；空中霸王 48/48；autoSkills=false 单场 8/8（2:0）。定位：中路站定射门误差小于门框半宽，门将仍大量扑出（28 场进 10 失 10、胜率 35.7%）；原始 420 行 onTarget≤shots 恒成立、合计一致，非统计错误。未改数值。
+- 运行 2×30s 阵型矩阵（GGO_BALANCE_FORMATIONS=1，seed 20260730，约 149s）：420/420 场完赛；输出 artifacts/unity-v05-balance-30s-form.json 与 unity-v05-balance-30s-form-standings.json。
+- 2×30s 阵型榜：tango_bloom 31、demon_dragon 31、tango_rose 27、samba_siege 25、shura_mirror/ghost 24；垫底 phantom_illusion 5、baiyasi_iron 6、phantom_spark 9、lions_mirror_lunar/chizu_fortress 12。
+- 2×15s 与 2×30s 排名多处翻转（tango rose/bloom、shen_dun fortress/high_ball、wolf sniper/normandy、wheel counter/corner、chizu diamond/wings）；赤足默认 diamond 仅在短时 2×15s 明显偏弱，故暂不调默认阵型。柏亚斯两种时长均垫底。
+- 2×30s 合计（主队口径）：射门 4404（10.49/场）、射正 2942（66.8%）；传球 10189/成功 3861（37.9%）；抢断 2501/成功 1076（43.0%）；扑救 1644；技能 4181；战阵 759；犯规 165。神盾射正率 96.8%（2×15s 98.3%）为跨时长稳定观察项；飞轮/森巴/军狼/飞鸟抢断成功偏低原因未定位，待专项复测。
