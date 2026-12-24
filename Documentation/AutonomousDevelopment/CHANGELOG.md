@@ -265,3 +265,6 @@
 
 ## V0.7.18（2026-12-25，阶段6 UI 刷新节流降低长时 GC）
 - `GGOApp.Update` 周期性 `RefreshGameUi()` 节流 45ms→90ms（约 22Hz→11Hz；动作触发显式刷新仍即时）；曾尝试 `GC.GetAllocatedBytesForCurrentThread()` 分配量指标但 Unity Editor 返回 0，已回退。V0.7.18 构建 71,197,596 bytes，0 errors；核心沿用 379/379。性能对比 V0.7.17：长时 2×45s gcDelta 203→178（−12.3%）、2×90s 385→345（−10.4%）；稳态平均帧时间保持≈16.68–16.98ms；短场 perfdemo gcDelta 195→202（噪声，无明确下降）；对局中 85–95ms 偶发尖峰与启动/首帧长帧未优化。全量运行时回归通过（uiflow 写35/35读13/13 副标题 V0.7.18、championsdemo 26/26、autodemo 15/15（4:0）、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0718_UiThrottle.md`。
+
+## V0.7.18 文档收尾（2026-12-25）
+- 新增 `docs/GGO_Final_Acceptance_Report_V0718.md`（阶段0–7 状态总表、自动化/性能/平衡/内容证据汇总、残余项与阻塞、人工验收清单、证据索引、最终结论）；更新 `GGO_Final_KnownIssues.md`、`GGO_Final_Regression_TestReport.md`、`GGO_Final_Release_Checklist.md` 到 V0.7.18 当前状态；正常启动复测（awakeDurationMs 114、firstFrameDeltaMs 2630、9s 后进程存活无异常）。未改代码/数值/构建。

@@ -1,6 +1,6 @@
-﻿# GGO Final Release Checklist（阶段7，当前 V0.7.8 候选版；最终验收/签字未完成）
+﻿# GGO Final Release Checklist（阶段7，当前 V0.7.18 候选版；最终验收/签字未完成）
 
-> 状态：**候选版可独立游玩，自动化验证通过；最终正式发布验收未完成**。详见 `docs/GGO_Final_Acceptance_Report_V078.md`。
+> 状态：**候选版可独立游玩，自动化验证通过；最终正式发布验收未完成**。详见 `docs/GGO_Final_Acceptance_Report_V0718.md`（V0.7.18 汇总）与 `docs/GGO_Final_Acceptance_Report_V078.md`（历史）。
 
 ## 已完成（有证据）
 - [x] 阶段0 审计/规划报告（`GGO_Current_Architecture_Audit.md`、`GGO_Phase0_Implementation_Plan.md`、`GGO_Technical_Debt_Report.md`）
