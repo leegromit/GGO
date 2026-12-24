@@ -14,12 +14,14 @@ namespace GGO.EditorTools
             var db = Resources.Load<GGOConfigDatabase>("GGOConfigDatabase"); if (db == null) { Debug.LogError("GGO_V05_BALANCE missing db"); return; }
             db.BuildIndex();
             var teams = db.teams.FindAll(t => t.isUnlocked);
-            var sb = new StringBuilder(); sb.Append("{\n  \"schema\": \"ggo.v05-balance/1.0\",\n  \"halfSeconds\": 5,\n  \"seed\": 20260730,\n  \"matches\": [\n");
+            float half = 15f; string envHalf = Environment.GetEnvironmentVariable("GGO_BALANCE_HALF"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var h)) half = h;
+            int seed = 20260730; string envSeed = Environment.GetEnvironmentVariable("GGO_BALANCE_SEED"); if (!string.IsNullOrEmpty(envSeed) && int.TryParse(envSeed, out var sd)) seed = sd;
+            var sb = new StringBuilder(); sb.Append($"{{\n  \"schema\": \"ggo.v05-balance/1.0\",\n  \"halfSeconds\": {half.ToString(System.Globalization.CultureInfo.InvariantCulture)},\n  \"seed\": {seed},\n  \"matches\": [\n");
             int idx = 0;
             foreach (var t in teams)
             {
                 string opp = t.teamId == "chizu" ? "baiyasi" : "chizu";
-                var cfg = new GGOMatchConfig { playerTeamId = t.teamId, opponentTeamId = opp, formationId = t.defaultFormationId, halfSeconds = 5f, seed = 20260730, applyGrowth = false, autoSkills = true, mode = GGOMatchMode.Exhibition, starters = new List<string>() };
+                var cfg = new GGOMatchConfig { playerTeamId = t.teamId, opponentTeamId = opp, formationId = t.defaultFormationId, halfSeconds = half, seed = seed, applyGrowth = false, autoSkills = true, mode = GGOMatchMode.Exhibition, starters = new List<string>() };
                 for (int i = 0; i < t.playerIds.Count && i < 5; i++) cfg.starters.Add(t.playerIds[i]);
                 var e = new GGOMatchEngine(db, cfg); int guard = 0;
                 while (e.Stage == GGOStage.Playing && guard++ < 120 * 60) e.Advance(GGOMatchEngine.Dt);
@@ -31,8 +33,9 @@ namespace GGO.EditorTools
             }
             sb.Append("\n  ]\n}\n");
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../artifacts")); Directory.CreateDirectory(dir);
-            File.WriteAllText(Path.Combine(dir, "unity-v05-balance.json"), sb.ToString(), Encoding.UTF8);
-            Debug.Log("GGO_V05_BALANCE_DONE matches=" + idx);
+            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s.json";
+            File.WriteAllText(Path.Combine(dir, outName), sb.ToString(), Encoding.UTF8);
+            Debug.Log("GGO_V05_BALANCE_DONE matches=" + idx + " half=" + half + " seed=" + seed + " file=" + outName);
         }
     }
 }

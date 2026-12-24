@@ -174,3 +174,7 @@
 - 新增 GGOV05BalanceRunner：15 队各 vs 赤足/柏亚斯，2×5s，seed 20260730，applyGrowth=false；输出 artifacts/unity-v05-balance.json。
 - 结果：15 场中 14 场 0:0、1 场 1:1；2×5s 过短，仅验证 15 队均可进入统一引擎并完赛，不作为平衡结论。
 - 阶段7平衡验收未完成；需更长时长/更多种子/阵型矩阵。
+## 2026-12-24 V0.5.37 阶段7 15 队 2×15s 基准矩阵
+- GGOV05BalanceRunner 支持 GGO_BALANCE_HALF/GGO_BALANCE_SEED；运行 15 队 vs 赤足/柏亚斯 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s.json。
+- 结果：15 场全部完赛；赤足 5 胜 5 平 5 负；战胜赤足：探戈/神盾/魔法幻影/飞轮/大黄蜂；战平：柏亚斯/森巴/飞鸟/修罗门/恶魔之名；负于赤足：柏亚斯/三狮/多哈哥/一清/军狼。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
