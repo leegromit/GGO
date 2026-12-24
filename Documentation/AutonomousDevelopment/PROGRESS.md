@@ -225,3 +225,7 @@
 - 运行 seed 20260801（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-shen_dun-seed20260801.json；保留前两 seed 数据。
 - 神盾 seed 20260801：11 胜 2 平 2 负；三 seed 合计 21 胜 17 平 7 负（45 场）。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.50 阶段7 15 队 2×15s vs 三狮
+- 运行 15 队 vs 三狮 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-lions.json。
+- 结果：15 场全部完赛；三狮 4 胜 7 平 4 负。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
