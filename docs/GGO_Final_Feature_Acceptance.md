@@ -149,6 +149,10 @@
 - V0.7.18 构建全量运行时回归：uiflowdemo 写 35/35 读 13/13（副标题 V0.7.18）、championsdemo 26/26（含两场剧情比赛→收官→Quests 8/8；用户 slot1 未写入）、autodemo 15/15（4:0）、featuredemo 14/14+complete、controldemo 9/9（无 retry，26s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10；slot1 未被写入；无 champions_demo_* 残留目录。详见 `docs/GGO_Performance_V0718_UiThrottle.md`。
 - 局限：GC 次数下降幅度有限（长时 −10–12%），未定位/消除具体分配热点（`GC.GetAllocatedBytesForCurrentThread` 在 Unity Editor 返回 0，已回退该指标）；短场 `-perfdemo` gcDelta 无明确下降（噪声）；对局中 85–95ms 偶发尖峰、启动/首帧长帧未优化；UI 周期刷新约 11Hz，仅通过自动化 UI 流程/截图验证，未做真人视觉验收/多分辨率对比；性能数据为本机单次测量。
 
+### V0.7.18 发布候选（RC）Windows x64 分发包（2026-12-25）
+- 生成 `artifacts/GGOArena_V0.7.18_Windows_x64_RC.zip`：**27,003,852 bytes**，SHA256 `9DDA2D6B80452E457A37CE058DDD0488F80D9B2F63FCAC94AE09A8B0CA1B6296`，135 条目（126 个构建文件 + `README_RC.txt` + `Docs/` 7 份文档：Player Manual/Configuration Guide/Save Location/Release Notes/Known Issues/Final Acceptance Report V0718/Release Checklist）。来源 `UnityProject/Build/`（V0.7.18，71,197,596 bytes，0 errors）。
+- 验证：ZipFile 读取条目 135、Docs 7 份均在包内；解压到临时目录 `artifacts/_rc_verify_v0718` → `GGOArena.exe` 存在 → 正常启动（无演示参数，1600×900）9 秒后进程存活、主菜单正常、无异常；`GGO_STARTUP awakeStartRealtimeMs=2017 awakeEndRealtimeMs=2127 awakeDurationMs=110 firstUpdateRealtimeMs=2639 firstFrameDeltaMs=2631`（`artifacts/unity-player-rcverify-v0718.log`）；验证后临时目录已删除。分发包为候选版（非最终正式发布），未签名/未做安装器/未做多硬件兼容性测试。详见 `docs/GGO_ReleaseCandidate_V0718_Package.md`。
+
 ### 局限
 - 按钮由程序调用 onClick，无真实鼠标/键盘系统输入；UI 视觉布局/字体/可读性需真人查看截图（`artifacts/unity-shots` 等）。
 - `-uiflowdemo` 的赛事/剧情菜单只验证入口开/关/返回，不替代真实点击逐场推进赛事/剧情的完整人工验收； refresca 赛事流程、剧情节点由核心/端到端测试覆盖。

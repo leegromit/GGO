@@ -268,3 +268,6 @@
 
 ## V0.7.18 文档收尾（2026-12-25）
 - 新增 `docs/GGO_Final_Acceptance_Report_V0718.md`（阶段0–7 状态总表、自动化/性能/平衡/内容证据汇总、残余项与阻塞、人工验收清单、证据索引、最终结论）；更新 `GGO_Final_KnownIssues.md`、`GGO_Final_Regression_TestReport.md`、`GGO_Final_Release_Checklist.md` 到 V0.7.18 当前状态；正常启动复测（awakeDurationMs 114、firstFrameDeltaMs 2630、9s 后进程存活无异常）。未改代码/数值/构建。
+
+## V0.7.18 补充（2026-12-25）：发布候选（RC）Windows x64 分发包
+- 生成 `artifacts/GGOArena_V0.7.18_Windows_x64_RC.zip`（27,003,852 bytes，SHA256 `9DDA2D6B80452E457A37CE058DDD0488F80D9B2F63FCAC94AE09A8B0CA1B6296`，135 条目：126 构建文件 + README_RC.txt + Docs 7 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 110、firstFrameDeltaMs 2631）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0718_Package.md`。
