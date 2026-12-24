@@ -121,3 +121,7 @@
 - GGOApp 设置接入：ApplyAudioSettings 应用到 AudioListener/sfxSource/musicSource；PlaySfx 使用混音；启动读取 slot1 设置；HUD 静音使用主音量。
 - 核心测试 252/252；Windows 构建 0 errors，71,061,160 bytes；正常启动 7 秒无异常。
 - 阶段6未完成：背景音乐资源/场景切换、统一音频对象池/泄漏检查、赛事/剧情音频、性能报告。
+## 2026-12-24 V0.5.23 阶段5 真实退出重启恢复验收
+- 新增 -e2erestart=write/read：write 进程创建档案/新星杯冠军/剧情完成/任务奖励并保存后退出；read 进程重新启动后读取并验证全部进度。
+- 结果：write_saved => ok；read_restored => ok（2/2）。
+- Windows 构建 0 errors，71,062,696 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 252/252。

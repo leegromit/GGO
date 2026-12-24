@@ -90,6 +90,7 @@ namespace GGO
         bool teamDemo;
         bool nameDemo;
         bool e2eDemo;
+        string e2eRestartPhase = "";
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -122,6 +123,7 @@ namespace GGO
                 if (a == "-teamdemo") { teamDemo = true; }
                 if (a == "-namedemo") { nameDemo = true; }
                 if (a == "-e2edemo") { e2eDemo = true; }
+                if (a.StartsWith("-e2erestart=")) e2eRestartPhase = a.Substring("-e2erestart=".Length);
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -140,6 +142,7 @@ namespace GGO
             if (teamDemo) StartCoroutine(RunTeamDemo());
             if (nameDemo) StartCoroutine(RunNameDemo());
             if (e2eDemo) StartCoroutine(RunE2EDemo());
+            if (!string.IsNullOrEmpty(e2eRestartPhase)) StartCoroutine(RunE2ERestartDemo());
         }
 
         void buildView()
@@ -1766,6 +1769,43 @@ namespace GGO
             LogE2EStep("e2e_complete", "ok");
             try { File.Delete(GGOSaveSystem.SlotPath(slot)); File.Delete(GGOSaveSystem.BackupPath(slot)); } catch { }
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
+        }
+
+        void LogE2ERestartStep(string name, string value)
+        {
+            string line = $"GGO_E2E_RESTART {e2eRestartPhase} {name} => {value ?? "ok"}";
+            Debug.Log(line);
+            try { Directory.CreateDirectory(ArtifactsDir()); File.AppendAllLines(Path.Combine(ArtifactsDir(), "unity-e2e-restart.log"), new[] { line }, Encoding.UTF8); } catch { }
+        }
+        /// <summary>V0.5 阶段5 真实退出重启恢复：write 进程写完整进度后退出；read 进程重新启动后读取并验证。</summary>
+        IEnumerator RunE2ERestartDemo()
+        {
+            yield return new WaitForSecondsRealtime(0.8f);
+            string slot = "e2e_restart"; string err;
+            if (e2eRestartPhase == "write")
+            {
+                var data = GGOSaveSystem.CreateNew(db, slot, "重启验收领队", "chizu");
+                GGOEventSystem.StartEvent(data, "rookie_cup");
+                GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 2, 1 } }, "chizu", "baiyasi");
+                GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 1, 0 } }, "samba", "lions");
+                GGOEventSystem.RecordMatchResult(data, new GGOMatchSummary { score = new[] { 1, 0 } }, "chizu", "samba");
+                GGOEventSystem.ClaimRewards(data);
+                GGOStorySystem.StartStory(data); GGOStorySystem.CompleteDialogueNode(data);
+                GGOStorySystem.CompleteMatchNode(data, "baiyasi", true); GGOStorySystem.CompleteMatchNode(data, "samba", true); GGOStorySystem.CompleteDialogueNode(data);
+                GGOStorySystem.RefreshQuests(data);
+                bool saved = GGOSaveSystem.Save(slot, data, out err);
+                LogE2ERestartStep("write_saved", saved ? "ok" : "fail:" + err);
+                yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0); yield break;
+            }
+            if (e2eRestartPhase == "read")
+            {
+                bool loaded = GGOSaveSystem.Load(slot, out var data, out err);
+                bool ok = loaded && data != null && data.profile.playerName == "重启验收领队" && data.profile.currentTeamId == "chizu" && data.activeEvent != null && data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "chizu" && data.activeEvent.rewardsClaimed && data.profile.storyNodeIndex == 4 && data.profile.completedStoryNodeIds.Count == 4 && data.profile.completedQuestIds.Count >= 1 && data.profile.coins > 0;
+                LogE2ERestartStep("read_restored", ok ? "ok" : "fail:" + err);
+                try { File.Delete(GGOSaveSystem.SlotPath(slot)); File.Delete(GGOSaveSystem.BackupPath(slot)); } catch { }
+                yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0); yield break;
+            }
+            LogE2ERestartStep("invalid_phase", "fail"); yield return new WaitForSecondsRealtime(0.2f); Application.Quit(1);
         }
 
         readonly List<string> teamLog = new List<string>();
