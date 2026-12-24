@@ -1,5 +1,13 @@
 ﻿# GGO Release Notes（阶段7，当前为候选版本，非最终正式发布）
 
+## V0.7.8 候选版（2026-12-25，当前最新；非最终正式发布）
+- 版本：PlayerSettings bundleVersion=**0.7.8**；主菜单副标题 `单机版 · 选择入口 · V0.7.8`；Windows 构建 `GGOArena.exe` **71,175,068 bytes，0 errors**（`artifacts/unity-buildwin-v078.log`）。
+- 技能库：96 项全部 `Implemented`（`EffectPendingVerification=0`、`DocumentedPending=0`）。V0.7.3 曲坠弹地射球；V0.7.4 极地急转（120° 真实转向）、全弯月扫堂/弯月扫堂腿（触及半径/自动抢断/拦截接球概率/击退）、狙击轨迹（队友 3s 射门精度辅助）、熔岩封阻/铁甲流星锤核验；V0.7.5 剑道连击波（二刀流高弧线 + 门将脱手/封阻改变方向后的第二波）、火狮爪阵（三人高空弧线 + 补射波）、三人蜂群迭影射球（高速低弧 + 最多两波后续）、复制术/复刻术（观察对手最近真实进攻招式，约 4.5m 半径、12s 有效、一次复刻、威力 80%、复刻冷却 5s；玩家底栏“复刻 (K)”按钮与 AI 可用）；V0.7.8 AI 复制/复刻规则：仅在尚未学会且确有可观察对手进攻招式时才主动释放（避免无目标空放），已学会后仍可自动复刻；`aiSkipsCopySkills` 默认 false 仅作 A/B 开关。
+- 运行时演示（V0.7.8 构建）：`-autodemo -half=30` 15/15（3:0）、`-featuredemo` 14/14+complete、`-controldemo` 9/9、`-namedemo` 8/8、`-teamdemo` 8/8、`-e2edemo` 6/6、`-e2erestart` 2/2、`-curvedropdemo` 9/9、`-uiflowdemo` 写 35/35 读 13/13（副标题 V0.7.8）、`-combodemo` 8/8、`-learnedsdemo` 10/10、`-combodropdemo` 9/9（seed 20260866 门将脱手→0.18s 后第二波 comboWave；seed 20260817 抱住→取消）。核心 **349/349**（`artifacts/unity-tests-v078c.log`）。
+- 性能复测（V0.7.7 构建，V0.7.8 未改渲染/物理/音频）：`-perfdemo` 3 场 avgMs 16.73/16.72/16.71、`-camerademo` avgMs 25.25、`-longperfdemo` 2×45s avgMs 16.75、`-longperfdemo90` 2×90s avgMs 16.76，全部 complete ok；maxMs≈3.5s 为启动/首帧峰值；镜头频繁切换 25.25ms（≈40fps）为已知较重负载未优化。详见 `GGO_Performance_V077_Acceptance.md`。
+- 平衡复测（只测量未调参）：V0.7.7 15s 两 seed 840 场（tango 232 居首、phantom 59 垫底；wheel 164→128，绝招 0→192）；V0.7.8 三臂 A/B 各 840 场（purposeful/on/off 合计 2207/2196/2218；wheel 157/128/161、shura 178/198/191）；V0.7.8 30s 两 seed 840 场（tango 266/PPG 2.375 居首、phantom 38/0.339 垫底；wheel 156/1.393、shura 181/1.616）；V0.7.9 阴性 A/B（已学会后当盘带技释放的概率缩放 0.35/1.0 与 purposeful 基线 SHA256 完全相同，分支从未触发，已回退）。详见 `GGO_Balance_V077_TwoSeed.md`、`GGO_Balance_V078_AiCopyAB.md`、`GGO_Balance_V078_30s_TwoSeed.md`、`GGO_Balance_V079_CopyDribbleScale.md`。
+- 已知残余项：真人桌面点击全流程验收与正式发布签字未完成；6 队无独立战阵、各队领队/控制者/替补资料待核实（缺原始资料，记录 BLOCKERS）；技能参数为游戏设计建议非官方、无专属动画/配音；平衡/性能观察项未调优；本地提交领先 origin（代理 127.0.0.1:22307 不可达，push 待重试）。详见 `GGO_Final_Acceptance_Report_V078.md`、`GGO_Final_KnownIssues.md`。
+- **本版本不是最终正式发布版**；最终发布验收见 `GGO_Final_Release_Checklist.md`。
 ## V0.7.0 候选版（2026-12-24）
 - 版本：PlayerSettings bundleVersion=0.7.0；主菜单副标题 `单机版 · 选择入口 · V0.7.0`。
 - Windows 构建：GGOArena.exe 全目录 126 文件 / 71,106,656 bytes（约 67.8MB），0 errors。

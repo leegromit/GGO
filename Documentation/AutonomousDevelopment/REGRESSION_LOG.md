@@ -121,3 +121,5 @@
 | 2026-12-25 | V0.7.9 阴性 A/B（已回退） | 350/350（临时断言，回退后当前代码为 349 项） | 未重建（回退到 V0.7.8 构建 71,175,068 bytes） | scale 0.35 两 seed 840 场与 purposeful SHA256 完全相同 | scale 1.0 单 seed 420 场与 purposeful SHA256 完全相同 | wheel 157、shura 178、合计 2207 全部一致 | 结论：分支从未触发；临时改动已回退，V0.7.8 保持当前行为 |
 
 | 2026-12-25 | V0.7.8 30s 平衡两 seed | — | 30s 全战阵 420/420 ×2 = 840 场完赛 | tango 266 / shen_dun 204 / demon 199 / lions 199 / shura 181 / samba 175 / chizu 164 / hornet 163 / wheel 156 / doha 149 / wolf 132 / yiqing 125 / flying_bird 122 / baiyasi 57 / phantom 38 | 旧 30s 单 seed 基线 PPG：wheel 1.571→1.393、shura 1.732→1.616、tango 2.25→2.375、lions 1.25→1.777 | 只测量未调参；15s 与 30s 排序差异大，短半场噪声大 | `docs/GGO_Balance_V078_30s_TwoSeed.md` |
+
+| 2026-12-25 | V0.7.8 文档收尾 | 349/349（沿用 `unity-tests-v078c.log`） | 未重建（V0.7.8 构建 71,175,068 bytes） | 新增最终验收汇总报告；Release Notes/Known Issues/Regression Report/Release Checklist 更新到 V0.7.8 当前状态 | 未完成项保持未勾选：人工桌面验收、正式发布签字、阶段3 资料 BLOCKERS、push 待重试 | 未改代码/数值 |

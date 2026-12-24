@@ -229,3 +229,6 @@
 
 ## V0.7.8 补充（2026-12-25）：30s 半场两 seed 平衡复测
 - 30s 全战阵 × 两 seed（840 场）只测量未调参：tango 266（PPG 2.375）居首、phantom 38（0.339）垫底；wheel 156（1.393，旧 30s 基线 1.571，−0.179）、shura 181（1.616，旧 1.732，−0.116）；15s 与 30s 排序差异明显（shen_dun 第7→第2、lions 第5→并列第3、baiyasi PPG 0.965→0.663），短半场两 seed 噪声大。报告 `docs/GGO_Balance_V078_30s_TwoSeed.md`。
+
+## V0.7.8 文档收尾（2026-12-25）
+- 新增 `docs/GGO_Final_Acceptance_Report_V078.md`（阶段0–7 状态总表、自动化/性能/平衡证据汇总、残余项与阻塞、人工验收清单、证据索引、最终结论）；更新 `GGO_Release_Notes.md`、`GGO_Final_KnownIssues.md`、`GGO_Final_Regression_TestReport.md`、`GGO_Final_Release_Checklist.md` 到 V0.7.8 当前状态。未改代码/数值/构建。
