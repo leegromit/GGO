@@ -75,3 +75,6 @@
 
 ### 2026-12-25 V0.7.14 推送状态（仍待重试）
 - 本地提交：`6b5591d`、`128ee5f`、`f30bdde`、`6a86dce`、`21e0e89`、`a60379d`、`ce02843`、`3fda14a`、`27adba6`、`d3717c2`、`cbff060`、`94a523e`、`cd24891`、`3682b5a`、`527d16f`、`93aaeb1`、`ae76057`、`6831e76`、`cd63e57`、`49d0632`、`2f5bddb`、`0ec71e6`（V0.7.7–V0.7.13 报告与验收文档）、`3b59bac`（V0.7.14 冠军联赛杯运行时 UI 全流程演示 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.15 推送状态（仍待重试）
+- 本地提交：`6b5591d`、`128ee5f`、`f30bdde`、`6a86dce`、`21e0e89`、`a60379d`、`ce02843`、`3fda14a`、`27adba6`、`d3717c2`、`cbff060`、`94a523e`、`cd24891`、`3682b5a`、`527d16f`、`93aaeb1`、`ae76057`、`6831e76`、`cd63e57`、`49d0632`、`2f5bddb`、`0ec71e6`、`3b59bac`、`1ca1c77`（V0.7.7–V0.7.14 报告与验收文档）、`18b4d48`（V0.7.15 冠军联赛杯任务 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
