@@ -506,37 +506,43 @@ namespace GGO
                 if (!cupUnlocked) { Toast("需先完成新星杯并领取奖励", GGOUiKit.Warn); return; }
                 selectedEventId = "challenge_cup"; CloseMainMenu(); ShowEventMenu();
             }, CBtn, 15, cupUnlocked ? CAccent : GGOUiKit.Dim);
-            GGOUiKit.Btn(panel.transform, "PickRookie", "切换：新星杯（4 队）", 0.5f, 1, 0, -198, 560, 40, () => { selectedEventId = "rookie_cup"; CloseMainMenu(); ShowEventMenu(); }, CBtn, 15, CGold);
+            GGOUiKit.Btn(panel.transform, "PickRookie", "切换：新星杯（4 队）", 0.5f, 1, 0, -194, 560, 40, () => { selectedEventId = "rookie_cup"; CloseMainMenu(); ShowEventMenu(); }, CBtn, 15, CGold);
             // V0.7.13 赛事选择：第三项原创赛事——冠军联赛杯（8 队，需完成群星挑战杯并领取奖励）
             bool championsUnlocked = data.profile.completedEventIds.Contains("challenge_cup");
-            GGOUiKit.Btn(panel.transform, "PickChampions", championsUnlocked ? "切换：冠军联赛杯（8 队）" : "冠军联赛杯：完成群星挑战杯后开放", 0.5f, 1, 0, -244, 560, 40, () => {
+            GGOUiKit.Btn(panel.transform, "PickChampions", championsUnlocked ? "切换：冠军联赛杯（8 队）" : "冠军联赛杯：完成群星挑战杯后开放", 0.5f, 1, 0, -236, 560, 40, () => {
                 if (!championsUnlocked) { Toast("需先完成群星挑战杯并领取奖励", GGOUiKit.Warn); return; }
                 selectedEventId = "champions_cup"; CloseMainMenu(); ShowEventMenu();
             }, CBtn, 15, championsUnlocked ? CAccent : GGOUiKit.Dim);
+            // V0.7.21 赛事选择：第四项原创赛事——世界冠军杯（8 队，需完成冠军联赛杯并领取奖励）
+            bool worldUnlocked = data.profile.completedEventIds.Contains("champions_cup");
+            GGOUiKit.Btn(panel.transform, "PickWorldCup", worldUnlocked ? "切换：世界冠军杯（8 队）" : "世界冠军杯：完成冠军联赛杯后开放", 0.5f, 1, 0, -278, 560, 40, () => {
+                if (!worldUnlocked) { Toast("需先完成冠军联赛杯并领取奖励", GGOUiKit.Warn); return; }
+                selectedEventId = "world_cup"; CloseMainMenu(); ShowEventMenu();
+            }, CBtn, 15, worldUnlocked ? CAccent : GGOUiKit.Dim);
             GGOUiKit.Txt(panel.transform, "Desc", def != null ? def.description : "", 0.5f, 1, 0, -76, 680, 44, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Teams", def != null ? "参赛：" + string.Join(" / ", def.teamIds) : "", 0.5f, 1, 0, -126, 680, 26, 14, GGOUiKit.Text, TextAnchor.MiddleCenter);
             bool active = data.activeEvent != null && !string.IsNullOrEmpty(data.activeEvent.eventId) && data.activeEvent.eventId == selectedEventId;
-            GGOUiKit.Txt(panel.transform, "State", active ? $"当前进度：{data.activeEvent.stage} · 第 {data.activeEvent.round} 轮 · 冠军 {(string.IsNullOrEmpty(data.activeEvent.championTeamId) ? "未决出" : data.activeEvent.championTeamId)}" : "尚未开始赛事", 0.5f, 1, 0, -296, 680, 26, 15, active ? CAccent : GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "State", active ? $"当前进度：{data.activeEvent.stage} · 第 {data.activeEvent.round} 轮 · 冠军 {(string.IsNullOrEmpty(data.activeEvent.championTeamId) ? "未决出" : data.activeEvent.championTeamId)}" : "尚未开始赛事", 0.5f, 1, 0, -322, 680, 26, 15, active ? CAccent : GGOUiKit.Dim, TextAnchor.MiddleCenter);
             int nextIdx = -1; GGOEventFixture nextFixture = null;
             bool hasNext = active && GGOEventSystem.NextFixture(data, out nextIdx, out nextFixture);
             if (hasNext)
             {
                 string homeId = nextFixture.homeTeamId, awayId = nextFixture.awayTeamId; int fixtureIdx = nextIdx;
-                GGOUiKit.Btn(panel.transform, "PlayNext", $"进行下一场：{db.Team(homeId)?.shortName} vs {db.Team(awayId)?.shortName}", 0.5f, 1, 0, -338, 520, 54, () => {
+                GGOUiKit.Btn(panel.transform, "PlayNext", $"进行下一场：{db.Team(homeId)?.shortName} vs {db.Team(awayId)?.shortName}", 0.5f, 1, 0, -360, 520, 54, () => {
                     playerTeamIdChoice = homeId; opponentTeamIdChoice = awayId;
                     var home = db.Team(homeId); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
                     previewFormationId = home != null ? home.defaultFormationId : "chizu_diamond"; setupMode = GGOMatchMode.Exhibition; halfSecondsChoice = 30f;
                     CloseMainMenu(); StartMatchFromSetup();
                 }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
             }
-            GGOUiKit.Btn(panel.transform, "Start", active ? "继续赛事（查看进度）" : "开始" + (def != null ? def.name : "新星杯"), 0.5f, 1, 0, hasNext ? -398 : -338, 420, 54, () => {
-                if (!active) { if (!GGOEventSystem.StartEvent(data, selectedEventId)) { Toast(selectedEventId == "challenge_cup" ? "需先完成新星杯并领取奖励" : selectedEventId == "champions_cup" ? "需先完成群星挑战杯并领取奖励" : "无法开始赛事", GGOUiKit.Warn); return; } string e; GGOSaveSystem.Save("slot1", data, out e); }
+            GGOUiKit.Btn(panel.transform, "Start", active ? "继续赛事（查看进度）" : "开始" + (def != null ? def.name : "新星杯"), 0.5f, 1, 0, hasNext ? -414 : -360, 420, 54, () => {
+                if (!active) { if (!GGOEventSystem.StartEvent(data, selectedEventId)) { Toast(selectedEventId == "challenge_cup" ? "需先完成新星杯并领取奖励" : selectedEventId == "champions_cup" ? "需先完成群星挑战杯并领取奖励" : selectedEventId == "world_cup" ? "需先完成冠军联赛杯并领取奖励" : "无法开始赛事", GGOUiKit.Warn); return; } string e; GGOSaveSystem.Save("slot1", data, out e); }
                 CloseMainMenu(); ShowEventMenu();
             }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
             if (active && data.activeEvent.stage == "Completed" && !data.activeEvent.rewardsClaimed)
             {
-                GGOUiKit.Btn(panel.transform, "Claim", "领取赛事奖励", 0.5f, 1, 0, -398, 420, 54, () => {
-                    if (GGOEventSystem.ClaimRewards(data)) { string e; GGOSaveSystem.Save("slot1", data, out e); Toast(selectedEventId == "challenge_cup" ? "已领取：800 金币 + 修罗门/复刻/复制术解锁" : selectedEventId == "champions_cup" ? "已领取：1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁" : "已领取：500 金币 + 探戈队/核心/玫瑰盘球解锁", GGOUiKit.Good); }
+                GGOUiKit.Btn(panel.transform, "Claim", "领取赛事奖励", 0.5f, 1, 0, -414, 420, 54, () => {
+                    if (GGOEventSystem.ClaimRewards(data)) { string e; GGOSaveSystem.Save("slot1", data, out e); Toast(selectedEventId == "challenge_cup" ? "已领取：800 金币 + 修罗门/复刻/复制术解锁" : selectedEventId == "champions_cup" ? "已领取：1200 金币 + 恶魔之名/黑帝/鬼龙卷射球解锁" : selectedEventId == "world_cup" ? "已领取：2000 金币 + 魔法幻影/火石/闪星射球解锁" : "已领取：500 金币 + 探戈队/核心/玫瑰盘球解锁", GGOUiKit.Good); }
                     CloseMainMenu(); ShowEventMenu();
                 }, new Color(0.2f, 0.45f, 0.3f, 0.98f), 19, Color.white);
             }
@@ -675,7 +681,7 @@ namespace GGO
             var newly = GGOStorySystem.RefreshQuests(data); if (newly.Count > 0) GGOSaveSystem.Save("slot1", data, out err);
             mainMenuRoot = GGOUiKit.Stretch("QuestMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 780, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.15：7 个任务需要更高面板（原 700 会与返回按钮重叠）
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 860, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.21：9 个任务需要更高面板（860；起始 -112、行距 76，第 9 项描述底部约 -772，返回按钮顶部约 -790）
             GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             float y = -112f; // V0.7.17：8 个任务按 76px 行距排列（原 86px 行距在 780 面板下第 8 项会与返回按钮重叠）

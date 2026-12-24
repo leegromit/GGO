@@ -140,6 +140,21 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "06-quests.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
 
+            // 8b2) V0.7.21：第四项原创单机赛事「世界冠军杯」运行时 UI 验证——完成并领取冠军联赛杯后，真实点击 Events → PickWorldCup → Start
+            bool openEvents2 = ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button pwc = null; var pwcGo = GameObject.Find("PickWorldCup"); if (pwcGo != null) pwc = pwcGo.GetComponent<Button>();
+            bool worldUnlocked = pwc != null && GGOUiKit.LabelOf(pwc).text.Contains("切换：世界冠军杯（8 队）");
+            LogChamp("events_world_cup_unlocked_button", openEvents2 && worldUnlocked && UiActive("EventMenuRoot"), $"open={openEvents2} label={(pwc != null ? GGOUiKit.LabelOf(pwc).text : "missing")}");
+            if (pwc != null) pwc.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            bool pickedWorld = selectedEventId == "world_cup";
+            LogChamp("pick_world_cup_selected", pickedWorld, $"selected={selectedEventId}");
+            bool startWorld = ClickUi("Start", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool worldStarted = data != null && data.activeEvent != null && data.activeEvent.eventId == "world_cup" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures != null && data.activeEvent.fixtures.Count == 4;
+            LogChamp("start_world_cup_via_ui", startWorld && worldStarted, $"event={data?.activeEvent?.eventId} stage={data?.activeEvent?.stage} n={data?.activeEvent?.fixtures?.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "11-world-cup.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
             GGOSaveSystem.Load("slot1", out data, out err);
             if (data != null)

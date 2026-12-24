@@ -75,6 +75,8 @@ namespace GGO
                 , new GGOQuestDef { questId = "champions_champion", title = "冠军联赛杯冠军", description = "完成冠军联赛杯赛事", condition = "completedEventIds contains champions_cup", rewardCoins = 500 }
                 // V0.7.16 阶段5：第三条原创支线「冠军之路」任务（原创内容；奖励 300 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "champions_road_done", title = "冠军之路", description = "完成原创支线「冠军之路」", condition = "completedStoryNodeIds contains champions_04", rewardCoins = 300 }
+                // V0.7.21 阶段5：第四项原创单机赛事「世界冠军杯」任务（原创内容；奖励 800 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "world_champion", title = "世界冠军杯冠军", description = "完成世界冠军杯赛事", condition = "completedEventIds contains world_cup", rewardCoins = 800 }
             };
         }
 
@@ -206,6 +208,7 @@ namespace GGO
                     case "star_road_done": done = data.profile.completedStoryNodeIds.Contains("star_04"); break;
                     case "champions_champion": done = data.profile.completedEventIds.Contains("champions_cup"); break; // V0.7.15：完成冠军联赛杯
                     case "champions_road_done": done = data.profile.completedStoryNodeIds.Contains("champions_04"); break; // V0.7.16：完成原创支线「冠军之路」
+                    case "world_champion": done = data.profile.completedEventIds.Contains("world_cup"); break; // V0.7.21：完成世界冠军杯
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
