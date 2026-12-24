@@ -367,3 +367,6 @@
 
 ## V0.7.35 RC 分发包扩展复验（2026-12-25）
 - 解压 RC zip 后直接运行 `GGOArena.exe -uiflowdemo` → 35/35 ok、`-uiflowdemo=read` → 13/13 ok（副标题 V0.7.35）；再次解压运行 `-autodemo -half=30` → 15/15 ok（2:0；manual_fire_shot_cast ok、combo_twin_star_shot ok）；SHA256 复核一致；临时目录已删除。报告 `docs/GGO_ReleaseCandidate_V0735_Package.md` 已更新。
+
+## V0.7.36（2026-12-25，阶段5 全任务达成终极收官任务）
+- 新增任务 `all_quests_master`“全任务达成”（完成全部 14 项前置任务，奖励 2000 金币，游戏设计建议；原创任务非官方原作任务）；任务总数 14→15；`RefreshQuests` 新增 case；完成全部 14 项后与最后一项任务同次结算（legend_road_done +500、all_quests_master +2000），只发一次。任务列表 15 项布局：面板 860→900、起始 -84、行距 48（截图目视无重叠）。核心新增 6 项 `V097AllQuestsMasterTests` → **456/456 PASS**；V0.7.36 构建 71,230,876 bytes，0 errors；`-championsdemo` 扩展至 69 步（新增 `quest_all_quests_master_via_ui`）总 69/69 ok，截图 29 张；全量运行时回归通过（autodemo 15/15（6:1）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry:out_of_range complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.36）。报告 `docs/GGO_AllQuestsMaster_V0736.md`。

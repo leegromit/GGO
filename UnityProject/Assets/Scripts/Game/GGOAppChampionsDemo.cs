@@ -383,6 +383,8 @@ namespace GGO
             bool legendRoadQuest = data != null && data.profile.completedQuestIds.Contains("legend_road_done") && data.profile.coins == coinsAfterLegendFinale && UiActive("Q_legend_road_done");
             LogChamp("quest_legend_road_done_via_ui", openQ4 && legendRoadQuest, $"open={openQ4} coins={coinsAfterLegendFinale}->{data?.profile.coins} hasLegendRoadQuest={data?.profile.completedQuestIds.Contains("legend_road_done")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "23-quests-14.png"); }
+            bool allQuestsMaster = data != null && data.profile.completedQuestIds.Contains("all_quests_master") && UiActive("Q_all_quests_master");
+            LogChamp("quest_all_quests_master_via_ui", openQ4 && allQuestsMaster, $"questUi={UiActive("Q_all_quests_master")} hasAllQuestsMaster={data?.profile.completedQuestIds.Contains("all_quests_master")} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count}");
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入

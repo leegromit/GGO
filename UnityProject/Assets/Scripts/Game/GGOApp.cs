@@ -717,10 +717,10 @@ namespace GGO
             var newly = GGOStorySystem.RefreshQuests(data); if (newly.Count > 0) GGOSaveSystem.Save("slot1", data, out err);
             mainMenuRoot = GGOUiKit.Stretch("QuestMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 860, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.21：9 个任务需要更高面板（860；起始 -112、行距 76，第 9 项描述底部约 -772，返回按钮顶部约 -790）
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 900, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.36：15 个任务需要更高面板（900；起始 -84、行距 48，第 15 项描述底部约 -808，返回按钮顶部约 -830）
             GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
-            float y = -84f; // V0.7.35：14 个任务按 48px 行距排列（面板 860；第 14 项标题 -708、描述 -736 底部约 -760，返回按钮顶部约 -790，留 30px 间距）
+            float y = -84f; // V0.7.36：15 个任务按 48px 行距排列（面板 900；第 15 项标题 -756、描述 -784 底部约 -808，返回按钮顶部约 -830，留 22px 间距）
             foreach (var q in GGOStorySystem.Quests)
             {
                 bool done = data.profile.completedQuestIds.Contains(q.questId);

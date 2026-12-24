@@ -93,6 +93,8 @@ namespace GGO
                 , new GGOQuestDef { questId = "all_events_master", title = "全赛事制霸", description = "完成全部五项单机赛事", condition = "completedEventIds contains rookie_cup, challenge_cup, champions_cup, world_cup, elite_league", rewardCoins = 1500 }
                 // V0.7.34 阶段5：第五条原创支线「传奇之路」任务（原创内容；奖励 500 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "legend_road_done", title = "传奇之路", description = "完成原创支线「传奇之路」", condition = "completedStoryNodeIds contains legend_04", rewardCoins = 500 }
+                // V0.7.36 阶段5：完成全部 14 项前置任务的终极收官任务（原创内容；奖励 2000 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "all_quests_master", title = "全任务达成", description = "完成全部 14 项前置任务", condition = "completedQuestIds contains first_win, score_three, rookie_champion, unlock_tango, challenge_champion, star_road_done, champions_champion, champions_road_done, world_champion, world_road_done, elite_champion, legend_leader, all_events_master, legend_road_done", rewardCoins = 2000 }
             };
         }
 
@@ -258,6 +260,7 @@ namespace GGO
                     case "legend_leader": done = data.profile.completedStoryNodeIds.Contains("rookie_04") && data.profile.completedStoryNodeIds.Contains("star_04") && data.profile.completedStoryNodeIds.Contains("champions_04") && data.profile.completedStoryNodeIds.Contains("world_04"); break; // V0.7.32：完成全部四条原创支线
                     case "all_events_master": done = data.profile.completedEventIds.Contains("rookie_cup") && data.profile.completedEventIds.Contains("challenge_cup") && data.profile.completedEventIds.Contains("champions_cup") && data.profile.completedEventIds.Contains("world_cup") && data.profile.completedEventIds.Contains("elite_league"); break; // V0.7.33：完成全部五项原创单机赛事
                     case "legend_road_done": done = data.profile.completedStoryNodeIds.Contains("legend_04"); break; // V0.7.34：完成原创支线「传奇之路」
+                    case "all_quests_master": done = data.profile.completedQuestIds.Contains("first_win") && data.profile.completedQuestIds.Contains("score_three") && data.profile.completedQuestIds.Contains("rookie_champion") && data.profile.completedQuestIds.Contains("unlock_tango") && data.profile.completedQuestIds.Contains("challenge_champion") && data.profile.completedQuestIds.Contains("star_road_done") && data.profile.completedQuestIds.Contains("champions_champion") && data.profile.completedQuestIds.Contains("champions_road_done") && data.profile.completedQuestIds.Contains("world_champion") && data.profile.completedQuestIds.Contains("world_road_done") && data.profile.completedQuestIds.Contains("elite_champion") && data.profile.completedQuestIds.Contains("legend_leader") && data.profile.completedQuestIds.Contains("all_events_master") && data.profile.completedQuestIds.Contains("legend_road_done"); break; // V0.7.36：完成全部 14 项前置任务
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
