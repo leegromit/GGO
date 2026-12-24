@@ -135,3 +135,6 @@
 
 ### 2026-12-25 V0.7.27 推送状态（仍待重试）
 - 本地提交：`6b5591d`…`6551dc2`、`c345e6a`（V0.7.7–V0.7.26 报告与验收文档）、`0f1e912`（V0.7.27 第四条原创支线「世界之路」+ 任务 world_road_done + 10 任务列表布局 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.28 推送状态（仍待重试）
+- 本地提交：`6b5591d`…`0f1e912`、`429d114`（V0.7.7–V0.7.27 报告与验收文档）、`6efb202`（V0.7.28 世界之路完整运行时 UI 流程 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
