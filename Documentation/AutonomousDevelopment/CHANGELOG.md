@@ -334,3 +334,6 @@
 
 ## V0.7.31 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
 - 新增 `docs/GGO_Final_Acceptance_Report_V0731.md`（V0.7.31 汇总）；生成 `artifacts/GGOArena_V0.7.31_Windows_x64_RC.zip`（27,067,329 bytes，SHA256 `A270C2160BB0CB56194DF7ADE0B79A489C5DAA8C2C4643DC102DA9042CC64E88`，146 条目：126 构建文件 + README_RC.txt + Docs 18 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 112、firstFrameDeltaMs 2628）；解压后 `-championsdemo -capture` **55/55 ok**（42s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0731_Package.md`。
+
+## V0.7.31 RC 分发包扩展复验（2026-12-25）
+- 解压 RC zip 后直接运行 `GGOArena.exe -uiflowdemo` → 35/35 ok、`-uiflowdemo=read` → 13/13 ok（副标题 V0.7.31）；再次解压运行 `-autodemo -half=30` → 15/15 ok（4:0；manual_fire_shot_cast ok、combo_twin_star_shot ok）；SHA256 复核一致；临时目录已删除。报告 `docs/GGO_ReleaseCandidate_V0731_Package.md` 已更新。
