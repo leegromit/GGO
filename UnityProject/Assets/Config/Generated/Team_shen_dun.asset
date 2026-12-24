@@ -18,26 +18,46 @@ MonoBehaviour:
   englishName: SHEN DUN
   colorHex: '#2FD4E0'
   secondaryColorHex: '#E8E8E8'
-  description: "\u540E\u7EED\u9636\u6BB5\u6269\u5C55\u7403\u961F\uFF0C\u8D44\u6599\u6838\u5B9E\u4E2D\uFF0C\u6682\u4E0D\u53EF\u9009\u3002"
+  description: "\u7A33\u5B88\u7A81\u51FB\u3001\u9632\u5B88\u80FD\u529B\u5F3A\u3001\u64C5\u957F\u53CD\u51FB\uFF1B\u9886\u961F\u4E3A\u6768\u6C0F\u4E94\u5144\u5F1F\uFF1B\u7279\u8272\u6218\u672F
+    \u7CBE\u5BC6\u9632\u5B88\u3001\u9AD8\u7A7A\u6218\u672F\u3002\u6218\u76FE\u4E3A\u795E\u76FE\u961F\u51FA\u8EAB\u3001\u540E\u52A0\u5165\u8D64\u8DB3\u961F\u7684\u5171\u4EAB\u6218\u5361\uFF0C\u4E0D\u590D\u5236\u6210\u957F\u6570\u636E\u3002"
   teamLogoText: "\u76FE"
   coachId: pending
-  playStyle: "\u5F85\u6838\u5B9E"
-  unlockCondition: "\u540E\u7EED\u9636\u6BB5\u5F00\u653E\uFF08\u9700\u6838\u5B9E\u539F\u4F5C\u9635\u5BB9/\u6280\u80FD/\u9886\u961F\uFF09"
-  sourceStatus: "\u5F85\u6838\u5B9E\uFF08\u540E\u7EED\u9636\u6BB5\uFF1B\u6218\u76FE\u5DF2\u4F5C\u4E3A\u8D64\u8DB3\u961F\u6218\u5361\u5B9E\u73B0\uFF0C\u4E0D\u590D\u5236\u5171\u4EAB\u6210\u957F\u6570\u636E\u7684\u6218\u5361\uFF09"
-  isUnlocked: 0
-  formationIds: []
-  tacticIds: []
-  skillIds: []
+  playStyle: "\u9632\u5B88\u578B \xB7 \u53CD\u51FB\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E8C\u6279\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u7279\u70B9/\u6218\u672F\u540D\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - shen_dun_fortress
+  - shen_dun_high_ball
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - ShenDunPrecision
+  - ShenDunHighBall
+  skillIds:
+  - divine_shield
   comboSkillIds: []
-  attackAggression: 1
-  defenseAggression: 1
+  attackAggression: 0.9
+  defenseAggression: 1.2
   passingPreference: 1
-  shootingPreference: 1
-  dribblePreference: 1
-  pressingPreference: 1
-  formationDiscipline: 1
-  counterAttackPreference: 1
+  shootingPreference: 0.95
+  dribblePreference: 0.85
+  pressingPreference: 1.1
+  formationDiscipline: 1.2
+  counterAttackPreference: 1.15
   isOpponent: 0
-  playerIds: []
-  defaultFormationId: 
+  playerIds:
+  - shen_dun_air_boss
+  - chizu_shield
+  - shen_dun_block
+  - shen_dun_intercept
+  - shen_dun_yujun
+  - shen_dun_break
+  defaultFormationId: shen_dun_fortress
   battleArrayIds: []

@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1107b7a84d88ac046bb0c75dcef64262, type: 3}
+  m_Name: Card_shen_dun_intercept
+  m_EditorClassIdentifier: 
+  playerId: shen_dun_intercept
+  displayName: "\u622A\u51FB"
+  englishName: Intercept
+  teamId: shen_dun
+  jerseyNumber: 6
+  position: DF
+  generation: "\u539F\u4F5C\u672A\u6CE8\u660E\u4EE3\u6570"
+  playerType: "\u9632\u5B88\u578B"
+  controllerId: pending
+  personalityTitle: "\u795E\u76FE\u961F\u540E\u536B \xB7 \u9632\u5B88\u534F\u4F5C"
+  personalityDescription: "\u795E\u76FE\u961F\u540E\u536B\uFF0C\u9632\u5B88\u534F\u4F5C\uFF1B\u73B0\u6709\u8BBE\u5B9A\u6587\u6863\u672A\u5217\u51FA\u4E13\u5C5E\u7EDD\u62DB\uFF0C\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\u3002"
+  modelKey: shen_dun_intercept
+  animationSet: GGO_MicroMech
+  boxId: GGO_BOX_SHEN_DUN_INTERCEPT
+  originalTeamId: 
+  originalTeamName: 
+  joinedTeamId: 
+  originalJerseyNumber: 
+  worldCupJerseyNumber: 
+  jerseyNumberText: 
+  numberStatus: 
+  aiArchetype: shen_dun_defender
+  isLateJoin: 0
+  confidenceNote: 
+  isCore: 1
+  isReserve: 0
+  verificationStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u59D3\u540D/\u4F4D\u7F6E/\u53F7\u7801/\u7279\u70B9\uFF09\uFF1B\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\uFF1B\u6570\u503C\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u975E\u5B98\u65B9\uFF09"
+  sourceNote: "\u8BBE\u5B9A\u6587\u6863 \xA73.4\uFF1A\u622A\u51FB \u540E\u536B 6\u53F7\uFF1B\u9632\u5B88\u534F\u4F5C\u3002"
+  speed: 78
+  acceleration: 80
+  strength: 84
+  agility: 78
+  ballControl: 74
+  dribbling: 70
+  shooting: 62
+  shotAccuracy: 60
+  passing: 78
+  passAccuracy: 76
+  defense: 90
+  tackling: 88
+  interception: 88
+  jumping: 84
+  reaction: 78
+  goalkeeping: 8
+  stamina: 86
+  recovery: 82
+  tacticalAwareness: 86
+  specialAttributes:
+  - key: defensiveCover
+    label: "\u9632\u5B88\u534F\u4F5C"
+    value: 90
+    note: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u503C"
+  skillIds: []
+  comboSkillIds: []
+  humanMachineSkillIds: []
+  pendingSkillNotes:
+  - "\u8BE6\u7EC6\u6280\u80FD\u5F85\u6838\u5B9E\uFF0C\u4E0D\u914D\u7F6E\u672A\u7ECF\u8BC1\u5B9E\u7684\u4E13\u5C5E\u7EDD\u62DB"
+  growth:
+    level: 1
+    xp: 0
+    xpToNext: 100
+    growthRate: 1.15
+    potential: 0
+    log: []
+  skillGrowth: []
+  matchHistory: []

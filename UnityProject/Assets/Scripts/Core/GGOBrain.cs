@@ -74,6 +74,11 @@ namespace GGO
             { "shura_clone_shadow", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.55f, style = "克隆影眼：黑暗残影扑救、门将" } },
             { "shura_clone_swift", new Profile { shotAppetite = 0.9f, passFocus = 0.65f, dribbleFlair = 1.1f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.1f, style = "克隆疾电：黑暗零角度射球、极速自由人" } },
             { "shura_clone_shield", new Profile { shotAppetite = 0f, passFocus = 0.72f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.35f, style = "克隆战盾：黑暗神盾、门将" } },
+            { "shen_dun_air_boss", new Profile { shotAppetite = 1.05f, passFocus = 1.1f, dribbleFlair = 0.8f, pressDrive = 0.85f, riskTolerance = 0.9f, supportRun = 0.85f, holdBack = 0.35f, style = "神盾中场核心：空中霸王、弹跳力量、高空争顶与反击组织" } },
+            { "shen_dun_block", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.45f, style = "神盾替补门将：封阻、基础守门；详细技能待核实" } },
+            { "shen_dun_intercept", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：截击、防守协作" } },
+            { "shen_dun_yujun", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：御军、防守协作" } },
+            { "shen_dun_break", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "神盾后卫：破裂、防守协作" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

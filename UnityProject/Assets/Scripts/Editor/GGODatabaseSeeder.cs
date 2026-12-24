@@ -314,6 +314,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 78, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 86, 88, 92, 82, 82, 84 },
                 Sp("darkShield", "黑暗神盾", 92, "游戏设计建议值"));
             cloneShield.aiArchetype = "shura_clone_keeper"; list.Add(cloneShield);
+
+            // ===== V0.5 阶段3 第二批：神盾队（原作第三章 3.4）=====
+            var airBoss = Card("shen_dun_air_boss", "空中霸王", "Air Boss", "shen_dun", 10, "DMF", "原作未注明代数", "组织型", "待核实", "神盾队中场核心 · 高空争顶",
+                "神盾队中场核心，进攻核心、弹跳、力量突出；现有设定文档未列出专属绝招，详细技能待核实。领队为杨氏五兄弟（待接入）。",
+                true, false, "原作明确（姓名/位置/号码/特点）；详细技能/领队控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.4：空中霸王 中场 10号；进攻核心、弹跳、力量。",
+                new float[] { 80, 82, 88, 78, 82, 78, 82, 80, 84, 82, 74, 70, 74, 92, 80, 8, 86, 82, 86 },
+                Sp("aerial", "弹跳与力量", 94, "游戏设计建议值"));
+            airBoss.aiArchetype = "shen_dun_core"; airBoss.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(airBoss);
+            var block = Card("shen_dun_block", "封阻", "Block", "shen_dun", 17, "GK", "原作未注明代数", "防守型", "待核实", "神盾队替补门将",
+                "神盾队替补守门员；现有设定文档仅列出姓名/位置/号码/特点，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码/特点）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.4：封阻 门将 17号；替补守门。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 90, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            block.aiArchetype = "shen_dun_keeper"; block.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(block);
+            var intercept = Card("shen_dun_intercept", "截击", "Intercept", "shen_dun", 6, "DF", "原作未注明代数", "防守型", "待核实", "神盾队后卫 · 防守协作",
+                "神盾队后卫，防守协作；现有设定文档未列出专属绝招，详细技能待核实。",
+                true, false, "原作明确（姓名/位置/号码/特点）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.4：截击 后卫 6号；防守协作。",
+                new float[] { 78, 80, 84, 78, 74, 70, 62, 60, 78, 76, 90, 88, 88, 84, 78, 8, 86, 82, 86 },
+                Sp("defensiveCover", "防守协作", 90, "游戏设计建议值"));
+            intercept.aiArchetype = "shen_dun_defender"; intercept.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(intercept);
+            var yujun = Card("shen_dun_yujun", "御军", "Yujun", "shen_dun", 4, "DF", "原作未注明代数", "防守型", "待核实", "神盾队后卫 · 防守协作",
+                "神盾队后卫，防守协作；现有设定文档未列出专属绝招，详细技能待核实。",
+                true, false, "原作明确（姓名/位置/号码/特点）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.4：御军 后卫 4号；防守协作。",
+                new float[] { 78, 80, 84, 78, 74, 70, 62, 60, 78, 76, 90, 88, 88, 84, 78, 8, 86, 82, 86 },
+                Sp("defensiveCover", "防守协作", 90, "游戏设计建议值"));
+            yujun.aiArchetype = "shen_dun_defender"; yujun.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(yujun);
+            var breakCard = Card("shen_dun_break", "破裂", "Break", "shen_dun", 5, "DF", "原作未注明代数", "防守型", "待核实", "神盾队后卫 · 防守协作",
+                "神盾队后卫，防守协作；现有设定文档未列出专属绝招，详细技能待核实。",
+                true, false, "原作明确（姓名/位置/号码/特点）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.4：破裂 后卫 5号；防守协作。",
+                new float[] { 78, 80, 84, 78, 74, 70, 62, 60, 78, 76, 90, 88, 88, 84, 78, 8, 86, 82, 86 },
+                Sp("defensiveCover", "防守协作", 90, "游戏设计建议值"));
+            breakCard.aiArchetype = "shen_dun_defender"; breakCard.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(breakCard);
             return list;
         }
 
@@ -758,6 +790,23 @@ namespace GGO.EditorTools
                     Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
                     Slot("WF", "翼锋", "WF", 0.58f, 0.32f, "support", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第二批：神盾队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "shen_dun_fortress", teamId = "shen_dun", category = "defensive", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "神盾·铁壁", shape = "1-3-1", style = "defensive",
+                description = "神盾铁壁阵：战盾门将，截击/御军/破裂三后卫，空中霸王中场核心；稳守突击、精密防守与高空反击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF_L", "左后卫", "DF", 0.22f, -0.22f, "defend", "L"),
+                    Slot("DF_C", "中后卫", "DF", 0.30f, 0f, "defend", "C"),
+                    Slot("DF_R", "右后卫", "DF", 0.22f, 0.22f, "defend", "R"),
+                    Slot("DMF", "中场", "DMF", 0.52f, 0f, "support", "C") } });
+            list.Add(new GGOFormationDef { formationId = "shen_dun_high_ball", teamId = "shen_dun", category = "defensive", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "神盾·高空", shape = "1-3-1", style = "defensive",
+                description = "神盾高空阵：三后卫稳守，空中霸王前压中场，利用弹跳与力量争顶长传，发动高空反击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF_L", "左后卫", "DF", 0.20f, -0.24f, "defend", "L"),
+                    Slot("DF_C", "中后卫", "DF", 0.30f, 0f, "defend", "C"),
+                    Slot("DF_R", "右后卫", "DF", 0.20f, 0.24f, "defend", "R"),
+                    Slot("DMF", "中场", "DMF", 0.58f, 0f, "support", "C") } });
             return list;
         }
 
@@ -923,6 +972,16 @@ namespace GGO.EditorTools
                 attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.05f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 0.95f, counterAttackPreference = 1.05f,
                 battleArrayIds = new List<string>() });
 
+            // ===== V0.5 阶段3 第二批：神盾队（原作第三章 3.4）=====
+            list.Add(new GGOTeamDef { teamId = "shen_dun", displayName = "神盾队", shortName = "神盾", englishName = "SHEN DUN", teamLogoText = "盾", colorHex = "#2FD4E0", secondaryColorHex = "#E8E8E8",
+                description = "稳守突击、防守能力强、擅长反击；领队为杨氏五兄弟；特色战术 精密防守、高空战术。战盾为神盾队出身、后加入赤足队的共享战卡，不复制成长数据。", isOpponent = false, coachId = "pending", playStyle = "防守型 · 反击型", unlockCondition = "默认解锁（第二批扩展）", sourceStatus = "原作明确（队名/球员/号码/特点/战术名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "shen_dun_air_boss", "chizu_shield", "shen_dun_block", "shen_dun_intercept", "shen_dun_yujun", "shen_dun_break" },
+                defaultFormationId = "shen_dun_fortress", formationIds = new List<string> { "shen_dun_fortress", "shen_dun_high_ball" },
+                tacticIds = new List<string>(genericTactics) { "ShenDunPrecision", "ShenDunHighBall" },
+                skillIds = new List<string> { "divine_shield" }, comboSkillIds = new List<string>(),
+                attackAggression = 0.9f, defenseAggression = 1.2f, passingPreference = 1.0f, shootingPreference = 0.95f, dribblePreference = 0.85f, pressingPreference = 1.1f, formationDiscipline = 1.2f, counterAttackPreference = 1.15f,
+                battleArrayIds = new List<string>() });
+
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
             void Locked(string id, string name, string en, string logo, string color, string secondary, string note)
             {
@@ -930,7 +989,6 @@ namespace GGO.EditorTools
                     description = "后续阶段扩展球队，资料核实中，暂不可选。", isOpponent = false, coachId = "pending", playStyle = "待核实", unlockCondition = "后续阶段开放（需核实原作阵容/技能/领队）", sourceStatus = note, isUnlocked = false,
                     playerIds = new List<string>(), defaultFormationId = "", formationIds = new List<string>(), tacticIds = new List<string>(), skillIds = new List<string>(), comboSkillIds = new List<string>(), battleArrayIds = new List<string>() });
             }
-            Locked("shen_dun", "神盾队", "SHEN DUN", "盾", "#2FD4E0", "#E8E8E8", "待核实（后续阶段；战盾已作为赤足队战卡实现，不复制共享成长数据的战卡）");
             return list;
         }
     }

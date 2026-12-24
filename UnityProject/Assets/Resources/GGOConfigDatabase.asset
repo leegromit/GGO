@@ -57,6 +57,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e91beb523aef1d542b25f4d550a704b6, type: 2}
   - {fileID: 11400000, guid: 2764043f00fc10a4a8a6350c034b4cee, type: 2}
   - {fileID: 11400000, guid: 9791d8eee2b4cab46a548ea12caf4e26, type: 2}
+  - {fileID: 11400000, guid: cce083435f5f4264784c3c9494205c4c, type: 2}
+  - {fileID: 11400000, guid: 3001bd2037091e544ba0955bc70d2e00, type: 2}
+  - {fileID: 11400000, guid: 07e6f8987118cb14f9ef2d31a2b29301, type: 2}
+  - {fileID: 11400000, guid: ee486d837b3614f4aa2e6cb1928480ac, type: 2}
+  - {fileID: 11400000, guid: b76d3d013aa31854d8c0cf3fcac9ddad, type: 2}
   skills:
   - {fileID: 11400000, guid: 219a616940b18d0439e6dfde365d6aa1, type: 2}
   - {fileID: 11400000, guid: 271a8483a21a15a48a6e35543a172543, type: 2}
@@ -156,6 +161,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1c780b9239c5e554bb028db11e101d13, type: 2}
   - {fileID: 11400000, guid: 126aea0e8c1284240bd8b0420db376b8, type: 2}
   - {fileID: 11400000, guid: 769b7cf87e434114999fcdf0bb86c72c, type: 2}
+  - {fileID: 11400000, guid: 48d091f8809a41f4c9a6700bedfe8646, type: 2}
+  - {fileID: 11400000, guid: ec99e57cd904ebc448a734eb0325632a, type: 2}
   battleArrays:
   - {fileID: 11400000, guid: 5062697db938eac41a9c190838946eb1, type: 2}
   - {fileID: 11400000, guid: 5a4c8e12fa62c8d4f92b7b3e5cca4d40, type: 2}

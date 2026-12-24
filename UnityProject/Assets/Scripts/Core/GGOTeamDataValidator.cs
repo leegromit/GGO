@@ -30,7 +30,7 @@ namespace GGO
                     if (t.coachId != "pending" && db.Leader(t.coachId) == null) errors.Add($"球队 {t.teamId} 领队引用无效: {t.coachId}");
                 }
                 else if (t.playerIds != null && t.playerIds.Count > 0) errors.Add($"锁定球队 {t.teamId} 不应生成球员");
-                if (t.playerIds != null) foreach (var id in t.playerIds) { var c = db.Card(id); if (c == null) errors.Add($"球队 {t.teamId} 引用不存在球员 {id}"); else if (c.teamId != t.teamId) errors.Add($"球员 {id} 归属 {c.teamId} 与球队 {t.teamId} 不一致"); }
+                if (t.playerIds != null) foreach (var id in t.playerIds) { var c = db.Card(id); if (c == null) errors.Add($"球队 {t.teamId} 引用不存在球员 {id}"); else if (c.teamId != t.teamId && c.originalTeamId != t.teamId && c.joinedTeamId != t.teamId) errors.Add($"球员 {id} 归属 {c.teamId} 与球队 {t.teamId} 不一致"); }
                 if (t.formationIds != null) foreach (var id in t.formationIds) { var f = db.Formation(id); if (f == null) errors.Add($"球队 {t.teamId} 引用不存在阵型 {id}"); else if (!string.IsNullOrEmpty(f.teamId) && f.teamId != t.teamId) errors.Add($"阵型 {id} 归属 {f.teamId} 与球队 {t.teamId} 不一致"); }
                 if (t.tacticIds != null) foreach (var id in t.tacticIds) if (!Enum.TryParse<GGOTacticId>(id, out _)) errors.Add($"球队 {t.teamId} 战术引用无效 {id}");
                 if (t.skillIds != null) foreach (var id in t.skillIds) if (db.Skill(id) == null) errors.Add($"球队 {t.teamId} 技能引用无效 {id}");
