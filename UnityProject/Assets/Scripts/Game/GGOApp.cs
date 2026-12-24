@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -56,6 +56,12 @@ namespace GGO
         Text skillCardTitle, skillCardBody, tacticSummary, arrayStatusText, hmText, intelText, hpSyncText;
         Image hmSyncFill, arrayEnergyFill, focusEnergyFill;
         Text[] feedItems = new Text[3];
+        // V0.7.20：比赛 UI 文本引用缓存（避免每次周期刷新重复 Transform.Find/GetComponentInChildren 产生托管分配）；gameRoot 重建时按引用变化自动失效
+        Transform uiTextCacheRoot;
+        Text uiHomeName, uiAwayName, uiLeftTitle, uiLeaderBadgeText, uiBannerText, uiAceLabel;
+        Text uiTakeoverLabel, uiFollowLabel, uiTeamAllLabel, uiSkillMainLabel, uiReuseLabel;
+        GameObject uiBannerRoot;
+        Text[] uiRosterDot, uiRosterMeta;
         RectTransform setupRoot, gameRoot, reportRoot; Image overlayRoot;
         RectTransform boxLibraryRoot; Image subRoot;
         Button btnSub, btnPracticeReset, btnPracticeEnd;
@@ -1292,9 +1298,27 @@ namespace GGO
         void RefreshGameUiInner()
         {
             var me = engine.Teams[0]; var opp = engine.Teams[1];
-            var homeName = gameRoot.Find("TopBar/Scoreboard/HomeName")?.GetComponent<Text>(); if (homeName != null) homeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队";
-            var awayName = gameRoot.Find("TopBar/Scoreboard/AwayName")?.GetComponent<Text>(); if (awayName != null) awayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队";
-            var leftTitle = gameRoot.Find("LeftPanel/LT")?.GetComponent<Text>(); if (leftTitle != null) leftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员";
+            // V0.7.20：按 gameRoot 引用惰性建立/刷新文本引用缓存（每场比赛 UI 重建后自动失效）
+            if (uiTextCacheRoot != gameRoot)
+            {
+                uiTextCacheRoot = gameRoot;
+                uiHomeName = gameRoot.Find("TopBar/Scoreboard/HomeName")?.GetComponent<Text>();
+                uiAwayName = gameRoot.Find("TopBar/Scoreboard/AwayName")?.GetComponent<Text>();
+                uiLeftTitle = gameRoot.Find("LeftPanel/LT")?.GetComponent<Text>();
+                var lbT = gameRoot.Find("TopBar/LeaderBadge"); uiLeaderBadgeText = lbT != null ? lbT.GetComponent<Text>() : null;
+                var bnT = gameRoot.Find("BannerRoot"); uiBannerRoot = bnT != null ? bnT.gameObject : null; uiBannerText = bnT != null ? bnT.Find("BannerText")?.GetComponent<Text>() : null;
+                uiAceLabel = btnAce != null ? btnAce.GetComponentInChildren<Text>() : null;
+                uiTakeoverLabel = btnTakeover != null ? GGOUiKit.LabelOf(btnTakeover) : null;
+                uiFollowLabel = btnFollow != null ? GGOUiKit.LabelOf(btnFollow) : null;
+                uiTeamAllLabel = btnTeamAll != null ? GGOUiKit.LabelOf(btnTeamAll) : null;
+                uiSkillMainLabel = btnSkillMain != null ? GGOUiKit.LabelOf(btnSkillMain) : null;
+                uiReuseLabel = btnReuseSkill != null ? GGOUiKit.LabelOf(btnReuseSkill) : null;
+                int rn = rosterRows.Count; uiRosterDot = new Text[rn]; uiRosterMeta = new Text[rn];
+                for (int i = 0; i < rn; i++) { uiRosterDot[i] = rosterRows[i].transform.Find("RowDot")?.GetComponent<Text>(); uiRosterMeta[i] = rosterRows[i].transform.Find("RowMeta")?.GetComponent<Text>(); }
+            }
+            var homeName = uiHomeName; if (homeName != null) homeName.text = me.def != null ? (string.IsNullOrEmpty(me.def.shortName) ? me.def.displayName : me.def.shortName) : "主队";
+            var awayName = uiAwayName; if (awayName != null) awayName.text = opp.def != null ? (string.IsNullOrEmpty(opp.def.shortName) ? opp.def.displayName : opp.def.shortName) : "客队";
+            var leftTitle = uiLeftTitle; if (leftTitle != null) leftTitle.text = (me.def != null ? me.def.displayName : "我方") + " · 场上球员";
             scoreText.text = $"{me.score} : {opp.score}";
             bool practice = engine.Config.mode == GGOMatchMode.Practice;
             halfText.text = practice ? "自由练习" : (engine.Stage == GGOStage.HalfTime ? "中场休息" : engine.Stage == GGOStage.FullTime ? "全场结束" : engine.Half == 1 ? "上半场" : "下半场");
@@ -1304,18 +1328,17 @@ namespace GGO
             float totalPoss = Mathf.Max(0.001f, me.possessionMs + opp.possessionMs);
             possText.text = $"控球 {me.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f:0}% · {opp.possessionMs / Mathf.Max(1f, engine.TotalClockMs) * 100f:0}%";
             shotsText.text = $"射门 {me.shots} / {opp.shots}  射正 {me.shotsOnTarget} / {opp.shotsOnTarget}";
-            var lb = gameRoot.Find("TopBar/LeaderBadge"); if (lb != null) { var lt = lb.GetComponent<Text>(); lt.text = $"◉ 耳机：{engine.ActiveLeader.displayName} · {engine.ActiveLeader.style}"; }
+            if (uiLeaderBadgeText != null) { uiLeaderBadgeText.text = $"◉ 耳机：{engine.ActiveLeader.displayName} · {engine.ActiveLeader.style}"; }
             leaderText.text = $"绝招 {me.skillUses}/{opp.skillUses} · 组合 {me.comboUses} · 人机合一 {me.humanMachineUses} · 扑救 {me.saves}/{opp.saves}";
             // 名单
             for (int i = 0; i < 5 && i < me.players.Count; i++)
             {
                 var p = me.players[i]; bool selected = commandTargetId == p.Id; bool holding = engine.CarrierId == p.Id;
                 rosterRows[i].color = selected ? new Color(0.22f, 0.27f, 0.24f, 0.98f) : new Color(0.065f, 0.1f, 0.13f, 0.94f);
-                var dot = rosterRows[i].transform.Find("RowDot")?.GetComponent<Text>(); if (dot != null) { dot.text = $"#{p.card.NumberLabel}"; dot.color = view.GetAccent(p.Id); }
-                var nm = rosterRows[i].transform.Find("RowName")?.GetComponent<Text>();
+                var dot = uiRosterDot != null && i < uiRosterDot.Length ? uiRosterDot[i] : null; if (dot != null) { dot.text = $"#{p.card.NumberLabel}"; dot.color = view.GetAccent(p.Id); }
                 rosterStatus[i].text = $"{p.slot.label}  <color=#{ColorUtility.ToHtmlStringRGB(holding ? GGOUiKit.Good : GGOUiKit.Dim)}>{(holding ? "● 持球" : ModeName(p.mode))}</color>";
                 rosterHoldDots[i].color = holding ? GGOUiKit.Good : new Color(0.1f, 0.16f, 0.18f, 0.8f);
-                var meta = rosterRows[i].transform.Find("RowMeta")?.GetComponent<Text>(); if (meta != null) meta.text = p.reason;
+                var meta = uiRosterMeta != null && i < uiRosterMeta.Length ? uiRosterMeta[i] : null; if (meta != null) meta.text = p.reason;
                 GGOUiKit.SetBar(rosterBars[i * 2], p.energy / 100f); GGOUiKit.SetBar(rosterBars[i * 2 + 1], p.stamina / 100f);
                 // 名字放在状态行前
                 var row = rosterRows[i]; PlaceRowName(row, p);
@@ -1340,7 +1363,6 @@ namespace GGO
                 }
                 skillCardBody.text = sb.ToString();
                 GGOUiKit.SetBar(focusEnergyFill, target.energy / 100f);
-                var extra = rosterRows[target.slotIndex == -1 ? 0 : Mathf.Clamp(IndexInTeam(me.players, target), 0, 4)].transform.Find("RowName");
             }
             else { selectedText.text = "全队指挥模式"; skillCardTitle.text = "选中王牌释放专属绝招"; skillCardBody.text = "当前指挥对象：全队。\n点击左侧球员/场上机器人，或按 T 选潜龙；R 释放绝招。\n全队状态下指令会下发给每名球员，由各自 AI 按场上角色理解执行。"; GGOUiKit.SetBar(focusEnergyFill, 0f); }
             // 战术面板
@@ -1375,8 +1397,8 @@ namespace GGO
             if (btnPracticeEnd != null) btnPracticeEnd.gameObject.SetActive(practice);
             bool controlledNow = engine.ControlledPlayerId != null;
             if (selSubText != null) selSubText.text = controlledNow ? "实时接管 · WASD按镜头方向移动 Shift加速 F传 G射 V抢 B拦 空格盘带 R绝招 E释放" : "按 E 自动接管持球者/最近球员；点选后 E 接管；Tab 智能切换 / Q 手动切换";
-            if (btnTakeover != null) { GGOUiKit.LabelOf(btnTakeover).text = controlledNow ? "释放 (E)" : "接管 (E)"; GGOUiKit.Bg(btnTakeover).color = controlledNow ? new Color(0.42f, 0.25f, 0.1f, 0.96f) : new Color(0.12f, 0.22f, 0.28f, 0.96f); }
-            if (btnFollow != null) GGOUiKit.LabelOf(btnFollow).text = view != null && view.FollowControlled ? "镜头跟随：开" : "镜头跟随：关";
+            if (btnTakeover != null) { if (uiTakeoverLabel != null) uiTakeoverLabel.text = controlledNow ? "释放 (E)" : "接管 (E)"; GGOUiKit.Bg(btnTakeover).color = controlledNow ? new Color(0.42f, 0.25f, 0.1f, 0.96f) : new Color(0.12f, 0.22f, 0.28f, 0.96f); }
+            if (btnFollow != null && uiFollowLabel != null) uiFollowLabel.text = view != null && view.FollowControlled ? "镜头跟随：开" : "镜头跟随：关";
             // 战报流
             for (int i = 0; i < 3; i++)
             {
@@ -1386,27 +1408,27 @@ namespace GGO
             }
             // 底部高亮
             var targetIsAll = commandTargetId == null;
-            GGOUiKit.LabelOf(btnTeamAll).color = targetIsAll ? CGold : GGOUiKit.Text; GGOUiKit.Bg(btnTeamAll).color = targetIsAll ? new Color(0.24f, 0.31f, 0.34f, 0.96f) : CBtn;
+            if (uiTeamAllLabel != null) uiTeamAllLabel.color = targetIsAll ? CGold : GGOUiKit.Text; GGOUiKit.Bg(btnTeamAll).color = targetIsAll ? new Color(0.24f, 0.31f, 0.34f, 0.96f) : CBtn;
             var aceP = me.players.Find(p => p.Id == "chizu_myth") ?? me.players.Find(p => !p.IsKeeper) ?? (me.players.Count > 0 ? me.players[0] : null);
-            if (aceP != null) btnAce.GetComponentInChildren<Text>().text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)";
-            var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; GGOUiKit.LabelOf(btnSkillMain).text = $"释放：{selSkillName} (R)";
+            if (aceP != null && uiAceLabel != null) uiAceLabel.text = $"王牌 #{aceP.card.NumberLabel} {aceP.Name} (T)";
+            var selSkillName = target != null && target.team == 0 ? SkillShortName(target, selectedSkillIndex) : "绝招"; if (uiSkillMainLabel != null) uiSkillMainLabel.text = $"释放：{selSkillName} (R)";
             if (btnReuseSkill != null)
             {
                 // V0.7.5：复刻按钮状态——已学会且未过期/未冷却/已持球/能量足 → 显示“复刻：技能名”；学会但暂不可用给出原因；未学会隐藏/禁用
                 string reuseLabel = "复刻 (K)"; bool reuseReady = false, hasLearned = false;
                 string reuseReason = "";
                 if (me != null) foreach (var rp in me.players) { if (!string.IsNullOrEmpty(rp.learnedSkillId) && rp.isOnField) { hasLearned = true; reuseReason = engine.Skills.CheckReuseEligibility(engine, rp) ?? ""; var lsk = db.Skill(rp.learnedSkillId); reuseLabel = $"复刻:{lsk?.skillName ?? rp.learnedSkillId}"; reuseReady = reuseReason == ""; break; } }
-                GGOUiKit.LabelOf(btnReuseSkill).text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
+                if (uiReuseLabel != null) uiReuseLabel.text = hasLearned ? (reuseReady ? reuseLabel + " (K)" : "未就绪") : "复刻 (K)";
                 GGOUiKit.SetBtn(btnReuseSkill, reuseReady, reuseReady ? new Color(0.38f, 0.25f, 0.58f, 0.98f) : new Color(0.1f, 0.12f, 0.17f, 0.9f), reuseReady ? Color.white : GGOUiKit.Dim);
             }
             for (int i = 0; i < camButtons.Length; i++) GGOUiKit.Bg(camButtons[i]).color = view.CameraMode == i ? CBtnHot : CBtn;
             // 横幅 / 提示
-            var banner = gameRoot.Find("BannerRoot"); if (banner != null)
+            var banner = uiBannerRoot; if (banner != null)
             {
                 string txt = null; Color tc = CGold;
                 if (Time.unscaledTime < bannerUntil && !string.IsNullOrEmpty(bannerText)) { txt = bannerText; }
                 if (toasts.Count > 0) { while (toasts.Count > 0 && toasts[0].until < Time.unscaledTime) toasts.RemoveAt(0); if (toasts.Count > 0) { txt = "◉ " + toasts[toasts.Count - 1].label; tc = toasts[toasts.Count - 1].c; } }
-                banner.gameObject.SetActive(txt != null); if (txt != null) { var bt = banner.Find("BannerText").GetComponent<Text>(); bt.text = txt; bt.color = tc; }
+                banner.SetActive(txt != null); if (txt != null && uiBannerText != null) { uiBannerText.text = txt; uiBannerText.color = tc; }
             }
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
