@@ -193,3 +193,7 @@
 - GGOV05BalanceRunner 支持 GGO_BALANCE_OPPONENT；运行 15 队 vs 森巴 2×15s（seed 20260730，applyGrowth=false），输出 artifacts/unity-v05-balance-15s-vs-samba.json。
 - 结果：15 场全部完赛；森巴 6 胜 9 平 0 负（含 vs 赤足两场 0:0、4:0 胜柏亚斯、2:1 胜探戈/多哈哥、1:0 胜一清/军狼/大黄蜂）。
 - 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
+## 2026-12-24 V0.5.42 阶段7 15 队 2×15s vs 森巴第二种子
+- 运行 seed 20260731（15 场全部完赛）；输出 artifacts/unity-v05-balance-15s-vs-samba-seed20260731.json；保留 seed 20260730 数据。
+- 森巴 seed 20260731：9 胜 3 平 3 负；两 seed 合计 15 胜 12 平 3 负（30 场）。
+- 仍非完整两两对阵/多种子/阵型矩阵；阶段7平衡验收未完成。
