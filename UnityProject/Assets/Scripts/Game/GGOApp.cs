@@ -1252,7 +1252,7 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); ShowReportOverlay(); }
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); ShowReportOverlay(); }
         }
 
         void RecordActiveEventResult()
@@ -1287,6 +1287,22 @@ namespace GGO
                 else if (!won) Toast("剧情比赛未获胜，可重试本节点", GGOUiKit.Warn);
             }
             catch (Exception e) { Debug.LogWarning("GGO_STORY_RECORD_FAILED " + e.Message); }
+        }
+
+        void RecordActiveTeamArchive()
+        {
+            if (engine == null || engine.Summary == null) return;
+            try
+            {
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) return;
+                string me = engine.Teams[0].def.teamId, opp = engine.Teams[1].def.teamId;
+                int gf = engine.Summary.score[0], ga = engine.Summary.score[1];
+                GGOCollectionSystem.RecordTeamMatch(data, me, gf, ga, $"vs {opp} {gf}:{ga}");
+                GGOCollectionSystem.RecordTeamMatch(data, opp, ga, gf, $"vs {me} {ga}:{gf}");
+                if (data.activeEvent != null && data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == me) GGOCollectionSystem.AddTrophy(data, me, "新星杯");
+                GGOSaveSystem.Save("slot1", data, out err);
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_TEAM_ARCHIVE_RECORD_FAILED " + e.Message); }
         }
 
         string NamesOf(List<string> ids) { var l = new List<string>(); foreach (var id in ids) { var c = db.Card(id); l.Add(c != null ? c.displayName : id); } return string.Join("、", l); }
