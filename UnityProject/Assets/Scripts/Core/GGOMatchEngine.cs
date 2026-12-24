@@ -957,7 +957,8 @@ namespace GGO
             if (p.playerShootUseAim) targetZ = M.Clamp(p.playerShotAimZ, -(Arena.GoalHalfWidth - 0.06f), Arena.GoalHalfWidth - 0.06f);
             float power = skill != null ? skill.powerMultiplier : 1f;
             if (p.playerShootUseAim) power *= p.playerShotPower;
-            float speedMult = skill != null ? skill.speedMultiplier : 1f;
+        float speedMult = skill != null ? skill.speedMultiplier : 1f;
+        if (skill != null) speedMult *= GGOProficiency.ShotSpeedMultiplier(p.card, skill.skillId);
             var arrShot = Teams[p.team].activeArray; var arrOpp = Teams[1 - p.team].activeArray;
             float speed = (1.95f + 0.74f * shooting + 0.4f * p.card.strength / 100f) * power * speedMult * (1.06f - M.Clamp(d / (3.2f * Arena.ShotDistanceScale), 0f, 0.24f)) * (1f + (arrShot != null ? arrShot.shotPowerBonus : 0f)) * Arena.ShotSpeedScale;
             float nearestOpp = NearestOppDist(p, opp.players);
@@ -966,7 +967,7 @@ namespace GGO
             foreach (var o in opp.players) if (!o.IsKeeper && V2.Dist(o.pos, p.pos) < 0.45f * Arena.AiDistanceScale && (o.pos.x - p.pos.x) * dirSign > 0.02f) blockers++;
             pressure += Mathf.Min(0.25f, blockers * 0.08f);
             float motionPenalty = M.Clamp01(p.vel.Length / Mathf.Max(0.1f, p.maxSpeed)) * 0.018f;
-            float sigma = Mathf.Max(0.004f, (1f - accuracy) * 0.102f + d * 0.036f * Arena.ShotDistanceScale + pressure * 0.05f + motionPenalty - (skill != null ? skill.accuracyBonus * 0.004f : 0f) - p.shotAccuracyBonus * 0.004f);
+        float sigma = Mathf.Max(0.004f, (1f - accuracy) * 0.102f + d * 0.036f * Arena.ShotDistanceScale + pressure * 0.05f + motionPenalty - (skill != null ? (skill.accuracyBonus + GGOProficiency.ShotAccuracyBonus(p.card, skill.skillId)) * 0.004f : 0f) - p.shotAccuracyBonus * 0.004f);
             if (p.playerShootUseAim) { sigma *= 1.18f - 0.28f * p.playerShotCharge; if (p.vel.Length > p.maxSpeed * 0.45f) sigma *= 1.12f; }
             if (arrShot != null) sigma = Mathf.Max(0.004f, sigma - arrShot.shotAccuracyBonus * 0.05f);
             if (arrOpp != null) sigma += arrOpp.opponentShotAccuracyPenalty * 0.08f;
@@ -980,7 +981,7 @@ namespace GGO
             if (skill != null && Mathf.Abs(skill.curveAccel) > 0.001f)
             {
                 float zSign = Mathf.Abs(p.pos.z) < 0.02f ? side : Mathf.Sign(p.pos.z);
-                spin = -zSign * Mathf.Abs(skill.curveAccel) * dirSign * Arena.CurveScale;
+            spin = -zSign * Mathf.Abs(skill.curveAccel) * dirSign * Arena.CurveScale * GGOProficiency.CurveBonus(p.card, skill.skillId);
             }
             Ball.pos = new V3(p.pos.x + dir.x * Arena.BallControlOffset * 1.1f, Arena.BallRadius, p.pos.z + dir.z * Arena.BallControlOffset * 1.1f);
             Ball.vel = new V3(dir.x * speed, lift, dir.z * speed);

@@ -144,6 +144,9 @@ namespace GGO
             {
                 p.energy = Mathf.Max(0f, p.energy - skill.energyCost);
                 p.skillCooldown = skill.cooldown;
+                // V0.6 阶段4 熟练度：等级越高冷却略短（每级 -1.5%，最低 0.7 倍）
+                float prof = GGOProficiency.Bonus(p.card, skill.skillId);
+                if (prof > 0f) p.skillCooldown = skill.cooldown * Mathf.Clamp(1f - prof * 0.375f, 0.7f, 1f);
                 p.stats.skillUses++;
                 if (skill.skillType == GGOSkillType.Combo) p.stats.comboUses++;
                 if (skill.skillType == GGOSkillType.HumanMachine) p.stats.humanMachineUses++;
@@ -193,15 +196,15 @@ namespace GGO
                     break;
                 case GGOSkillEffectKind.Pass:
                     player.passBoostUntil = now + skill.duration * 1000f;
-                    player.passSpeedBonus = skill.passSpeedBonus;
-                    player.passAccuracyBonus = skill.passAccuracyBonus;
+                    player.passSpeedBonus = skill.passSpeedBonus + GGOProficiency.Bonus(player.card, skill.skillId) * 0.4f;
+                    player.passAccuracyBonus = skill.passAccuracyBonus + GGOProficiency.PassAccuracyBonus(player.card, skill.skillId);
                     if (player.HasBall) engine.ExecutePass(player, true, skill);
                     break;
                 case GGOSkillEffectKind.Dribble:
                 case GGOSkillEffectKind.ComboDribble:
                     if (skill.successRate < 0.999f)
                     {
-                        float chance = skill.successRate;
+                        float chance = Mathf.Min(0.98f, skill.successRate + GGOProficiency.DribbleChanceBonus(player.card, skill.skillId));
                         if (player.vel.Length > player.maxSpeed * 0.8f) chance -= skill.speedPenalty;
                         if (player.stamina < 35f) chance -= skill.fatiguePenalty;
                         int nearby = 0; foreach (var o in engine.Teams[1 - player.team].players) if (o.isOnField && V2.Dist(o.pos, player.pos) < 0.22f) nearby++;
@@ -234,7 +237,7 @@ namespace GGO
                     {
                         p.activeDefense = skill; p.defenseUntil = now + skill.duration * 1000f;
                         p.tackleRangeBonus = Mathf.Max(p.tackleRangeBonus, skill.tackleRangeBonus * engine.Arena.SkillTackleRangeScale);
-                        p.tackleSuccessBonus = Mathf.Max(p.tackleSuccessBonus, skill.tackleSuccessBonus);
+                        p.tackleSuccessBonus = Mathf.Max(p.tackleSuccessBonus, skill.tackleSuccessBonus + GGOProficiency.TackleBonus(p.card, skill.skillId));
                         p.interceptRadiusBonus = Mathf.Max(p.interceptRadiusBonus, skill.interceptRadiusBonus * engine.Arena.SkillInterceptRadiusScale);
                         p.autoIntercept = p.autoIntercept || skill.autoIntercept;
                         p.defenseKnockback = Mathf.Max(p.defenseKnockback, skill.knockback * engine.Arena.SkillKnockbackScale);
@@ -245,11 +248,11 @@ namespace GGO
                     player.activeKeeper = skill; player.keeperUntil = now + (skill.windup + skill.duration) * 1000f;
                     player.keeperActiveAt = now + skill.windup * 1000f;
                     player.activeSaveReachBonus = Mathf.Max(player.activeSaveReachBonus, skill.saveReachBonus * engine.Arena.KeeperReachScale);
-                    player.activeSaveSuccessBonus = Mathf.Max(player.activeSaveSuccessBonus, skill.saveSuccessBonus);
+                    player.activeSaveSuccessBonus = Mathf.Max(player.activeSaveSuccessBonus, skill.saveSuccessBonus + GGOProficiency.SaveBonus(player.card, skill.skillId));
                     if (skill.coverageRadius > 0.01f)
                     {
                         float conf = skill.confidenceScaling && engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : 0.5f;
-                        player.shieldSuccessChance = skill.trajectoryChangeProbability * (0.7f + 0.3f * conf);
+                        player.shieldSuccessChance = Mathf.Min(0.98f, (skill.trajectoryChangeProbability + GGOProficiency.Bonus(player.card, skill.skillId) * 0.4f) * (0.7f + 0.3f * conf));
                         engine.PushFeed($"{player.Name} 起跳展开「{skill.skillName}」（覆盖半径 {skill.coverageRadius * engine.Arena.SkillCoverageRadiusScale:0.0}m，轨迹改变概率 {player.shieldSuccessChance * 100f:0}%）", "info");
                     }
                     if (skill.blindRecovery)
@@ -263,7 +266,7 @@ namespace GGO
                 case GGOSkillEffectKind.Block:
                     player.activeBlock = skill; player.blockUntil = now + (skill.windup + skill.duration) * 1000f;
                     player.blockActiveAt = now + skill.windup * 1000f;
-                    player.blockSuccessChance = M.Clamp(skill.successProbability + skill.syncBonusMax * (syncAtCast / 100f), 0.05f, 0.98f);
+                    player.blockSuccessChance = M.Clamp(skill.successProbability + GGOProficiency.BlockChanceBonus(player.card, skill.skillId) + skill.syncBonusMax * (syncAtCast / 100f), 0.05f, 0.98f);
                     player.blockRadius = Mathf.Max(player.blockRadius, skill.blockRadius * engine.Arena.SkillBlockRadiusScale);
                     player.tackleRangeBonus = Mathf.Max(player.tackleRangeBonus, skill.tackleRangeBonus * engine.Arena.SkillTackleRangeScale);
                     player.tackleSuccessBonus = Mathf.Max(player.tackleSuccessBonus, skill.tackleSuccessBonus);

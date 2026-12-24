@@ -278,3 +278,7 @@
 ## 2026-12-24 V0.6.0 阶段4 成长/熟练度/战卡历史统一存档持久化
 - 新增 GGOProgressBridge（Snapshot/Apply/CaptureInto/ResetTo）；GGOApp 启动快照基线，LoadGrowth 从统一存档 slot1 读取（旧 ggo_growth.json 仅迁移来源），终场/退出 SaveGrowth 写回统一存档，继续游戏 Apply 恢复，开始新游戏 ResetTo 基线。
 - 新增 6 项 V0.6 阶段4测试；核心测试 267/267；Windows 构建 0 errors，71,078,056 bytes；正常启动 8 秒无异常；多球队演示 8/8；真实退出重启 write/read 2/2（GGO_GROWTH loaded entries=79）。
+## 2026-12-24 V0.6.1 阶段4 技能熟练度进入真实比赛数值
+- 新增 GGOProficiency（Lv1..10，每级 +4%，上限 +36%）：冷却缩短、射门球速/命中/弧线、盘带成功率、抢断/拦截加成、传球精度/速度、扑救成功率/范围、封阻概率全部按熟练度加成；无记录按 Lv1。
+- 验证：GGOV06ProficiencyRunner 12/12；核心测试 271/271（新增 4 项）；火焰射球 Lv10 球速 5.990→7.064、冷却 6.00→5.19s。
+- Windows 构建 0 errors，71,079,080 bytes；正常启动 8 秒无异常；多球队演示 8/8；真实退出重启 2/2。

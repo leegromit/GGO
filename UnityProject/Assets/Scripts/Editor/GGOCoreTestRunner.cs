@@ -51,6 +51,7 @@ namespace GGO.EditorTools
                 V05Stage6PerformanceTests();
                 V05Stage4CollectionTests(db);
                 V06GrowthPersistenceTests(db);
+                V06ProficiencyCoreTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -647,6 +648,37 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
             Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
+        }
+
+        /// <summary>V0.6 阶段4：技能熟练度进入真实比赛数值（每级 +4% 效果，Lv10 +36%）。</summary>
+        static void V06ProficiencyCoreTests(GGOConfigDatabase db)
+        {
+            var myth = db.Card("chizu_myth");
+            myth.skillGrowth.RemoveAll(x => x.skillId == "fire_shot");
+            Check("V0.6 熟练度表：无记录=Lv1 加成 0；Lv10 加成 0.36 且上限 10", GGOProficiency.Level(myth, "fire_shot") == 1 && Mathf.Approximately(GGOProficiency.Bonus(myth, "fire_shot"), 0f) && GGOProficiency.Level(myth, "nothing") == 1, "");
+            myth.skillGrowth.Add(new SkillGrowthData { skillId = "fire_shot", skillName = "火焰射球", level = 10, uses = 10, xp = 0f });
+            Check("V0.6 熟练度：射门速度倍率 1.18 / 命中加成 3.6 / 盘带/抢断/扑救/封阻函数", Mathf.Abs(GGOProficiency.ShotSpeedMultiplier(myth, "fire_shot") - 1.18f) < 1e-4f && Mathf.Abs(GGOProficiency.ShotAccuracyBonus(myth, "fire_shot") - 3.6f) < 1e-4f && GGOProficiency.DribbleChanceBonus(myth, "fire_shot") > 0.17f && GGOProficiency.TackleBonus(myth, "fire_shot") > 0.08f && GGOProficiency.SaveBonus(myth, "fire_shot") > 0.17f && GGOProficiency.BlockChanceBonus(myth, "fire_shot") > 0.17f, "");
+            // 真实射门：同一种子 Lv1 vs Lv10 球速
+            myth.skillGrowth.Find(x => x.skillId == "fire_shot").level = 1;
+            float Speed10(int level)
+            {
+                myth.skillGrowth.Find(x => x.skillId == "fire_shot").level = level;
+                var cfg = BasicConfig("gao_xun"); cfg.playerTeamId = "chizu"; cfg.opponentTeamId = "baiyasi"; cfg.starters = new List<string> { "chizu_shadow", "chizu_titan", "chizu_dynamo", "chizu_satellite", "chizu_myth" }; cfg.formationId = "chizu_diamond"; cfg.seed = 1234; cfg.halfSeconds = 45f; cfg.applyGrowth = false; cfg.autoSkills = false;
+                var e = new GGOMatchEngine(db, cfg); e.DebugHoldAll(true); e.DebugGiveBall("chizu_myth", 0.55f, 0.05f, 80f); e.CastSkill(0, "chizu_myth", "fire_shot");
+                float peak = 0f; for (int i = 0; i < 120; i++) { e.Advance(1f / 120f); float s = Mathf.Sqrt(e.Ball.vel.x * e.Ball.vel.x + e.Ball.vel.z * e.Ball.vel.z); if (s > peak) peak = s; }
+                return peak;
+            }
+            float v1 = Speed10(1), v10 = Speed10(10);
+            Check("V0.6 熟练度实战：火焰射球 Lv10 球速高于 Lv1 约 18%", v10 > v1 * 1.15f && v10 < v1 * 1.22f, $"Lv1={v1:0.000} Lv10={v10:0.000}");
+            // 冷却缩短
+            myth.skillGrowth.Find(x => x.skillId == "fire_shot").level = 1;
+            var cfgC = BasicConfig("gao_xun"); cfgC.playerTeamId = "chizu"; cfgC.opponentTeamId = "baiyasi"; cfgC.starters = new List<string> { "chizu_shadow", "chizu_titan", "chizu_dynamo", "chizu_satellite", "chizu_myth" }; cfgC.formationId = "chizu_diamond"; cfgC.seed = 1; cfgC.halfSeconds = 45f; cfgC.applyGrowth = false; cfgC.autoSkills = false;
+            var eC1 = new GGOMatchEngine(db, cfgC); eC1.DebugHoldAll(true); eC1.DebugGiveBall("chizu_myth", 0.55f, 0.05f, 80f); eC1.CastSkill(0, "chizu_myth", "fire_shot"); float c1 = eC1.FindPlayer("chizu_myth").skillCooldown;
+            myth.skillGrowth.Find(x => x.skillId == "fire_shot").level = 10;
+            var eC2 = new GGOMatchEngine(db, cfgC); eC2.DebugHoldAll(true); eC2.DebugGiveBall("chizu_myth", 0.55f, 0.05f, 80f); eC2.CastSkill(0, "chizu_myth", "fire_shot"); float c2 = eC2.FindPlayer("chizu_myth").skillCooldown;
+            Check("V0.6 熟练度实战：Lv10 技能冷却由 6s 缩短至约 5.19s", c1 > 5.9f && c2 < c1 * 0.9f && c2 > c1 * 0.8f, $"{c1:0.00}->{c2:0.00}");
+            // 恢复基线，避免污染后续测试
+            myth.skillGrowth.RemoveAll(x => x.skillId == "fire_shot");
         }
 
         /// <summary>V0.6 阶段4：成长/技能熟练度/战卡历史随统一存档持久化、球队隔离、新游戏重置。</summary>
