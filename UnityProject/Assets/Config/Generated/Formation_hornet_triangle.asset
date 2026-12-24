@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf29855f9810ed4a8b19a1066711442, type: 3}
+  m_Name: Formation_hornet_triangle
+  m_EditorClassIdentifier: 
+  formationId: hornet_triangle
+  teamId: hornet
+  category: attacking
+  sourceStatus: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u539F\u4F5C\u672A\u7ED9\u51FA\u5177\u4F53\u9635\u578B\uFF09"
+  displayName: "\u8702\u7FA4\xB7\u4E09\u89D2\u9635"
+  shape: 1-1-3
+  style: attacking
+  description: "\u5927\u9EC4\u8702\u8702\u7FA4\u4E09\u89D2\u9635\uFF1A\u8702\u5DE2\u95E8\u5C06\uFF0C\u523A\u9488\u540E\u536B\uFF0C\u51B2\u950B/\u51B7\u950B/\u7834\u950B\u4E09\u524D\u950B\u7EC4\u6210\u4E09\u89D2\uFF1B\u5F3A\u8C03\u5FEB\u901F\u8FDB\u653B\u3001\u8FDE\u7EED\u51B2\u51FB\u4E0E\u950B\u7EBF\u534F\u4F5C\u3002"
+  slots:
+  - key: GK
+    label: "\u95E8\u5C06"
+    role: GK
+    x: 0.056
+    z: 0
+    duty: keeper
+    side: C
+  - key: DF
+    label: "\u540E\u536B"
+    role: DF
+    x: 0.22
+    z: 0
+    duty: defend
+    side: C
+  - key: WF_L
+    label: "\u5DE6\u7FFC\u950B"
+    role: WF
+    x: 0.56
+    z: -0.3
+    duty: striker
+    side: L
+  - key: WF_R
+    label: "\u53F3\u7FFC\u950B"
+    role: WF
+    x: 0.56
+    z: 0.3
+    duty: striker
+    side: R
+  - key: CF
+    label: "\u524D\u950B"
+    role: CF
+    x: 0.72
+    z: 0
+    duty: striker
+    side: C

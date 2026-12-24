@@ -99,6 +99,11 @@ namespace GGO
             { "wolf_daodan", new Profile { shotAppetite = 1.2f, passFocus = 0.9f, dribbleFlair = 0.8f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "军狼自由人：导弹射球、狙击传球、凌空进攻" } },
             { "wolf_yulei", new Profile { shotAppetite = 1.15f, passFocus = 0.9f, dribbleFlair = 0.85f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "军狼自由人：鱼雷射球、狙击传球、射门方向变化" } },
             { "wolf_leida", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "军狼门将：雷达、基础守门；详细技能待核实" } },
+            { "hornet_chongfeng", new Profile { shotAppetite = 1.25f, passFocus = 0.9f, dribbleFlair = 1.0f, pressDrive = 0.7f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.05f, style = "大黄蜂前锋：蜂群迭影射球、三人蜂群迭影射球、锋线协作" } },
+            { "hornet_lengfeng", new Profile { shotAppetite = 1.1f, passFocus = 0.9f, dribbleFlair = 1.1f, pressDrive = 0.7f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.08f, style = "大黄蜂翼锋：蜂群迭影射球、快速进攻" } },
+            { "hornet_pofeng", new Profile { shotAppetite = 1.1f, passFocus = 0.9f, dribbleFlair = 1.1f, pressDrive = 0.7f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.08f, style = "大黄蜂翼锋：蜂群迭影射球、快速进攻" } },
+            { "hornet_cizhen", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 1.0f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "大黄蜂后卫：黄蜂尾上针、防守协作" } },
+            { "hornet_fengchao", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "大黄蜂门将：蜂巢、基础守门；详细技能待核实" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

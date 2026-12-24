@@ -474,6 +474,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             leida.aiArchetype = "wolf_keeper"; leida.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(leida);
+
+            // ===== V0.5 阶段3 第一部扩展：大黄蜂队（原作第三章 3.3）=====
+            var chongfeng = Card("hornet_chongfeng", "冲锋", "Chongfeng", "hornet", 3, "CF", "原作未注明代数", "强攻型", "待核实", "大黄蜂队前锋 · 蜂群迭影射球",
+                "大黄蜂队前锋；原作明确技能：蜂群迭影射球、三人蜂群迭影射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.3：冲锋 前锋 3号；蜂群迭影射球、三人蜂群迭影射球。",
+                new float[] { 88, 88, 76, 86, 82, 84, 86, 84, 78, 76, 54, 48, 50, 80, 82, 8, 82, 80, 82 },
+                Sp("swarm", "蜂群协作", 92, "游戏设计建议值"));
+            chongfeng.aiArchetype = "hornet_striker"; list.Add(chongfeng);
+            var lengfeng = Card("hornet_lengfeng", "冷锋", "Lengfeng", "hornet", 6, "WF", "原作未注明代数", "速度型", "待核实", "大黄蜂队翼锋 · 蜂群迭影射球",
+                "大黄蜂队翼锋；原作明确技能：蜂群迭影射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.3：冷锋 翼锋 6号；蜂群迭影射球。",
+                new float[] { 88, 88, 68, 88, 82, 84, 82, 80, 76, 74, 54, 48, 50, 78, 82, 8, 80, 80, 82 },
+                Sp("swarm", "蜂群协作", 90, "游戏设计建议值"));
+            lengfeng.aiArchetype = "hornet_winger"; list.Add(lengfeng);
+            var pofeng = Card("hornet_pofeng", "破锋", "Pofeng", "hornet", 9, "WF", "原作未注明代数", "速度型", "待核实", "大黄蜂队翼锋 · 蜂群迭影射球",
+                "大黄蜂队翼锋；原作明确技能：蜂群迭影射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.3：破锋 翼锋 9号；蜂群迭影射球。",
+                new float[] { 88, 88, 68, 88, 82, 84, 82, 80, 76, 74, 54, 48, 50, 78, 82, 8, 80, 80, 82 },
+                Sp("swarm", "蜂群协作", 90, "游戏设计建议值"));
+            pofeng.aiArchetype = "hornet_winger"; list.Add(pofeng);
+            var cizhen = Card("hornet_cizhen", "刺针", "Cizhen", "hornet", 5, "DF", "原作未注明代数", "防守型", "待核实", "大黄蜂队后卫 · 黄蜂尾上针",
+                "大黄蜂队后卫；原作明确技能：黄蜂尾上针。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.3：刺针 后卫 5号；黄蜂尾上针。",
+                new float[] { 80, 82, 82, 80, 74, 70, 62, 60, 78, 76, 88, 86, 86, 82, 78, 8, 86, 82, 84 },
+                Sp("sting", "黄蜂尾上针", 90, "游戏设计建议值"));
+            cizhen.aiArchetype = "hornet_defender"; list.Add(cizhen);
+            var fengchao = Card("hornet_fengchao", "蜂巢", "Fengchao", "hornet", 1, "GK", "原作未注明代数", "防守型", "待核实", "大黄蜂队门将",
+                "大黄蜂队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.3：蜂巢 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            fengchao.aiArchetype = "hornet_keeper"; fengchao.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(fengchao);
             return list;
         }
 
@@ -780,6 +812,17 @@ namespace GGO.EditorTools
             s = Skill("torpedo_shot", "鱼雷射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "wolf_yulei" }, 24, 7,
                 "军狼队鱼雷的鱼雷射球：射门方向变化、绕开防守的弧线射门。", "原作明确（鱼雷/鱼雷射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.7：鱼雷 自由人 5号；鱼雷射球（射门方向变化、绕开防守）。");
             s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.08f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.15f; s.maxRange = 2.8f; s.triggerCondition = "鱼雷持球且进入远射射程"; s.ballPhysicsEffect = "鱼雷变向弧线射门"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：大黄蜂队（原作第三章 3.3）=====
+            s = Skill("swarm_shadow_shot", "蜂群迭影射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" }, 24, 7,
+                "大黄蜂队的蜂群迭影射球：以蜂群般连续冲击与迭影弧线射门攻向球门。", "原作明确（大黄蜂队/蜂群迭影射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.3：冲锋/冷锋/破锋均列有蜂群迭影射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.35f; s.powerMultiplier = 1.2f; s.curveAccel = 1.8f; s.lift = 0.1f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "冲锋/冷锋/破锋持球且进入前场射程"; s.ballPhysicsEffect = "蜂群迭影弧线射门"; list.Add(s);
+            s = Skill("swarm_triple_shadow_shot", "三人蜂群迭影射球", GGOSkillType.Combo, GGOSkillEffectKind.ComboShot, new[] { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" }, 32, 12,
+                "大黄蜂队三人组合绝招：冲锋、冷锋、破锋同时在场并靠近，以连续跑位、多点传球与高速射门完成蜂群迭影终结。", "原作明确（大黄蜂队/三人蜂群迭影射球，冲锋/冷锋/破锋）；效果参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §3.3：三人蜂群迭影射球；三人连续跑位/多点传球/高速射门组合的具体编排待核实，当前以三人组合射门近似。");
+            s.controllerId = "pending"; s.comboParticipants = new List<string> { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" }; s.comboRange = 1.0f; s.windup = 0.15f; s.recovery = 0.25f; s.speedMultiplier = 1.5f; s.powerMultiplier = 1.35f; s.accuracyBonus = 14f; s.curveAccel = 2.0f; s.lift = 0.12f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.15f; s.maxRange = 2.6f; s.triggerCondition = "冲锋/冷锋/破锋同时在场、彼此靠近且至少一人持球"; s.ballPhysicsEffect = "三人蜂群迭影组合射门（工程近似）"; list.Add(s);
+            s = Skill("hornet_sting", "黄蜂尾上针", GGOSkillType.Defense, GGOSkillEffectKind.Defense, new[] { "hornet_cizhen" }, 18, 6,
+                "大黄蜂队刺针的黄蜂尾上针：以黄蜂尾针般的快速伸腿抢断或拦截。", "原作明确（刺针/黄蜂尾上针）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.3：刺针 后卫 5号；黄蜂尾上针。");
+            s.controllerId = "pending"; s.duration = 1.2f; s.windup = 0.08f; s.recovery = 0.15f; s.tackleRangeBonus = 0.08f; s.tackleSuccessBonus = 0.22f; s.interceptRadiusBonus = 0.08f; s.autoIntercept = true; s.triggerCondition = "无球防守时"; s.movementEffect = "黄蜂尾针快速伸腿拦截"; list.Add(s);
             return list;
         }
 
@@ -1038,6 +1081,23 @@ namespace GGO.EditorTools
                     Slot("SW_C", "中自由人", "SW", 0.34f, 0f, "support", "C"),
                     Slot("SW_R", "右自由人", "SW", 0.28f, 0.26f, "support", "R"),
                     Slot("DMF", "中场", "DMF", 0.56f, 0f, "support", "C") } });
+            // V0.5 阶段3 第一部扩展：大黄蜂队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "hornet_triangle", teamId = "hornet", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "蜂群·三角阵", shape = "1-1-3", style = "attacking",
+                description = "大黄蜂蜂群三角阵：蜂巢门将，刺针后卫，冲锋/冷锋/破锋三前锋组成三角；强调快速进攻、连续冲击与锋线协作。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.56f, -0.30f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.56f, 0.30f, "striker", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "hornet_z", teamId = "hornet", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "蜂群·Z战阵", shape = "1-1-3", style = "attacking",
+                description = "大黄蜂蜂群Z战阵：三前锋错位形成Z字形跑位，刺针拖后，强调蜂群连续冲击与多点传球。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.52f, -0.34f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.64f, 0.26f, "striker", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, -0.06f, "striker", "C") } });
             return list;
         }
 
@@ -1251,6 +1311,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "WolfNormandy", "WolfSniperTrajectory" },
                 skillIds = new List<string> { "sniper_shot", "sniper_pass", "sniper_trajectory", "missile_shot", "torpedo_shot" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.15f, dribblePreference = 0.9f, pressingPreference = 1.0f, formationDiscipline = 1.2f, counterAttackPreference = 1.0f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：大黄蜂队（原作第三章 3.3）=====
+            list.Add(new GGOTeamDef { teamId = "hornet", displayName = "大黄蜂队", shortName = "大黄蜂", englishName = "HORNETS", teamLogoText = "蜂", colorHex = "#F5C518", secondaryColorHex = "#1B1B1B",
+                description = "快速进攻型，以蜂群方式连续冲击对方防线，强调锋线协作；核心组合技能 蜂群迭影射球/三人蜂群迭影射球；特色战阵 蜂群Z战阵、蜂群三角攻击、蜂群三角阵。", isOpponent = false, coachId = "pending", playStyle = "快速进攻型 · 蜂群协作型", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/战阵名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng", "hornet_cizhen", "hornet_fengchao" },
+                defaultFormationId = "hornet_triangle", formationIds = new List<string> { "hornet_triangle", "hornet_z" },
+                tacticIds = new List<string>(genericTactics) { "HornetZ", "HornetTriangleAttack", "HornetTriangleFormation" },
+                skillIds = new List<string> { "swarm_shadow_shot", "swarm_triple_shadow_shot", "hornet_sting" }, comboSkillIds = new List<string> { "swarm_triple_shadow_shot" },
+                attackAggression = 1.15f, defenseAggression = 0.95f, passingPreference = 1.05f, shootingPreference = 1.1f, dribblePreference = 1.05f, pressingPreference = 1.1f, formationDiscipline = 0.95f, counterAttackPreference = 1.1f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
