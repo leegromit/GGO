@@ -19,6 +19,7 @@ namespace GGO
         public Screen CurrentScreen = Screen.Setup;
         GGOConfigDatabase db;
         GGOView view;
+        GGOGrowthSave baselineGrowth;
         GGOMatchEngine engine;
         Canvas canvas;
         RectTransform rootUi;
@@ -120,6 +121,7 @@ namespace GGO
             db = Resources.Load<GGOConfigDatabase>("GGOConfigDatabase");
             if (db == null) { Debug.LogError("GGO_FATAL missing GGOConfigDatabase in Resources"); return; }
             db.BuildIndex();
+            baselineGrowth = GGOProgressBridge.Snapshot(db);
             // 解析命令行参数（用于自动化验收/低配/快速冒烟）
             var args = Environment.GetCommandLineArgs();
             foreach (var a in args)
@@ -417,11 +419,12 @@ namespace GGO
             float y = -140f;
             GGOUiKit.Btn(panel.transform, "NewGame", "开始新游戏", 0.5f, 1, 0, y, 420, 56, () => {
                 var data = GGOSaveSystem.CreateNew(db, "slot1", "领队", "chizu");
+                GGOProgressBridge.ResetTo(db, baselineGrowth);
                 string err; if (GGOSaveSystem.Save("slot1", data, out err)) { playerTeamIdChoice = "chizu"; CloseMainMenu(); RebuildSetup(); Toast("新游戏已创建 · 存档 slot1", GGOUiKit.Good); }
                 else Toast("创建存档失败：" + err, GGOUiKit.Warn);
             }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 20, Color.white); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Continue", "继续游戏", 0.5f, 1, 0, y, 420, 56, () => {
-                string err; if (GGOSaveSystem.Load("slot1", out var data, out err) && data != null) { playerTeamIdChoice = data.profile.currentTeamId; CloseMainMenu(); RebuildSetup(); Toast($"继续游戏 · {data.profile.playerName} · {data.profile.matches} 场", CAccent); }
+                string err; if (GGOSaveSystem.Load("slot1", out var data, out err) && data != null) { GGOSaveSystem.MigrateLegacyGrowth(data); GGOProgressBridge.Apply(db, data); playerTeamIdChoice = data.profile.currentTeamId; CloseMainMenu(); RebuildSetup(); Toast($"继续游戏 · {data.profile.playerName} · {data.profile.matches} 场", CAccent); }
                 else Toast("没有可继续的存档：" + err, GGOUiKit.Warn);
             }, CBtn, 20, CAccent); y -= 72f;
             GGOUiKit.Btn(panel.transform, "Single", "单场比赛", 0.5f, 1, 0, y, 420, 56, () => { CloseMainMenu(); RebuildSetup(); }, CBtn, 20, GGOUiKit.Text); y -= 72f;
@@ -1290,7 +1293,7 @@ namespace GGO
             // 覆盖层状态机
             if (paused) ShowPauseOverlay();
             else if (engine.Stage == GGOStage.HalfTime && overlayRoot == null) ShowHalfTimeOverlay();
-            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); ShowReportOverlay(); }
+            else if (engine.Stage == GGOStage.FullTime && !reportShown) { RecordActiveEventResult(); RecordActiveStoryResult(); RecordActiveTeamArchive(); SaveGrowth(); ShowReportOverlay(); }
         }
 
         void RecordActiveEventResult()
@@ -1622,24 +1625,25 @@ namespace GGO
         }
         void SaveDebugLog(string msg) { try { Directory.CreateDirectory(ArtifactsDir()); File.AppendAllText(Path.Combine(ArtifactsDir(), "unity-ui-debug.log"), msg + "\n", Encoding.UTF8); } catch { } }
 
-        void SaveGrowth() { Debug.Log("GGO_GROWTH saved player count=" + db.cards.FindAll(c => c.growth.log.Count > 0).Count); }
+        void SaveGrowth()
+        {
+            try
+            {
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) data = GGOSaveSystem.CreateNew(db, "slot1", "领队", playerTeamIdChoice);
+                GGOProgressBridge.CaptureInto(db, data);
+                if (GGOSaveSystem.Save("slot1", data, out err)) Debug.Log("GGO_GROWTH saved player count=" + db.cards.FindAll(c => c.growth.log.Count > 0).Count);
+                else Debug.LogWarning("GGO_GROWTH save failed: " + err);
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_GROWTH save skipped: " + e.Message); }
+        }
         void LoadGrowth()
         {
             try
             {
-                string path = Path.Combine(Application.persistentDataPath, "ggo_growth.json");
-                if (!File.Exists(path)) return;
-                var save = JsonUtility.FromJson<GGOGrowthSave>(File.ReadAllText(path)); if (save == null) return;
-                foreach (var e in save.entries)
-                {
-                    var c = db.Card(e.playerId); if (c == null) continue;
-                    c.growth.level = Mathf.Max(1, e.level); c.growth.xp = e.xp; c.growth.xpToNext = e.xpToNext > 0f ? e.xpToNext : c.growth.xpToNext;
-                    if (e.log != null && e.log.Count > 0) c.growth.log = e.log;
-                    if (e.attributes != null && e.attributes.Length >= 19) GGOMatchEngine.ApplyAttributeSnapshot(c, e.attributes);
-                    if (e.skillGrowth != null && e.skillGrowth.Count > 0) c.skillGrowth = e.skillGrowth;
-                    if (e.matchHistory != null && e.matchHistory.Count > 0) c.matchHistory = e.matchHistory;
-                }
-                Debug.Log("GGO_GROWTH loaded entries=" + save.entries.Count);
+                string err; if (!GGOSaveSystem.Load("slot1", out var data, out err) || data == null) { GGOProgressBridge.ResetTo(db, baselineGrowth); return; }
+                GGOSaveSystem.MigrateLegacyGrowth(data);
+                int applied = GGOProgressBridge.Apply(db, data);
+                Debug.Log("GGO_GROWTH loaded entries=" + applied);
             }
             catch (Exception e) { Debug.LogWarning("GGO_GROWTH load skipped: " + e.Message); }
         }

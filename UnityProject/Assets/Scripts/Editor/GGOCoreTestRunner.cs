@@ -50,6 +50,7 @@ namespace GGO.EditorTools
                 V05Stage6AudioPoolTests();
                 V05Stage6PerformanceTests();
                 V05Stage4CollectionTests(db);
+                V06GrowthPersistenceTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -646,6 +647,47 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
             Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
+        }
+
+        /// <summary>V0.6 阶段4：成长/技能熟练度/战卡历史随统一存档持久化、球队隔离、新游戏重置。</summary>
+        static void V06GrowthPersistenceTests(GGOConfigDatabase db)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ggo_growth_test_" + Guid.NewGuid().ToString("N"));
+            string oldRoot = GGOSaveSystem.RootOverride; GGOSaveSystem.RootOverride = root;
+            try
+            {
+                var baseline = GGOProgressBridge.Snapshot(db);
+                var myth = db.Card("chizu_myth"); var wuji = db.Card("samba_wuji");
+                int baseLevel = baseline.entries.Find(e => e.playerId == "chizu_myth").level; int baseHistory = myth.matchHistory.Count;
+                int baseSkillCount = myth.skillGrowth.Count; float baseXp = myth.growth.xp; float baseShooting = myth.shooting;
+                // 构造与真实赛后结算一致的成长：赤足潜龙升级 + 技能熟练度 + 战卡历史
+                myth.growth.xp += myth.growth.xpToNext; myth.growth.level++; myth.growth.xpToNext *= 1.35f; myth.shooting = Mathf.Min(100f, myth.shooting + 1f);
+                myth.skillGrowth.Add(new SkillGrowthData { skillId = "fire_shot", skillName = "火焰射球", level = 2, xp = 15f, uses = 3 });
+                myth.matchHistory.Add(new MatchHistoryEntry { matchId = "growth_test", opponent = "柏亚斯", scoreFor = 2, scoreAgainst = 1, goals = 1, rating = 8.2f, xpGained = 120f });
+                int sambaLevelBefore = wuji.growth.level; float wujiShootingBefore = wuji.shooting;
+                var slotData = GGOSaveSystem.CreateNew(db, "growth_slot", "成长测试", "chizu");
+                int captured = GGOProgressBridge.CaptureInto(db, slotData);
+                string err; bool saved = GGOSaveSystem.Save("growth_slot", slotData, out err);
+                Check("V0.6 阶段4 成长快照写入统一存档：含技能熟练度/战卡历史/属性", saved && captured > 0 && slotData.growth.entries.Count == db.cards.Count && slotData.growth.entries.Exists(e => e.playerId == "chizu_myth" && e.skillGrowth.Exists(s => s.skillId == "fire_shot" && s.uses == 3 && s.level == 2) && e.matchHistory.Exists(h => h.matchId == "growth_test") && e.attributes != null && e.attributes.Length >= 19), $"entries={slotData.growth?.entries?.Count} captured={captured}");
+                // 模拟退出后战卡回到基础值，再从统一存档恢复
+                GGOProgressBridge.ResetTo(db, baseline);
+                Check("V0.6 阶段4 重置回初始值：潜龙 Lv/历史/熟练度恢复基线", myth.growth.level == baseLevel && myth.matchHistory.Count == baseHistory && myth.skillGrowth.Count == baseSkillCount && Mathf.Approximately(myth.shooting, baseShooting), $"Lv={myth.growth.level} hist={myth.matchHistory.Count} skillGrowth={myth.skillGrowth.Count}");
+                bool loaded = GGOSaveSystem.Load("growth_slot", out var restored, out err);
+                int applied = loaded ? GGOProgressBridge.Apply(db, restored) : 0;
+                Check("V0.6 阶段4 读档恢复成长/熟练度/历史：潜龙 Lv 与技能 fire_shot 还原", loaded && applied == db.cards.Count && myth.growth.level == baseLevel + 1 && myth.skillGrowth.Exists(s => s.skillId == "fire_shot" && s.uses == 3 && s.level == 2) && myth.matchHistory.Exists(h => h.matchId == "growth_test") && myth.shooting > baseline.entries.Find(e => e.playerId == "chizu_myth").attributes[6], $"Lv={myth.growth.level} skills={myth.skillGrowth.Count} hist={myth.matchHistory.Count}");
+                Check("V0.6 阶段4 球队成长隔离：森巴无极未被赤足成长覆盖", wuji.growth.level == sambaLevelBefore && Mathf.Approximately(wuji.shooting, wujiShootingBefore), $"wuji Lv{wuji.growth.level}");
+                // 新游戏重置：成长回到基线
+                GGOProgressBridge.ResetTo(db, baseline);
+                Check("V0.6 阶段4 新游戏重置成长到基线：潜龙回到初始等级/历史/XP", myth.growth.level == baseLevel && myth.matchHistory.Count == baseHistory && myth.skillGrowth.Count == baseSkillCount && Mathf.Approximately(myth.growth.xp, baseXp), $"Lv={myth.growth.level} xp={myth.growth.xp}");
+                // 旧版 ggo_growth.json 迁移到统一存档后仍可恢复
+                var legacyData = GGOSaveSystem.CreateNew(db, "legacy_slot", "迁移", "chizu");
+                var legacy = new GGOGrowthSave(); legacy.entries.Add(new GGOGrowthEntry { playerId = "samba_wuji", level = 4, xp = 33f, xpToNext = 300f, skillGrowth = new List<SkillGrowthData> { new SkillGrowthData { skillId = "samba_banana_shot", skillName = "香蕉射球", level = 3, xp = 5f, uses = 7 } }, matchHistory = new List<MatchHistoryEntry> { new MatchHistoryEntry { matchId = "legacy_match" } } });
+                File.WriteAllText(Path.Combine(root, "ggo_growth.json"), JsonUtility.ToJson(legacy), Encoding.UTF8);
+                GGOSaveSystem.MigrateLegacyGrowth(legacyData);
+                GGOProgressBridge.Apply(db, legacyData);
+                Check("V0.6 阶段4 旧版成长迁移后统一存档可恢复：森巴无极 Lv4/技能 Lv3/历史", legacyData.growth.entries.Exists(e => e.playerId == "samba_wuji" && e.level == 4) && wuji.growth.level == 4 && wuji.skillGrowth.Exists(s => s.skillId == "samba_banana_shot" && s.level == 3 && s.uses == 7) && wuji.matchHistory.Exists(h => h.matchId == "legacy_match"), $"wuji Lv{wuji.growth.level}");
+            }
+            finally { GGOSaveSystem.RootOverride = oldRoot; try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { } }
         }
 
         static void V05Stage4CollectionTests(GGOConfigDatabase db)

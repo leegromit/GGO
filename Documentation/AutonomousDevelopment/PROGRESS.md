@@ -274,3 +274,7 @@
 - 神盾 28 场仅 8 次技能使用：神盾 5 张战卡技能多为「待核实/未配置已证实专属绝招」，无 Implemented 常态技能；仅少量通用可释放技能。属待核实数据缺口。
 - `arrayTriggers` 仅赤足有（232 次）、其他队 0：战阵/组合仅赤足 9 套独立战阵已实现，其他队无独立战阵。属阶段3/4缺口（新队独立战阵待补）。
 - 结论：三项统计异常均已定位为已知阶段3/4内容缺口，已写入 GGO_Final_Balance_Report.md 与 GGO_Final_KnownIssues.md；未改动引擎逻辑。
+
+## 2026-12-24 V0.6.0 阶段4 成长/熟练度/战卡历史统一存档持久化
+- 新增 GGOProgressBridge（Snapshot/Apply/CaptureInto/ResetTo）；GGOApp 启动快照基线，LoadGrowth 从统一存档 slot1 读取（旧 ggo_growth.json 仅迁移来源），终场/退出 SaveGrowth 写回统一存档，继续游戏 Apply 恢复，开始新游戏 ResetTo 基线。
+- 新增 6 项 V0.6 阶段4测试；核心测试 267/267；Windows 构建 0 errors，71,078,056 bytes；正常启动 8 秒无异常；多球队演示 8/8；真实退出重启 write/read 2/2（GGO_GROWTH loaded entries=79）。
