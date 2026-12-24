@@ -97,6 +97,7 @@ namespace GGO
         string e2eRestartPhase = "";
         bool perfDemo;
         bool cameraDemo;
+        bool longPerfDemo;
         float demoTime;
         int demoStep;
         string smokeState = "boot";
@@ -132,6 +133,7 @@ namespace GGO
                 if (a.StartsWith("-e2erestart=")) e2eRestartPhase = a.Substring("-e2erestart=".Length);
                 if (a == "-perfdemo") perfDemo = true;
                 if (a == "-camerademo") cameraDemo = true;
+                if (a == "-longperfdemo") longPerfDemo = true;
                 if (a.StartsWith("-half=")) float.TryParse(a.Substring(6), out halfSecondsChoice);
             }
             string envHalf = Environment.GetEnvironmentVariable("GGO_HALF_SECONDS"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var eh)) halfSecondsChoice = eh;
@@ -154,6 +156,7 @@ namespace GGO
             if (!string.IsNullOrEmpty(e2eRestartPhase)) StartCoroutine(RunE2ERestartDemo());
             if (perfDemo) StartCoroutine(RunPerfDemo());
             if (cameraDemo) StartCoroutine(RunCameraDemo());
+            if (longPerfDemo) StartCoroutine(RunLongPerfDemo());
         }
 
         void buildView()
@@ -1917,6 +1920,26 @@ namespace GGO
             for (int i = 0; i < 12; i++) { if (view != null) view.SetCameraMode(i % 3); yield return new WaitForSecondsRealtime(0.5f); }
             LogCameraStep("camera_switches", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
             LogCameraStep("camera_demo_complete", "ok");
+            yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
+        }
+
+        /// <summary>V0.5 阶段6 长时性能：单场 2×45s 完整比赛，记录帧时间/GC/内存峰值。</summary>
+        IEnumerator RunLongPerfDemo()
+        {
+            yield return new WaitForSecondsRealtime(1.0f);
+            halfSecondsChoice = 45f; setupMode = GGOMatchMode.Exhibition; playerTeamIdChoice = "chizu"; opponentTeamIdChoice = "baiyasi";
+            var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
+            previewFormationId = "chizu_diamond"; StartMatchFromSetup(); yield return new WaitForSecondsRealtime(0.5f);
+            int guard = 0;
+            while (engine != null && guard++ < 1600)
+            {
+                if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); yield return new WaitForSecondsRealtime(0.2f); continue; }
+                if (engine.Stage == GGOStage.FullTime) break;
+                yield return new WaitForSecondsRealtime(0.1f);
+            }
+            yield return new WaitForSecondsRealtime(0.3f);
+            LogPerfStep("long_match_45", $"avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            LogPerfStep("long_perf_complete", "ok");
             yield return new WaitForSecondsRealtime(0.3f); Application.Quit(0);
         }
 
