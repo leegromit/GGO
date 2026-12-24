@@ -378,6 +378,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             fanshe.aiArchetype = "yiqing_keeper"; fanshe.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(fanshe);
+
+            // ===== V0.5 阶段3 第一部扩展：魔法幻影闪闪队（原作第三章 3.5）=====
+            var huoshi = Card("phantom_huoshi", "火石", "Huoshi", "phantom", 6, "WF", "原作未注明代数", "速度型", "待核实", "魔法幻影闪闪队翼锋 · 闪星射球",
+                "魔法幻影闪闪队翼锋；原作明确技能：闪星射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.5：火石 翼锋 6号；闪星射球。",
+                new float[] { 88, 88, 72, 86, 82, 84, 82, 80, 78, 76, 58, 52, 54, 78, 82, 8, 82, 80, 82 },
+                Sp("starlight", "闪星射球", 90, "游戏设计建议值"));
+            huoshi.aiArchetype = "phantom_winger"; list.Add(huoshi);
+            var huohua = Card("phantom_huohua", "火花", "Huohua", "phantom", 9, "WF", "原作未注明代数", "速度型", "待核实", "魔法幻影闪闪队翼锋 · 闪星射球",
+                "魔法幻影闪闪队翼锋；原作明确技能：闪星射球。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.5：火花 翼锋 9号；闪星射球。",
+                new float[] { 88, 88, 72, 86, 82, 84, 82, 80, 78, 76, 58, 52, 54, 78, 82, 8, 82, 80, 82 },
+                Sp("starlight", "闪星射球", 90, "游戏设计建议值"));
+            huohua.aiArchetype = "phantom_winger"; list.Add(huohua);
+            var hongzha = Card("phantom_hongzha", "轰炸", "Hongzha", "phantom", 11, "DF", "原作未注明代数", "防守型", "待核实", "魔法幻影闪闪队后卫",
+                "魔法幻影闪闪队后卫；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.5：轰炸 后卫 11号；详细技能待核实。",
+                new float[] { 78, 80, 86, 78, 72, 68, 62, 60, 76, 74, 88, 86, 86, 84, 78, 8, 86, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            hongzha.aiArchetype = "phantom_defender"; hongzha.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(hongzha);
+            var huihuai = Card("phantom_huihuai", "毁坏", "Huihuai", "phantom", 2, "DF", "原作未注明代数", "防守型", "待核实", "魔法幻影闪闪队后卫",
+                "魔法幻影闪闪队后卫；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.5：毁坏 后卫 2号；详细技能待核实。",
+                new float[] { 78, 80, 86, 78, 72, 68, 62, 60, 76, 74, 88, 86, 86, 84, 78, 8, 86, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            huihuai.aiArchetype = "phantom_defender"; huihuai.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(huihuai);
+            var wushi = Card("phantom_wushi", "巫师", "Wushi", "phantom", 1, "GK", "原作未注明代数", "防守型", "待核实", "魔法幻影闪闪队门将",
+                "魔法幻影闪闪队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.5：巫师 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            wushi.aiArchetype = "phantom_keeper"; wushi.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(wushi);
             return list;
         }
 
@@ -657,6 +689,11 @@ namespace GGO.EditorTools
             s = Skill("vortex_pass", "异漩涡传球", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "yiqing_leiting", "yiqing_tianwang", "yiqing_xuanfeng", "yiqing_xunlei" }, 18, 6,
                 "一清队的异漩涡传球：以异漩涡般的弧线把球送到队友跑动路线，适合长传团队配合。", "原作明确（一清队/异漩涡传球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.2：雷霆/天网/旋风/迅雷均列有异漩涡传球。");
             s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.25f; s.passAccuracyBonus = 0.18f; s.curveAccel = 1.8f; s.triggerCondition = "持球且处于可传球位置"; s.ballPhysicsEffect = "异漩涡弧线传球"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：魔法幻影闪闪队（原作第三章 3.5）=====
+            s = Skill("starlight_shot", "闪星射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "phantom_huoshi", "phantom_huohua" }, 24, 7,
+                "魔法幻影闪闪队火石/火花的闪星射球：以闪星般闪烁的弧线射门攻向球门。", "原作明确（火石/火花/闪星射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.5：火石 翼锋 6号、火花 翼锋 9号；闪星射球。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "火石/火花持球且进入前场射程"; s.ballPhysicsEffect = "闪星弧线射门"; list.Add(s);
             return list;
         }
 
@@ -864,6 +901,23 @@ namespace GGO.EditorTools
                     Slot("DMF", "中场", "DMF", 0.40f, 0f, "anchor", "C"),
                     Slot("WF", "翼锋", "WF", 0.58f, 0.32f, "support", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第一部扩展：魔法幻影闪闪队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "phantom_illusion", teamId = "phantom", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "幻影·掩眼", shape = "1-2-2", style = "balanced",
+                description = "魔法幻影掩眼阵：巫师门将，轰炸/毁坏双后卫，火石/火花双翼锋；强调幻影换位、身体对抗与闪星射球。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF_L", "左后卫", "DF", 0.24f, -0.22f, "defend", "L"),
+                    Slot("DF_R", "右后卫", "DF", 0.24f, 0.22f, "defend", "R"),
+                    Slot("WF_L", "左翼锋", "WF", 0.58f, -0.30f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.58f, 0.30f, "striker", "R") } });
+            list.Add(new GGOFormationDef { formationId = "phantom_spark", teamId = "phantom", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "幻影·闪星", shape = "1-2-2", style = "attacking",
+                description = "魔法幻影闪星阵：双后卫稳守，火石/火花两翼前压，强调闪闪攻击与快速闪星射球。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF_L", "左后卫", "DF", 0.22f, -0.24f, "defend", "L"),
+                    Slot("DF_R", "右后卫", "DF", 0.22f, 0.24f, "defend", "R"),
+                    Slot("WF_L", "左翼锋", "WF", 0.64f, -0.34f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.64f, 0.34f, "striker", "R") } });
             return list;
         }
 
@@ -1047,6 +1101,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics),
                 skillIds = new List<string> { "vortex_shot", "vortex_pass" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.15f, shootingPreference = 1.0f, dribblePreference = 0.95f, pressingPreference = 1.0f, formationDiscipline = 1.1f, counterAttackPreference = 1.0f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：魔法幻影闪闪队（原作第三章 3.5）=====
+            list.Add(new GGOTeamDef { teamId = "phantom", displayName = "魔法幻影闪闪队", shortName = "魔法幻影", englishName = "MAGIC PHANTOM", teamLogoText = "幻", colorHex = "#B05AD6", secondaryColorHex = "#FF9F43",
+                description = "身体接触较多、比赛风格强硬、具有较多犯规倾向；火石/火花双翼锋以闪星射球为特色；特色战阵 掩眼法、闪闪攻击、三人挡车。", isOpponent = false, coachId = "pending", playStyle = "强硬型 · 身体对抗型", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/战阵名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "phantom_huoshi", "phantom_huohua", "phantom_hongzha", "phantom_huihuai", "phantom_wushi" },
+                defaultFormationId = "phantom_illusion", formationIds = new List<string> { "phantom_illusion", "phantom_spark" },
+                tacticIds = new List<string>(genericTactics) { "PhantomIllusion", "PhantomSparkAttack", "PhantomThreeBlock" },
+                skillIds = new List<string> { "starlight_shot" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.05f, defenseAggression = 1.05f, passingPreference = 0.95f, shootingPreference = 1.05f, dribblePreference = 1.0f, pressingPreference = 1.1f, formationDiscipline = 0.85f, counterAttackPreference = 1.0f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====

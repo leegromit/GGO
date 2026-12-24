@@ -84,6 +84,11 @@ namespace GGO
             { "yiqing_xuanfeng", new Profile { shotAppetite = 0.75f, passFocus = 1.25f, dribbleFlair = 0.85f, pressDrive = 0.85f, riskTolerance = 0.85f, supportRun = 0.8f, holdBack = 0.4f, style = "一清中场：异漩涡射球、异漩涡传球、组织与长传" } },
             { "yiqing_xunlei", new Profile { shotAppetite = 0.35f, passFocus = 1.0f, dribbleFlair = 0.55f, pressDrive = 0.95f, riskTolerance = 0.5f, supportRun = 0.35f, holdBack = 0.85f, style = "一清后卫：异漩涡射球、异漩涡传球、防守协作" } },
             { "yiqing_fanshe", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "一清门将：详细技能待核实，基础守门" } },
+            { "phantom_huoshi", new Profile { shotAppetite = 1.15f, passFocus = 0.8f, dribbleFlair = 0.95f, pressDrive = 0.75f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.08f, style = "魔法幻影闪闪队翼锋：闪星射球、强硬身体对抗" } },
+            { "phantom_huohua", new Profile { shotAppetite = 1.15f, passFocus = 0.8f, dribbleFlair = 0.95f, pressDrive = 0.75f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.08f, style = "魔法幻影闪闪队翼锋：闪星射球、强硬身体对抗" } },
+            { "phantom_hongzha", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 1.05f, riskTolerance = 0.35f, supportRun = 0.2f, holdBack = 0.95f, style = "魔法幻影闪闪队后卫：强硬防守、身体对抗；详细技能待核实" } },
+            { "phantom_huihuai", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 1.05f, riskTolerance = 0.35f, supportRun = 0.2f, holdBack = 0.95f, style = "魔法幻影闪闪队后卫：强硬防守、身体对抗；详细技能待核实" } },
+            { "phantom_wushi", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "魔法幻影闪闪队门将：详细技能待核实，基础守门" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

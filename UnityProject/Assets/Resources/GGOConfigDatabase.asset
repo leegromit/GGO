@@ -67,6 +67,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4e3031d15127e54469010342dd8624f1, type: 2}
   - {fileID: 11400000, guid: 7d2e1d637b5c2df4ba72bde8804e48bf, type: 2}
   - {fileID: 11400000, guid: 835950ac3bf68eb46abeee5176f918ce, type: 2}
+  - {fileID: 11400000, guid: 711fe7b5c77102f4aa55fd342fec6c9f, type: 2}
+  - {fileID: 11400000, guid: 1d0d3c600ca04e94cbf9d04b8a4a5cce, type: 2}
+  - {fileID: 11400000, guid: d90e0d01e03a9184c94e7e43bb3dae61, type: 2}
+  - {fileID: 11400000, guid: 6638bf65b08aa234eac1b14554ad1568, type: 2}
+  - {fileID: 11400000, guid: 8408b2ec8b906c34bb4c775832fad3ed, type: 2}
   skills:
   - {fileID: 11400000, guid: 219a616940b18d0439e6dfde365d6aa1, type: 2}
   - {fileID: 11400000, guid: 271a8483a21a15a48a6e35543a172543, type: 2}
@@ -144,6 +149,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 564b7695a2d74684e821473c791b3735, type: 2}
   - {fileID: 11400000, guid: 91c195bca956466498af2c24caa1708d, type: 2}
   - {fileID: 11400000, guid: 7af46e31363d1b746bd3d082e7468b57, type: 2}
+  - {fileID: 11400000, guid: 2b4ca7f788af5244f8e1e409f347d802, type: 2}
   leaders:
   - {fileID: 11400000, guid: 69b04e2180caad542970d28de073235b, type: 2}
   - {fileID: 11400000, guid: beff8a8a5803fb34198fe34fce45cbac, type: 2}
@@ -172,6 +178,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ec99e57cd904ebc448a734eb0325632a, type: 2}
   - {fileID: 11400000, guid: b48a104937bfc8f45a0d26af38e81eb4, type: 2}
   - {fileID: 11400000, guid: 5a38f9b98f236de40915b09986601994, type: 2}
+  - {fileID: 11400000, guid: c081c7447a825784698ab0a30131dfac, type: 2}
+  - {fileID: 11400000, guid: d91644e6777677e4fb6cc415bb740ede, type: 2}
   battleArrays:
   - {fileID: 11400000, guid: 5062697db938eac41a9c190838946eb1, type: 2}
   - {fileID: 11400000, guid: 5a4c8e12fa62c8d4f92b7b3e5cca4d40, type: 2}
@@ -193,3 +201,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2ec5108f5863ac64db07c0f175f33b9d, type: 2}
   - {fileID: 11400000, guid: f26679872886bcc478980ec07c492efe, type: 2}
   - {fileID: 11400000, guid: a2d43ae1e0e648b4fbe65dd0b284dea3, type: 2}
+  - {fileID: 11400000, guid: 67667fdd70d7a0b448ead2e619eaf11b, type: 2}

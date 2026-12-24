@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec8401405b20964193fd0d1d82b9347, type: 3}
+  m_Name: Team_phantom
+  m_EditorClassIdentifier: 
+  teamId: phantom
+  displayName: "\u9B54\u6CD5\u5E7B\u5F71\u95EA\u95EA\u961F"
+  shortName: "\u9B54\u6CD5\u5E7B\u5F71"
+  englishName: MAGIC PHANTOM
+  colorHex: '#B05AD6'
+  secondaryColorHex: '#FF9F43'
+  description: "\u8EAB\u4F53\u63A5\u89E6\u8F83\u591A\u3001\u6BD4\u8D5B\u98CE\u683C\u5F3A\u786C\u3001\u5177\u6709\u8F83\u591A\u72AF\u89C4\u503E\u5411\uFF1B\u706B\u77F3/\u706B\u82B1\u53CC\u7FFC\u950B\u4EE5\u95EA\u661F\u5C04\u7403\u4E3A\u7279\u8272\uFF1B\u7279\u8272\u6218\u9635
+    \u63A9\u773C\u6CD5\u3001\u95EA\u95EA\u653B\u51FB\u3001\u4E09\u4EBA\u6321\u8F66\u3002"
+  teamLogoText: "\u5E7B"
+  coachId: pending
+  playStyle: "\u5F3A\u786C\u578B \xB7 \u8EAB\u4F53\u5BF9\u6297\u578B"
+  unlockCondition: "\u9ED8\u8BA4\u89E3\u9501\uFF08\u7B2C\u4E00\u90E8\u6269\u5C55\uFF09"
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u961F\u540D/\u7403\u5458/\u53F7\u7801/\u6280\u80FD/\u6218\u9635\u540D\uFF09\uFF1B\u9886\u961F/\u63A7\u5236\u8005/\u5177\u4F53\u9635\u578B/\u6570\u503C\u4E3A\u5F85\u6838\u5B9E\u6216\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE"
+  isUnlocked: 1
+  formationIds:
+  - phantom_illusion
+  - phantom_spark
+  tacticIds:
+  - AllAttack
+  - Counter
+  - HighPress
+  - QuickPass
+  - WingBreak
+  - CentralBreak
+  - PackedDefense
+  - AllOut
+  - PhantomIllusion
+  - PhantomSparkAttack
+  - PhantomThreeBlock
+  skillIds:
+  - starlight_shot
+  comboSkillIds: []
+  attackAggression: 1.05
+  defenseAggression: 1.05
+  passingPreference: 0.95
+  shootingPreference: 1.05
+  dribblePreference: 1
+  pressingPreference: 1.1
+  formationDiscipline: 0.85
+  counterAttackPreference: 1
+  isOpponent: 0
+  playerIds:
+  - phantom_huoshi
+  - phantom_huohua
+  - phantom_hongzha
+  - phantom_huihuai
+  - phantom_wushi
+  defaultFormationId: phantom_illusion
+  battleArrayIds: []
