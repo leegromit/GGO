@@ -77,6 +77,8 @@ namespace GGO
         AudioClip bgmClip;
         GGOSaveSettings audioSettings = new GGOSaveSettings();
         readonly GGOAudioPool audioPool = new GGOAudioPool(16);
+        readonly GGOPerformanceMonitor perfMonitor = new GGOPerformanceMonitor(600);
+        float perfLogUntil;
         bool musicStarted;
         float lastSkillShownAt = -10f, lastGoalShownAt = -10f;
         string bannerText = ""; float bannerUntil;
@@ -172,6 +174,12 @@ namespace GGO
         // 输入映射
         void Update()
         {
+            perfMonitor.Sample(Time.unscaledDeltaTime * 1000f, GC.CollectionCount(0), GC.GetTotalMemory(false));
+            if (Time.unscaledTime > perfLogUntil)
+            {
+                perfLogUntil = Time.unscaledTime + 5f;
+                Debug.Log($"GGO_PERF avgMs={perfMonitor.averageMs:0.00} maxMs={perfMonitor.maxMs:0.00} samples={perfMonitor.sampleCount} gcDelta={perfMonitor.gcDelta} peakMemMB={perfMonitor.peakMemoryBytes / 1048576f:0.0}");
+            }
             if (engine == null)
             {
                 // 部署界面预览：让战箱上下浮动

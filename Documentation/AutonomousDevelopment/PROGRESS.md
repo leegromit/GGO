@@ -133,3 +133,7 @@
 - 新增 GGOAudioPool(maxVoices=16)：TryAcquire/Release/Reset/rejectedCount；PlaySfx 获取声部，播放后按 clip.length 释放；达到上限拒绝新声部，避免连续释放叠加无限声部。
 - 新增 3 项阶段6音效池测试；核心测试 255/255；Windows 构建 0 errors，71,065,256 bytes；正常启动 7 秒无异常；多球队演示 8/8。
 - 阶段6未完成：长时间性能/GC/内存采样、特效对象池、镜头频繁切换性能、正式性能报告。
+## 2026-12-24 V0.5.26 阶段6 性能采样监控
+- 新增 GGOPerformanceMonitor：600 样本环形缓冲/平均/最大帧时间/GC 增量/内存峰值/Reset；3 项阶段6性能测试。
+- GGOApp 每帧采样并每 5 秒输出 GGO_PERF；多球队演示 28 秒实测 avgMs=22.99、maxMs=3477.26（首帧启动）、samples=587、gcDelta=58、peakMemMB=18.7。
+- 核心测试 258/258；Windows 构建 0 errors，71,066,792 bytes；正常启动 8 秒无异常；多球队演示 8/8。

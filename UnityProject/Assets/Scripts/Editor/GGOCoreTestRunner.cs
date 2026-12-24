@@ -48,6 +48,7 @@ namespace GGO.EditorTools
                 V05Stage5StoryQuestTests(db);
                 V05Stage6AudioTests();
                 V05Stage6AudioPoolTests();
+                V05Stage6PerformanceTests();
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -633,6 +634,17 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 音效声部池：释放后可再次获取", d && pool.activeVoices == 2, $"active={pool.activeVoices}");
             pool.Reset();
             Check("V0.5 阶段6 音效声部池：Reset 清空活跃/拒绝计数", pool.activeVoices == 0 && pool.rejectedCount == 0, "");
+        }
+
+        static void V05Stage6PerformanceTests()
+        {
+            var m = new GGOPerformanceMonitor(2);
+            m.Sample(16f, 1, 100); m.Sample(20f, 2, 300); m.Sample(12f, 2, 250);
+            Check("V0.5 阶段6 性能采样：环形缓冲保留最近样本/平均/最大/GC增量/内存峰值", m.sampleCount == 2 && Mathf.Approximately(m.averageMs, 16f) && Mathf.Approximately(m.maxMs, 20f) && m.gcDelta == 1 && m.peakMemoryBytes == 300, $"avg={m.averageMs} max={m.maxMs} gc={m.gcDelta}");
+            m.Reset();
+            Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
+            var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
+            Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)
