@@ -243,6 +243,24 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "10-quests-8.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.2f);
 
+            // 8e) V0.7.27：第四条原创支线「世界之路」运行时 UI 验证——完成冠军之路后，真实点击 Story → PickWorldRoad → Next
+            bool openStory2 = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.35f);
+            Button pwr = null; var pwrGo = GameObject.Find("PickWorldRoad"); if (pwrGo != null) pwr = pwrGo.GetComponent<Button>();
+            bool worldRoadUnlocked = pwr != null && GGOUiKit.LabelOf(pwr).text.Contains("世界之路（4 节点）");
+            LogChamp("story_world_unlocked_button", openStory2 && worldRoadUnlocked && UiActive("StoryMenuRoot"), $"open={openStory2} label={(pwr != null ? GGOUiKit.LabelOf(pwr).text : "missing")}");
+            if (pwr != null) pwr.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pickedWorldRoad = data != null && data.profile.storyChapterId == GGOStorySystem.WorldRoadChapterId && GGOStorySystem.CurrentNode(data)?.nodeId == "world_01";
+            LogChamp("story_pick_world_road", pickedWorldRoad, $"chapter={data?.profile.storyChapterId} node={GGOStorySystem.CurrentNode(data)?.nodeId}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "16-story-world-road.png"); }
+            bool nextWorld = ClickUi("Next", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            Button playWorld = null; var playWorldGo = GameObject.Find("Play"); if (playWorldGo != null) playWorld = playWorldGo.GetComponent<Button>();
+            bool atPhantom = data != null && GGOStorySystem.CurrentNode(data)?.nodeId == "world_02" && GGOStorySystem.CurrentNode(data).matchOpponentTeamId == "phantom" && playWorld != null && GGOUiKit.LabelOf(playWorld).text.Contains("魔法幻影");
+            LogChamp("story_next_to_phantom_match_node", nextWorld && atPhantom, $"node={GGOStorySystem.CurrentNode(data)?.nodeId} opp={GGOStorySystem.CurrentNode(data)?.matchOpponentTeamId} playLabel={(playWorld != null ? GGOUiKit.LabelOf(playWorld).text : "missing")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "17-story-phantom-node.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 9) 恢复存档根目录并确认用户真实 slot1 未被写入
             GGOSaveSystem.RootOverride = oldRoot;
             bool userIntact = GGOSaveSystem.Load("slot1", out var userData, out err) && userData != null && userData.profile.playerName == "领队" && userData.profile.matches == 0 && userData.profile.coins == 100;

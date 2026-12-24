@@ -352,7 +352,7 @@ namespace GGO
             bool backE = eventsUi && ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
             LogUiFlow("menu_events_open_back", eventsUi && backE && UiActive("NewGame"), eventsUi ? "" : d);
             bool openStory = ClickUi("Story", out d); yield return new WaitForSecondsRealtime(0.25f);
-            bool storyUi = openStory && UiActive("StoryMenuRoot") && UiActive("PickStar") && UiActive("PickRookie") && UiActive("PickChampionsStory");
+            bool storyUi = openStory && UiActive("StoryMenuRoot") && UiActive("PickStar") && UiActive("PickRookie") && UiActive("PickChampionsStory") && UiActive("PickWorldRoad");
             bool backSt = storyUi && ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
             LogUiFlow("menu_story_open_back", storyUi && backSt && UiActive("NewGame"), storyUi ? "" : d);
             bool openQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.25f);

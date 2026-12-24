@@ -307,3 +307,6 @@
 
 ## V0.7.26 RC 分发包扩展复验（2026-12-25）
 - 解压 RC zip 后直接运行 `GGOArena.exe -uiflowdemo` → 35/35 ok、`-uiflowdemo=read` → 13/13 ok（副标题 V0.7.26）；再次解压运行 `-autodemo -half=30` → 15/15 ok（2:0；manual_fire_shot_cast ok、combo_twin_star_shot ok）；SHA256 复核一致；临时目录已删除。报告 `docs/GGO_ReleaseCandidate_V0726_Package.md` 已更新。
+
+## V0.7.27（2026-12-25，阶段5 第四条原创支线「世界之路」）
+- 新增第四条原创支线「世界之路」（`world_road`，4 节点，明确原创非官方剧情；完成「冠军之路」后开放）：world_01 对话；world_02 对手魔法幻影（奖励 300 金币）；world_03 对手修罗门（奖励 400 金币）；world_04 收官（奖励 600 金币 + 解锁 phantom/phantom_huohua/starlight_shot）。新增任务 `world_road_done`“世界之路”（完成 world_04，奖励 400 金币，游戏设计建议）；任务总数 9→10。剧情菜单新增 `PickWorldRoad` 按钮并调整四章节布局（面板 620→660；ChapterNow -238；完成态 Text -282/GoStar -372/GoChampions -432/GoWorld -492；进行态 NodeTitle -278/Speaker -320/Text -364/Reward -468/Next·Play -510）；UiFlow 剧情菜单检查含 PickWorldRoad。任务列表 10 项布局：起始 -108、行距 68、面板 860（截图目视无重叠）。核心新增 14 项 `V092WorldRoadTests` → **409/409 PASS**；V0.7.27 构建 71,211,932 bytes，0 errors；`-championsdemo` 扩展第 8e 步（真实点击 Story→PickWorldRoad→Next 到 world_02 魔法幻影比赛节点）总 38/38 ok，截图 17 张；全量运行时回归通过（autodemo 15/15（4:1）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry:out_of_range complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.27）。报告 `docs/GGO_WorldRoad_V0727.md`。

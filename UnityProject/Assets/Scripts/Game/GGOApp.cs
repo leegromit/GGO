@@ -571,12 +571,13 @@ namespace GGO
             var node = GGOStorySystem.CurrentNode(data);
             mainMenuRoot = GGOUiKit.Stretch("StoryMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
-            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 620, new Color(0.04f, 0.07f, 0.098f, 0.99f));
+            var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 660, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.27：四条原创支线需要更高面板（660）
             GGOUiKit.Txt(panel.transform, "Title", "剧情模式 · 原创支线", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
-            // V0.6.4/V0.7.16 阶段5：三条原创支线可切换（挑战之路需先完成新星杯之路；冠军之路需先完成挑战之路）
+            // V0.6.4/V0.7.16/V0.7.27 阶段5：四条原创支线可切换（挑战之路需先完成新星杯之路；冠军之路需先完成挑战之路；世界之路需先完成冠军之路）
             bool starUnlocked = GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChapterId);
             bool championsUnlocked = GGOStorySystem.IsStoryComplete(data, GGOStorySystem.StarRoadChapterId);
-            string chap = data.profile.storyChapterId == GGOStorySystem.ChampionsRoadChapterId ? GGOStorySystem.ChampionsRoadChapterId : (data.profile.storyChapterId == GGOStorySystem.StarRoadChapterId ? GGOStorySystem.StarRoadChapterId : GGOStorySystem.ChapterId);
+            bool worldUnlocked = GGOStorySystem.IsStoryComplete(data, GGOStorySystem.ChampionsRoadChapterId);
+            string chap = data.profile.storyChapterId == GGOStorySystem.WorldRoadChapterId ? GGOStorySystem.WorldRoadChapterId : (data.profile.storyChapterId == GGOStorySystem.ChampionsRoadChapterId ? GGOStorySystem.ChampionsRoadChapterId : (data.profile.storyChapterId == GGOStorySystem.StarRoadChapterId ? GGOStorySystem.StarRoadChapterId : GGOStorySystem.ChapterId));
             GGOUiKit.Btn(panel.transform, "PickRookie", "新星杯之路（4 节点）", 0.5f, 1, 0, -70, 340, 38, () => { GGOStorySystem.StartStory(data, GGOStorySystem.ChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, CBtn, 14, chap == GGOStorySystem.ChapterId ? CGold : GGOUiKit.Dim);
             GGOUiKit.Btn(panel.transform, "PickStar", starUnlocked ? "挑战之路（4 节点）" : "挑战之路：完成新星杯之路后开放", 0.5f, 1, 0, -112, 480, 38, () => {
                 if (!starUnlocked) { Toast("需先完成原创支线「新星杯之路」", GGOUiKit.Warn); return; }
@@ -586,25 +587,31 @@ namespace GGO
                 if (!championsUnlocked) { Toast("需先完成原创支线「挑战之路」", GGOUiKit.Warn); return; }
                 GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu();
             }, CBtn, 14, chap == GGOStorySystem.ChampionsRoadChapterId ? CAccent : GGOUiKit.Dim);
-            string chapName = chap == GGOStorySystem.ChampionsRoadChapterId ? "冠军之路" : (chap == GGOStorySystem.StarRoadChapterId ? "挑战之路" : "新星杯之路");
-            GGOUiKit.Txt(panel.transform, "ChapterNow", "当前章节：" + chapName + "（原创支线，非官方剧情）", 0.5f, 1, 0, -196, 700, 22, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Btn(panel.transform, "PickWorldRoad", worldUnlocked ? "世界之路（4 节点）" : "世界之路：完成冠军之路后开放", 0.5f, 1, 0, -196, 480, 38, () => {
+                if (!worldUnlocked) { Toast("需先完成原创支线「冠军之路」", GGOUiKit.Warn); return; }
+                GGOStorySystem.StartStory(data, GGOStorySystem.WorldRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu();
+            }, CBtn, 14, chap == GGOStorySystem.WorldRoadChapterId ? CAccent : GGOUiKit.Dim);
+            string chapName = chap == GGOStorySystem.WorldRoadChapterId ? "世界之路" : (chap == GGOStorySystem.ChampionsRoadChapterId ? "冠军之路" : (chap == GGOStorySystem.StarRoadChapterId ? "挑战之路" : "新星杯之路"));
+            GGOUiKit.Txt(panel.transform, "ChapterNow", "当前章节：" + chapName + "（原创支线，非官方剧情）", 0.5f, 1, 0, -238, 700, 22, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             if (node == null || GGOStorySystem.IsStoryComplete(data))
             {
-                GGOUiKit.Txt(panel.transform, "Text", "原创支线已完成。感谢游玩，更多球队与赛事等待探索。", 0.5f, 1, 0, -240, 660, 80, 18, GGOUiKit.Text, TextAnchor.MiddleCenter);
+                GGOUiKit.Txt(panel.transform, "Text", "原创支线已完成。感谢游玩，更多球队与赛事等待探索。", 0.5f, 1, 0, -282, 660, 80, 18, GGOUiKit.Text, TextAnchor.MiddleCenter);
                 if (starUnlocked && chap != GGOStorySystem.StarRoadChapterId)
-                    GGOUiKit.Btn(panel.transform, "GoStar", "体验第二条原创支线：挑战之路", 0.5f, 1, 0, -330, 460, 50, () => { GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 17, Color.white);
+                    GGOUiKit.Btn(panel.transform, "GoStar", "体验第二条原创支线：挑战之路", 0.5f, 1, 0, -372, 460, 50, () => { GGOStorySystem.StartStory(data, GGOStorySystem.StarRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 17, Color.white);
                 if (championsUnlocked && chap != GGOStorySystem.ChampionsRoadChapterId)
-                    GGOUiKit.Btn(panel.transform, "GoChampions", "体验第三条原创支线：冠军之路", 0.5f, 1, 0, -390, 460, 50, () => { GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 17, Color.white);
+                    GGOUiKit.Btn(panel.transform, "GoChampions", "体验第三条原创支线：冠军之路", 0.5f, 1, 0, -432, 460, 50, () => { GGOStorySystem.StartStory(data, GGOStorySystem.ChampionsRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 17, Color.white);
+                if (worldUnlocked && chap != GGOStorySystem.WorldRoadChapterId)
+                    GGOUiKit.Btn(panel.transform, "GoWorld", "体验第四条原创支线：世界之路", 0.5f, 1, 0, -492, 460, 50, () => { GGOStorySystem.StartStory(data, GGOStorySystem.WorldRoadChapterId); string e; GGOSaveSystem.Save("slot1", data, out e); CloseMainMenu(); ShowStoryMenu(); }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 17, Color.white);
                 GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
                 return;
             }
-            GGOUiKit.Txt(panel.transform, "NodeTitle", node.title, 0.5f, 1, 0, -236, 680, 34, 22, CAccent, TextAnchor.MiddleCenter);
-            GGOUiKit.Txt(panel.transform, "Speaker", "讲述：" + node.speaker, 0.5f, 1, 0, -278, 680, 24, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
-            GGOUiKit.Txt(panel.transform, "Text", node.text, 0.5f, 1, 0, -322, 640, 90, 16, GGOUiKit.Text, TextAnchor.MiddleCenter);
-            GGOUiKit.Txt(panel.transform, "Reward", node.rewardCoins > 0 ? $"节点奖励：{node.rewardCoins} 金币" + (string.IsNullOrEmpty(node.rewardUnlockTeamId) ? "" : " · 解锁 " + node.rewardUnlockTeamId) : "对话节点", 0.5f, 1, 0, -426, 680, 24, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "NodeTitle", node.title, 0.5f, 1, 0, -278, 680, 34, 22, CAccent, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Speaker", "讲述：" + node.speaker, 0.5f, 1, 0, -320, 680, 24, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Text", node.text, 0.5f, 1, 0, -364, 640, 90, 16, GGOUiKit.Text, TextAnchor.MiddleCenter);
+            GGOUiKit.Txt(panel.transform, "Reward", node.rewardCoins > 0 ? $"节点奖励：{node.rewardCoins} 金币" + (string.IsNullOrEmpty(node.rewardUnlockTeamId) ? "" : " · 解锁 " + node.rewardUnlockTeamId) : "对话节点", 0.5f, 1, 0, -468, 680, 24, 13, GGOUiKit.Dim, TextAnchor.MiddleCenter);
             if (string.IsNullOrEmpty(node.matchOpponentTeamId))
             {
-                GGOUiKit.Btn(panel.transform, "Next", "继续对话", 0.5f, 1, 0, -468, 420, 54, () => {
+                GGOUiKit.Btn(panel.transform, "Next", "继续对话", 0.5f, 1, 0, -510, 420, 54, () => {
                     if (GGOStorySystem.CompleteDialogueNode(data)) { GGOStorySystem.RefreshQuests(data); string e; GGOSaveSystem.Save("slot1", data, out e); }
                     CloseMainMenu(); ShowStoryMenu();
                 }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
@@ -612,7 +619,7 @@ namespace GGO
             else
             {
                 string opp = node.matchOpponentTeamId;
-                GGOUiKit.Btn(panel.transform, "Play", $"进行剧情比赛：赤足 vs {db.Team(opp)?.shortName}", 0.5f, 1, 0, -468, 520, 54, () => {
+                GGOUiKit.Btn(panel.transform, "Play", $"进行剧情比赛：赤足 vs {db.Team(opp)?.shortName}", 0.5f, 1, 0, -510, 520, 54, () => {
                     playerTeamIdChoice = "chizu"; opponentTeamIdChoice = opp; var home = db.Team("chizu"); starters.Clear(); if (home != null) for (int i = 0; i < home.playerIds.Count && i < 5; i++) starters.Add(home.playerIds[i]);
                     previewFormationId = "chizu_diamond"; setupMode = GGOMatchMode.Exhibition; halfSecondsChoice = 30f; CloseMainMenu(); StartMatchFromSetup();
                 }, new Color(0.76f, 0.45f, 0.16f, 0.98f), 19, Color.white);
@@ -698,13 +705,13 @@ namespace GGO
             var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 860, new Color(0.04f, 0.07f, 0.098f, 0.99f)); // V0.7.21：9 个任务需要更高面板（860；起始 -112、行距 76，第 9 项描述底部约 -772，返回按钮顶部约 -790）
             GGOUiKit.Txt(panel.transform, "Title", "任务列表 / 成就", 0.5f, 1, 0, -24, 700, 44, 30, CGold, TextAnchor.MiddleCenter);
             GGOUiKit.Txt(panel.transform, "Info", $"已完成 {data.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} · 金币 {data.profile.coins}", 0.5f, 1, 0, -76, 680, 26, 14, GGOUiKit.Dim, TextAnchor.MiddleCenter);
-            float y = -112f; // V0.7.17：8 个任务按 76px 行距排列（原 86px 行距在 780 面板下第 8 项会与返回按钮重叠）
+            float y = -108f; // V0.7.27：10 个任务按 68px 行距排列（面板 860；第 10 项标题 -720、描述 -748 底部约 -772，返回按钮顶部约 -790）
             foreach (var q in GGOStorySystem.Quests)
             {
                 bool done = data.profile.completedQuestIds.Contains(q.questId);
                 GGOUiKit.Txt(panel.transform, "Q_" + q.questId, q.title + (done ? "  ✓ 已完成" : "  ○ 未完成"), 0, 1, 40, y, 420, 28, 18, done ? GGOUiKit.Good : GGOUiKit.Text, TextAnchor.UpperLeft);
                 GGOUiKit.Txt(panel.transform, "D_" + q.questId, q.description + $" · 奖励 {q.rewardCoins} 金币", 0, 1, 40, y - 28, 660, 24, 13, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
-                y -= 76f;
+                y -= 68f;
             }
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
