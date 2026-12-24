@@ -193,12 +193,56 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15-quests-9.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
-            // 8b4) V0.7.30：第五项原创单机赛事「精英联赛」解锁按钮检查（完成世界冠军杯并领取奖励后开放）
+            // 8b4) V0.7.31：第五项原创单机赛事「精英联赛」完整 UI 流程——解锁按钮 → PickElite → Start → PlayNext 第一场（探戈 vs 修罗门）→ 终场回写 → 其余 6 场核心 API → Claim → Quests 11/11
             bool openElite = ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.35f);
             Button pe = null; var peGo = GameObject.Find("PickElite"); if (peGo != null) pe = peGo.GetComponent<Button>();
             bool eliteUnlocked = pe != null && GGOUiKit.LabelOf(pe).text.Contains("精英联赛（8 队）");
             LogChamp("elite_league_unlocked_button", openElite && eliteUnlocked && UiActive("EventMenuRoot"), $"open={openElite} label={(pe != null ? GGOUiKit.LabelOf(pe).text : "missing")}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15b-elite-league.png"); }
+            if (pe != null) pe.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            bool eliteSelected = UiActive("EventMenuRoot") && UiActive("Start");
+            LogChamp("elite_league_selected_via_ui", eliteSelected, $"selected={selectedEventId} startVisible={UiActive("Start")}");
+            bool startElite = ClickUi("Start", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool eliteStarted = data != null && data.activeEvent != null && data.activeEvent.eventId == "elite_league" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures != null && data.activeEvent.fixtures.Count == 4;
+            LogChamp("start_elite_league_via_ui", startElite && eliteStarted, $"event={data?.activeEvent?.eventId} stage={data?.activeEvent?.stage} n={data?.activeEvent?.fixtures?.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15c-elite-league-start.png"); }
+            ClickUi("PlayNext", out d); yield return new WaitForSecondsRealtime(1.4f);
+            bool elLive = engine != null && engine.Stage == GGOStage.Playing && engine.Teams[0].def.teamId == "tango" && engine.Teams[1].def.teamId == "shura";
+            LogChamp("elite_league_play_next_real_match", elLive, engine != null ? $"{engine.Teams[0].def.teamId} vs {engine.Teams[1].def.teamId} stage={engine.Stage} half={engine.Config.halfSeconds}" : "engine null");
+            if (!elLive) { GGOSaveSystem.RootOverride = oldRoot; yield return FinishChamp(); yield break; }
+            Time.timeScale = 0f; engine.DebugHoldAll(true); engine.DebugSetScore(2, 0);
+            int elGuard = 0; while (engine.Stage == GGOStage.Playing && elGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt);
+            if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); elGuard = 0; while (engine.Stage == GGOStage.Playing && elGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt); }
+            Time.timeScale = 1f; yield return new WaitForSecondsRealtime(0.6f);
+            bool elFull = engine.Stage == GGOStage.FullTime && reportShown;
+            LogChamp("elite_league_match_fulltime_report", elFull, $"stage={engine.Stage} reportShown={reportShown} score={engine.Teams[0].score}:{engine.Teams[1].score}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15d-elite-league-fulltime.png"); }
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool elRecorded = data != null && data.activeEvent != null && data.activeEvent.eventId == "elite_league" && data.activeEvent.fixtures[0].played && data.activeEvent.fixtures[0].homeGoals == 2 && data.activeEvent.fixtures[0].awayGoals == 0 && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures.Count == 4;
+            LogChamp("elite_league_result_recorded_on_fulltime", elRecorded, $"stage={data?.activeEvent?.stage} f0={data?.activeEvent?.fixtures[0].homeGoals}:{data?.activeEvent?.fixtures[0].awayGoals} played={data?.activeEvent?.fixtures[0].played} n={data?.activeEvent?.fixtures?.Count}");
+            // 其余 6 场核心 API：恶魔之名 1:0 神盾、大黄蜂 2:0 飞轮、军狼 1:0 魔法幻影、探戈 2:0 恶魔之名、大黄蜂 2:0 军狼、探戈 2:0 大黄蜂
+            GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 2, 0); GGOEventSystem.RecordResult(data, 3, 1, 0);
+            GGOEventSystem.RecordResult(data, 4, 2, 0); GGOEventSystem.RecordResult(data, 5, 2, 0); GGOEventSystem.RecordResult(data, 6, 2, 0);
+            GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("elite_league_bracket_completed_core_api", data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "tango" && data.activeEvent.fixtures.Count == 7, $"stage={data.activeEvent.stage} champion={data.activeEvent.championTeamId} fixtures={data.activeEvent.fixtures.Count}");
+            ClearOverlay(); ShowMainMenu(); yield return new WaitForSecondsRealtime(0.3f);
+            ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            bool elClaimVisible = UiActive("Claim");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15e-elite-league-claim-ready.png"); }
+            int elCoinsBefore = data.profile.coins;
+            ClickUi("Claim", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool elClaimed = data != null && data.activeEvent != null && data.activeEvent.rewardsClaimed && data.profile.coins == elCoinsBefore + 3000 && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_wushi") && data.profile.unlockedSkillIds.Contains("phantom_save") && data.profile.completedEventIds.Contains("elite_league");
+            LogChamp("elite_league_claim_rewards_via_ui", elClaimVisible && elClaimed, $"claimVisible={elClaimVisible} coins={elCoinsBefore}->{data?.profile.coins} claimed={data?.activeEvent?.rewardsClaimed} completed={string.Join(",", data?.profile.completedEventIds.ToArray())}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15f-elite-league-claimed.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int elCoinsAfterClaim = data.profile.coins;
+            bool elOpenQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool elQuestDone = data != null && data.profile.completedQuestIds.Contains("elite_champion") && data.profile.coins == elCoinsAfterClaim + 1000 && UiActive("Q_elite_champion");
+            LogChamp("quest_elite_champion_via_ui", elOpenQuests && elQuestDone, $"open={elOpenQuests} questUi={UiActive("Q_elite_champion")} coins={elCoinsAfterClaim}->{data?.profile.coins} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} hasEliteQuest={data?.profile.completedQuestIds.Contains("elite_champion")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15g-quests-11.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
             // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
