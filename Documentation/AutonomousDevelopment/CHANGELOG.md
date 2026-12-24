@@ -340,3 +340,6 @@
 
 ## V0.7.32（2026-12-25，阶段5 收官任务「传奇领队」）
 - 新增任务 `legend_leader`“传奇领队”（完成全部四条原创支线 rookie_04/star_04/champions_04/world_04，奖励 1000 金币，游戏设计建议；原创任务非官方原作任务）；任务总数 11→12；`RefreshQuests` 新增 case；完成 world_04 后与 world_road_done 一并结算（+600 节点 +400 +1000 共 +2000 金币），只发一次。任务列表 12 项布局：起始 -98、行距 56、面板 860（截图目视无重叠）。核心新增 6 项 `V094LegendLeaderTests` → **430/430 PASS**；V0.7.32 构建 71,222,172 bytes，0 errors；`-championsdemo` 扩展至 56 步（新增 `quest_legend_leader_via_ui`）总 56/56 ok，截图 24 张；全量运行时回归通过（autodemo 15/15（6:0）、featuredemo 14/14+complete、controldemo 首跑 8 ok+1 retry:out_of_range 复跑 9/9（无 retry，20s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10、uiflow 写35/35读13/13 副标题 V0.7.32）。报告 `docs/GGO_LegendLeader_V0732.md`。
+
+## V0.7.32 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0732.md`（V0.7.32 汇总）；生成 `artifacts/GGOArena_V0.7.32_Windows_x64_RC.zip`（27,071,890 bytes，SHA256 `0CACC988A8CB9505D5D94A1BE234B7FBBE9E9F1E9D55DEEEC5C32A0BC71B4E41`，147 条目：126 构建文件 + README_RC.txt + Docs 19 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 111、firstFrameDeltaMs 2619）；解压后 `-championsdemo -capture` **56/56 ok**（42s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0732_Package.md`。
