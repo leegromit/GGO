@@ -206,6 +206,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             tangoJingji.aiArchetype = "tango_keeper"; tangoJingji.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tangoJingji);
+
+            // ===== V0.5 阶段3 第二批：日本飞鸟队（原作第四章 4.4）=====
+            var hayabusa = Card("flying_bird_hayabusa", "隼", "Hayabusa", "flying_bird", 10, "SW", "原作未注明代数", "技巧型", "待核实", "飞鸟队核心 · 自由人",
+                "日本飞鸟队核心自由人，攻防兼备；原作明确技能：天鸟展翅、天鸟滑翔、剑道连击波（二刀流）、天鸟斩。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.4：隼 自由人 10号；技能 天鸟展翅、天鸟滑翔、剑道连击波（二刀流）、天鸟斩。",
+                new float[] { 92, 92, 68, 92, 88, 90, 86, 84, 82, 80, 68, 62, 66, 82, 86, 8, 82, 80, 86 },
+                Sp("speed", "速度", 94, "游戏设计建议值"), Sp("versatile", "攻防兼备", 90, "游戏设计建议值"));
+            hayabusa.aiArchetype = "flying_bird_core"; list.Add(hayabusa);
+            var yingzhua = Card("flying_bird_yingzhua", "鹰爪", "Yingzhua", "flying_bird", 9, "CF", "原作未注明代数", "强攻型", "待核实", "飞鸟队前锋",
+                "日本飞鸟队前锋；原作明确技能：天鸟斩。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.4：鹰爪 前锋 9号；技能 天鸟斩。",
+                new float[] { 88, 88, 76, 86, 82, 82, 88, 86, 74, 72, 52, 46, 48, 80, 82, 8, 82, 80, 82 },
+                Sp("finishing", "终结", 88, "游戏设计建议值"));
+            yingzhua.aiArchetype = "flying_bird_striker"; list.Add(yingzhua);
+            var fenghuang = Card("flying_bird_fenghuang", "凤凰", "Fenghuang", "flying_bird", 7, "WF", "原作未注明代数", "速度型", "待核实", "飞鸟队翼锋",
+                "日本飞鸟队翼锋；原作明确技能：天鸟斩。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.4：凤凰 翼锋 7号；技能 天鸟斩。",
+                new float[] { 90, 90, 64, 90, 84, 86, 80, 78, 76, 74, 52, 46, 48, 76, 82, 8, 78, 78, 80 },
+                Sp("wingRun", "边路速度", 92, "游戏设计建议值"));
+            fenghuang.aiArchetype = "flying_bird_winger"; list.Add(fenghuang);
+            var tianhuo = Card("flying_bird_tianhuo", "天火", "Tianhuo", "flying_bird", 12, "WF", "原作未注明代数", "速度型", "待核实", "飞鸟队翼锋",
+                "日本飞鸟队翼锋；原作明确技能：天鸟斩。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §4.4：天火 翼锋 12号；技能 天鸟斩。",
+                new float[] { 89, 89, 66, 88, 82, 84, 80, 78, 74, 72, 54, 48, 50, 78, 80, 8, 80, 78, 80 },
+                Sp("wingRun", "边路速度", 90, "游戏设计建议值"));
+            tianhuo.aiArchetype = "flying_bird_winger"; list.Add(tianhuo);
+            var tieyu = Card("flying_bird_tieyu", "铁羽", "Tieyu", "flying_bird", 1, "GK", "原作未注明代数", "防守型", "待核实", "飞鸟队门将",
+                "日本飞鸟队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §4.4：铁羽 门将 1号；详细技能待核实。",
+                new float[] { 70, 72, 74, 78, 62, 30, 15, 15, 70, 68, 70, 30, 40, 86, 90, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            tieyu.aiArchetype = "flying_bird_keeper"; tieyu.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tieyu);
             return list;
         }
 
@@ -420,6 +452,20 @@ namespace GGO.EditorTools
             s = Skill("poison_vine_pass", "毒藤传球", GGOSkillType.Pass, GGOSkillEffectKind.Pass, new[] { "tango_jiandao", "tango_shujian", "tango_tengman" }, 16, 6,
                 "探戈队的毒藤传球：以藤蔓般缠绕的弧线把球送到队友跑动路线。", "原作明确（探戈队/毒藤传球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.3：尖刀/恕剑/藤蔓均列有毒藤传球。");
             s.controllerId = "pending"; s.duration = 0.5f; s.windup = 0.08f; s.recovery = 0.12f; s.passSpeedBonus = 0.25f; s.passAccuracyBonus = 0.18f; s.curveAccel = 1.2f; s.triggerCondition = "持球且处于可传球位置"; s.ballPhysicsEffect = "毒藤弧线传球"; list.Add(s);
+
+            // ===== V0.5 阶段3 第二批：日本飞鸟队（原作第四章 4.4）=====
+            s = Skill("sky_bird_spread", "天鸟展翅", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "flying_bird_hayabusa" }, 20, 7,
+                "飞鸟队隼的天鸟展翅：以展翅般的横向展开与加速动作突破防守。", "原作明确（隼/天鸟展翅）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.4：隼 自由人 10号；天鸟展翅。");
+            s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.35f; s.tackleResistance = 0.25f; s.curveAccel = 1.8f; s.turnAbility = 85f; s.triggerCondition = "隼持球"; s.movementEffect = "天鸟展翅式展开突破"; list.Add(s);
+            s = Skill("sky_bird_glide", "天鸟滑翔", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "flying_bird_hayabusa" }, 18, 6,
+                "飞鸟队隼的天鸟滑翔：以滑翔般的低阻力移动快速穿越中场。", "原作明确（隼/天鸟滑翔）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.4：隼 自由人 10号；天鸟滑翔。");
+            s.controllerId = "pending"; s.duration = 1.8f; s.windup = 0.08f; s.recovery = 0.18f; s.dribbleSpeedMultiplier = 1.3f; s.tackleResistance = 0.2f; s.curveAccel = 1.5f; s.turnAbility = 90f; s.triggerCondition = "隼持球"; s.movementEffect = "天鸟滑翔式快速移动"; list.Add(s);
+            s = Skill("kendo_combo_wave", "剑道连击波（二刀流）", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "flying_bird_hayabusa" }, 28, 9,
+                "飞鸟队隼的剑道连击波（二刀流）：以二刀流剑道动作连续挥击形成特殊射门波。", "原作明确（隼/剑道连击波（二刀流））；效果参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §4.4：隼 自由人 10号；剑道连击波（二刀流）；具体动作/轨迹待核实，当前以高球速+弧线射门近似。");
+            s.controllerId = "pending"; s.windup = 0.15f; s.recovery = 0.25f; s.speedMultiplier = 1.35f; s.powerMultiplier = 1.2f; s.curveAccel = 1.5f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.12f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "隼持球且进入前场射程"; s.ballPhysicsEffect = "二刀流连击波射门（工程近似）"; list.Add(s);
+            s = Skill("sky_bird_slash", "天鸟斩", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "flying_bird_hayabusa", "flying_bird_yingzhua", "flying_bird_fenghuang", "flying_bird_tianhuo" }, 24, 7,
+                "飞鸟队的天鸟斩：以剑道斩击般的弧线射门攻向球门。", "原作明确（飞鸟队/天鸟斩）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §4.4：隼/鹰爪/凤凰/天火均列有天鸟斩。");
+            s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "持球且进入前场射程"; s.ballPhysicsEffect = "天鸟斩弧线射门"; list.Add(s);
             return list;
         }
 
@@ -541,6 +587,23 @@ namespace GGO.EditorTools
                     Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
                     Slot("DMF_L", "左中场", "DMF", 0.40f, -0.24f, "anchor", "L"),
                     Slot("DMF_R", "右中场", "DMF", 0.50f, 0.24f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
+            // V0.5 阶段3 第二批：日本飞鸟队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "flying_bird_swift", teamId = "flying_bird", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "飞鸟·疾风", shape = "1-1-2-1", style = "balanced",
+                description = "飞鸟队疾风阵：铁羽门将，隼自由人，凤凰/天火双翼锋，鹰爪突前；强调快速移动与边路冲击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("SW", "自由人", "SW", 0.24f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.48f, -0.28f, "support", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.48f, 0.28f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.68f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "flying_bird_wings", teamId = "flying_bird", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "飞鸟·双翼", shape = "1-1-2-1", style = "attacking",
+                description = "飞鸟队双翼阵：隼拖后自由人，凤凰/天火两翼大幅拉开，鹰爪中路抢点，强调快速反击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("SW", "自由人", "SW", 0.22f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.58f, -0.38f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.58f, 0.38f, "striker", "R"),
                     Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
@@ -677,6 +740,16 @@ namespace GGO.EditorTools
                 attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.0f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.0f,
                 battleArrayIds = new List<string>() });
 
+            // ===== V0.5 阶段3 第二批：日本飞鸟队（原作第四章 4.4）=====
+            list.Add(new GGOTeamDef { teamId = "flying_bird", displayName = "日本飞鸟队", shortName = "飞鸟", englishName = "JAPAN FLYING BIRD", teamLogoText = "飞", colorHex = "#F2F2F2", secondaryColorHex = "#D94A4A",
+                description = "强调快速移动，具有明显的剑道动作风格，以天鸟系列技能为核心；隼为攻防兼备的核心自由人。", isOpponent = false, coachId = "pending", playStyle = "速度型 · 技巧型", unlockCondition = "默认解锁（第二批扩展）", sourceStatus = "原作明确（队名/球员/号码/技能）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "flying_bird_hayabusa", "flying_bird_yingzhua", "flying_bird_fenghuang", "flying_bird_tianhuo", "flying_bird_tieyu" },
+                defaultFormationId = "flying_bird_swift", formationIds = new List<string> { "flying_bird_swift", "flying_bird_wings" },
+                tacticIds = new List<string>(genericTactics),
+                skillIds = new List<string> { "sky_bird_spread", "sky_bird_glide", "kendo_combo_wave", "sky_bird_slash" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.05f, defenseAggression = 0.95f, passingPreference = 1.0f, shootingPreference = 1.05f, dribblePreference = 1.2f, pressingPreference = 1.05f, formationDiscipline = 0.95f, counterAttackPreference = 1.1f,
+                battleArrayIds = new List<string>() });
+
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====
             void Locked(string id, string name, string en, string logo, string color, string secondary, string note)
             {
@@ -684,7 +757,6 @@ namespace GGO.EditorTools
                     description = "后续阶段扩展球队，资料核实中，暂不可选。", isOpponent = false, coachId = "pending", playStyle = "待核实", unlockCondition = "后续阶段开放（需核实原作阵容/技能/领队）", sourceStatus = note, isUnlocked = false,
                     playerIds = new List<string>(), defaultFormationId = "", formationIds = new List<string>(), tacticIds = new List<string>(), skillIds = new List<string>(), comboSkillIds = new List<string>(), battleArrayIds = new List<string>() });
             }
-            Locked("flying_bird", "日本飞鸟队", "JAPAN FLYING BIRD", "飞", "#F2F2F2", "#D94A4A", "待核实（后续阶段；原作第四章 4.4 有部分名单/技能，尚未进入第一批实现）");
             Locked("doha", "新加坡多哈哥队", "SINGAPORE DOHA", "多", "#E8A33D", "#4A2C2A", "待核实（后续阶段；原作第四章 4.5 有部分名单/技能，尚未进入第一批实现）");
             Locked("shura", "浅三亚修罗门队", "SHURA GATE", "修", "#7A3FB8", "#1B1B2F", "待核实（后续阶段；克隆球员/黑暗技能尚未实现）");
             Locked("shen_dun", "神盾队", "SHEN DUN", "盾", "#2FD4E0", "#E8E8E8", "待核实（后续阶段；战盾已作为赤足队战卡实现，不复制共享成长数据的战卡）");

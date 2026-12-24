@@ -57,6 +57,11 @@ namespace GGO
             { "tango_shujian", new Profile { shotAppetite = 0.45f, passFocus = 1.2f, dribbleFlair = 0.75f, pressDrive = 0.95f, riskTolerance = 0.75f, supportRun = 0.65f, holdBack = 0.55f, style = "探戈后腰：毒藤拦截、毒藤传球、攻守平衡" } },
             { "tango_tengman", new Profile { shotAppetite = 0.2f, passFocus = 0.9f, dribbleFlair = 0.45f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "探戈后卫：毒藤拦截、毒藤传球、防守协作" } },
             { "tango_jingji", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "探戈门将：详细技能待核实，基础守门" } },
+            { "flying_bird_hayabusa", new Profile { shotAppetite = 1.15f, passFocus = 0.85f, dribbleFlair = 1.35f, pressDrive = 0.75f, riskTolerance = 1.05f, supportRun = 0.95f, holdBack = 0.05f, style = "飞鸟自由人/核心：天鸟展翅、天鸟滑翔、剑道连击波（二刀流）、天鸟斩；攻防兼备" } },
+            { "flying_bird_yingzhua", new Profile { shotAppetite = 1.25f, passFocus = 0.7f, dribbleFlair = 0.9f, pressDrive = 0.55f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "飞鸟前锋：天鸟斩、快速前插抢点" } },
+            { "flying_bird_fenghuang", new Profile { shotAppetite = 1.0f, passFocus = 0.8f, dribbleFlair = 1.1f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.1f, style = "飞鸟翼锋：天鸟斩、边路快速移动" } },
+            { "flying_bird_tianhuo", new Profile { shotAppetite = 1.05f, passFocus = 0.75f, dribbleFlair = 1.05f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.1f, style = "飞鸟翼锋：天鸟斩、快速移动与边路冲击" } },
+            { "flying_bird_tieyu", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "飞鸟门将：详细技能待核实，基础守门" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

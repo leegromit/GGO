@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0feb5f8829d1eae4b99652d4d24a5f2e, type: 3}
+  m_Name: Skill_sky_bird_spread
+  m_EditorClassIdentifier: 
+  skillId: sky_bird_spread
+  skillName: "\u5929\u9E1F\u5C55\u7FC5"
+  skillType: 2
+  effectKind: 2
+  ownerPlayerIds:
+  - flying_bird_hayabusa
+  comboParticipants: []
+  requiredLeaderId: 
+  requiredLeaderIds: []
+  controllerId: pending
+  sourceAccuracy: "\u539F\u4F5C\u660E\u786E\uFF08\u6280\u80FD\u540D/\u5F52\u5C5E\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  isOriginalSkill: 1
+  parametersAreOfficial: 0
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u96BC/\u5929\u9E1F\u5C55\u7FC5\uFF09\uFF1B\u6548\u679C\u53C2\u6570\u4E3A\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\u975E\u5B98\u65B9"
+  implementationStatus: 0
+  verificationNote: "\u8BBE\u5B9A\u6587\u6863 \xA74.4\uFF1A\u96BC \u81EA\u7531\u4EBA
+    10\u53F7\uFF1B\u5929\u9E1F\u5C55\u7FC5\u3002"
+  description: "\u98DE\u9E1F\u961F\u96BC\u7684\u5929\u9E1F\u5C55\u7FC5\uFF1A\u4EE5\u5C55\u7FC5\u822C\u7684\u6A2A\u5411\u5C55\u5F00\u4E0E\u52A0\u901F\u52A8\u4F5C\u7A81\u7834\u9632\u5B88\u3002"
+  animation: Skill_sky_bird_spread
+  effectPrefab: VFX_sky_bird_spread
+  soundEffect: SFX_sky_bird_spread
+  specialCamera: SkillCam
+  energyCost: 20
+  cooldown: 7
+  duration: 2
+  successProbability: 1
+  recoverySeconds: 0
+  syncCost: 0
+  moraleCost: 0
+  comebackOnly: 0
+  pressureThreshold: 0
+  minAttackX: -1
+  maxRange: 99
+  minAngle: 0
+  maxAngle: 90
+  comboRange: 0.8
+  windup: 0.1
+  recovery: 0.2
+  turnAbility: 85
+  frontalEvasion: 0
+  rotationDegrees: 0
+  rotationSpeed: 0
+  controlRetention: 1
+  closeEvasion: 0
+  jumpHeight: 0
+  bodySpreadAngle: 0
+  coverageRadius: 0
+  trajectoryChangeProbability: 0
+  successRate: 1
+  speedPenalty: 0
+  fatiguePenalty: 0
+  crowdPenalty: 0
+  syncBonusMax: 0
+  impactStrength: 0
+  failurePenalty: 0
+  range: 0
+  reversePass: 0
+  confidenceScaling: 0
+  triggerCondition: "\u96BC\u6301\u7403"
+  hitCondition: 
+  speedMultiplier: 1
+  powerMultiplier: 1
+  curveAccel: 1.8
+  lift: 0
+  accuracyBonus: 0
+  tackleRangeBonus: 0
+  interceptRadiusBonus: 0
+  tackleSuccessBonus: 0
+  saveReachBonus: 0
+  saveSuccessBonus: 0
+  dribbleSpeedMultiplier: 1.35
+  tackleResistance: 0.25
+  controlRadiusBonus: 0
+  orbitRadius: 0
+  feintInvulnerable: 0
+  blockRadius: 0
+  knockback: 0
+  keeperReactionPenalty: 0
+  passSpeedBonus: 0
+  passAccuracyBonus: 0
+  afterimage: 0
+  blindRecovery: 0
+  autoIntercept: 0
+  omnidirectional: 0
+  movementEffect: "\u5929\u9E1F\u5C55\u7FC5\u5F0F\u5C55\u5F00\u7A81\u7834"
+  ballPhysicsEffect: 
