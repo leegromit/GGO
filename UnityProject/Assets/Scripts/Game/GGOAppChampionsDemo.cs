@@ -153,6 +153,44 @@ namespace GGO
             bool worldStarted = data != null && data.activeEvent != null && data.activeEvent.eventId == "world_cup" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures != null && data.activeEvent.fixtures.Count == 4;
             LogChamp("start_world_cup_via_ui", startWorld && worldStarted, $"event={data?.activeEvent?.eventId} stage={data?.activeEvent?.stage} n={data?.activeEvent?.fixtures?.Count}");
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "11-world-cup.png"); }
+
+            // 8b3) V0.7.22：世界冠军杯完整 UI 流程——真实点击 PlayNext 启动第一场 1/4 决赛（探戈 vs 修罗门），确定性推进到终场并真实回写；其余 6 场核心 API 完成；回主菜单真实点击 Events → Claim 领取奖励；Quests 结算 world_champion
+            ClickUi("PlayNext", out d); yield return new WaitForSecondsRealtime(1.4f);
+            bool wcLive = engine != null && engine.Stage == GGOStage.Playing && engine.Teams[0].def.teamId == "tango" && engine.Teams[1].def.teamId == "shura";
+            LogChamp("world_cup_play_next_real_match", wcLive, engine != null ? $"{engine.Teams[0].def.teamId} vs {engine.Teams[1].def.teamId} stage={engine.Stage} half={engine.Config.halfSeconds}" : "engine null");
+            if (!wcLive) { GGOSaveSystem.RootOverride = oldRoot; yield return FinishChamp(); yield break; }
+            Time.timeScale = 0f; engine.DebugHoldAll(true); engine.DebugSetScore(2, 0);
+            int wcGuard = 0; while (engine.Stage == GGOStage.Playing && wcGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt);
+            if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); wcGuard = 0; while (engine.Stage == GGOStage.Playing && wcGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt); }
+            Time.timeScale = 1f; yield return new WaitForSecondsRealtime(0.6f);
+            bool wcFull = engine.Stage == GGOStage.FullTime && reportShown;
+            LogChamp("world_cup_match_fulltime_report", wcFull, $"stage={engine.Stage} reportShown={reportShown} score={engine.Teams[0].score}:{engine.Teams[1].score}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "12-world-cup-fulltime.png"); }
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool wcRecorded = data.activeEvent != null && data.activeEvent.eventId == "world_cup" && data.activeEvent.fixtures[0].played && data.activeEvent.fixtures[0].homeGoals == 2 && data.activeEvent.fixtures[0].awayGoals == 0 && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures.Count == 4;
+            LogChamp("world_cup_result_recorded_on_fulltime", wcRecorded, $"stage={data.activeEvent?.stage} f0={data.activeEvent?.fixtures[0].homeGoals}:{data.activeEvent?.fixtures[0].awayGoals} played={data.activeEvent?.fixtures[0].played} n={data.activeEvent?.fixtures?.Count}");
+            // 其余 6 场核心 API：恶魔之名 1:0 神盾、大黄蜂 3:1 飞轮、军狼 0:2 飞鸟、探戈 1:0 恶魔之名、大黄蜂 2:1 飞鸟、探戈 2:1 大黄蜂
+            GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 3, 1); GGOEventSystem.RecordResult(data, 3, 0, 2);
+            GGOEventSystem.RecordResult(data, 4, 1, 0); GGOEventSystem.RecordResult(data, 5, 2, 1); GGOEventSystem.RecordResult(data, 6, 2, 1);
+            GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("world_cup_bracket_completed_core_api", data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "tango" && data.activeEvent.fixtures.Count == 7, $"stage={data.activeEvent.stage} champion={data.activeEvent.championTeamId} fixtures={data.activeEvent.fixtures.Count}");
+            ClearOverlay(); ShowMainMenu(); yield return new WaitForSecondsRealtime(0.3f);
+            ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            bool wcClaimVisible = UiActive("Claim");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "13-world-cup-claim-ready.png"); }
+            int wcCoinsBefore = data.profile.coins;
+            ClickUi("Claim", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool wcClaimed = data.activeEvent.rewardsClaimed && data.profile.coins == wcCoinsBefore + 2000 && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_huoshi") && data.profile.unlockedSkillIds.Contains("starlight_shot") && data.profile.completedEventIds.Contains("world_cup");
+            LogChamp("world_cup_claim_rewards_via_ui", wcClaimVisible && wcClaimed, $"claimVisible={wcClaimVisible} coins={wcCoinsBefore}->{data.profile.coins} claimed={data.activeEvent.rewardsClaimed} completed={string.Join(",", data.profile.completedEventIds.ToArray())}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "14-world-cup-claimed.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int wcCoinsAfterClaim = data.profile.coins;
+            bool wcOpenQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool wcQuestDone = data != null && data.profile.completedQuestIds.Contains("world_champion") && data.profile.coins == wcCoinsAfterClaim + 800 && UiActive("Q_world_champion");
+            LogChamp("quest_world_champion_via_ui", wcOpenQuests && wcQuestDone, $"open={wcOpenQuests} questUi={UiActive("Q_world_champion")} coins={wcCoinsAfterClaim}->{data?.profile.coins} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} hasWorldQuest={data?.profile.completedQuestIds.Contains("world_champion")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15-quests-9.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
             // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
