@@ -42,3 +42,6 @@
 
 ### 2026-12-25 V0.7.7 推送状态（待重试）
 - 本地提交 `6b5591d`（V0.7.7：-combodropdemo + autodemo 稳定性修复 + 文档）已完成；`git push origin feature/ggo-full-singleplayer` 多次重试失败：本机配置的代理 `http://127.0.0.1:22307` 无法连接（`Failed to connect to 127.0.0.1 port 22307`），直连 github 被重置（`Connection was reset`）。远端 `origin/feature/ggo-full-singleplayer` 仍停在 `b6d0626`（V0.7.6）。代理恢复后需重新执行 `git push origin feature/ggo-full-singleplayer`。
+
+### 2026-12-25 V0.7.7 推送状态更新（仍待重试）
+- 本地提交：`6b5591d`（V0.7.7 代码/演示/报告）、`128ee5f`（推送状态说明）、`f30bdde`（阶段6 性能复测 + 阶段4 平衡两 seed 复测报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达（`Failed to connect to 127.0.0.1 port 22307`）；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
