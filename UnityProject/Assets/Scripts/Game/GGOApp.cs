@@ -76,6 +76,7 @@ namespace GGO
         AudioSource musicSource, sfxSource;
         AudioClip bgmClip;
         GGOSaveSettings audioSettings = new GGOSaveSettings();
+        bool musicStarted;
         float lastSkillShownAt = -10f, lastGoalShownAt = -10f;
         string bannerText = ""; float bannerUntil;
         bool builtSetup;
@@ -131,6 +132,7 @@ namespace GGO
             BuildCanvas();
             buildView();
             try { if (GGOSaveSystem.Load("slot1", out var savedAudio, out _) && savedAudio != null) { audioSettings = savedAudio.settings; ApplyAudioSettings(audioSettings); } } catch { }
+            EnsureMusic();
             for (int i = 0; i < 5; i++) boxInserted[i] = true;
             cfg.starters = starters;
             leaderIdChoice = "gao_xun";
@@ -384,6 +386,7 @@ namespace GGO
         void ShowMainMenu()
         {
             CloseMainMenu();
+            SetMusicScene("menu");
             mainMenuRoot = GGOUiKit.Stretch("MainMenuRoot", rootUi, 0, 0, 0, 0);
             GGOUiKit.Fill(mainMenuRoot, "Dim", 0, 0, 0, 0, new Color(0.01f, 0.02f, 0.03f, 0.9f));
             var panel = GGOUiKit.Img(mainMenuRoot, "Panel", 0.5f, 0.5f, 0, 0, 760, 880, new Color(0.04f, 0.07f, 0.098f, 0.99f));
@@ -500,6 +503,38 @@ namespace GGO
             AudioListener.volume = GGOAudioMix.Master(s);
             if (sfxSource != null) sfxSource.volume = Mathf.Clamp01(s.sfxVolume);
             if (musicSource != null) musicSource.volume = Mathf.Clamp01(s.musicVolume);
+        }
+
+        void EnsureMusic()
+        {
+            if (musicStarted || musicSource != null) return;
+            try
+            {
+                var go = new GameObject("Music"); go.transform.SetParent(transform, false);
+                musicSource = go.AddComponent<AudioSource>(); musicSource.loop = true; musicSource.playOnAwake = false;
+                bgmClip = MakeMusicClip(); musicSource.clip = bgmClip; musicSource.volume = GGOAudioMix.Music(audioSettings); musicSource.Play();
+                musicStarted = true;
+            }
+            catch (Exception e) { Debug.LogWarning("GGO_MUSIC_START_SKIPPED " + e.Message); }
+        }
+
+        static AudioClip MakeMusicClip()
+        {
+            int sr = 22050; int n = sr * 8; var data = new float[n];
+            float[] notes = { 220f, 277.18f, 329.63f, 440f };
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)sr; int bar = (int)(t / 2f) % notes.Length; float local = t % 2f;
+                float env = Mathf.Min(1f, local * 4f) * Mathf.Min(1f, (2f - local) * 4f);
+                data[i] = (Mathf.Sin(2f * Mathf.PI * notes[bar] * t) * 0.045f + Mathf.Sin(2f * Mathf.PI * notes[bar] * 0.5f * t) * 0.025f) * env;
+            }
+            var clip = AudioClip.Create("GGO_BGM", n, 1, sr, false); clip.SetData(data, 0); return clip;
+        }
+
+        void SetMusicScene(string scene)
+        {
+            if (musicSource == null) return;
+            musicSource.pitch = scene == "match" ? 1.04f : scene == "report" ? 0.96f : 1f;
         }
 
         void ShowSettingsMenu()
@@ -639,6 +674,7 @@ namespace GGO
             BuildGameUi();
             BuildNameplates();
             RefreshGameUi();
+            SetMusicScene("match");
         }
 
         // ==================== 比赛界面 ====================
@@ -1372,6 +1408,7 @@ namespace GGO
         public void ShowReportOverlay()
         {
             ClearOverlay(); reportShown = true;
+            SetMusicScene("report");
             if (engine.Summary == null) engine.Summary = engine.BuildSummary();
             var s = engine.Summary;
             overlayRoot = GGOUiKit.Fill(gameRoot, "ReportOverlay", 0, 0, 0, 0, new Color(0.012f, 0.025f, 0.04f, 0.9f));
@@ -1539,6 +1576,7 @@ namespace GGO
             engine = null; paused = false; reportShown = false; ClearOverlay(); CloseSubOverlay();
             ClosePersonalOverlay();
             CloseMainMenu();
+            SetMusicScene("menu");
             if (boxLibraryRoot != null) { Destroy(boxLibraryRoot.gameObject); boxLibraryRoot = null; }
             if (gameRoot != null) { Destroy(gameRoot.gameObject); gameRoot = null; }
             if (view != null) view.ClearMatchVisuals();

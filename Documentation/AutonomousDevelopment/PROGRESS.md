@@ -125,3 +125,7 @@
 - 新增 -e2erestart=write/read：write 进程创建档案/新星杯冠军/剧情完成/任务奖励并保存后退出；read 进程重新启动后读取并验证全部进度。
 - 结果：write_saved => ok；read_restored => ok（2/2）。
 - Windows 构建 0 errors，71,062,696 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 252/252。
+## 2026-12-24 V0.5.24 阶段6 背景音乐与场景切换
+- 新增 EnsureMusic/MakeMusicClip：程序化生成 8 秒循环 BGM（220/277/329/440Hz 和弦），musicSource 循环播放；音量由 GGOAudioMix.Music 控制。
+- SetMusicScene：主菜单/部署/比赛/结算切换 pitch（menu 1.0 / match 1.04 / report 0.96）；StartMatch/ShowReportOverlay/BackToSetup/ShowMainMenu 调用。
+- Windows 构建 0 errors，71,063,720 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 252/252。
