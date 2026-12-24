@@ -76,6 +76,7 @@ namespace GGO
         AudioSource musicSource, sfxSource;
         AudioClip bgmClip;
         GGOSaveSettings audioSettings = new GGOSaveSettings();
+        readonly GGOAudioPool audioPool = new GGOAudioPool(16);
         bool musicStarted;
         float lastSkillShownAt = -10f, lastGoalShownAt = -10f;
         string bannerText = ""; float bannerUntil;
@@ -996,9 +997,17 @@ namespace GGO
             if (audioMuted) return;
             float effective = GGOAudioMix.Sfx(audioSettings, vol);
             if (effective <= 0.0001f) return;
+            if (!audioPool.TryAcquire()) return;
             if (!sfxClips.TryGetValue(type, out var clip)) { clip = MakeSfx(type); sfxClips[type] = clip; }
             if (sfxSource == null) { var go = new GameObject("Sfx"); go.transform.SetParent(transform, false); sfxSource = go.AddComponent<AudioSource>(); sfxSource.playOnAwake = false; }
             sfxSource.PlayOneShot(clip, effective);
+            StartCoroutine(ReleaseAudioVoice(Mathf.Max(0.05f, clip.length)));
+        }
+
+        IEnumerator ReleaseAudioVoice(float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            audioPool.Release();
         }
 
         static AudioClip MakeSfx(string type)

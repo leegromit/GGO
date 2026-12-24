@@ -47,6 +47,7 @@ namespace GGO.EditorTools
                 V05Stage5EventTests(db);
                 V05Stage5StoryQuestTests(db);
                 V05Stage6AudioTests();
+                V05Stage6AudioPoolTests();
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -621,6 +622,17 @@ namespace GGO.EditorTools
             s.muted = false; s.masterVolume = 2f; s.musicVolume = 2f; s.sfxVolume = 2f;
             Check("V0.5 阶段6 音频音量钳制：超范围输入钳制到 0..1", Mathf.Approximately(GGOAudioMix.Master(s), 1f) && Mathf.Approximately(GGOAudioMix.Music(s), 1f) && Mathf.Approximately(GGOAudioMix.Sfx(s, 2f), 1f), "");
             Check("V0.5 阶段6 音频空配置安全：null 返回 0 不崩溃", GGOAudioMix.Master(null) == 0f && GGOAudioMix.Music(null) == 0f && GGOAudioMix.Sfx(null) == 0f, "");
+        }
+
+        static void V05Stage6AudioPoolTests()
+        {
+            var pool = new GGOAudioPool(2);
+            bool a = pool.TryAcquire(); bool b = pool.TryAcquire(); bool c = pool.TryAcquire();
+            Check("V0.5 阶段6 音效声部池：达到上限后拒绝新声部并记录拒绝次数", a && b && !c && pool.activeVoices == 2 && pool.rejectedCount == 1, $"active={pool.activeVoices} rejected={pool.rejectedCount}");
+            pool.Release(); bool d = pool.TryAcquire();
+            Check("V0.5 阶段6 音效声部池：释放后可再次获取", d && pool.activeVoices == 2, $"active={pool.activeVoices}");
+            pool.Reset();
+            Check("V0.5 阶段6 音效声部池：Reset 清空活跃/拒绝计数", pool.activeVoices == 0 && pool.rejectedCount == 0, "");
         }
 
         static void NewDataAndMechanicTests(GGOConfigDatabase db)

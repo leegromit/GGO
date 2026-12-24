@@ -129,3 +129,7 @@
 - 新增 EnsureMusic/MakeMusicClip：程序化生成 8 秒循环 BGM（220/277/329/440Hz 和弦），musicSource 循环播放；音量由 GGOAudioMix.Music 控制。
 - SetMusicScene：主菜单/部署/比赛/结算切换 pitch（menu 1.0 / match 1.04 / report 0.96）；StartMatch/ShowReportOverlay/BackToSetup/ShowMainMenu 调用。
 - Windows 构建 0 errors，71,063,720 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 252/252。
+## 2026-12-24 V0.5.25 阶段6 音效声部池/并发上限
+- 新增 GGOAudioPool(maxVoices=16)：TryAcquire/Release/Reset/rejectedCount；PlaySfx 获取声部，播放后按 clip.length 释放；达到上限拒绝新声部，避免连续释放叠加无限声部。
+- 新增 3 项阶段6音效池测试；核心测试 255/255；Windows 构建 0 errors，71,065,256 bytes；正常启动 7 秒无异常；多球队演示 8/8。
+- 阶段6未完成：长时间性能/GC/内存采样、特效对象池、镜头频繁切换性能、正式性能报告。
