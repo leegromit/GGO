@@ -1,0 +1,21 @@
+/** 视觉令牌：3D 战台与 HUD 共用。青黑底座 + 暖金赛事文字 + 赤焰橙 / 极光青两支队伍色。 */
+export const PALETTE = {
+  ink: '#081016',
+  inkDeep: '#050A0E',
+  panel: '#0D1820',
+  panelRaised: '#12212B',
+  line: '#263B47',
+  lineSoft: 'rgba(146,192,206,0.16)',
+  text: '#EDF3EF',
+  textDim: '#8CA3AD',
+  textMute: '#5C7683',
+  amber: '#FFC66B',
+  amberDeep: '#E79A3B',
+  ember: '#FF6A2B',
+  emberSoft: '#FFD27A',
+  aurora: '#2FD4E0',
+  auroraSoft: '#D6FBFF',
+  danger: '#FF5666',
+  good: '#79F2B0',
+  wash: 'rgba(7,15,20,0.72)',
+} as const;

@@ -27,6 +27,7 @@ namespace GGO
         public readonly List<GGOFeedItem> Feed = new List<GGOFeedItem>();
         public readonly List<GGOBox> Boxes = new List<GGOBox>();
         public GGOMatchSummary Summary;
+        public string RulesWarning;
 
         public GGOStage Stage = GGOStage.Playing;
         public int Half = 1;
@@ -83,6 +84,7 @@ namespace GGO
         public GGOMatchEngine(GGOConfigDatabase db, GGOMatchConfig config)
         {
             Db = db; Config = config ?? new GGOMatchConfig();
+            RulesWarning = GGOMatchRules.Validate(Config);
             Db.BuildIndex();
             Arena = Resources.Load<GGOArenaConfig>("GGOArenaConfig") ?? GGOArenaConfig.CreateDefault();
             Rng = new GGORng(Config.seed);
@@ -136,13 +138,10 @@ namespace GGO
                 }
             }
             if (cards.Count > 5) cards = cards.GetRange(0, 5);
-            if (!opponent)
+            foreach (var id in def.playerIds)
             {
-                foreach (var id in def.playerIds)
-                {
-                    var c = Db.Card(id);
-                    if (c != null && !cards.Contains(c)) team.bench.Add(c);
-                }
+                var c = Db.Card(id);
+                if (c != null && !cards.Contains(c)) team.bench.Add(c);
             }
             var assign = GGOFormationSystem.Assign(cards, formation);
             for (int ci = 0; ci < cards.Count; ci++)
@@ -321,6 +320,7 @@ namespace GGO
             if (PauseReason != null) return;
 
             TotalClockMs += dt * 1000f;
+            foreach (var p in AllPlayers()) if (p.isOnField) p.stats.minutesMs += dt * 1000f;
             if (Config.mode == GGOMatchMode.Exhibition)
             {
                 HalfClockMs += dt * 1000f;
@@ -432,24 +432,27 @@ namespace GGO
         public GGOCommandResult Substitute(int teamIndex, string outPlayerId, string inPlayerId)
         {
             var r = new GGOCommandResult();
-            if (teamIndex != 0) { r.ok = false; r.reason = "当前仅支持我方球队换人"; return r; }
+            if (teamIndex < 0 || teamIndex > 1) { r.ok = false; r.reason = "换人球队索引无效"; return r; }
             if (Stage != GGOStage.Playing || PauseReason != null) { r.ok = false; r.reason = "死球/停表期间不可换人"; return r; }
-            var team = Teams[0]; int idx = team.players.FindIndex(p => p.Id == outPlayerId);
+            var team = Teams[teamIndex];
+            if (team.substitutionsUsed >= Config.maxSubstitutions) { r.ok = false; r.reason = $"换人次数已用完（上限 {Config.maxSubstitutions} 次）"; return r; }
+            int idx = team.players.FindIndex(p => p.Id == outPlayerId);
             if (idx < 0) { r.ok = false; r.reason = "换下球员不在场上"; return r; }
             var inCard = team.bench.Find(c => c.playerId == inPlayerId);
             if (inCard == null) { r.ok = false; r.reason = "换上球员不在替补席"; return r; }
             var old = team.players[idx];
             if (old.IsKeeper != (inCard.position == "GK")) { r.ok = false; r.reason = "门将只能与门将互换（保持阵型门将槽）"; return r; }
             if (ControlledPlayerId == outPlayerId) ReleaseControl("被换下，自动释放控制权");
-            var np = new GGOPlayerRuntime { card = inCard, team = 0, slotIndex = old.slotIndex, slot = old.slot, pos = old.pos, vel = new V2(0, 0), heading = old.heading, energy = 60f, stamina = 100f };
+            var np = new GGOPlayerRuntime { card = inCard, team = teamIndex, slotIndex = old.slotIndex, slot = old.slot, pos = old.pos, vel = new V2(0, 0), heading = old.heading, energy = 60f, stamina = 100f };
             np.maxSpeed = (0.62f + 0.34f * Mathf.Pow(inCard.speed / 100f, 1.35f)) * Arena.PlayerSpeedScale;
             np.accel = 2.4f * (0.62f + 0.62f * inCard.acceleration / 100f) * (0.92f + 0.16f * inCard.ballControl / 100f + 0.12f * inCard.dribbling / 100f) * Arena.PlayerAccelScale;
             np.turnRate = (3.1f + 3.4f * inCard.agility / 100f) * (0.82f + 0.38f * inCard.dribbling / 100f) * Arena.PlayerTurnScale;
             if (np.IsKeeper) { np.maxSpeed = (0.28f + 0.1f * inCard.reaction / 100f) * Arena.KeeperSpeedScale; np.accel = (2.6f + 1.2f * inCard.reaction / 100f) * Arena.PlayerAccelScale; np.turnRate = 5.5f * Arena.PlayerTurnScale; }
             if (CarrierId == old.Id) { CarrierId = null; CarrierTeam = -1; old.HasBall = false; }
             team.players[idx] = np; team.bench.Remove(inCard); team.bench.Add(old.card);
-            var box = Boxes.Find(b => b.playerId == outPlayerId); if (box != null) { box.playerId = inPlayerId; box.status = "战中换人"; box.activationState = "已激活"; }
-            Emit("substitution", 0, inPlayerId, $"换人：{old.Name} 下，{inCard.displayName} 上（{old.slot.label}）");
+            if (teamIndex == 0) { var box = Boxes.Find(b => b.playerId == outPlayerId); if (box != null) { box.playerId = inPlayerId; box.status = "战中换人"; box.activationState = "已激活"; } }
+            team.substitutionsUsed++;
+            Emit("substitution", teamIndex, inPlayerId, $"换人：{old.Name} 下，{inCard.displayName} 上（{old.slot.label}）");
             PushFeed($"换人调整：{old.Name} 下，{inCard.displayName} 上（{old.slot.label}）", "good");
             r.ok = true; r.understood = $"{inCard.displayName} 替补登场";
             return r;
@@ -1120,7 +1123,8 @@ namespace GGO
                     Emit("foul", tackler.team, tackler.Id, $"{tackler.Name} 鲁莽抢断放倒 {holder.Name}，判{Teams[holder.team].def.displayName}任意球", null, false, false, holder.pos.x, holder.pos.z);
                     PushFeed($"哨响！{tackler.Name} 鲁莽抢断放倒 {holder.Name}，判{Teams[holder.team].def.displayName}任意球", "warn");
                     tackler.foulLock = 1.1f; holder.foulLock = 0.26f; holder.shield = 0f;
-                    freeKick = new FreeKickState { team = holder.team, x = M.Clamp(holder.pos.x, -Arena.ContainmentHalfL + 0.12f, Arena.ContainmentHalfL - 0.12f), z = M.Clamp(holder.pos.z, -(Arena.ContainmentHalfW - 0.12f), Arena.ContainmentHalfW - 0.12f), untilMs = 650f };
+                    Teams[tackler.team].fouls++; Teams[holder.team].freeKicks++;
+                    freeKick = new FreeKickState { team = holder.team, x = M.Clamp(holder.pos.x, -Arena.ContainmentHalfL + 0.12f, Arena.ContainmentHalfL - 0.12f), z = M.Clamp(holder.pos.z, -(Arena.ContainmentHalfW - 0.12f), Arena.ContainmentHalfW - 0.12f), untilMs = Config.freeKickMs };
                     PauseReason = "foul"; CarrierId = null; CarrierTeam = -1; holder.HasBall = false;
                 }
                 else
@@ -1438,13 +1442,14 @@ namespace GGO
             string assist = null;
             if (!ownGoal && shooter != null && !string.IsNullOrEmpty(LastPasserId) && LastPassTeam == scoringTeam && LastPasserId != shooter.Id) assist = LastPasserId;
             if (!ownGoal && shooter != null) shooter.stats.goals++;
+            if (!ownGoal && assist != null) { var ap = FindPlayer(assist); if (ap != null) ap.stats.assists++; Teams[scoringTeam].assists++; }
             string scorerName = ownGoal ? "对方乌龙" : (shooter != null ? $"#{shooter.card.NumberLabel} {shooter.Name}" : "进球");
             string assistName = assist != null ? FindPlayer(assist)?.Name : null;
             LastGoalAt = ClockMs; LastGoalTeam = scoringTeam; LastGoalText = $"进球！{team.def.displayName} {scorerName}{(assistName != null ? "（" + assistName + " 助攻）" : "")}，比分 {Teams[0].score}:{Teams[1].score}";
             Emit("goal", scoringTeam, ownGoal ? null : shooterId, LastGoalText, null, false, false, Ball.pos.x, Ball.pos.z);
             PushFeed(LastGoalText, scoringTeam == 0 ? "good" : "warn");
             if (shooter != null) { HumanMachine.AddSync(shooter.Id, 8f); BattleArrays.AddEnergy(this, scoringTeam, 10f); }
-            RestartTimerMs = 2200f; PauseReason = "goal"; KickoffTeam = 1 - scoringTeam;
+            RestartTimerMs = Config.goalRestartMs; PauseReason = "goal"; KickoffTeam = 1 - scoringTeam;
             PendingPass = null; ActiveShot = null; CarrierId = null; CarrierTeam = -1;
             foreach (var p in AllPlayers()) p.HasBall = false;
         }
@@ -1862,12 +1867,13 @@ namespace GGO
                 var t = Teams[i];
                 s.possessionMs[i] = t.possessionMs; s.shots[i] = t.shots; s.shotsOnTarget[i] = t.shotsOnTarget; s.passes[i] = t.passes; s.passesCompleted[i] = t.passesCompleted; s.tackles[i] = t.tackles; s.tacklesWon[i] = t.tacklesWon; s.interceptions[i] = t.interceptions; s.saves[i] = t.saves; s.skillUses[i] = t.skillUses; s.comboUses[i] = t.comboUses; s.humanMachineUses[i] = t.humanMachineUses;
                 s.shortPasses[i] = t.shortPasses; s.throughPasses[i] = t.throughPasses; s.longPasses[i] = t.longPasses; s.dribbleActions[i] = t.dribbleActions; s.counterAttacks[i] = t.counterAttacks; s.arrayTriggers[i] = t.arrayTriggers;
+                s.fouls[i] = t.fouls; s.freeKicks[i] = t.freeKicks; s.assists[i] = t.assists; s.substitutions[i] = t.substitutionsUsed;
                 foreach (var p in t.players)
                 {
                     var st = p.stats;
                     float rating = 6.0f + st.goals * 1.5f + st.shotsOnTarget * 0.18f + st.shots * 0.05f + st.passesCompleted * 0.12f + st.tacklesWon * 0.35f + st.interceptions * 0.28f + st.saves * 0.4f + st.skillUses * 0.12f + st.comboUses * 0.25f + st.humanMachineUses * 0.3f - Mathf.Max(0, st.shots - st.shotsOnTarget) * 0.1f;
                     st.rating = Mathf.Clamp(Mathf.Round(rating * 10f) / 10f, 3.5f, 10f);
-                    s.players.Add(new GGOPlayerSummary { id = p.Id, name = p.Name, position = p.slot.label, number = p.Number, numberLabel = p.card.NumberLabel, team = p.team, goals = st.goals, shots = st.shots, shotsOnTarget = st.shotsOnTarget, passes = st.passes, passesCompleted = st.passesCompleted, tackles = st.tackles, tacklesWon = st.tacklesWon, interceptions = st.interceptions, saves = st.saves, skillUses = st.skillUses, comboUses = st.comboUses, humanMachineUses = st.humanMachineUses, rating = st.rating });
+                    s.players.Add(new GGOPlayerSummary { id = p.Id, name = p.Name, position = p.slot.label, number = p.Number, numberLabel = p.card.NumberLabel, team = p.team, goals = st.goals, assists = st.assists, shots = st.shots, shotsOnTarget = st.shotsOnTarget, passes = st.passes, passesCompleted = st.passesCompleted, tackles = st.tackles, tacklesWon = st.tacklesWon, interceptions = st.interceptions, saves = st.saves, skillUses = st.skillUses, comboUses = st.comboUses, humanMachineUses = st.humanMachineUses, rating = st.rating, minutesMs = st.minutesMs });
                 }
             }
             float best = -1f;

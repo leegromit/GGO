@@ -25,8 +25,8 @@ namespace GGO
     [Serializable]
     public class GGOPlayerStats
     {
-        public int goals, shots, shotsOnTarget, passes, passesCompleted, tackles, tacklesWon, interceptions, saves, skillUses, comboUses, humanMachineUses, touches;
-        public float distance, possessionMs, rating;
+        public int goals, assists, shots, shotsOnTarget, passes, passesCompleted, tackles, tacklesWon, interceptions, saves, skillUses, comboUses, humanMachineUses, touches;
+        public float distance, possessionMs, minutesMs, rating;
     }
 
     [Serializable]
@@ -104,6 +104,7 @@ namespace GGO
         public int score;
         public float possessionMs;
         public int shots, shotsOnTarget, passes, passesCompleted, tackles, tacklesWon, interceptions, saves, skillUses, comboUses, humanMachineUses;
+        public int substitutionsUsed, fouls, freeKicks, assists;
         public float arrayEnergy = 40f;
         public int shortPasses, throughPasses, longPasses, dribbleActions, counterAttacks, arrayTriggers;
         public float lastCounterAt = -99999f;
@@ -202,6 +203,12 @@ namespace GGO
         public float recoveryScale = 1f;
         public bool autoSkills = true;
         public bool applyGrowth = true;
+        public int halfCount = 2;
+        public float goalRestartMs = 2200f;
+        public float freeKickMs = 650f;
+        public int maxSubstitutions = 3;
+        public bool allowExtraTime = false;
+        public bool allowPenaltyShootout = false;
         public bool debugHold = false;
         public GGOMatchMode mode = GGOMatchMode.Exhibition;
     }
@@ -212,7 +219,8 @@ namespace GGO
         public string id, name, position;
         public string numberLabel;
         public int number, team, goals, shots, shotsOnTarget, passes, passesCompleted, tackles, tacklesWon, interceptions, saves, skillUses, comboUses, humanMachineUses;
-        public float rating, xpGained;
+        public int assists;
+        public float rating, xpGained, minutesMs;
         public int levelAfter;
     }
 
@@ -225,6 +233,7 @@ namespace GGO
         public float[] possessionMs = new float[2];
         public int[] shots = new int[2], shotsOnTarget = new int[2], passes = new int[2], passesCompleted = new int[2], tackles = new int[2], tacklesWon = new int[2], interceptions = new int[2], saves = new int[2], skillUses = new int[2], comboUses = new int[2], humanMachineUses = new int[2];
         public int[] shortPasses = new int[2], throughPasses = new int[2], longPasses = new int[2], dribbleActions = new int[2], counterAttacks = new int[2], arrayTriggers = new int[2];
+        public int[] fouls = new int[2], freeKicks = new int[2], assists = new int[2], substitutions = new int[2];
         public List<GGOPlayerSummary> players = new List<GGOPlayerSummary>();
         public string leaderId, leaderName, formationName, opponentName;
         public string mvpPlayerId;
