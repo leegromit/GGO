@@ -67,4 +67,6 @@ MonoBehaviour:
   - lions_chengbao
   - lions_jintang
   defaultFormationId: lions_lunar_siege
-  battleArrayIds: []
+  battleArrayIds:
+  - lions_crescent_siege
+  - lions_mirror_siege

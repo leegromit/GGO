@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace GGO.EditorTools
@@ -1263,6 +1263,88 @@ namespace GGO.EditorTools
                 requiredPlayerIds = new List<string> { "chizu_satellite", "chizu_swift", "chizu_dynamo" },
                 conditions = new List<BattleArrayCondition> { Zone("chizu_satellite", 0.35f, 0.95f, -1f, -0.55f), Zone("chizu_swift", 0.35f, 0.95f, 0.55f, 1f), Zone("chizu_dynamo", 0.25f, 0.75f, -0.35f, 0.35f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
                 wingRunBonus = 0.25f, crossAccuracyBonus = 0.2f, passSpeedBonus = 0.1f, supportRunBonus = 0.15f });
+            // ===== V0.6.5 阶段3/4：新队独立战阵（名称来自设定文档；触发站位/效果参数为工程实现，待核实）=====
+            string nStatus = "原作明确（设定文档战阵/战术名）；具体站位/触发区域/效果参数为工程实现（游戏设计建议），待动画与实战核实";
+            list.Add(new GGOBattleArrayDef { arrayId = "lions_crescent_siege", arrayNumber = 1, displayName = "弯月围城", teamId = "lions", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FFD166", actionPattern = "弯月站位 · 弧线长传渗透",
+                description = "三狮队：穿云箭/新月/狮吼在对方半场形成弯月站位并控球时触发（工程近似站位）。", effectDescription = "弯月围城：弧线长传与前场接应提升。",
+                requiredPlayerIds = new List<string> { "lions_chuanyunjian", "lions_xinyue", "lions_shihou" },
+                conditions = new List<BattleArrayCondition> { Zone("lions_chuanyunjian", 0.18f, 0.60f, -0.35f, 0.35f), Zone("lions_xinyue", 0.30f, 0.70f, -0.55f, -0.15f), Zone("lions_shihou", 0.55f, 0.95f, 0.05f, 0.55f), Pair("lions_xinyue", "lions_shihou", 0.20f, 1.0f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.16f, passSpeedBonus = 0.12f, shotAccuracyBonus = 0.10f, crossAccuracyBonus = 0.18f, supportRunBonus = 0.12f });
+            list.Add(new GGOBattleArrayDef { arrayId = "lions_mirror_siege", arrayNumber = 2, displayName = "镜像弯月围城", teamId = "lions", duration = 6f, energyCost = 20f, cooldown = 7f, sourceStatus = nStatus, visualColorHex = "#8FD3FF", actionPattern = "镜像回撤 · 弯月收缩防守",
+                description = "三狮队：穿云箭/城堡/新月回撤本方半场形成对称弯月并防守时触发（工程近似站位）。", effectDescription = "镜像弯月围城：抢断/拦截与门将反应提升，压制对手射门精度。",
+                requiredPlayerIds = new List<string> { "lions_chuanyunjian", "lions_chengbao", "lions_xinyue" },
+                conditions = new List<BattleArrayCondition> { Zone("lions_chuanyunjian", 0.05f, 0.45f, -0.45f, -0.05f), Zone("lions_chengbao", 0.05f, 0.45f, 0.05f, 0.45f), Zone("lions_xinyue", 0.20f, 0.60f, -0.20f, 0.20f), BallZone(0f, 0.60f, -1f, 1f), Possession(false) },
+                tackleSuccessBonus = 0.12f, interceptionRadiusBonus = 0.06f, keeperReactionBonus = 0.08f, opponentShotAccuracyPenalty = 0.10f, pressSpeedBonus = 0.08f });
+            list.Add(new GGOBattleArrayDef { arrayId = "tango_rose_array", arrayNumber = 1, displayName = "探戈玫瑰阵", teamId = "tango", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FF4F8B", actionPattern = "玫瑰形站位 · 连续短传",
+                description = "探戈队：核心/恕剑/尖刀/藤蔓在对方半场形成玫瑰形站位并控球时触发（工程近似站位）。", effectDescription = "探戈玫瑰阵：传球精度/球速与前场接应提升。",
+                requiredPlayerIds = new List<string> { "tango_core", "tango_shujian", "tango_jiandao", "tango_tengman" },
+                conditions = new List<BattleArrayCondition> { Zone("tango_core", 0.55f, 0.95f, -0.30f, 0.30f), Zone("tango_shujian", 0.38f, 0.72f, -0.55f, -0.15f), Zone("tango_jiandao", 0.38f, 0.72f, 0.15f, 0.55f), Zone("tango_tengman", 0.15f, 0.50f, -0.25f, 0.25f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.17f, passSpeedBonus = 0.10f, supportRunBonus = 0.20f, shotAccuracyBonus = 0.08f, energyRegenBonus = 0.15f });
+            list.Add(new GGOBattleArrayDef { arrayId = "tango_bloom_array", arrayNumber = 2, displayName = "花瓣绽放", teamId = "tango", duration = 8f, energyCost = 25f, cooldown = 9f, sourceStatus = nStatus, visualColorHex = "#FF7FB0", actionPattern = "三向花瓣展开 · 边中结合",
+                description = "探戈队：核心居中、恕剑与尖刀两翼展开进入进攻三区并控球时触发（工程近似站位）。", effectDescription = "花瓣绽放：无球跑动/边路跑动与前场接应提升。",
+                requiredPlayerIds = new List<string> { "tango_core", "tango_shujian", "tango_jiandao" },
+                conditions = new List<BattleArrayCondition> { Zone("tango_core", 0.55f, 0.95f, -0.30f, 0.30f), Zone("tango_shujian", 0.40f, 0.88f, -0.80f, -0.25f), Zone("tango_jiandao", 0.40f, 0.88f, 0.25f, 0.80f), BallZone(0.30f, 1f, -1f, 1f), Possession(true) },
+                supportRunBonus = 0.25f, wingRunBonus = 0.15f, passAccuracyBonus = 0.10f, shotPowerBonus = 0.08f });
+            list.Add(new GGOBattleArrayDef { arrayId = "shura_ghost_array", arrayNumber = 1, displayName = "幽灵战阵", teamId = "shura", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#9B8CFF", actionPattern = "克隆换位 · 幽灵穿插",
+                description = "修罗门：复刻/克隆核能/克隆流星在对方半场三角穿插并控球时触发（工程近似站位）。", effectDescription = "幽灵战阵：传球精度/球速、前场接应与能量恢复提升。",
+                requiredPlayerIds = new List<string> { "shura_fuke", "shura_clone_dynamo", "shura_clone_satellite" },
+                conditions = new List<BattleArrayCondition> { Zone("shura_fuke", 0.50f, 0.92f, -0.30f, 0.30f), Zone("shura_clone_dynamo", 0.28f, 0.68f, -0.22f, 0.22f), Zone("shura_clone_satellite", 0.42f, 0.90f, -0.75f, -0.22f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.12f, passSpeedBonus = 0.12f, supportRunBonus = 0.15f, shotAccuracyBonus = 0.08f, energyRegenBonus = 0.20f });
+            list.Add(new GGOBattleArrayDef { arrayId = "shen_dun_precision_defense", arrayNumber = 1, displayName = "精密防守", teamId = "shen_dun", duration = 8f, energyCost = 20f, cooldown = 7f, sourceStatus = nStatus, visualColorHex = "#5FD0E0", actionPattern = "三后卫收缩 · 精密联防",
+                description = "神盾队：截击/御军/空中霸王回撤本方半场形成联防且未控球时触发（工程近似站位）。", effectDescription = "精密防守：抢断/拦截范围与门将反应提升，压制对手射门精度。",
+                requiredPlayerIds = new List<string> { "shen_dun_intercept", "shen_dun_yujun", "shen_dun_air_boss" },
+                conditions = new List<BattleArrayCondition> { Zone("shen_dun_intercept", 0.05f, 0.40f, -0.55f, -0.08f), Zone("shen_dun_yujun", 0.05f, 0.40f, 0.08f, 0.55f), Zone("shen_dun_air_boss", 0.15f, 0.55f, -0.20f, 0.20f), BallZone(0f, 0.62f, -1f, 1f), Possession(false) },
+                tackleSuccessBonus = 0.16f, interceptionRadiusBonus = 0.08f, opponentShotAccuracyPenalty = 0.12f, keeperReactionBonus = 0.10f, tackleRangeBonus = 0.03f });
+            list.Add(new GGOBattleArrayDef { arrayId = "shen_dun_high_ball_tactic", arrayNumber = 2, displayName = "高空战术", teamId = "shen_dun", duration = 8f, energyCost = 25f, cooldown = 9f, sourceStatus = nStatus, visualColorHex = "#FFB347", actionPattern = "前场高点接应 · 高空球争顶",
+                description = "神盾队：空中霸王居中、截击/御军分居两侧前压并控球时触发（工程近似站位）。", effectDescription = "高空战术：射门力量/精度与前场接应提升。",
+                requiredPlayerIds = new List<string> { "shen_dun_air_boss", "shen_dun_intercept", "shen_dun_yujun" },
+                conditions = new List<BattleArrayCondition> { Zone("shen_dun_air_boss", 0.50f, 0.92f, -0.32f, 0.32f), Zone("shen_dun_intercept", 0.32f, 0.78f, -0.68f, -0.22f), Zone("shen_dun_yujun", 0.32f, 0.78f, 0.22f, 0.68f), BallZone(0.32f, 1f, -1f, 1f), Possession(true) },
+                shotPowerBonus = 0.14f, shotAccuracyBonus = 0.12f, passSpeedBonus = 0.10f, supportRunBonus = 0.12f });
+            list.Add(new GGOBattleArrayDef { arrayId = "phantom_veil", arrayNumber = 1, displayName = "掩眼法", teamId = "phantom", duration = 7f, energyCost = 22f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FF9AD5", actionPattern = "双翼虚晃 · 幻影换位",
+                description = "魔法幻影：火石/火花/毁坏在前场拉开并控球时触发（工程近似站位）。", effectDescription = "掩眼法：两翼跑动/传中精度与前场接应提升。",
+                requiredPlayerIds = new List<string> { "phantom_huoshi", "phantom_huohua", "phantom_hongzha" },
+                conditions = new List<BattleArrayCondition> { Zone("phantom_huoshi", 0.40f, 0.92f, -0.80f, -0.25f), Zone("phantom_huohua", 0.40f, 0.92f, 0.25f, 0.80f), Zone("phantom_hongzha", 0.15f, 0.58f, -0.30f, 0.30f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                supportRunBonus = 0.18f, wingRunBonus = 0.20f, passAccuracyBonus = 0.10f, crossAccuracyBonus = 0.12f });
+            list.Add(new GGOBattleArrayDef { arrayId = "phantom_spark_attack", arrayNumber = 2, displayName = "闪闪攻击", teamId = "phantom", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FFC857", actionPattern = "双翼锋内切射门 · 闪光快攻",
+                description = "魔法幻影：火石与火花双翼锋同时压入进攻三区并控球时触发（工程近似站位）。", effectDescription = "闪闪攻击：射门力量/精度、边路跑动与传球球速提升。",
+                requiredPlayerIds = new List<string> { "phantom_huoshi", "phantom_huohua" },
+                conditions = new List<BattleArrayCondition> { Zone("phantom_huoshi", 0.48f, 0.95f, -0.82f, -0.28f), Zone("phantom_huohua", 0.48f, 0.95f, 0.28f, 0.82f), Pair("phantom_huoshi", "phantom_huohua", 0.45f, 2.2f), BallZone(0.38f, 1f, -1f, 1f), Possession(true) },
+                shotPowerBonus = 0.12f, shotAccuracyBonus = 0.12f, wingRunBonus = 0.15f, passSpeedBonus = 0.08f });
+            list.Add(new GGOBattleArrayDef { arrayId = "phantom_three_block", arrayNumber = 3, displayName = "三人挡车", teamId = "phantom", duration = 6f, energyCost = 20f, cooldown = 7f, sourceStatus = nStatus, visualColorHex = "#B0BEC5", actionPattern = "三人身体封堵 · 强硬对抗",
+                description = "魔法幻影：毁坏/毁怀/火石三人回撤形成封堵线且未控球时触发（工程近似站位）。", effectDescription = "三人挡车：抢断/拦截/压迫速度提升，压制对手射门精度。",
+                requiredPlayerIds = new List<string> { "phantom_hongzha", "phantom_huihuai", "phantom_huoshi" },
+                conditions = new List<BattleArrayCondition> { Zone("phantom_hongzha", 0.05f, 0.45f, -0.45f, -0.05f), Zone("phantom_huihuai", 0.05f, 0.45f, 0.05f, 0.45f), Zone("phantom_huoshi", 0.22f, 0.62f, 0.25f, 0.72f), BallZone(0f, 0.60f, -1f, 1f), Possession(false) },
+                tackleSuccessBonus = 0.15f, tackleRangeBonus = 0.04f, interceptionRadiusBonus = 0.07f, pressSpeedBonus = 0.12f, opponentShotAccuracyPenalty = 0.08f });
+            list.Add(new GGOBattleArrayDef { arrayId = "wheel_sunken_corner", arrayNumber = 1, displayName = "沉角", teamId = "wheel", duration = 8f, energyCost = 22f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#2FAE8F", actionPattern = "沉角三角 · 边中渗透",
+                description = "飞轮队：复刻居中、猎鹰/渗透两翼沉入底角并控球时触发（工程近似站位）。", effectDescription = "沉角：传球精度/球速、前场与边路接应提升。",
+                requiredPlayerIds = new List<string> { "wheel_fuke", "wheel_lieying", "wheel_shentou" },
+                conditions = new List<BattleArrayCondition> { Zone("wheel_fuke", 0.55f, 0.95f, -0.22f, 0.22f), Zone("wheel_lieying", 0.48f, 0.92f, -0.80f, -0.32f), Zone("wheel_shentou", 0.48f, 0.92f, 0.32f, 0.80f), BallZone(0.32f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.14f, passSpeedBonus = 0.10f, supportRunBonus = 0.16f, shotAccuracyBonus = 0.08f, crossAccuracyBonus = 0.12f });
+            list.Add(new GGOBattleArrayDef { arrayId = "wolf_normandy_array", arrayNumber = 1, displayName = "诺曼底战阵", teamId = "wolf", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#90A4AE", actionPattern = "重炮居中 · 司令/导弹策应 · 纪律推进",
+                description = "军狼队：重炮/司令/导弹在对方半场按整体推进站位并控球时触发（工程近似站位）。", effectDescription = "诺曼底战阵：射门力量/精度、传球球速与前场接应提升。",
+                requiredPlayerIds = new List<string> { "wolf_zhongpao", "wolf_siling", "wolf_daodan" },
+                conditions = new List<BattleArrayCondition> { Zone("wolf_zhongpao", 0.48f, 0.92f, -0.32f, 0.32f), Zone("wolf_siling", 0.30f, 0.72f, -0.30f, 0.30f), Zone("wolf_daodan", 0.28f, 0.68f, 0.20f, 0.72f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                shotPowerBonus = 0.15f, shotAccuracyBonus = 0.12f, passSpeedBonus = 0.10f, supportRunBonus = 0.10f });
+            list.Add(new GGOBattleArrayDef { arrayId = "wolf_sniper_array", arrayNumber = 2, displayName = "狙击轨迹战阵", teamId = "wolf", duration = 8f, energyCost = 25f, cooldown = 9f, sourceStatus = nStatus, visualColorHex = "#FF8A65", actionPattern = "司令调度 · 重炮远射炮位",
+                description = "军狼队：司令居中调度、重炮前压进入远射炮位并控球时触发（工程近似站位）。", effectDescription = "狙击轨迹战阵：长传精度、射门精度与远射球速提升。",
+                requiredPlayerIds = new List<string> { "wolf_siling", "wolf_zhongpao" },
+                conditions = new List<BattleArrayCondition> { Zone("wolf_siling", 0.32f, 0.78f, -0.35f, 0.35f), Zone("wolf_zhongpao", 0.55f, 0.95f, -0.35f, 0.35f), Pair("wolf_siling", "wolf_zhongpao", 0.15f, 1.1f), BallZone(0.30f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.20f, passSpeedBonus = 0.12f, shotAccuracyBonus = 0.15f, supportRunBonus = 0.10f });
+            list.Add(new GGOBattleArrayDef { arrayId = "hornet_z_array", arrayNumber = 1, displayName = "蜂群Z战阵", teamId = "hornet", duration = 7f, energyCost = 22f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FFD54F", actionPattern = "三叉锋线Z形交错 · 连续冲击",
+                description = "大黄蜂队：冲锋/冷锋/破锋三前锋在对方半场形成Z形交错并控球时触发（工程近似站位）。", effectDescription = "蜂群Z战阵：射门力量、传球精度与前场接应提升。",
+                requiredPlayerIds = new List<string> { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" },
+                conditions = new List<BattleArrayCondition> { Zone("hornet_chongfeng", 0.55f, 0.95f, -0.35f, 0.05f), Zone("hornet_lengfeng", 0.42f, 0.85f, -0.72f, -0.25f), Zone("hornet_pofeng", 0.42f, 0.85f, 0.25f, 0.70f), BallZone(0.32f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.10f, shotPowerBonus = 0.10f, supportRunBonus = 0.20f, wingRunBonus = 0.12f });
+            list.Add(new GGOBattleArrayDef { arrayId = "hornet_triangle_attack", arrayNumber = 2, displayName = "蜂群三角攻击", teamId = "hornet", duration = 8f, energyCost = 25f, cooldown = 8f, sourceStatus = nStatus, visualColorHex = "#FFB300", actionPattern = "三前锋三角围攻 · 多点射门",
+                description = "大黄蜂队：冲锋居中、冷锋/破锋分居两翼形成三角围攻并控球时触发（工程近似站位）。", effectDescription = "蜂群三角攻击：射门精度、传球球速与前场接应提升。",
+                requiredPlayerIds = new List<string> { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" },
+                conditions = new List<BattleArrayCondition> { Zone("hornet_chongfeng", 0.52f, 0.95f, -0.32f, 0.32f), Zone("hornet_lengfeng", 0.38f, 0.82f, -0.75f, -0.30f), Zone("hornet_pofeng", 0.38f, 0.82f, 0.30f, 0.75f), BallZone(0.30f, 1f, -1f, 1f), Possession(true) },
+                passSpeedBonus = 0.12f, shotAccuracyBonus = 0.12f, supportRunBonus = 0.22f, energyRegenBonus = 0.10f });
+            list.Add(new GGOBattleArrayDef { arrayId = "hornet_triangle_formation", arrayNumber = 3, displayName = "蜂群三角阵", teamId = "hornet", duration = 7f, energyCost = 20f, cooldown = 7f, sourceStatus = nStatus, visualColorHex = "#FFE082", actionPattern = "蜂群三角轮转 · 就地反抢",
+                description = "大黄蜂队：冲锋/冷锋/破锋保持三角队形（站位窗口更宽）并控球时触发（工程近似站位）。", effectDescription = "蜂群三角阵：传球精度、抢断、接应与压迫速度提升。",
+                requiredPlayerIds = new List<string> { "hornet_chongfeng", "hornet_lengfeng", "hornet_pofeng" },
+                conditions = new List<BattleArrayCondition> { Zone("hornet_chongfeng", 0.42f, 0.95f, -0.42f, 0.42f), Zone("hornet_lengfeng", 0.30f, 0.88f, -0.80f, -0.18f), Zone("hornet_pofeng", 0.30f, 0.88f, 0.18f, 0.80f), BallZone(0.25f, 1f, -1f, 1f), Possession(true) },
+                passAccuracyBonus = 0.11f, tackleSuccessBonus = 0.08f, supportRunBonus = 0.15f, pressSpeedBonus = 0.10f });
             return list;
         }
 
@@ -1302,7 +1384,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "LunarSiege", "MirrorLunarSiege" },
                 skillIds = new List<string> { "crescent_long_pass", "inner_crescent_shot", "crescent_intercept", "crescent_shot", "full_crescent_sweep", "half_crescent_pass", "crescent_sweep_kick", "outer_crescent_shot", "crescent_save" }, comboSkillIds = new List<string>(),
                 attackAggression = 1f, defenseAggression = 1.02f, passingPreference = 1.18f, shootingPreference = 1f, dribblePreference = 0.9f, pressingPreference = 1f, formationDiscipline = 1.15f, counterAttackPreference = 0.9f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "lions_crescent_siege", "lions_mirror_siege" } });
 
             // ===== V0.5 阶段3 第二批：阿根廷探戈队（原作第四章 4.3）=====
             list.Add(new GGOTeamDef { teamId = "tango", displayName = "阿根廷探戈队", shortName = "探戈", englishName = "ARGENTINA TANGO", teamLogoText = "探", colorHex = "#6FA8FF", secondaryColorHex = "#E8E8E8",
@@ -1312,7 +1394,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "TangoRose", "TangoBloom" },
                 skillIds = new List<string> { "rose_dribble", "rose_poison_vine_intercept", "pollen_shot", "poison_vine_intercept", "poison_vine_pass" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.0f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.0f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "tango_rose_array", "tango_bloom_array" } });
 
             // ===== V0.5 阶段3 第二批：日本飞鸟队（原作第四章 4.4）=====
             list.Add(new GGOTeamDef { teamId = "flying_bird", displayName = "日本飞鸟队", shortName = "飞鸟", englishName = "JAPAN FLYING BIRD", teamLogoText = "飞", colorHex = "#F2F2F2", secondaryColorHex = "#D94A4A",
@@ -1342,7 +1424,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "ShuraGhost" },
                 skillIds = new List<string> { "copy_technique", "ghost_dribble", "ghost_flame_shot", "ghost_shot", "dark_gravity_dribble", "dark_omni_intercept", "dark_chariot_tackle", "dark_zero_angle_shot", "dark_afterimage_save", "dark_shield" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.05f, dribblePreference = 1.15f, pressingPreference = 1.0f, formationDiscipline = 0.95f, counterAttackPreference = 1.05f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "shura_ghost_array" } });
 
             // ===== V0.5 阶段3 第二批：神盾队（原作第三章 3.4）=====
             list.Add(new GGOTeamDef { teamId = "shen_dun", displayName = "神盾队", shortName = "神盾", englishName = "SHEN DUN", teamLogoText = "盾", colorHex = "#2FD4E0", secondaryColorHex = "#E8E8E8",
@@ -1352,7 +1434,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "ShenDunPrecision", "ShenDunHighBall" },
                 skillIds = new List<string> { "divine_shield" }, comboSkillIds = new List<string>(),
                 attackAggression = 0.9f, defenseAggression = 1.2f, passingPreference = 1.0f, shootingPreference = 0.95f, dribblePreference = 0.85f, pressingPreference = 1.1f, formationDiscipline = 1.2f, counterAttackPreference = 1.15f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "shen_dun_precision_defense", "shen_dun_high_ball_tactic" } });
 
             // ===== V0.5 阶段3 第一部扩展：一清队（原作第三章 3.2）=====
             list.Add(new GGOTeamDef { teamId = "yiqing", displayName = "一清队", shortName = "一清", englishName = "YIQING", teamLogoText = "清", colorHex = "#3A7BD5", secondaryColorHex = "#E8E8E8",
@@ -1372,7 +1454,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "PhantomIllusion", "PhantomSparkAttack", "PhantomThreeBlock" },
                 skillIds = new List<string> { "starlight_shot" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.05f, defenseAggression = 1.05f, passingPreference = 0.95f, shootingPreference = 1.05f, dribblePreference = 1.0f, pressingPreference = 1.1f, formationDiscipline = 0.85f, counterAttackPreference = 1.0f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "phantom_veil", "phantom_spark_attack", "phantom_three_block" } });
 
             // ===== V0.5 阶段3 第一部扩展：飞轮队（原作第三章 3.6）=====
             list.Add(new GGOTeamDef { teamId = "wheel", displayName = "飞轮队", shortName = "飞轮", englishName = "FLYWHEEL", teamLogoText = "轮", colorHex = "#2FAE8F", secondaryColorHex = "#E8E8E8",
@@ -1382,7 +1464,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "WheelCorner" },
                 skillIds = new List<string> { "wheel_copy_technique" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.0f, dribblePreference = 1.05f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.1f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "wheel_sunken_corner" } });
 
             // ===== V0.5 阶段3 第一部扩展：军狼队（原作第三章 3.7）=====
             list.Add(new GGOTeamDef { teamId = "wolf", displayName = "军狼队", shortName = "军狼", englishName = "ARMY WOLF", teamLogoText = "狼", colorHex = "#6B7A8F", secondaryColorHex = "#D9D9D9",
@@ -1392,7 +1474,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "WolfNormandy", "WolfSniperTrajectory" },
                 skillIds = new List<string> { "sniper_shot", "sniper_pass", "sniper_trajectory", "missile_shot", "torpedo_shot" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.05f, defenseAggression = 1.0f, passingPreference = 1.1f, shootingPreference = 1.15f, dribblePreference = 0.9f, pressingPreference = 1.0f, formationDiscipline = 1.2f, counterAttackPreference = 1.0f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "wolf_normandy_array", "wolf_sniper_array" } });
 
             // ===== V0.5 阶段3 第一部扩展：大黄蜂队（原作第三章 3.3）=====
             list.Add(new GGOTeamDef { teamId = "hornet", displayName = "大黄蜂队", shortName = "大黄蜂", englishName = "HORNETS", teamLogoText = "蜂", colorHex = "#F5C518", secondaryColorHex = "#1B1B1B",
@@ -1402,7 +1484,7 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "HornetZ", "HornetTriangleAttack", "HornetTriangleFormation" },
                 skillIds = new List<string> { "swarm_shadow_shot", "swarm_triple_shadow_shot", "hornet_sting" }, comboSkillIds = new List<string> { "swarm_triple_shadow_shot" },
                 attackAggression = 1.15f, defenseAggression = 0.95f, passingPreference = 1.05f, shootingPreference = 1.1f, dribblePreference = 1.05f, pressingPreference = 1.1f, formationDiscipline = 0.95f, counterAttackPreference = 1.1f,
-                battleArrayIds = new List<string>() });
+                battleArrayIds = new List<string> { "hornet_z_array", "hornet_triangle_attack", "hornet_triangle_formation" } });
 
             // ===== V0.5 阶段3 第一部扩展：恶魔之名队（原作第三章 3.8）=====
             list.Add(new GGOTeamDef { teamId = "demon", displayName = "恶魔之名队", shortName = "恶魔之名", englishName = "DEMON NAME", teamLogoText = "魔", colorHex = "#8B1E3F", secondaryColorHex = "#1B1B1B",

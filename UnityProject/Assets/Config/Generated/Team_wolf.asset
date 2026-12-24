@@ -63,4 +63,6 @@ MonoBehaviour:
   - wolf_yulei
   - wolf_leida
   defaultFormationId: wolf_normandy
-  battleArrayIds: []
+  battleArrayIds:
+  - wolf_normandy_array
+  - wolf_sniper_array

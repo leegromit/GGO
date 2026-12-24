@@ -69,4 +69,5 @@ MonoBehaviour:
   - shura_clone_swift
   - shura_clone_shield
   defaultFormationId: shura_ghost
-  battleArrayIds: []
+  battleArrayIds:
+  - shura_ghost_array

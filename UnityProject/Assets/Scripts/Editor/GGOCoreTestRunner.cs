@@ -54,6 +54,7 @@ namespace GGO.EditorTools
                 V06ProficiencyCoreTests(db);
                 V06ChallengeCupTests(db);
                 V06SecondStoryTests(db);
+                V06NewBattleArraysTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -650,6 +651,35 @@ namespace GGO.EditorTools
             Check("V0.5 阶段6 性能采样：Reset 清空样本/平均/最大/GC/内存", m.sampleCount == 0 && m.averageMs == 0f && m.maxMs == 0f && m.gcDelta == 0 && m.peakMemoryBytes == 0, "");
             var m2 = new GGOPerformanceMonitor(3); m2.Sample(10f, 0, 1); m2.Sample(20f, 0, 1); m2.Sample(30f, 0, 1); m2.Sample(40f, 0, 1);
             Check("V0.5 阶段6 性能采样：容量满后丢弃最旧样本", m2.sampleCount == 3 && Mathf.Approximately(m2.averageMs, 30f) && Mathf.Approximately(m2.maxMs, 40f), $"avg={m2.averageMs} max={m2.maxMs}");
+        }
+
+        /// <summary>V0.6.5 阶段3/4：新队独立战阵（8 队 16 套）配置完整性、数据互异、独立于赤足战阵。</summary>
+        static void V06NewBattleArraysTests(GGOConfigDatabase db)
+        {
+            var teams = new[] { "lions", "tango", "shura", "shen_dun", "phantom", "wheel", "wolf", "hornet" };
+            int total = 0; bool allValid = true; var ids = new HashSet<string>();
+            foreach (var tid in teams)
+            {
+                var t = db.Team(tid);
+                allValid &= t != null && t.battleArrayIds != null && t.battleArrayIds.Count > 0;
+                if (t == null || t.battleArrayIds == null) continue;
+                foreach (var id in t.battleArrayIds)
+                {
+                    var a = db.BattleArray(id);
+                    allValid &= a != null && a.teamId == tid && ids.Add(id) && a.requiredPlayerIds.Count >= 2 && a.conditions.Count >= 3 && a.sourceStatus.Contains("核实") && a.energyCost > 0f && a.duration > 0f && a.cooldown > 0f;
+                    if (a == null) continue;
+                    bool hasZone = a.conditions.Exists(c => c.type == BattleArrayConditionType.PlayerInZone || c.type == BattleArrayConditionType.PlayerNearOpponentCarrier);
+                    bool hasContext = a.conditions.Exists(c => c.type == BattleArrayConditionType.TeamPossession);
+                    allValid &= hasZone && hasContext;
+                    foreach (var rid in a.requiredPlayerIds) { var card = db.Card(rid); allValid &= card != null && card.teamId == tid; }
+                    total++;
+                }
+            }
+            Check("V0.6.5 新队独立战阵配置：8 队共 16 套、均有站位/球权条件/能量/持续/冷却/待核实来源", allValid && total == 16 && db.battleArrays.Count == 25, $"total={total} arrays={db.battleArrays.Count}");
+            var sigs = new HashSet<string>();
+            foreach (var tid in teams) { var t = db.Team(tid); if (t == null) continue; foreach (var id in t.battleArrayIds) { var a = db.BattleArray(id); if (a != null) sigs.Add($"{a.passAccuracyBonus}/{a.shotPowerBonus}/{a.interceptionRadiusBonus}/{a.tackleRangeBonus}/{a.supportRunBonus}/{a.keeperReactionBonus}/{a.wingRunBonus}"); } }
+            Check("V0.6.5 新队战阵效果参数互不相同（16 套 16 组签名）", sigs.Count == total && total == 16, $"sigs={sigs.Count}");
+            Check("V0.6.5 数据驱动：新队战阵靠 TeamDef.battleArrayIds 引用，赤足 9 套保持独立（总 25）", db.Team("chizu").battleArrayIds.Count == 9 && teams.Length == 8 && total == 16, "");
         }
 
         /// <summary>V0.6.4 阶段5：第二条原创支线「挑战之路」+ 两章节状态隔离 + 新任务（群星挑战杯冠军/挑战之路）。</summary>

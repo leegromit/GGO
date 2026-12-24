@@ -64,4 +64,7 @@ MonoBehaviour:
   - hornet_cizhen
   - hornet_fengchao
   defaultFormationId: hornet_triangle
-  battleArrayIds: []
+  battleArrayIds:
+  - hornet_z_array
+  - hornet_triangle_attack
+  - hornet_triangle_formation

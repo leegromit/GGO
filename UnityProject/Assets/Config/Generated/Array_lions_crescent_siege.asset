@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dd656e4088d62b40a8901168fe92ac0, type: 3}
+  m_Name: Array_lions_crescent_siege
+  m_EditorClassIdentifier: 
+  arrayId: lions_crescent_siege
+  displayName: "\u5F2F\u6708\u56F4\u57CE"
+  teamId: lions
+  arrayNumber: 1
+  requiredPlayerIds:
+  - lions_chuanyunjian
+  - lions_xinyue
+  - lions_shihou
+  conditions:
+  - type: 0
+    playerId: lions_chuanyunjian
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.18
+    maxX: 0.6
+    minZ: -0.35
+    maxZ: 0.35
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: lions_xinyue
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.3
+    maxX: 0.7
+    minZ: -0.55
+    maxZ: -0.15
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: lions_shihou
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.55
+    maxX: 0.95
+    minZ: 0.05
+    maxZ: 0.55
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 1
+    playerId: lions_xinyue
+    otherPlayerId: lions_shihou
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0.2
+    maxDistance: 1
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 3
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.25
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 4
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  duration: 8
+  energyCost: 25
+  cooldown: 8
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u8BBE\u5B9A\u6587\u6863\u6218\u9635/\u6218\u672F\u540D\uFF09\uFF1B\u5177\u4F53\u7AD9\u4F4D/\u89E6\u53D1\u533A\u57DF/\u6548\u679C\u53C2\u6570\u4E3A\u5DE5\u7A0B\u5B9E\u73B0\uFF08\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF09\uFF0C\u5F85\u52A8\u753B\u4E0E\u5B9E\u6218\u6838\u5B9E"
+  description: "\u4E09\u72EE\u961F\uFF1A\u7A7F\u4E91\u7BAD/\u65B0\u6708/\u72EE\u543C\u5728\u5BF9\u65B9\u534A\u573A\u5F62\u6210\u5F2F\u6708\u7AD9\u4F4D\u5E76\u63A7\u7403\u65F6\u89E6\u53D1\uFF08\u5DE5\u7A0B\u8FD1\u4F3C\u7AD9\u4F4D\uFF09\u3002"
+  effectDescription: "\u5F2F\u6708\u56F4\u57CE\uFF1A\u5F27\u7EBF\u957F\u4F20\u4E0E\u524D\u573A\u63A5\u5E94\u63D0\u5347\u3002"
+  visualColorHex: '#FFD166'
+  actionPattern: "\u5F2F\u6708\u7AD9\u4F4D \xB7 \u5F27\u7EBF\u957F\u4F20\u6E17\u900F"
+  passAccuracyBonus: 0.16
+  passSpeedBonus: 0.12
+  shotPowerBonus: 0
+  shotAccuracyBonus: 0.1
+  supportRunBonus: 0.12
+  interceptionRadiusBonus: 0
+  pressSpeedBonus: 0
+  tackleSuccessBonus: 0
+  tackleRangeBonus: 0
+  keeperReactionBonus: 0
+  opponentShotAccuracyPenalty: 0
+  defenseCompactness: 0
+  wingRunBonus: 0
+  crossAccuracyBonus: 0.18
+  energyRegenBonus: 0

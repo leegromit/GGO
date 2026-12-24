@@ -60,4 +60,6 @@ MonoBehaviour:
   - shen_dun_yujun
   - shen_dun_break
   defaultFormationId: shen_dun_fortress
-  battleArrayIds: []
+  battleArrayIds:
+  - shen_dun_precision_defense
+  - shen_dun_high_ball_tactic

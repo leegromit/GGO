@@ -63,4 +63,6 @@ MonoBehaviour:
   - tango_tengman
   - tango_jingji
   defaultFormationId: tango_rose
-  battleArrayIds: []
+  battleArrayIds:
+  - tango_rose_array
+  - tango_bloom_array

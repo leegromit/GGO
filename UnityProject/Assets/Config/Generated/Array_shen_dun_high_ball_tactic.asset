@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dd656e4088d62b40a8901168fe92ac0, type: 3}
+  m_Name: Array_shen_dun_high_ball_tactic
+  m_EditorClassIdentifier: 
+  arrayId: shen_dun_high_ball_tactic
+  displayName: "\u9AD8\u7A7A\u6218\u672F"
+  teamId: shen_dun
+  arrayNumber: 2
+  requiredPlayerIds:
+  - shen_dun_air_boss
+  - shen_dun_intercept
+  - shen_dun_yujun
+  conditions:
+  - type: 0
+    playerId: shen_dun_air_boss
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.5
+    maxX: 0.92
+    minZ: -0.32
+    maxZ: 0.32
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: shen_dun_intercept
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.32
+    maxX: 0.78
+    minZ: -0.68
+    maxZ: -0.22
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 0
+    playerId: shen_dun_yujun
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.32
+    maxX: 0.78
+    minZ: 0.22
+    maxZ: 0.68
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 3
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0.32
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  - type: 4
+    playerId: 
+    otherPlayerId: 
+    playerIds: []
+    minX: 0
+    maxX: 1
+    minZ: -1
+    maxZ: 1
+    minDistance: 0
+    maxDistance: 99
+    tolerance: 0.15
+    ownHalf: 0
+    requirePossession: 1
+    minCount: 1
+    note: 
+  duration: 8
+  energyCost: 25
+  cooldown: 9
+  sourceStatus: "\u539F\u4F5C\u660E\u786E\uFF08\u8BBE\u5B9A\u6587\u6863\u6218\u9635/\u6218\u672F\u540D\uFF09\uFF1B\u5177\u4F53\u7AD9\u4F4D/\u89E6\u53D1\u533A\u57DF/\u6548\u679C\u53C2\u6570\u4E3A\u5DE5\u7A0B\u5B9E\u73B0\uFF08\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF09\uFF0C\u5F85\u52A8\u753B\u4E0E\u5B9E\u6218\u6838\u5B9E"
+  description: "\u795E\u76FE\u961F\uFF1A\u7A7A\u4E2D\u9738\u738B\u5C45\u4E2D\u3001\u622A\u51FB/\u5FA1\u519B\u5206\u5C45\u4E24\u4FA7\u524D\u538B\u5E76\u63A7\u7403\u65F6\u89E6\u53D1\uFF08\u5DE5\u7A0B\u8FD1\u4F3C\u7AD9\u4F4D\uFF09\u3002"
+  effectDescription: "\u9AD8\u7A7A\u6218\u672F\uFF1A\u5C04\u95E8\u529B\u91CF/\u7CBE\u5EA6\u4E0E\u524D\u573A\u63A5\u5E94\u63D0\u5347\u3002"
+  visualColorHex: '#FFB347'
+  actionPattern: "\u524D\u573A\u9AD8\u70B9\u63A5\u5E94 \xB7 \u9AD8\u7A7A\u7403\u4E89\u9876"
+  passAccuracyBonus: 0
+  passSpeedBonus: 0.1
+  shotPowerBonus: 0.14
+  shotAccuracyBonus: 0.12
+  supportRunBonus: 0.12
+  interceptionRadiusBonus: 0
+  pressSpeedBonus: 0
+  tackleSuccessBonus: 0
+  tackleRangeBonus: 0
+  keeperReactionBonus: 0
+  opponentShotAccuracyPenalty: 0
+  defenseCompactness: 0
+  wingRunBonus: 0
+  crossAccuracyBonus: 0
+  energyRegenBonus: 0

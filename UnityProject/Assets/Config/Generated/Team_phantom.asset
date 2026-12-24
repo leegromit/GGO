@@ -60,4 +60,7 @@ MonoBehaviour:
   - phantom_huihuai
   - phantom_wushi
   defaultFormationId: phantom_illusion
-  battleArrayIds: []
+  battleArrayIds:
+  - phantom_veil
+  - phantom_spark_attack
+  - phantom_three_block

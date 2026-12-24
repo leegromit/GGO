@@ -58,4 +58,5 @@ MonoBehaviour:
   - wheel_zhanfu
   - wheel_tiemian
   defaultFormationId: wheel_corner
-  battleArrayIds: []
+  battleArrayIds:
+  - wheel_sunken_corner

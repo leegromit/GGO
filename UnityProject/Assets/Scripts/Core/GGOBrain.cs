@@ -412,14 +412,40 @@ namespace GGO
                             else if (p.Id == "chizu_myth") { x = 0.28f; z = 0.50f; has = true; }
                         }
                         break;
-                    case "chizu_wings":
+                case "chizu_wings":
                         if (ballRel.x >= 0.25f && ours)
                         {
                             if (p.Id == "chizu_satellite") { x = 0.65f; z = -0.75f; has = true; }
                             else if (p.Id == "chizu_swift") { x = 0.65f; z = 0.75f; has = true; }
                             else if (p.Id == "chizu_dynamo") { x = 0.45f; z = 0.0f; has = true; }
                         }
-                        break;
+                    break;
+                }
+                // V0.6.5 通用数据驱动站位提示（新队独立战阵）：按战阵条件中的 zone 中心自动靠拢，无需为每套战阵写死分支
+                if (!has && def.conditions != null && def.teamId != "chizu")
+                {
+                    // 仅当球区/球权前置条件满足时才用数据驱动站位提示（避免防守战阵在进攻相位误拉位）
+                    bool prerequisitesOk = true;
+                    foreach (var cnd in def.conditions)
+                    {
+                        if (cnd == null) continue;
+                        if (cnd.type == BattleArrayConditionType.TeamPossession)
+                        {
+                            bool satisfies = cnd.requirePossession ? ours : !ours;
+                            if (!satisfies) { prerequisitesOk = false; break; }
+                        }
+                        else if (cnd.type == BattleArrayConditionType.BallInZone)
+                        {
+                            if (!(ballRel.x >= cnd.minX && ballRel.x <= cnd.maxX && ballRel.z >= cnd.minZ && ballRel.z <= cnd.maxZ)) { prerequisitesOk = false; break; }
+                        }
+                    }
+                    if (!prerequisitesOk) continue;
+                    foreach (var cnd in def.conditions)
+                    {
+                        if (cnd == null || cnd.type != BattleArrayConditionType.PlayerInZone || cnd.playerId != p.Id) continue;
+                        float cx = (cnd.minX + cnd.maxX) * 0.5f, cz = (cnd.minZ + cnd.maxZ) * 0.5f;
+                        x = cx; z = cz; has = true; break;
+                    }
                 }
                 if (has) { hintArrayId = aid; return e.FromAttackFrame(p.team, x, z); }
             }
@@ -520,7 +546,14 @@ namespace GGO
             var ballPos = carrier.pos;
             var ballRel = e.ToAttackFrame(p.team, ballPos);
             var defHint = ArrayHint(e, p, "defend", out string defArrayId);
-            if (defHint.HasValue && (defArrayId == "four_lane_intercept" || defArrayId == "diamond_defense" || defArrayId == "snake_line" || defArrayId == "diamond_assault" || defArrayId == "triangle_assault" || defArrayId == "three_cannon" || defArrayId == "three_cannon_chariot" || defArrayId == "chizu_wings"))
+            // V0.6.5：新队独立战阵无独立分支时也允许按 data-driven ArrayHint 防守站位
+            bool knownDefArray = defHint.HasValue && (defArrayId == "four_lane_intercept" || defArrayId == "diamond_defense" || defArrayId == "snake_line" || defArrayId == "diamond_assault" || defArrayId == "triangle_assault" || defArrayId == "three_cannon" || defArrayId == "three_cannon_chariot" || defArrayId == "chizu_wings");
+            if (!knownDefArray && defHint.HasValue && defArrayId != null)
+            {
+                var ddef = e.Db.BattleArray(defArrayId);
+                knownDefArray = ddef != null && ddef.teamId != "chizu";
+            }
+            if (defHint.HasValue && knownDefArray)
             {
                 o.mode = GGOBrainMode.Cover; o.reason = $"战阵「{e.Db.BattleArray(defArrayId)?.displayName}」站位：向指定区域靠拢"; o.target = ClampField(e, defHint.Value); o.urgency = 0.72f; return FinalizeIntent(e, p, o);
             }
