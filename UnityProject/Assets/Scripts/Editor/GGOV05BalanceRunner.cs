@@ -16,11 +16,12 @@ namespace GGO.EditorTools
             var teams = db.teams.FindAll(t => t.isUnlocked);
             float half = 15f; string envHalf = Environment.GetEnvironmentVariable("GGO_BALANCE_HALF"); if (!string.IsNullOrEmpty(envHalf) && float.TryParse(envHalf, out var h)) half = h;
             int seed = 20260730; string envSeed = Environment.GetEnvironmentVariable("GGO_BALANCE_SEED"); if (!string.IsNullOrEmpty(envSeed) && int.TryParse(envSeed, out var sd)) seed = sd;
+            string fixedOpp = Environment.GetEnvironmentVariable("GGO_BALANCE_OPPONENT");
             var sb = new StringBuilder(); sb.Append($"{{\n  \"schema\": \"ggo.v05-balance/1.0\",\n  \"halfSeconds\": {half.ToString(System.Globalization.CultureInfo.InvariantCulture)},\n  \"seed\": {seed},\n  \"matches\": [\n");
             int idx = 0;
             foreach (var t in teams)
             {
-                string opp = t.teamId == "chizu" ? "baiyasi" : "chizu";
+                string opp = !string.IsNullOrEmpty(fixedOpp) ? (t.teamId == fixedOpp ? "chizu" : fixedOpp) : (t.teamId == "chizu" ? "baiyasi" : "chizu");
                 var cfg = new GGOMatchConfig { playerTeamId = t.teamId, opponentTeamId = opp, formationId = t.defaultFormationId, halfSeconds = half, seed = seed, applyGrowth = false, autoSkills = true, mode = GGOMatchMode.Exhibition, starters = new List<string>() };
                 for (int i = 0; i < t.playerIds.Count && i < 5; i++) cfg.starters.Add(t.playerIds[i]);
                 var e = new GGOMatchEngine(db, cfg); int guard = 0;
@@ -33,7 +34,8 @@ namespace GGO.EditorTools
             }
             sb.Append("\n  ]\n}\n");
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../artifacts")); Directory.CreateDirectory(dir);
-            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s.json";
+            string oppTag = string.IsNullOrEmpty(fixedOpp) ? "" : "-vs-" + fixedOpp;
+            string outName = half == 5f ? "unity-v05-balance.json" : $"unity-v05-balance-{half:0}s{oppTag}.json";
             File.WriteAllText(Path.Combine(dir, outName), sb.ToString(), Encoding.UTF8);
             Debug.Log("GGO_V05_BALANCE_DONE matches=" + idx + " half=" + half + " seed=" + seed + " file=" + outName);
         }
