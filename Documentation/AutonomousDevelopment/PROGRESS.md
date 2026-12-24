@@ -170,3 +170,7 @@
 - 新增 -longperfdemo90：单场 2×90s 完整比赛，记录帧时间/GC/内存峰值。
 - 实测：avgMs=16.75、maxMs=3473.65（首帧启动）、samples=600、gcDelta=387、peakMemMB=11.3；long_perf90_complete => ok。
 - Windows 构建 0 errors，71,076,008 bytes；正常启动 7 秒无异常；多球队演示 8/8；核心测试沿用 261/261。
+## 2026-12-24 V0.5.36 阶段7 15 队短时基准矩阵
+- 新增 GGOV05BalanceRunner：15 队各 vs 赤足/柏亚斯，2×5s，seed 20260730，applyGrowth=false；输出 artifacts/unity-v05-balance.json。
+- 结果：15 场中 14 场 0:0、1 场 1:1；2×5s 过短，仅验证 15 队均可进入统一引擎并完赛，不作为平衡结论。
+- 阶段7平衡验收未完成；需更长时长/更多种子/阵型矩阵。
