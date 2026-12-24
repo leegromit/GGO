@@ -89,6 +89,11 @@ namespace GGO
             { "phantom_hongzha", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 1.05f, riskTolerance = 0.35f, supportRun = 0.2f, holdBack = 0.95f, style = "魔法幻影闪闪队后卫：强硬防守、身体对抗；详细技能待核实" } },
             { "phantom_huihuai", new Profile { shotAppetite = 0.2f, passFocus = 0.75f, dribbleFlair = 0.3f, pressDrive = 1.05f, riskTolerance = 0.35f, supportRun = 0.2f, holdBack = 0.95f, style = "魔法幻影闪闪队后卫：强硬防守、身体对抗；详细技能待核实" } },
             { "phantom_wushi", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "魔法幻影闪闪队门将：详细技能待核实，基础守门" } },
+            { "wheel_fuke", new Profile { shotAppetite = 1.15f, passFocus = 0.9f, dribbleFlair = 1.15f, pressDrive = 0.6f, riskTolerance = 1.05f, supportRun = 0.9f, holdBack = 0.05f, style = "飞轮队前锋：复刻术（工程近似）、观察对手、逆境冷静" } },
+            { "wheel_lieying", new Profile { shotAppetite = 1.0f, passFocus = 0.85f, dribbleFlair = 1.1f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.08f, style = "飞轮队翼锋：猎鹰、边路速度；详细技能待核实" } },
+            { "wheel_shentou", new Profile { shotAppetite = 0.95f, passFocus = 0.9f, dribbleFlair = 1.05f, pressDrive = 0.6f, riskTolerance = 1.0f, supportRun = 0.95f, holdBack = 0.08f, style = "飞轮队翼锋：渗透、边路内切；详细技能待核实" } },
+            { "wheel_zhanfu", new Profile { shotAppetite = 0.2f, passFocus = 0.8f, dribbleFlair = 0.35f, pressDrive = 0.95f, riskTolerance = 0.4f, supportRun = 0.25f, holdBack = 0.9f, style = "飞轮队后卫：战斧、防守协作；详细技能待核实" } },
+            { "wheel_tiemian", new Profile { shotAppetite = 0f, passFocus = 0.7f, dribbleFlair = 0.05f, pressDrive = 0.3f, riskTolerance = 0.3f, supportRun = 0f, holdBack = 1f, keeperAggression = 0.5f, style = "飞轮队门将：铁面、基础守门；详细技能待核实" } },
         };
 
         public static Profile GetProfile(GGOPlayerRuntime p)

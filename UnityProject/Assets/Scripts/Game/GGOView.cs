@@ -74,7 +74,9 @@ namespace GGO
             { "yiqing_leiting", new Color(0.35f, 0.65f, 1f) }, { "yiqing_tianwang", new Color(0.45f, 0.8f, 1f) }, { "yiqing_xuanfeng", new Color(0.55f, 0.75f, 1f) },
             { "yiqing_xunlei", new Color(0.65f, 0.85f, 1f) }, { "yiqing_fanshe", new Color(0.8f, 0.9f, 1f) },
             { "phantom_huoshi", new Color(1f, 0.55f, 0.3f) }, { "phantom_huohua", new Color(1f, 0.75f, 0.35f) }, { "phantom_hongzha", new Color(0.75f, 0.45f, 0.85f) },
-            { "phantom_huihuai", new Color(0.65f, 0.4f, 0.8f) }, { "phantom_wushi", new Color(0.85f, 0.75f, 1f) }
+            { "phantom_huihuai", new Color(0.65f, 0.4f, 0.8f) }, { "phantom_wushi", new Color(0.85f, 0.75f, 1f) },
+            { "wheel_fuke", new Color(0.35f, 0.85f, 0.75f) }, { "wheel_lieying", new Color(0.55f, 0.9f, 0.65f) }, { "wheel_shentou", new Color(0.45f, 0.8f, 0.85f) },
+            { "wheel_zhanfu", new Color(0.65f, 0.75f, 0.85f) }, { "wheel_tiemian", new Color(0.8f, 0.85f, 0.9f) }
         };
 
         class RobotView

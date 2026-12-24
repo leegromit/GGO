@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf29855f9810ed4a8b19a1066711442, type: 3}
+  m_Name: Formation_wheel_counter
+  m_EditorClassIdentifier: 
+  formationId: wheel_counter
+  teamId: wheel
+  category: attacking
+  sourceStatus: "\u6E38\u620F\u8BBE\u8BA1\u5EFA\u8BAE\uFF08\u539F\u4F5C\u672A\u7ED9\u51FA\u5177\u4F53\u9635\u578B\uFF09"
+  displayName: "\u98DE\u8F6E\xB7\u9006\u5883\u53CD\u51FB"
+  shape: 1-1-2-1
+  style: attacking
+  description: "\u98DE\u8F6E\u9006\u5883\u53CD\u51FB\u9635\uFF1A\u6218\u65A7\u62D6\u540E\uFF0C\u53CC\u7FFC\u950B\u524D\u538B\uFF0C\u590D\u523B\u4E2D\u8DEF\u7EC4\u7EC7\uFF1B\u843D\u540E\u65F6\u4FDD\u6301\u51B7\u9759\u3001\u5206\u6790\u5BF9\u624B\u5E76\u5FEB\u901F\u53CD\u51FB\u3002"
+  slots:
+  - key: GK
+    label: "\u95E8\u5C06"
+    role: GK
+    x: 0.056
+    z: 0
+    duty: keeper
+    side: C
+  - key: DF
+    label: "\u540E\u536B"
+    role: DF
+    x: 0.2
+    z: 0
+    duty: defend
+    side: C
+  - key: WF_L
+    label: "\u5DE6\u7FFC\u950B"
+    role: WF
+    x: 0.58
+    z: -0.34
+    duty: striker
+    side: L
+  - key: WF_R
+    label: "\u53F3\u7FFC\u950B"
+    role: WF
+    x: 0.58
+    z: 0.34
+    duty: striker
+    side: R
+  - key: CF
+    label: "\u524D\u950B"
+    role: CF
+    x: 0.72
+    z: 0
+    duty: striker
+    side: C

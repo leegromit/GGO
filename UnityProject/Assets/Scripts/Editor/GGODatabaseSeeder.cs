@@ -410,6 +410,38 @@ namespace GGO.EditorTools
                 new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
                 Sp("noConfirmedSkill", "详细技能待核实", 1));
             wushi.aiArchetype = "phantom_keeper"; wushi.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(wushi);
+
+            // ===== V0.5 阶段3 第一部扩展：飞轮队（原作第三章 3.6）=====
+            var wheelFuke = Card("wheel_fuke", "复刻", "Fuke", "wheel", 10, "CF", "原作未注明代数", "技巧型", "待核实", "飞轮队前锋 · 复刻术",
+                "飞轮队前锋，善于观察对手并在后续比赛学习对手技术；原作明确技能：复刻术。领队/控制者资料待核实。",
+                true, false, "原作明确（姓名/位置/号码/技能）；领队/控制者待核实；数值为游戏设计建议（非官方）", "设定文档 §3.6：复刻 前锋 10号；复刻术（观察/学习/复制对手技术）。",
+                new float[] { 86, 88, 68, 88, 88, 88, 86, 84, 84, 82, 58, 52, 56, 80, 84, 8, 84, 82, 86 },
+                Sp("copyTechnique", "复刻术（工程近似）", 92, "游戏设计建议值"));
+            wheelFuke.aiArchetype = "wheel_core"; list.Add(wheelFuke);
+            var lieying = Card("wheel_lieying", "猎鹰", "Lieying", "wheel", 9, "WF", "原作未注明代数", "速度型", "待核实", "飞轮队翼锋",
+                "飞轮队翼锋；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.6：猎鹰 翼锋 9号；详细技能待核实。",
+                new float[] { 88, 88, 68, 88, 82, 84, 80, 78, 76, 74, 54, 48, 50, 78, 82, 8, 80, 80, 82 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            lieying.aiArchetype = "wheel_winger"; lieying.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(lieying);
+            var shentou = Card("wheel_shentou", "渗透", "Shentou", "wheel", 11, "WF", "原作未注明代数", "速度型", "待核实", "飞轮队翼锋",
+                "飞轮队翼锋；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.6：渗透 翼锋 11号；详细技能待核实。",
+                new float[] { 88, 88, 68, 88, 82, 84, 80, 78, 76, 74, 54, 48, 50, 78, 82, 8, 80, 80, 82 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            shentou.aiArchetype = "wheel_winger"; shentou.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(shentou);
+            var zhanfu = Card("wheel_zhanfu", "战斧", "Zhanfu", "wheel", 2, "DF", "原作未注明代数", "防守型", "待核实", "飞轮队后卫",
+                "飞轮队后卫；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.6：战斧 后卫 2号；详细技能待核实。",
+                new float[] { 78, 80, 84, 78, 72, 68, 62, 60, 76, 74, 88, 86, 86, 84, 78, 8, 86, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            zhanfu.aiArchetype = "wheel_defender"; zhanfu.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(zhanfu);
+            var tiemian = Card("wheel_tiemian", "铁面", "Tiemian", "wheel", 1, "GK", "原作未注明代数", "防守型", "待核实", "飞轮队门将",
+                "飞轮队门将；现有设定文档仅列出姓名/位置/号码，详细技能待核实，不配置未经证实的专属绝招。",
+                true, false, "原作明确（姓名/位置/号码）；详细技能待核实；数值为游戏设计建议（非官方）", "设定文档 §3.6：铁面 门将 1号；详细技能待核实。",
+                new float[] { 68, 70, 76, 76, 62, 30, 15, 15, 72, 70, 72, 30, 40, 84, 88, 92, 82, 82, 84 },
+                Sp("noConfirmedSkill", "详细技能待核实", 1));
+            tiemian.aiArchetype = "wheel_keeper"; tiemian.pendingSkillNotes.Add("详细技能待核实，不配置未经证实的专属绝招"); list.Add(tiemian);
             return list;
         }
 
@@ -694,6 +726,11 @@ namespace GGO.EditorTools
             s = Skill("starlight_shot", "闪星射球", GGOSkillType.Shot, GGOSkillEffectKind.Shot, new[] { "phantom_huoshi", "phantom_huohua" }, 24, 7,
                 "魔法幻影闪闪队火石/火花的闪星射球：以闪星般闪烁的弧线射门攻向球门。", "原作明确（火石/火花/闪星射球）；效果参数为游戏设计建议非官方", GGOSkillStatus.Implemented, "设定文档 §3.5：火石 翼锋 6号、火花 翼锋 9号；闪星射球。");
             s.controllerId = "pending"; s.windup = 0.12f; s.recovery = 0.22f; s.speedMultiplier = 1.3f; s.powerMultiplier = 1.15f; s.curveAccel = 2.0f; s.lift = 0.12f; s.accuracyBonus = 10f; s.keeperReactionPenalty = 0.1f; s.minAttackX = 0.2f; s.maxRange = 2.4f; s.triggerCondition = "火石/火花持球且进入前场射程"; s.ballPhysicsEffect = "闪星弧线射门"; list.Add(s);
+
+            // ===== V0.5 阶段3 第一部扩展：飞轮队（原作第三章 3.6）=====
+            s = Skill("wheel_copy_technique", "复刻术", GGOSkillType.Dribble, GGOSkillEffectKind.Dribble, new[] { "wheel_fuke" }, 22, 9,
+                "飞轮队复刻的复刻术：观察对手技术动作并尝试模仿；完整学习/复制对手技能尚未实现，当前以技术模仿盘带近似。", "原作明确（飞轮队/复刻/复刻术）；完整复制机制未实现，当前为工程近似；参数为游戏设计建议非官方", GGOSkillStatus.EffectPendingVerification, "设定文档 §3.6：复刻 前锋 10号；复刻术（观察/学习/复制对手技术）。");
+            s.controllerId = "pending"; s.duration = 2.0f; s.windup = 0.1f; s.recovery = 0.2f; s.dribbleSpeedMultiplier = 1.25f; s.tackleResistance = 0.25f; s.curveAccel = 1.5f; s.turnAbility = 85f; s.triggerCondition = "飞轮复刻持球"; s.movementEffect = "技术模仿盘带（工程近似）"; list.Add(s);
             return list;
         }
 
@@ -918,6 +955,23 @@ namespace GGO.EditorTools
                     Slot("DF_R", "右后卫", "DF", 0.22f, 0.24f, "defend", "R"),
                     Slot("WF_L", "左翼锋", "WF", 0.64f, -0.34f, "striker", "L"),
                     Slot("WF_R", "右翼锋", "WF", 0.64f, 0.34f, "striker", "R") } });
+            // V0.5 阶段3 第一部扩展：飞轮队阵型（游戏设计建议）
+            list.Add(new GGOFormationDef { formationId = "wheel_corner", teamId = "wheel", category = "balanced", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "飞轮·沉角", shape = "1-1-2-1", style = "balanced",
+                description = "飞轮沉角阵：铁面门将，战斧后卫，猎鹰/渗透双翼锋，复刻突前；强调逆境冷静、观察对手与沉角渗透。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.22f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.50f, -0.28f, "support", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.50f, 0.28f, "support", "R"),
+                    Slot("CF", "前锋", "CF", 0.70f, 0f, "striker", "C") } });
+            list.Add(new GGOFormationDef { formationId = "wheel_counter", teamId = "wheel", category = "attacking", sourceStatus = "游戏设计建议（原作未给出具体阵型）", displayName = "飞轮·逆境反击", shape = "1-1-2-1", style = "attacking",
+                description = "飞轮逆境反击阵：战斧拖后，双翼锋前压，复刻中路组织；落后时保持冷静、分析对手并快速反击。",
+                slots = new List<GGOFormationSlot> {
+                    Slot("GK", "门将", "GK", 0.056f, 0f, "keeper", "C"),
+                    Slot("DF", "后卫", "DF", 0.20f, 0f, "defend", "C"),
+                    Slot("WF_L", "左翼锋", "WF", 0.58f, -0.34f, "striker", "L"),
+                    Slot("WF_R", "右翼锋", "WF", 0.58f, 0.34f, "striker", "R"),
+                    Slot("CF", "前锋", "CF", 0.72f, 0f, "striker", "C") } });
             return list;
         }
 
@@ -1111,6 +1165,16 @@ namespace GGO.EditorTools
                 tacticIds = new List<string>(genericTactics) { "PhantomIllusion", "PhantomSparkAttack", "PhantomThreeBlock" },
                 skillIds = new List<string> { "starlight_shot" }, comboSkillIds = new List<string>(),
                 attackAggression = 1.05f, defenseAggression = 1.05f, passingPreference = 0.95f, shootingPreference = 1.05f, dribblePreference = 1.0f, pressingPreference = 1.1f, formationDiscipline = 0.85f, counterAttackPreference = 1.0f,
+                battleArrayIds = new List<string>() });
+
+            // ===== V0.5 阶段3 第一部扩展：飞轮队（原作第三章 3.6）=====
+            list.Add(new GGOTeamDef { teamId = "wheel", displayName = "飞轮队", shortName = "飞轮", englishName = "FLYWHEEL", teamLogoText = "轮", colorHex = "#2FAE8F", secondaryColorHex = "#E8E8E8",
+                description = "善于逆境作战、比赛落后时仍能保持冷静、擅长分析对手；复刻的复刻术是球队最重要特色；特色战阵 沉角。", isOpponent = false, coachId = "pending", playStyle = "分析型 · 逆境反击型", unlockCondition = "默认解锁（第一部扩展）", sourceStatus = "原作明确（队名/球员/号码/技能/战阵名）；领队/控制者/具体阵型/数值为待核实或游戏设计建议", isUnlocked = true,
+                playerIds = new List<string> { "wheel_fuke", "wheel_lieying", "wheel_shentou", "wheel_zhanfu", "wheel_tiemian" },
+                defaultFormationId = "wheel_corner", formationIds = new List<string> { "wheel_corner", "wheel_counter" },
+                tacticIds = new List<string>(genericTactics) { "WheelCorner" },
+                skillIds = new List<string> { "wheel_copy_technique" }, comboSkillIds = new List<string>(),
+                attackAggression = 1.0f, defenseAggression = 1.0f, passingPreference = 1.05f, shootingPreference = 1.0f, dribblePreference = 1.05f, pressingPreference = 1.0f, formationDiscipline = 1.05f, counterAttackPreference = 1.1f,
                 battleArrayIds = new List<string>() });
 
             // ===== 后续阶段球队：仅显示锁定状态，不生成虚构球员/技能 =====

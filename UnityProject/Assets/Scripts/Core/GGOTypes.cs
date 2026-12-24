@@ -7,7 +7,7 @@ namespace GGO
     public enum GGOCommandType { Advance, Retreat, Left, Right, Sprint, Slow, Pass, Shoot, Tackle, Intercept, Recover, Keeper, Support, Wide, Mark, Press, Hold }
     /// <summary>V0.2 统一球员控制权状态：AI 自主 / 玩家实时接管 / AI 执行玩家短期指令 / 失能或离场。</summary>
     public enum GGOControlState { AIControlled, PlayerControlled, CommandControlled, Disabled }
-    public enum GGOTacticId { Standard, AllAttack, Counter, HighPress, QuickPass, WingBreak, CentralBreak, PackedDefense, AllOut, SambaSiege, SambaFootball, LunarSiege, MirrorLunarSiege, TangoRose, TangoBloom, ShuraGhost, ShenDunPrecision, ShenDunHighBall, PhantomIllusion, PhantomSparkAttack, PhantomThreeBlock }
+    public enum GGOTacticId { Standard, AllAttack, Counter, HighPress, QuickPass, WingBreak, CentralBreak, PackedDefense, AllOut, SambaSiege, SambaFootball, LunarSiege, MirrorLunarSiege, TangoRose, TangoBloom, ShuraGhost, ShenDunPrecision, ShenDunHighBall, PhantomIllusion, PhantomSparkAttack, PhantomThreeBlock, WheelCorner }
     public enum GGOStage { Playing, HalfTime, FullTime }
     public enum GGOBrainMode { Kickoff, Chase, Support, Carry, Pass, Shoot, Tackle, Intercept, Cover, Keeper, Skill, Stunned }
     public enum GGOMatchMode { Exhibition, Practice }
