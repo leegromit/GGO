@@ -99,3 +99,7 @@ MonoBehaviour:
   omnidirectional: 0
   movementEffect: 
   ballPhysicsEffect: "\u6BD2\u85E4\u5F27\u7EBF\u4F20\u7403"
+  dropGravity: 0
+  bounceDamp: 0
+  bounceSideKick: 0
+  bounceVYScale: 1

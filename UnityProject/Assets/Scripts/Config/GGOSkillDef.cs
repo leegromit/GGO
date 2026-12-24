@@ -106,5 +106,14 @@ namespace GGO
         public bool omnidirectional = false;
         public string movementEffect;
         public string ballPhysicsEffect;
+        // V0.7.3 阶段4：曲坠弹地射球（drop-down / bounce shot）真实弹道参数。
+        // 高于起脚值：飞行中段额外下坠加速度（m/s²），使高抬升球在门前下坠；0 表示普通射门。
+        public float dropGravity = 0f;
+        // 首次落地时额外水平衰减系数（0..0.5）：减少落地后前冲，表现为“弹地改变轨迹”；0.12 表示保留 88% 水平速度。
+        public float bounceDamp = 0f;
+        // 首次触地后额外侧向偏折（m/s，沿射手进攻方向的横向），仅一次，用于弹地后改变前向/侧向轨迹。
+        public float bounceSideKick = 0f;
+        // 高于 0 时，球在第一次触地时保留额外垂直弹跳（与 BallBounceRestitution 相乘），并在门前略低；默认 1。
+        public float bounceVYScale = 1f;
     }
 }

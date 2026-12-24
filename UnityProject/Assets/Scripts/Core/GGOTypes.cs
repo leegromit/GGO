@@ -144,6 +144,12 @@ namespace GGO
         public float power = 1f;
         public float knockback;
         public float startedAt;
+        // V0.7.3：曲坠弹地射球的活跃弹道状态（由 GGOMatchEngine 消费；null/0 表示普通射门）
+        public float dropGravity = 0f;
+        public float bounceDamp = 0f;
+        public float bounceSideKick = 0f;
+        public float bounceVYScale = 1f;
+        public bool bounceDone = false;
     }
 
     [Serializable]

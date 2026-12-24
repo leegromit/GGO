@@ -380,3 +380,11 @@
 - 最终构建 V0.7.2：Succeeded，0 errors，71,131,232 bytes；bundleVersion 0.7.2，主菜单显示 V0.7.2。
 - V0.7.2 构建复跑：核心 306/306；autodemo 15/15；featuredemo 14/14+complete；controldemo 9/9（主动抢断成功）；namedemo 8/8；teamdemo 8/8；e2edemo 6/6；真实退出重启 2/2（GGO_GROWTH saved player count=17）；uiflow write 35/35、read 13/13；正常主菜单启动 8 秒无异常、无空引用。
 - 说明：此验收由 API 会话以真实 UI 按钮的 onClick 驱动，覆盖所有可点击控件路径与状态/存档校验；不等同于真人在交互桌面上的鼠标操作，最终「人工点击」签字项仍保留在发布清单。
+
+## 2026-12-25 V0.7.3 阶段4 曲坠弹地射球真实弹道（drop/bounce）+ 运行时演示
+- 新增 `GGOSkillDef.dropGravity/bounceDamp/bounceSideKick/bounceVYScale` 与 `GGOActiveShot` 弹道快照；`StepBall` 实现飞行中额外下坠、首次触地水平衰减(1-bounceDamp)、一次性横向偏折及唯一 `skillTrajectoryChange` 事件；仅该技能射门生效，普通射门/传球不受影响。`GGODatabaseSeeder` 曲坠弹地射球改为 `Implemented`（参数 5.5/0.2/0.22/0.82，非官方游戏设计建议，待动画核对），无极可用绝招由 2 增至 3，AI 自动对局实测出脚。
+- 专项 `GGOV073CurveDropRunner`（`artifacts/unity-v073-curvedrop.log`）**11/11 PASS**：A/B 同种子同起脚：曲坠首次触地 t=0.225s vs 对照 0.267s；apex 0.0618 vs 0.0671m；触地水平速度 3.681 vs 4.554 m/s（触地前 5.044）；vz -0.442 vs -0.850；事件恰一次；普通射门不启用不写事件；带曲坠的森巴自动对局 2:1 完赛且曲坠出脚 1 次。
+- 核心测试 **312/312**（新增 6 项 V0.7.3 回归，原 306 全过）；BuildAll 重建 ScriptableObject 资产成功（79 卡/96 技能/30 阵型/25 战阵/15 队）。`bundleVersion=0.7.3`，Windows 构建 Succeeded 0 errors 71,140,096 bytes。
+- 新增 `-curvedropdemo` 运行时演示（真实构建，`GGOAppCurveDropDemo.cs`）：`artifacts/unity-curvedrop-smoke.log` **9/9 ok**（setup samba/siege/高迅；UI 路径选中并 CastSelectedSkill cast；离地飞行速度 5.19m/s、apex 0.062m；出脚后 167ms 首次弹地 `skillTrajectoryChange=1`；自然完赛 2×15s 3:0）。
+- V0.7.3 构建回归：autodemo 15/15、featuredemo 14/14+complete、controldemo 9/9、namedemo 8/8、teamdemo 8/8、e2e 6/6、真实 e2erestart 2/2。全部演示不写用户存档：slot1 matches=0/金币100/仅 unlock_tango/档案2条 保持。
+- 剩余 `EffectPendingVerification` 技能 **11 项**；报告 `docs/GGO_CurveDropBounceShot_V073.md`；`docs/GGO_Player_Manual.md`、`docs/GGO_Configuration_Guide.md` 更新至 V0.7.3 并登记 `-curvedropdemo`。

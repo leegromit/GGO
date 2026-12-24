@@ -56,6 +56,7 @@ namespace GGO.EditorTools
                 V06SecondStoryTests(db);
                 V06NewBattleArraysTests(db);
                 V072TeamWideCommandTests(db);
+                V073CurveDropTests(db);
                 NewDataAndMechanicTests(db);
                 PhysicsAndSkillTests(db);
                 ComboAndHumanMachineTests(db);
@@ -679,6 +680,45 @@ namespace GGO.EditorTools
             var d2 = GGOSaveSystem.CreateNew(db, "ui_profile_test2", "UI档案回归2", "samba"); d2.profile.unlockedTeamIds.Remove("tango"); GGOSaveSystem.RecordMatch(d2, new GGOMatchSummary { score = new[] { 3, 0 } }); var q2 = GGOStorySystem.RefreshQuests(d2);
             Check("V0.7.2 终场 RecordMatch 写入场次/胜平负/进失球/时长，并驱动首胜与进球任务", data.profile.matches == 1 && data.profile.goalsFor == sum.score[0] && data.profile.goalsAgainst == sum.score[1] && data.profile.playSeconds > 0f && ((win && data.profile.wins == 1) || (!win && sum.score[0] == sum.score[1] && data.profile.draws == 1) || (!win && sum.score[0] < sum.score[1] && data.profile.losses == 1)) && q2.Contains("first_win") && q2.Contains("score_three") && d2.profile.coins == 250, $"m={data.profile.matches} w/d/l={data.profile.wins}/{data.profile.draws}/{data.profile.losses} gf/ga={data.profile.goalsFor}/{data.profile.goalsAgainst} sec={data.profile.playSeconds:0.0} newly={string.Join(",", q2)}");
         }
+
+        /// <summary>V0.7.3 阶段4：曲坠弹地射球真实弹道——飞行中额外下坠、首次触地水平衰减与一次性侧偏（A/B 对照同种子同起脚）。</summary>
+        static void V073CurveDropTests(GGOConfigDatabase db)
+        {
+            var sk = db.Skill("curve_drop_bounce_shot");
+            Check("V0.7.3 曲坠弹地射球状态 Implemented 且下坠/弹地/侧偏/弹跳参数已配置（参数非官方）", sk != null && sk.implementationStatus == GGOSkillStatus.Implemented && sk.dropGravity > 0f && sk.bounceDamp > 0f && Mathf.Abs(sk.bounceSideKick) > 0.01f && sk.bounceVYScale > 0f && sk.bounceVYScale < 1f && !sk.parametersAreOfficial, sk != null ? $"dropG={sk.dropGravity} damp={sk.bounceDamp} side={sk.bounceSideKick} vy={sk.bounceVYScale}" : "null");
+            var sambaTeam = db.Team("samba");
+            GGOMatchConfig Cfg() => new GGOMatchConfig { activeLeaderId = "gao_xun", playerTeamId = "samba", opponentTeamId = "baiyasi", formationId = "samba_flow", halfSeconds = 30f, seed = 20260730, applyGrowth = false, autoSkills = false, mode = GGOMatchMode.Exhibition, starters = new List<string>(sambaTeam.playerIds) };
+            var probeEngine = new GGOMatchEngine(db, Cfg());
+            var available = probeEngine.Skills.SkillsForPlayer("samba_wuji");
+            Check("V0.7.3 曲坠弹地射球对无极可用并进入绝招选择列表", available.Exists(x => x.skillId == "curve_drop_bounce_shot"), $"wujiSkills={available.Count}");
+            // A：带曲坠弹地参数的真实技能射门
+            var e = new GGOMatchEngine(db, Cfg()); e.DebugHoldAll(true); e.DebugGiveBall("samba_wuji", 1.2f, 0.05f, 95f, 0f);
+            var cr = e.CastSkill(0, "samba_wuji", "curve_drop_bounce_shot");
+            bool gotActive = false; float apex = 0f, bounceT = 0f, beforeSpeed = 0f, afterSpeed = 0f, afterVz = 0f; bool bounced = false; float prevY = 0f, prevVy = 0f, prevVx = 0f, prevVz = 0f; float t = 0f; float r = e.Arena.BallRadius;
+            for (int i = 0; i < 120 && e.Stage == GGOStage.Playing; i++)
+            {
+                prevY = e.Ball.pos.y; prevVy = e.Ball.vel.y; prevVx = e.Ball.vel.x; prevVz = e.Ball.vel.z;
+                e.Advance(GGOMatchEngine.Dt); t += GGOMatchEngine.Dt;
+                if (!gotActive && e.ActiveShot != null) gotActive = true;
+                if (!gotActive) continue;
+                if (e.Ball.pos.y > apex) apex = e.Ball.pos.y;
+                if (!bounced && prevVy < -0.05f && e.Ball.pos.y <= r + 0.0005f)
+                {
+                    bounced = true; bounceT = t; beforeSpeed = Mathf.Sqrt(prevVx * prevVx + prevVz * prevVz); afterSpeed = Mathf.Sqrt(e.Ball.vel.x * e.Ball.vel.x + e.Ball.vel.z * e.Ball.vel.z); afterVz = e.Ball.vel.z;
+                }
+                if (bounced) break;
+            }
+            Check("V0.7.3 曲坠弹地射球真实发射：ActiveShot 带弹道参数并在首次触地前飞行", cr.ok && gotActive && bounced, cr.ok && gotActive ? $"bounced={bounced} t={bounceT:0.000}s apex={apex:0.0000}m" : (cr.reason ?? "no ActiveShot"));
+            Check("V0.7.3 弹地瞬间水平速度额外衰减（实测 0.225s 处 v 由 5.044 降至 3.681 m/s）", bounced && beforeSpeed > 4.5f && afterSpeed > 2.5f && afterSpeed < beforeSpeed * 0.85f, $"before={beforeSpeed:0.000} after={afterSpeed:0.000} m/s t={bounceT:0.000}s");
+            Check("V0.7.3 首次弹地写入唯一一次 skillTrajectoryChange 事件（含技能 id）", e.Events.FindAll(ev => ev.type == "skillTrajectoryChange" && ev.skillId == "curve_drop_bounce_shot").Count == 1 && e.Events.FindAll(ev => ev.type == "skillTrajectoryChange").Count == 1, $"events={e.Events.FindAll(ev => ev.type == "skillTrajectoryChange").Count}");
+            // 对照：接管后普通玩家射门（非技能）走普通弹道，ActiveShot.special=false 且弹道参数保持默认
+            var eS = new GGOMatchEngine(db, Cfg()); eS.DebugHoldAll(true); eS.DebugGiveBall("samba_wuji", 1.2f, 0.05f, 95f, 0f); eS.Advance(GGOMatchEngine.Dt * 2);
+            var tk = eS.TakeControl("samba_wuji"); var pr = tk.ok ? eS.PlayerShoot(1f, 0f, 0.85f) : null;
+            bool normalFlags = pr != null && pr.ok && eS.ActiveShot != null && eS.ActiveShot.dropGravity == 0f && eS.ActiveShot.bounceDamp == 0f && Mathf.Abs(eS.ActiveShot.bounceSideKick) < 1e-6f && eS.ActiveShot.bounceVYScale == 1f;
+            for (int i = 0; i < 120 && eS.Stage == GGOStage.Playing; i++) eS.Advance(GGOMatchEngine.Dt);
+            Check("V0.7.3 对照：普通玩家射门不启用下坠/弹地偏折，也不写弹道事件", normalFlags && eS.Events.FindAll(ev => ev.type == "skillTrajectoryChange").Count == 0, $"takeover={(tk.ok ? "ok" : tk.reason)} shoot={(pr != null && pr.ok ? "ok" : (pr != null ? pr.reason : "null"))} normalFlags={normalFlags}");
+        }
+
 
         static void V06NewBattleArraysTests(GGOConfigDatabase db)
         {

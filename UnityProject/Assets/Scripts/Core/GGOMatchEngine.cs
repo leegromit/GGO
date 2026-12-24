@@ -655,18 +655,33 @@ namespace GGO
         {
             Ball.sinceTouch += dt;
             float r = Arena.BallRadius;
+            // V0.7.3 曲坠弹地射球：飞行中段额外下坠（dropGravity），首次触地时施加弹地偏折/衰减（bounceDamp/bounceSideKick/bounceVYScale）。
+            // 仅在角色为真实飞行中的射门（ActiveShot 存在且尚未弹地）时生效；不影响普通射门/传球/带球。
+            bool curveDropShot = ActiveShot != null && ActiveShot.dropGravity > 0f;
             V3 p = Ball.pos, v = Ball.vel;
             bool airborne = p.y > r + 1e-5f || v.y > 0f;
             if (airborne)
             {
-                v.y -= Arena.BallGravity * dt; p.y += v.y * dt;
+                float gravity = Arena.BallGravity + (curveDropShot && !ActiveShot.bounceDone ? ActiveShot.dropGravity : 0f);
+                v.y -= gravity * dt; p.y += v.y * dt;
                 if (p.y < r)
                 {
                     p.y = r;
                     if (v.y < -0.25f && resolveEvents) Emit("floor", -1, null, "", null, false, false, p.x, p.z);
-                    v.y = -v.y * Arena.BallBounceRestitution;
+                    float vyScale = ActiveShot != null && ActiveShot.bounceVYScale > 0f ? ActiveShot.bounceVYScale : 1f;
+                    v.y = -v.y * Arena.BallBounceRestitution * vyScale;
                     if (Mathf.Abs(v.y) < 0.3f) v.y = 0f;
                     v.x *= 0.93f; v.z *= 0.93f;
+                    if (ActiveShot != null && !ActiveShot.bounceDone && (ActiveShot.bounceDamp > 0f || Mathf.Abs(ActiveShot.bounceSideKick) > 0.001f))
+                    {
+                        // 首次触地：水平前冲按 (1 - bounceDamp) 衰减（表现弹地改变轨迹），并施加一次性横向偏折
+                        ActiveShot.bounceDone = true;
+                        float keep = Mathf.Clamp01(1f - Mathf.Clamp01(ActiveShot.bounceDamp));
+                        v.x *= keep; v.z *= keep;
+                        int dirSign = AttackDir(ActiveShot.team);
+                        v.z += ActiveShot.bounceSideKick * dirSign;
+                        if (resolveEvents && ActiveShot.skillId != null) Emit("skillTrajectoryChange", ActiveShot.team, ActiveShot.shooterId, $"弹地轨迹变化：{Db.Skill(ActiveShot.skillId)?.skillName ?? ActiveShot.skillId}", ActiveShot.skillId, true, false, p.x, p.z);
+                    }
                 }
             }
             else { p.y = r; v.y = 0f; }
@@ -992,7 +1007,7 @@ namespace GGO
             bool onTarget = float.IsFinite(tHit) && Mathf.Abs(lz) < Arena.GoalHalfWidth && ly < Arena.GoalHeight;
             p.stats.shots++; if (onTarget) p.stats.shotsOnTarget++;
             Teams[p.team].shots++; if (onTarget) Teams[p.team].shotsOnTarget++;
-            ActiveShot = new GGOActiveShot { shooterId = p.Id, team = p.team, skillId = skill != null ? skill.skillId : null, onTarget = onTarget, special = skill != null, combo = skill != null && skill.skillType == GGOSkillType.Combo, humanMachine = skill != null && skill.skillType == GGOSkillType.HumanMachine, keeperPenalty = skill != null ? skill.keeperReactionPenalty : 0f, power = power, knockback = skill != null ? skill.knockback * Arena.SkillKnockbackScale : 0f, startedAt = TotalClockMs };
+            ActiveShot = new GGOActiveShot { shooterId = p.Id, team = p.team, skillId = skill != null ? skill.skillId : null, onTarget = onTarget, special = skill != null, combo = skill != null && skill.skillType == GGOSkillType.Combo, humanMachine = skill != null && skill.skillType == GGOSkillType.HumanMachine, keeperPenalty = skill != null ? skill.keeperReactionPenalty : 0f, power = power, knockback = skill != null ? skill.knockback * Arena.SkillKnockbackScale : 0f, startedAt = TotalClockMs, dropGravity = skill != null ? Mathf.Max(0f, skill.dropGravity) : 0f, bounceDamp = skill != null ? Mathf.Max(0f, skill.bounceDamp) : 0f, bounceSideKick = skill != null ? skill.bounceSideKick : 0f, bounceVYScale = skill != null && skill.bounceVYScale > 0f ? skill.bounceVYScale : 1f, bounceDone = false };
             PendingPass = null; LastPasserId = null;
             p.actionLock = Mathf.Max(p.actionLock, 0.23f);
             if (participants != null) foreach (var q in participants) q.actionLock = Mathf.Max(q.actionLock, 0.2f);
