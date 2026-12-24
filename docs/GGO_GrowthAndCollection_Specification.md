@@ -4,14 +4,14 @@
 - `GGOCollectionSystem`：GetArchive/RecordTeamMatch/UnlockPlayer/UnlockSkill/AddTrophy；按球队隔离，历史最多保留 50 条。
 - 收集/解锁：球员/技能解锁去重，写入 `GGOPlayerProfile.unlockedPlayerIds/unlockedSkillIds` 与对应球队档案；奖杯计入 trophies/history。
 - 持久化：`GGOSaveData.teamArchives` 随统一存档校验/备份/恢复。
-- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。尚未完成：更多收集内容/完整成长曲线展示。
+- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。已接入（V0.6.2）：档案界面在成长球员列表下方显示首个成长球员的逐技能熟练度明细（技能名/等级/熟练加成百分比/使用次数，最多 3 项，空则提示 Lv1 无加成）。尚未完成：更多收集内容/完整成长曲线展示/可翻页球员明细。
 # GGO Growth And Collection Specification（阶段4，部分）
 
 - 球队档案：`GGOTeamArchive`（teamId/matches/wins/draws/losses/goalsFor/goalsAgainst/trophies/unlockedPlayerIds/unlockedSkillIds/history）。
 - `GGOCollectionSystem`：GetArchive/RecordTeamMatch/UnlockPlayer/UnlockSkill/AddTrophy；按球队隔离，历史最多保留 50 条。
 - 收集/解锁：球员/技能解锁去重，写入 `GGOPlayerProfile.unlockedPlayerIds/unlockedSkillIds` 与对应球队档案；奖杯计入 trophies/history。
 - 持久化：`GGOSaveData.teamArchives` 随统一存档校验/备份/恢复。
-- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。尚未完成：更多收集内容/完整成长曲线展示。
+- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。已接入（V0.6.2）：档案界面在成长球员列表下方显示首个成长球员的逐技能熟练度明细（技能名/等级/熟练加成百分比/使用次数，最多 3 项，空则提示 Lv1 无加成）。尚未完成：更多收集内容/完整成长曲线展示/可翻页球员明细。
 
 ## V0.6.0 成长持久化接入（统一存档）
 - 新增 `GGOProgressBridge`：Snapshot/Apply/CaptureInto/ResetTo；把战卡等级、XP、19 项属性快照、技能熟练度（SkillGrowthData: skillId/skillName/level/xp/uses）、战卡比赛历史、成长日志与 `GGOSaveData.growth` 统一读写。
@@ -24,14 +24,14 @@
 - `GGOCollectionSystem`：GetArchive/RecordTeamMatch/UnlockPlayer/UnlockSkill/AddTrophy；按球队隔离，历史最多保留 50 条。
 - 收集/解锁：球员/技能解锁去重，写入 `GGOPlayerProfile.unlockedPlayerIds/unlockedSkillIds` 与对应球队档案；奖杯计入 trophies/history。
 - 持久化：`GGOSaveData.teamArchives` 随统一存档校验/备份/恢复。
-- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。尚未完成：更多收集内容/完整成长曲线展示。
+- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。已接入（V0.6.2）：档案界面在成长球员列表下方显示首个成长球员的逐技能熟练度明细（技能名/等级/熟练加成百分比/使用次数，最多 3 项，空则提示 Lv1 无加成）。尚未完成：更多收集内容/完整成长曲线展示/可翻页球员明细。
 # GGO Growth And Collection Specification（阶段4，部分）
 
 - 球队档案：`GGOTeamArchive`（teamId/matches/wins/draws/losses/goalsFor/goalsAgainst/trophies/unlockedPlayerIds/unlockedSkillIds/history）。
 - `GGOCollectionSystem`：GetArchive/RecordTeamMatch/UnlockPlayer/UnlockSkill/AddTrophy；按球队隔离，历史最多保留 50 条。
 - 收集/解锁：球员/技能解锁去重，写入 `GGOPlayerProfile.unlockedPlayerIds/unlockedSkillIds` 与对应球队档案；奖杯计入 trophies/history。
 - 持久化：`GGOSaveData.teamArchives` 随统一存档校验/备份/恢复。
-- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。尚未完成：更多收集内容/完整成长曲线展示。
+- 已接入：终场 RecordActiveTeamArchive 自动把双方比赛结果写入球队档案（场次/胜平负/进失球/历史）；新星杯冠军自动为冠军球队添加奖杯。已接入：主菜单“球队档案 / 资料库”显示金币/解锁球员/技能/任务进度，以及各球队档案（场次/胜平负/进失球/奖杯/解锁/历史条数）。已接入：球队档案界面新增“球员成长 / 技能熟练度”区，显示有成长记录球员的等级/XP/技能成长项数（最多 3 名）。已接入（V0.6.2）：档案界面在成长球员列表下方显示首个成长球员的逐技能熟练度明细（技能名/等级/熟练加成百分比/使用次数，最多 3 项，空则提示 Lv1 无加成）。尚未完成：更多收集内容/完整成长曲线展示/可翻页球员明细。
 
 ## V0.6.0 成长持久化接入（统一存档）
 - 新增 `GGOProgressBridge`：Snapshot/Apply/CaptureInto/ResetTo；把战卡等级、XP、19 项属性快照、技能熟练度（SkillGrowthData: skillId/skillName/level/xp/uses）、战卡比赛历史、成长日志与 `GGOSaveData.growth` 统一读写。

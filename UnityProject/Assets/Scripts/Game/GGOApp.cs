@@ -633,6 +633,19 @@ namespace GGO
                     var c = grown[i];
                     GGOUiKit.Txt(panel.transform, "G_" + c.playerId, $"{c.displayName} · Lv{c.growth.level} · XP {c.growth.xp:0}/{c.growth.xpToNext:0} · 技能成长 {c.skillGrowth.Count} 项", 0, 1, 40, y - 40 - i * 28, 740, 24, 13, GGOUiKit.Text, TextAnchor.UpperLeft, FontStyle.Normal, false);
                 }
+                // V0.6.2 技能熟练度明细：显示首个成长球员的逐技能等级（最多 3 项）
+                var detail = grown[0];
+                float sy = y - 40 - 3 * 28 - 4;
+                if (detail.skillGrowth != null && detail.skillGrowth.Count > 0)
+                {
+                    for (int k = 0; k < detail.skillGrowth.Count && k < 3; k++)
+                    {
+                        var sg = detail.skillGrowth[k];
+                        float bonusPct = Mathf.Clamp(sg.level - 1, 0, GGOProficiency.MaxLevel - 1) * GGOProficiency.PerLevel * 100f;
+                        GGOUiKit.Txt(panel.transform, "SG_" + k, $"  · {sg.skillName} Lv{sg.level}（熟练加成 +{bonusPct:0}%）· 使用 {sg.uses} 次", 0, 1, 40, sy - k * 24, 740, 22, 12, CAccent, TextAnchor.UpperLeft, FontStyle.Normal, false);
+                    }
+                }
+                else GGOUiKit.Txt(panel.transform, "SGEmpty", $"  · {detail.displayName} 暂无技能熟练度记录（Lv1，无加成）", 0, 1, 40, sy, 740, 22, 12, GGOUiKit.Dim, TextAnchor.UpperLeft, FontStyle.Normal, false);
             }
             GGOUiKit.Btn(panel.transform, "Back", "返回主菜单", 0.5f, 0, 0, 24, 300, 46, () => { CloseMainMenu(); ShowMainMenu(); }, CBtn, 17);
         }
