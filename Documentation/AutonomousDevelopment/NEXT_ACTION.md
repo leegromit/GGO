@@ -153,3 +153,6 @@
 
 ### 2026-12-25 V0.7.30 推送状态（仍待重试）
 - 本地提交：`6b5591d`…`846b7a4`、`a2e7414`（V0.7.7–V0.7.29 报告与验收文档）、`714d754`（V0.7.30 第五项原创单机赛事「精英联赛」+ 任务 elite_champion + 11 任务列表布局 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
+
+### 2026-12-25 V0.7.31 推送状态（仍待重试）
+- 本地提交：`6b5591d`…`714d754`、`c385323`（V0.7.7–V0.7.30 报告与验收文档）、`7dcd8b9`（V0.7.31 精英联赛完整运行时 UI 流程 + 全量回归报告）。`git push origin feature/ggo-full-singleplayer` 再次重试仍失败：代理 `http://127.0.0.1:22307` 不可达；远端 `origin/feature/ggo-full-singleplayer` 仍为 `b6d0626`（V0.7.6）。代理恢复后执行 `git push origin feature/ggo-full-singleplayer` 即可推送全部本地提交。
