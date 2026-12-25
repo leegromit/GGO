@@ -67,7 +67,7 @@ namespace GGO
         int uiLastShotsHome = -1, uiLastShotsAway = -1, uiLastSotHome = -1, uiLastSotAway = -1;
         int uiLastSkillHome = -1, uiLastSkillAway = -1, uiLastComboHome = -1, uiLastHmHome = -1, uiLastSavesHome = -1, uiLastSavesAway = -1;
         int uiLastFeedCount = -1;
-        int[] uiLastRosterMode, uiLastRosterHold; string[] uiLastRosterLabel;
+        int[] uiLastRosterMode, uiLastRosterHold; string[] uiLastRosterLabel; string[] uiLastRosterNumber, uiLastRosterReason; // V0.7.39：名单号码/状态原因脏检查
         GGOTeamDef uiLastHomeDef, uiLastAwayDef; string uiLastLeaderName, uiLastLeaderStyle;
         // V0.7.24：扩大脏检查范围——选中详情/技能卡、战术摘要、战阵状态、王牌/释放按钮标签；人机合一与对手分析节流到约 0.45s
         string uiLastSelTargetId = "__INIT__", uiLastSelSkillId, uiLastSelWhy; int uiLastSelSkillIndex = -1; bool uiLastSelControlled;
@@ -1376,8 +1376,8 @@ namespace GGO
                 uiLastShotsHome = -1; uiLastShotsAway = -1; uiLastSotHome = -1; uiLastSotAway = -1;
                 uiLastSkillHome = -1; uiLastSkillAway = -1; uiLastComboHome = -1; uiLastHmHome = -1; uiLastSavesHome = -1; uiLastSavesAway = -1;
                 uiLastFeedCount = -1;
-                uiLastRosterMode = new int[rn]; uiLastRosterHold = new int[rn]; uiLastRosterLabel = new string[rn];
-                for (int i = 0; i < rn; i++) { uiLastRosterMode[i] = -999; uiLastRosterHold[i] = -1; uiLastRosterLabel[i] = null; }
+                uiLastRosterMode = new int[rn]; uiLastRosterHold = new int[rn]; uiLastRosterLabel = new string[rn]; uiLastRosterNumber = new string[rn]; uiLastRosterReason = new string[rn];
+                for (int i = 0; i < rn; i++) { uiLastRosterMode[i] = -999; uiLastRosterHold[i] = -1; uiLastRosterLabel[i] = null; uiLastRosterNumber[i] = null; uiLastRosterReason[i] = null; }
                 uiLastHomeDef = null; uiLastAwayDef = null; uiLastLeaderName = null; uiLastLeaderStyle = null;
                 uiLastSelTargetId = "__INIT__"; uiLastSelSkillId = null; uiLastSelWhy = null; uiLastSelSkillIndex = -1; uiLastSelControlled = false;
                 uiLastTacticId = null; uiLastTacticRemain = -1; uiLastArrayId = null; uiLastArrayTenths = -999; uiLastSlowTime = -999f; uiLastSkillMainName = null; uiLastAceId = null;
@@ -1408,7 +1408,7 @@ namespace GGO
             {
                 var p = me.players[i]; bool selected = commandTargetId == p.Id; bool holding = engine.CarrierId == p.Id;
                 rosterRows[i].color = selected ? new Color(0.22f, 0.27f, 0.24f, 0.98f) : new Color(0.065f, 0.1f, 0.13f, 0.94f);
-                var dot = uiRosterDot != null && i < uiRosterDot.Length ? uiRosterDot[i] : null; if (dot != null) { dot.text = $"#{p.card.NumberLabel}"; dot.color = view.GetAccent(p.Id); }
+                var dot = uiRosterDot != null && i < uiRosterDot.Length ? uiRosterDot[i] : null; if (dot != null) { if (uiLastRosterNumber == null || i >= uiLastRosterNumber.Length || uiLastRosterNumber[i] != p.card.NumberLabel) { uiLastRosterNumber[i] = p.card.NumberLabel; dot.text = $"#{p.card.NumberLabel}"; } dot.color = view.GetAccent(p.Id); }
                 int holdKey = holding ? 1 : 0; int modeKey = (int)p.mode;
                 if (uiLastRosterMode == null || i >= uiLastRosterMode.Length || uiLastRosterMode[i] != modeKey || uiLastRosterHold[i] != holdKey || uiLastRosterLabel[i] != p.slot.label)
                 {
@@ -1416,7 +1416,7 @@ namespace GGO
                     uiLastRosterMode[i] = modeKey; uiLastRosterHold[i] = holdKey; uiLastRosterLabel[i] = p.slot.label;
                 }
                 rosterHoldDots[i].color = holding ? GGOUiKit.Good : new Color(0.1f, 0.16f, 0.18f, 0.8f);
-                var meta = uiRosterMeta != null && i < uiRosterMeta.Length ? uiRosterMeta[i] : null; if (meta != null) meta.text = p.reason;
+                var meta = uiRosterMeta != null && i < uiRosterMeta.Length ? uiRosterMeta[i] : null; if (meta != null && (uiLastRosterReason == null || i >= uiLastRosterReason.Length || uiLastRosterReason[i] != p.reason)) { uiLastRosterReason[i] = p.reason; meta.text = p.reason; }
                 GGOUiKit.SetBar(rosterBars[i * 2], p.energy / 100f); GGOUiKit.SetBar(rosterBars[i * 2 + 1], p.stamina / 100f);
                 // 名字放在状态行前
                 var row = rosterRows[i]; PlaceRowName(row, p);
