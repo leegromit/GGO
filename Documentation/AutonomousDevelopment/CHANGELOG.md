@@ -397,3 +397,6 @@
 
 ## V0.7.39（2026-12-25，阶段6 名单号码/状态原因脏检查——阴性/中性结果）
 - `GGOApp.RefreshGameUiInner` 新增 `uiLastRosterNumber`/`uiLastRosterReason` 脏检查：名单行号码与状态原因仅在变化时重建字符串并赋值（每 90ms 刷新最多省 10 次字符串赋值/分配）；颜色仍每刷新更新。bundleVersion 0.7.39；Windows 构建 71,243,164 bytes，0 errors；核心沿用 484/484。性能复测：perfdemo gcDelta 36/59/87（合计 182，对照 V0.7.29 174，+8 噪声）、camerademo 17（对照 16）、longperfdemo 167（对照 167）、longperfdemo90 315（对照 318，−3 噪声）；稳态平均帧时间 16.68–16.99ms 未变；全部尖峰仍与 GC 同帧；**无显著 GC 收益，如实记录，不宣称性能提升**。全量运行时回归通过（uiflow 35/35+13/13 V0.7.39、championsdemo 91/91、autodemo 15/15（5:0）、featuredemo 14/14+complete、controldemo 2 次均 8 ok+1 retry（首跑 out_of_range、复跑 主动抢断未成功，短暂动作僵直）complete ok、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0739_RosterDirtyChecks.md`。
+
+## V0.7.39 补充（2026-12-25）：最终验收汇总报告 + 发布候选（RC）分发包
+- 新增 `docs/GGO_Final_Acceptance_Report_V0739.md`（V0.7.39 汇总）；生成 `artifacts/GGOArena_V0.7.39_Windows_x64_RC.zip`（27,111,924 bytes，SHA256 `7B9A35018693A1E2AC8F5C80A644E5B35A73C1A9626CF8E9DA54FFE6343F9AF4`，154 条目：126 构建文件 + README_RC.txt + Docs 26 份）；解压后正常启动 9s 存活、无异常（awakeDurationMs 117、firstFrameDeltaMs 2632）；解压后 `-championsdemo -capture` **91/91 ok**（68s 正常退出，无异常；用户 slot1 未被写入）。候选版分发包，非最终正式发布。报告 `docs/GGO_ReleaseCandidate_V0739_Package.md`。
