@@ -247,6 +247,56 @@ namespace GGO
             if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "15g-quests-11.png"); }
             ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
 
+            // 8b2) V0.7.40：第六项原创单机赛事「巅峰联赛」完整 UI 流程——完成精英联赛并领取奖励后，真实点击 Events → PickPeakLeague → Start → PlayNext 第一场（探戈 vs 修罗门 2:0）→ 终场回写 → 其余 6 场核心 API → Claim +4000 金币 → Quests 18/18
+            bool openPeak = ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            Button pkl = null; var pklGo = GameObject.Find("PickPeakLeague"); if (pklGo != null) pkl = pklGo.GetComponent<Button>();
+            bool peakLeagueUnlocked = pkl != null && GGOUiKit.LabelOf(pkl).text.Contains("巅峰联赛（8 队）");
+            LogChamp("peak_league_unlocked_button", openPeak && peakLeagueUnlocked && UiActive("EventMenuRoot"), $"open={openPeak} label={(pkl != null ? GGOUiKit.LabelOf(pkl).text : "missing")}");
+            if (pkl != null) pkl.onClick.Invoke(); yield return new WaitForSecondsRealtime(0.35f);
+            bool peakSelected = UiActive("EventMenuRoot") && UiActive("Start");
+            LogChamp("peak_league_selected_via_ui", peakSelected, $"selected={selectedEventId} startVisible={UiActive("Start")}");
+            bool startPeak = ClickUi("Start", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool peakStarted = data != null && data.activeEvent != null && data.activeEvent.eventId == "peak_league" && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures != null && data.activeEvent.fixtures.Count == 4;
+            LogChamp("start_peak_league_via_ui", startPeak && peakStarted, $"event={data?.activeEvent?.eventId} stage={data?.activeEvent?.stage} n={data?.activeEvent?.fixtures?.Count}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "32-peak-league-start.png"); }
+            ClickUi("PlayNext", out d); yield return new WaitForSecondsRealtime(1.4f);
+            bool pkLive = engine != null && engine.Stage == GGOStage.Playing && engine.Teams[0].def.teamId == "tango" && engine.Teams[1].def.teamId == "shura";
+            LogChamp("peak_league_play_next_real_match", pkLive, engine != null ? $"{engine.Teams[0].def.teamId} vs {engine.Teams[1].def.teamId} stage={engine.Stage} half={engine.Config.halfSeconds}" : "engine null");
+            if (!pkLive) { GGOSaveSystem.RootOverride = oldRoot; yield return FinishChamp(); yield break; }
+            Time.timeScale = 0f; engine.DebugHoldAll(true); engine.DebugSetScore(2, 0);
+            int pkGuard = 0; while (engine.Stage == GGOStage.Playing && pkGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt);
+            if (engine.Stage == GGOStage.HalfTime) { StartSecondHalf(); pkGuard = 0; while (engine.Stage == GGOStage.Playing && pkGuard++ < 200000) engine.Advance(GGOMatchEngine.Dt); }
+            Time.timeScale = 1f; yield return new WaitForSecondsRealtime(0.6f);
+            bool pkFull = engine.Stage == GGOStage.FullTime && reportShown;
+            LogChamp("peak_league_match_fulltime_report", pkFull, $"stage={engine.Stage} reportShown={reportShown} score={engine.Teams[0].score}:{engine.Teams[1].score}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "33-peak-league-fulltime.png"); }
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pkRecorded = data != null && data.activeEvent != null && data.activeEvent.eventId == "peak_league" && data.activeEvent.fixtures[0].played && data.activeEvent.fixtures[0].homeGoals == 2 && data.activeEvent.fixtures[0].awayGoals == 0 && data.activeEvent.stage == "QuarterFinal" && data.activeEvent.fixtures.Count == 4;
+            LogChamp("peak_league_result_recorded_on_fulltime", pkRecorded, $"stage={data?.activeEvent?.stage} f0={data?.activeEvent?.fixtures[0].homeGoals}:{data?.activeEvent?.fixtures[0].awayGoals} played={data?.activeEvent?.fixtures[0].played} n={data?.activeEvent?.fixtures?.Count}");
+            GGOEventSystem.RecordResult(data, 1, 1, 0); GGOEventSystem.RecordResult(data, 2, 2, 0); GGOEventSystem.RecordResult(data, 3, 1, 0);
+            GGOEventSystem.RecordResult(data, 4, 2, 0); GGOEventSystem.RecordResult(data, 5, 2, 0); GGOEventSystem.RecordResult(data, 6, 2, 0);
+            GGOSaveSystem.Save("slot1", data, out err);
+            LogChamp("peak_league_bracket_completed_core_api", data.activeEvent.stage == "Completed" && data.activeEvent.championTeamId == "tango" && data.activeEvent.fixtures.Count == 7, $"stage={data.activeEvent.stage} champion={data.activeEvent.championTeamId} fixtures={data.activeEvent.fixtures.Count}");
+            ClearOverlay(); ShowMainMenu(); yield return new WaitForSecondsRealtime(0.3f);
+            ClickUi("Events", out d); yield return new WaitForSecondsRealtime(0.3f);
+            bool pkClaimVisible = UiActive("Claim");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "34-peak-league-claim-ready.png"); }
+            int pkCoinsBefore = data.profile.coins;
+            ClickUi("Claim", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pkClaimed = data != null && data.activeEvent != null && data.activeEvent.rewardsClaimed && data.profile.coins == pkCoinsBefore + 4000 && data.profile.unlockedTeamIds.Contains("phantom") && data.profile.unlockedPlayerIds.Contains("phantom_wushi") && data.profile.unlockedSkillIds.Contains("phantom_save") && data.profile.completedEventIds.Contains("peak_league");
+            LogChamp("peak_league_claim_rewards_via_ui", pkClaimVisible && pkClaimed, $"claimVisible={pkClaimVisible} coins={pkCoinsBefore}->{data?.profile.coins} claimed={data?.activeEvent?.rewardsClaimed} completed={string.Join(",", data?.profile.completedEventIds.ToArray())}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "35-peak-league-claimed.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+            int pkCoinsAfterClaim = data.profile.coins;
+            bool pkOpenQuests = ClickUi("Quests", out d); yield return new WaitForSecondsRealtime(0.35f);
+            GGOSaveSystem.Load("slot1", out data, out err);
+            bool pkQuestDone = data != null && data.profile.completedQuestIds.Contains("peak_champion") && data.profile.coins == pkCoinsAfterClaim + 1200 && UiActive("Q_peak_champion");
+            LogChamp("quest_peak_champion_via_ui", pkOpenQuests && pkQuestDone, $"open={pkOpenQuests} questUi={UiActive("Q_peak_champion")} coins={pkCoinsAfterClaim}->{data?.profile.coins} completedQuests={data?.profile.completedQuestIds.Count}/{GGOStorySystem.Quests.Count} hasPeakChampionQuest={data?.profile.completedQuestIds.Contains("peak_champion")}");
+            if (captureEnabled) { yield return new WaitForEndOfFrame(); yield return Capture(shotDir, "36-quests-18.png"); }
+            ClickUi("Back", out d); yield return new WaitForSecondsRealtime(0.25f);
+
             // 8c) V0.7.16：第三条原创支线「冠军之路」运行时 UI 验证——在临时存档完成前两条支线后，真实点击 Story → PickChampionsStory → Next
             GGOSaveSystem.Load("slot1", out data, out err);
             if (data != null)

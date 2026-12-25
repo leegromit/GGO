@@ -105,6 +105,8 @@ namespace GGO
                 , new GGOQuestDef { questId = "peak_road_done", title = "巅峰之路", description = "完成原创支线「巅峰之路」", condition = "completedStoryNodeIds contains peak_04", rewardCoins = 600 }
                 // V0.7.38 阶段5：第七条原创支线「荣耀之路」任务（原创内容；奖励 700 金币为游戏设计建议）
                 , new GGOQuestDef { questId = "glory_road_done", title = "荣耀之路", description = "完成原创支线「荣耀之路」", condition = "completedStoryNodeIds contains glory_04", rewardCoins = 700 }
+                // V0.7.40 阶段5：第六项原创单机赛事「巅峰联赛」任务（原创内容；奖励 1200 金币为游戏设计建议）
+                , new GGOQuestDef { questId = "peak_champion", title = "巅峰联赛冠军", description = "完成巅峰联赛赛事", condition = "completedEventIds contains peak_league", rewardCoins = 1200 }
             };
         }
 
@@ -301,6 +303,7 @@ namespace GGO
                     case "all_quests_master": done = data.profile.completedQuestIds.Contains("first_win") && data.profile.completedQuestIds.Contains("score_three") && data.profile.completedQuestIds.Contains("rookie_champion") && data.profile.completedQuestIds.Contains("unlock_tango") && data.profile.completedQuestIds.Contains("challenge_champion") && data.profile.completedQuestIds.Contains("star_road_done") && data.profile.completedQuestIds.Contains("champions_champion") && data.profile.completedQuestIds.Contains("champions_road_done") && data.profile.completedQuestIds.Contains("world_champion") && data.profile.completedQuestIds.Contains("world_road_done") && data.profile.completedQuestIds.Contains("elite_champion") && data.profile.completedQuestIds.Contains("legend_leader") && data.profile.completedQuestIds.Contains("all_events_master") && data.profile.completedQuestIds.Contains("legend_road_done"); break; // V0.7.36：完成全部 14 项前置任务
                     case "peak_road_done": done = data.profile.completedStoryNodeIds.Contains("peak_04"); break; // V0.7.37：完成原创支线「巅峰之路」
                     case "glory_road_done": done = data.profile.completedStoryNodeIds.Contains("glory_04"); break; // V0.7.38：完成原创支线「荣耀之路」
+                    case "peak_champion": done = data.profile.completedEventIds.Contains("peak_league"); break; // V0.7.40：完成原创单机赛事「巅峰联赛」
                 }
                 if (done) { data.profile.completedQuestIds.Add(q.questId); data.profile.coins += q.rewardCoins; newly.Add(q.questId); }
             }
