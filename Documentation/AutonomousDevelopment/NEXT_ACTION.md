@@ -234,3 +234,6 @@
 
 ### 2026-12-25 V0.7.40 RC 分发包推送成功
 - 本地提交 `44cf802`（V0.7.40 最终验收汇总报告 + RC 分发包说明 + 文档更新）已推送成功：`3340625..44cf802  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；当前 `origin=44cf802`、`HEAD=44cf802`。代理已恢复，后续提交正常推送即可。
+
+### 2026-12-25 V0.7.40 RC 分发包扩展复验推送成功
+- 本地提交 `c668bad`（V0.7.40 RC 分发包扩展复验文档）已推送成功：`5b8d100..c668bad  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；当前 `origin=c668bad`、`HEAD=c668bad`。代理已恢复，后续提交正常推送即可。
