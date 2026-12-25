@@ -237,3 +237,6 @@
 
 ### 2026-12-25 V0.7.40 RC 分发包扩展复验推送成功
 - 本地提交 `c668bad`（V0.7.40 RC 分发包扩展复验文档）已推送成功：`5b8d100..c668bad  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；当前 `origin=c668bad`、`HEAD=c668bad`。代理已恢复，后续提交正常推送即可。
+
+### 2026-12-25 V0.7.41 推送成功
+- 本地提交 `a99ad15`（V0.7.41 阶段6 StringBuilder 复用 + 性能复测 + 全量回归报告）已推送成功：`69ed387..a99ad15  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；当前 `origin=a99ad15`、`HEAD=a99ad15`。代理已恢复，后续提交正常推送即可。
