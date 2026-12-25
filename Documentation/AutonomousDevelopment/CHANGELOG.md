@@ -412,3 +412,6 @@
 
 ## V0.7.40 RC 分发包扩展复验（2026-12-25）
 - 解压 RC zip 后直接运行 `GGOArena.exe -uiflowdemo` → 35/35 ok、`-uiflowdemo=read` → 13/13 ok（副标题 V0.7.40）；再次解压运行 `-autodemo -half=30` → 15/15 ok（6:1；manual_fire_shot_cast ok、combo_twin_star_shot ok）；SHA256 复核一致；临时目录已删除。报告 `docs/GGO_ReleaseCandidate_V0740_Package.md` 已更新。
+
+## V0.7.41（2026-12-25，阶段6 人机合一/对手分析文本复用 StringBuilder——温和正向结果）
+- `GGOApp.RefreshGameUiInner` 新增只读字段 `uiHmBuilder`/`uiIntelBuilder`/`uiThreatBuilder`，慢刷新块（约 0.45s）改为 Clear 后复用，省去每次 3 个 StringBuilder 对象及内部 char 数组分配；`hs.ToString()`/`os.ToString()` 仍分配最终字符串；未改显示内容与节流。bundleVersion 0.7.41；Windows 构建 71,249,308 bytes，0 errors；核心沿用 499/499。性能复测：perfdemo gcDelta 30/53/75（合计 158，V0.7.39 对照 182，−24/−13.2%；V0.7.29 对照 174，−16/−9.2%）、camerademo 15（对照 17，−2）、longperfdemo 159（对照 167，−8）、longperfdemo90 309（对照 315，−6；V0.7.29 318，−9）；四项演示 GC 次数一致下降但幅度温和；稳态平均帧时间基本未变（16.68–17.00ms）；全部尖峰仍与 GC 同帧；longperfdemo90 hitches 2 次（对照 1 次，多 1 次 >100ms 长帧，属噪声/启动）；如实记录，不宣称大幅性能提升。全量运行时回归通过（uiflow 35/35+13/13 V0.7.41、championsdemo 100/100、autodemo 15/15（1:3）、featuredemo 14/14+complete、controldemo 首跑 8 ok+1 retry:out_of_range complete ok 复跑 9/9（无 retry，23s）、namedemo 8/8、teamdemo 8/8、e2edemo 6/6、e2erestart 2/2、curvedropdemo 9/9、combodropdemo 9/9、combodemo 8/8、learnedsdemo 10/10）。报告 `docs/GGO_Performance_V0741_StringBuilderReuse.md`。

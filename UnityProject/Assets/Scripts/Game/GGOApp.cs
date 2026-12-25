@@ -74,6 +74,7 @@ namespace GGO
         string uiLastTacticId; int uiLastTacticRemain = -1;
         string uiLastArrayId; int uiLastArrayTenths = -999;
         float uiLastSlowTime = -999f;
+        readonly StringBuilder uiHmBuilder = new StringBuilder(512), uiIntelBuilder = new StringBuilder(512), uiThreatBuilder = new StringBuilder(128); // V0.7.41：人机合一/对手分析文本复用 StringBuilder
         string uiLastSkillMainName, uiLastAceId;
         string uiLastReuseSkillId; bool uiLastReuseReady, uiLastReuseHasLearned;
         // V0.7.29：缓存按钮背景 Image 与阵型 id，避免周期刷新重复 GetComponent<Image>() 与 name.Replace 字符串分配
@@ -1471,7 +1472,7 @@ namespace GGO
             if (Time.unscaledTime - uiLastSlowTime > 0.45f)
             {
                 uiLastSlowTime = Time.unscaledTime;
-                var hs = new StringBuilder(); hs.Append($"压力 {engine.HumanMachine.Pressure:0} · 斗志 {engine.HumanMachine.Morale:0} · 第 {engine.Half} 半场\n");
+                var hs = uiHmBuilder; hs.Clear(); hs.Append($"压力 {engine.HumanMachine.Pressure:0} · 斗志 {engine.HumanMachine.Morale:0} · 第 {engine.Half} 半场\n");
                 float firstSync = 0f; bool first = true;
                 bool leaderCompatInTeam = engine.ActiveLeader.compatiblePlayerIds.Exists(pid => me.players.Exists(p => p.Id == pid));
                 if (!leaderCompatInTeam) hs.Append("该队领队/人机合一资料待核实（暂用现有领队，无已核实人机合一绝招）\n");
@@ -1480,9 +1481,9 @@ namespace GGO
                 if (engine.HumanMachine.ConfidenceMechanic) hs.Append($"<color=#7FD8FF>杨聪信心 {engine.HumanMachine.Confidence:0}/100</color>（影响战盾判断/神盾成功率）\n");
                 hmText.text = hs.ToString(); GGOUiKit.SetBar(hmSyncFill, engine.HumanMachine.ConfidenceMechanic ? engine.HumanMachine.ConfidenceRatio : firstSync / 100f);
                 // 对手分析
-                var os = new StringBuilder(); var oppTactic = GGOTactics.Get(opp.tacticId);
+                var os = uiIntelBuilder; os.Clear(); var oppTactic = GGOTactics.Get(opp.tacticId);
                 os.Append($"对方战术：{oppTactic.name}\n阵型：{opp.formation.displayName}（{opp.formation.shape}）\n");
-                var threat = new StringBuilder(); foreach (var p in opp.players) if (!p.IsKeeper) threat.Append($"{p.Name} "); os.Append($"威胁点：{threat}\n");
+                var threat = uiThreatBuilder; threat.Clear(); foreach (var p in opp.players) if (!p.IsKeeper) threat.Append($"{p.Name} "); os.Append($"威胁点：{threat}\n");
                 os.Append($"对方绝招：{opp.skillUses} · 扑救：{opp.saves} · 抢断：{opp.tacklesWon}/{opp.tackles}\n");
                 os.Append($"传球：{me.passesCompleted}/{me.passes} vs {opp.passesCompleted}/{opp.passes}\n抢断：{me.tacklesWon}/{me.tackles} vs {opp.tacklesWon}/{opp.tackles}\n拦截：{me.interceptions} vs {opp.interceptions}\n");
                 os.Append($"控球时间：{me.possessionMs / 1000f:0.0}s vs {opp.possessionMs / 1000f:0.0}s\n");
