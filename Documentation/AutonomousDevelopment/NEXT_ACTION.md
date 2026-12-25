@@ -231,3 +231,6 @@
 
 ### 2026-12-25 V0.7.40 推送成功（代理恢复）
 - 本轮 `git push origin feature/ggo-full-singleplayer` **成功**：`b6d0626..b52f4e4  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；远端已从 V0.7.6（`b6d0626`）更新到 V0.7.40（`b52f4e4`），此前 V0.7.7–V0.7.39 的全部本地提交一并推送。后续提交继续正常推送即可。
+
+### 2026-12-25 V0.7.40 RC 分发包推送成功
+- 本地提交 `44cf802`（V0.7.40 最终验收汇总报告 + RC 分发包说明 + 文档更新）已推送成功：`3340625..44cf802  feature/ggo-full-singleplayer -> feature/ggo-full-singleplayer`；当前 `origin=44cf802`、`HEAD=44cf802`。代理已恢复，后续提交正常推送即可。
